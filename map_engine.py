@@ -293,3 +293,77 @@ def build_map(
                         seg.append((plat, plon))
                     else:
                         if len(seg) >= 3:
+                            mid = len(seg) // 2
+                            AntPath(
+                                locations=seg[: mid + 1],
+                                color="#38bdf8",
+                                pulse_color="#bae6fd",
+                                delay=anim_delay,
+                                dash_array=[8, 18],
+                                weight=2.2,
+                                opacity=0.80,
+                            ).add_to(m)
+                            AntPath(
+                                locations=seg[mid:],
+                                color="#ef4444",
+                                pulse_color="#fecaca",
+                                delay=anim_delay,
+                                dash_array=[8, 18],
+                                weight=3.2,
+                                opacity=0.90,
+                            ).add_to(m)
+                            folium.RegularPolygonMarker(
+                                seg[-1],
+                                number_of_sides=3,
+                                radius=5,
+                                rotation=to_deg - 90,
+                                color="#ef4444",
+                                fill_color="#fca5a5",
+                                fill_opacity=0.95,
+                            ).add_to(m)
+                        seg = []
+
+    if ramp:
+        folium.Circle(
+            ramp,
+            radius=radius_mi * MI_TO_M,
+            color="#f8fafc",
+            weight=1.8,
+            dash_array="6, 6",
+            fill=False,
+            tooltip=f"{radius_mi} mi kayak range from launch",
+        ).add_to(m)
+        folium.Marker(
+            ramp,
+            tooltip="Launch Ramp",
+            icon=folium.Icon(color="orange", icon="play"),
+        ).add_to(m)
+
+    for _, w in waypoints.iterrows():
+        col = STRUCT_COLORS.get(w["structure"], "#f59e0b")
+        tip = f"{w['name'] or w['structure']} · {w['structure']} · {w['substrate']}" + (
+            f" · {w['depth_ft']:.0f} ft" if pd.notna(w["depth_ft"]) else ""
+        )
+        folium.CircleMarker(
+            (w["lat"], w["lon"]),
+            radius=7,
+            color="#0b0e14",
+            weight=2,
+            fill=True,
+            fill_color=col,
+            fill_opacity=0.95,
+            tooltip=tip,
+        ).add_to(m)
+
+    legend_html = """
+    <div style="position: fixed; bottom: 22px; left: 14px; z-index: 9999; background: rgba(11, 14, 20, 0.90);
+                border: 1px solid #2d3748; border-radius: 8px; padding: 9px 13px; color: #f1f5f9;
+                font-family: sans-serif; font-size: 11px; line-height: 1.55; backdrop-filter: blur(6px);">
+        <div style="font-weight: 700; color: #f59e0b; margin-bottom: 3px; letter-spacing: 0.06em;">SHORELINE WAVE FETCH</div>
+        <div><span style="color:#22c55e;">■</span> Protected Cove &nbsp; <span style="color:#38bdf8;">■</span> Light Ripple</div>
+        <div><span style="color:#f59e0b;">■</span> Open Chop &nbsp; <span style="color:#ef4444;">■</span> Hardest-Hit Bank</div>
+    </div>
+    """
+    m.get_root().html.add_child(folium.Element(legend_html))
+    folium.LayerControl(collapsed=True).add_to(m)
+    return m
