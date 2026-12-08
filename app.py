@@ -34,7 +34,7 @@ h1, h2, h3 {{
     letter-spacing: -0.02em;
 }}
 .block-container {{
-    padding-top: 1.3rem !important;
+    padding-top: 2.8rem !important;
     padding-bottom: 2rem !important;
     max-width: 1280px;
 }}
