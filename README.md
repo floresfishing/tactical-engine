@@ -1,0 +1,52 @@
+# THE ATTEMPT // Kansas Reservoir Tactical Engine
+Flores Fishing's pre-trip brain for the 2027 KKA lakes. Free data only: USGS water levels and dam release, Open-Meteo wind and pressure.
+
+**Four modules**
+1. **Pre-Launch**: lake level, 48-hour change, offset from conservation pool, dam release, kayak wind rating (Safe / Chop / Small-Craft Grind, with your own limits), 48-hour pressure trend.
+2. **Map**: satellite map, tap to set your launch, range circle, wind arrows, and waypoints tagged by structure and bottom.
+3. **The Call**: shows which of *your* rules match today's conditions. You lock a call (it can't be edited), grade it after, and every call and every rule keeps a record: held %, Executed / Robbed / Lucked / Missed, and Brier score.
+4. **Pattern DB**: four linked tables (Environmental_Conditions → Tournament_Events → Tactical_Executions → Bait_Catalog). Every entry carries a source and a Verified flag. Seeded on first launch with the bait catalog, WBE The Champions (only the sourced facts), and KKA El Dorado as Ernesto gave it.
+5. **Data Explorer**: view, edit, add and delete rows in every table, and download each as CSV. Locked calls are read-only.
+
+The Call has an **Evidence** tab: set the lake, temp range, level trend and clarity, and it shows what the logged tournaments say (most common structure, depth, presentation, bait weight and color, with counts), then drafts a testable hypothesis you edit and lock.
+
+Field Station stays the on-water logger. HQ stays the planner. This is the pre-trip brain.
+
+---
+
+## Put it on your phone (free, about 15 minutes, once)
+
+**1. GitHub (holds the code)**
+1. Make a free account at github.com.
+2. Click **+** (top right) → **New repository**. Name it `tactical-engine`, keep it **Public**, click **Create repository**.
+3. Click **uploading an existing file**. Unzip `tactical-engine.zip` on your computer and drag in **everything**: `app.py`, `apis.py`, `db.py`, `engine.py`, `lakes.py`, `map_engine.py`, `requirements.txt`, `README.md`, `.gitignore` and the `.streamlit` folder. Click **Commit changes**.
+   - If the `.streamlit` folder won't drag in, skip it. The app still works; you just lose the dark theme colors.
+
+**2. Streamlit Community Cloud (runs it for free)**
+1. Go to share.streamlit.io and **Continue with GitHub**.
+2. **Create app** → **Deploy a public app from GitHub**. Repository: `tactical-engine`. Branch: `main`. Main file: `app.py`. Pick an app URL like `flores-tactical`.
+3. Click **Deploy**. The first build takes 2-4 minutes.
+4. On your phone, open the URL, then **Share → Add to Home Screen**.
+
+**3. Make your data permanent (do this before you log anything real)**
+On the free cloud, the built-in database resets whenever the app goes to sleep. A free Supabase database fixes that:
+1. Make a free account at supabase.com → **New project**. Pick a database password and save it.
+2. Click **Connect** (top of the project). Copy the **Transaction pooler** connection string (port 6543). Put your password where it says `[YOUR-PASSWORD]`.
+3. In Streamlit: your app → **⋮ → Settings → Secrets**. Paste:
+   ```
+   db_url = "postgresql://postgres.xxxx:YOURPASSWORD@aws-0-us-east-1.pooler.supabase.com:6543/postgres"
+   ```
+4. Save. The app restarts, and the yellow "temporary file" warning disappears.
+
+## Run it on your laptop instead
+```
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+## Good to know
+- Free apps fall asleep after a few days with no visits. The first open after that takes about 30 seconds to wake up.
+- Lakes marked `verify=True` in `lakes.py` have a value I couldn't confirm (Melvern and Big Hill pools, Big Hill coordinates, Bone Creek pool). Road Runner's lake isn't set yet: use **Custom lake** until it is.
+- No field logger here on purpose: Field Station is the on-water logger.
+- Bone Creek is a city lake and probably has no USGS gage. Wind and weather still work there.
+- USGS is moving its data service to a new address over the next year or so. If the Water panel ever stops loading while wind still works, that's why. Tell Claude and it's a one-file fix in `apis.py`.
