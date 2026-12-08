@@ -1,8 +1,8 @@
-streamlit==1.39.0
-folium==0.17.0
-streamlit-folium==0.22.1
-plotly==5.24.1
-pandas==2.2.3
-requests==2.32.3
-SQLAlchemy==2.0.36
-psycopg2-binary==2.9.10
+streamlit
+folium
+streamlit-folium
+plotly
+pandas
+requests
+SQLAlchemy
+psycopg2-binary
