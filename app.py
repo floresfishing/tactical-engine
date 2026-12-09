@@ -80,6 +80,7 @@ h1, h2, h3, h4 {{ font-family: Montserrat, sans-serif !important; font-weight: 8
 .vs td.us {{ background:rgba(226,128,47,.10); font-weight:600; }}
 .vs .yes {{ color:{PETAL}; font-weight:700; }} .vs .no {{ color:{MUTED}; }}
 .vs-wrap {{ overflow-x:auto; }}
+[data-testid="stButtonGroup"] button {{ font-family:Montserrat,sans-serif !important; font-weight:700 !important; min-height:44px; }}
 @media (max-width: 640px) {{ .hud-right {{ display:none; }} .hud-title {{ font-size:19px; }} .block-container {{ padding-top:1.2rem !important; }} }}
 </style>""", unsafe_allow_html=True)
 
@@ -527,6 +528,15 @@ if page == "Can I go?":
           </div>
           <div style="margin-top:14px">{BAND}</div>
         </div>""", unsafe_allow_html=True)
+        # Hour-by-hour strip: the best window to be on the water, at a glance
+        _hrs = "".join(
+            f'<div style="flex:1;min-width:0;text-align:center"><div style="height:46px;border-radius:6px;background:'
+            f'{ {"Safe": GREEN, "Chop": AMBER, "Small-Craft Grind": RED}[E.wind_rating(float(r.wind_mph), float(r.gust_mph), (safe_s, safe_g), (grind_s, grind_g))]};'
+            f'display:flex;align-items:center;justify-content:center;font:800 13px Montserrat,sans-serif;color:#2e2a38">{r.wind_mph:.0f}</div>'
+            f'<div style="font-size:11px;color:{MUTED};margin-top:3px">{r.time.strftime("%-I%p").lower()}</div></div>'
+            for r in w.itertuples())
+        st.markdown(f'<div class="hud-card" style="padding:12px 14px"><div class="hud-label">Hour by hour (mph)</div>'
+                    f'<div style="display:flex;gap:4px">{_hrs}</div></div>', unsafe_allow_html=True)
         # The log earns its keep here: your own record in conditions like today's (owner only)
         if OWNER:
             try:
