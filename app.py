@@ -368,7 +368,7 @@ st.markdown(f"""
     <div class="hud-brand">{_mark_svg(46)}
         <div><div class="hud-sub">LAKE SCOUT · FLORES FISHING</div><div class="hud-title">{lake_name}</div></div>
     </div>
-    <div class="hud-right">Kansas reservoirs, built for kayaks<br><span style="color:{CYAN};">Live water · wind · your graded calls</span></div>
+    <div class="hud-right">Kansas reservoirs, built for kayaks<br><span style="color:{CYAN};">Live water · wind · {"your graded calls" if OWNER else "what the fish are doing"}</span></div>
 </div>{BAND}
 """, unsafe_allow_html=True)
 
@@ -429,7 +429,7 @@ if page == "Lake Scout":
 
             m1, m2, m3 = st.columns(3)
             m1.metric("Elevation", f"{now_lvl:,.2f} ft", f"{d48:+.2f} ft / 48h" if d48 is not None else None)
-            m2.metric("vs Pool", f"{offset:+.2f} ft" if offset is not None else "–", trend.upper() if trend else None)
+            m2.metric(f"vs Pool · {trend}" if trend else "vs Pool", f"{offset:+.2f} ft" if offset is not None else "–")
             m3.metric("Outflow", f"{flow['value'].iloc[-1]:,.0f} cfs" if flow is not None and not flow.empty else "–")
 
             wtc = series.get("00010")
