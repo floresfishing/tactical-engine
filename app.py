@@ -508,14 +508,40 @@ if page == "Can I go?":
         st.markdown(f"""
         <div class="hud-card" style="padding:18px 20px;border-top:4px solid {r_col}">
           <div class="hud-label">{st.session_state['day'].strftime('%A %b %d')} · {st.session_state['hours'][0]}:00–{st.session_state['hours'][1]}:00</div>
-          <div style="font:800 clamp(40px,9vw,64px)/1 Montserrat,sans-serif;color:{r_col};letter-spacing:-.02em;margin:6px 0 4px">{cond['wind_rating'].upper()}</div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+            <div style="font:800 clamp(40px,9vw,64px)/1 Montserrat,sans-serif;color:{r_col};letter-spacing:-.02em;margin:6px 0 4px">{cond['wind_rating'].upper()}</div>
+            <svg width="78" height="78" viewBox="0 0 100 100" aria-label="Wind direction">
+              <circle cx="50" cy="50" r="44" fill="none" stroke="{BORDER}" stroke-width="3"/>
+              <text x="50" y="16" text-anchor="middle" font-size="11" fill="{MUTED}" font-family="Montserrat">N</text>
+              <g transform="rotate({(cond['wind_from_deg'] + 180) % 360:.0f} 50 50)">
+                <line x1="50" y1="74" x2="50" y2="30" stroke="{r_col}" stroke-width="7" stroke-linecap="round"/>
+                <polygon points="50,18 38,36 62,36" fill="{r_col}"/>
+              </g>
+            </svg>
+          </div>
           <div style="font-size:18px;color:{INK};margin-bottom:10px">{r_line}</div>
           <div style="font-size:16px;color:{INK};line-height:1.7">
             💨 <b>{cond['wind_mph']:.0f} mph</b> from the <b>{E.compass(cond['wind_from_deg'])}</b>, gusts <b>{cond['gust_mph']:.0f}</b><br>
             🌊 {water}{rel}<br>
             🌡️ Air {w['air_f'].min():.0f}–{w['air_f'].max():.0f}°F · {cond['cloud_pct']:.0f}% clouds · {press}
           </div>
+          <div style="margin-top:14px">{BAND}</div>
         </div>""", unsafe_allow_html=True)
+        # The log earns its keep here: your own record in conditions like today's (owner only)
+        if OWNER:
+            try:
+                _calls = db.frame(eng, db.calls)
+                _g = _calls[_calls["held"].notna()] if not _calls.empty else _calls
+                _today = set(E.build_tags(cond))
+                _like = _g[_g["tags"].fillna("").apply(lambda t: len(_today & set(t.split(","))) >= 2)] if not _g.empty else _g
+                if len(_like):
+                    st.markdown(f'<div class="hud-card" style="font-size:15px;color:{INK}">📓 <b>Your record in days like this:</b> '
+                                f'{int(_like["held"].astype(bool).sum())} of {len(_like)} calls held · best bait: {_like.iloc[0]["bait"]}</div>',
+                                unsafe_allow_html=True)
+                else:
+                    st.caption("📓 Your record in days like this shows up here once you've graded a few calls.")
+            except Exception:
+                pass
         if cond["wind_rating"] != "Small-Craft Grind":
             st.caption("Next: **Where do I go?** shows the calm banks and the hammered ones.")
         if st.toggle("Show the charts"):
