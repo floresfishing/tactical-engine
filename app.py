@@ -12,6 +12,7 @@ from streamlit_folium import st_folium
 import apis
 import db
 import engine as E
+from lake_intel import get_lake_intel, get_ramps_for_lake, rank_shoreline_plays
 from lakes import LAKES
 from map_engine import build_map, search_kansas_lakes, wind_note
 
@@ -226,7 +227,7 @@ def deep_dive_readout(cond: dict, lake_key: str) -> dict:
 # ---------- Sidebar (KKA Presets + Statewide Kansas Lake Search) ----------
 with st.sidebar:
     st.markdown("### 🎯 FLORES FISHING")
-    st.caption("THE ATTEMPT // TACTICAL ENGINE v2.1")
+    st.caption("THE ATTEMPT // TACTICAL ENGINE v3.0")
 
     mode_sel = st.radio("Water Body Source", ["2027 KKA Schedule", "Search Any Kansas Lake"], horizontal=True)
 
@@ -289,7 +290,7 @@ st.markdown(f"""
         <div class="hud-title">{lake_name}</div>
     </div>
     <div style="text-align:right; font-family:'JetBrains Mono',monospace; font-size:12px; color:{MUTED};">
-        STATEWIDE SHORELINE FETCH<br><span style="color:{CYAN};">LVS 34 + NED RIG</span>
+        FORAGE + SHORELINE FETCH<br><span style="color:{CYAN};">LVS 34 + NED RIG</span>
     </div>
 </div>
 """, unsafe_allow_html=True)
@@ -305,6 +306,7 @@ if lake.get("note"):
     st.caption(f"ℹ️ {lake['note']}")
 
 cond = st.session_state.setdefault("cond", {})
+intel = get_lake_intel(lake_key)
 
 
 # ======================= 1. PRE-LAUNCH =======================
@@ -426,6 +428,17 @@ if page == "Pre-Launch":
             fig.add_vline(x=now, line_color=MUTED)
             st.plotly_chart(style_chart(fig, 215), use_container_width=True)
 
+    # ---------- Lake Forage & Fisheries Biology Strip ----------
+    st.markdown(f"""
+    <div class="hud-card" style="border-left: 4px solid {AMBER}; padding: 12px 16px; margin-top: 6px;">
+        <div class="hud-label">🐟 LAKE FORAGE & FISHERIES SAMPLING INTEL · {lake_key.upper()}</div>
+        <div style="font-size:13px; color:{INK}; margin-bottom:4px;">
+            <b>Bass Mix:</b> {intel['species']} &nbsp;|&nbsp; <b>Primary Forage:</b> <span style="color:{AMBER};">{intel['forage']}</span>
+        </div>
+        <div style="font-size:12.5px; color:{MUTED};">{intel['biology']}</div>
+    </div>
+    """, unsafe_allow_html=True)
+
     # ---------- Deep Dive+ Tactical Readout Card ----------
     st.markdown("#### 🧠 Deep Dive+ Tactical Readout (Kansas Kayak Engine)")
     in1, in2, in3 = st.columns([1, 1, 1.5])
@@ -503,8 +516,15 @@ elif page == "Tactical Map":
     wps = db.frame(eng, db.waypoints)
     wps = wps[wps["lake"] == lake_key] if not wps.empty else wps
 
-    c1, c2, c3 = st.columns([1.2, 1.0, 2.0])
+    ramps_dict = get_ramps_for_lake(lake_key)
+    ramp_choices = ["Tap map to pin custom ramp"] + list(ramps_dict.keys())
+
+    c1, c2, c3 = st.columns([1.2, 1.3, 1.7])
     mode = c1.segmented_control("Tap Action", ["Drop waypoint", "Pin launch"], default="Drop waypoint", selection_mode="single") or "Drop waypoint"
+    picked_ramp = c2.selectbox("1-Click Verified Launch Ramp", ramp_choices)
+    if picked_ramp != "Tap map to pin custom ramp":
+        st.session_state[f"ramp:{lake_key}"] = ramps_dict[picked_ramp]
+
     show_ring = c2.checkbox("Show range ring", value=False)
     radius = c2.select_slider("Range (mi)", [1.0, 1.5, 2.0, 3.0, 4.0, 5.0], value=3.0, label_visibility="collapsed") if show_ring else 3.0
     ramp = st.session_state.get(f"ramp:{lake_key}")
@@ -514,6 +534,20 @@ elif page == "Tactical Map":
     else:
         c3.caption("💡 Open Pre-Launch first so the shoreline highlights wave severity for your tournament day.")
 
+    # Automated 3-Play Shoreline Router
+    plays = rank_shoreline_plays((lake["lat"], lake["lon"]), lake_key, cond.get("wind_from_deg"), cond.get("wind_mph"), ramp=ramp)
+    if plays:
+        pcols = st.columns(len(plays))
+        for col_ui, pl in zip(pcols, plays):
+            col_ui.markdown(f"""
+            <div class="hud-card" style="border-left: 4px solid {pl['color']}; padding: 10px 12px; margin-bottom: 8px;">
+                <div class="hud-label" style="color:{pl['color']};">{pl['role']}</div>
+                <div style="font-weight:700; font-size:14px; color:{INK};">{pl['target']}</div>
+                <div style="font-family:'JetBrains Mono',monospace; font-size:11px; color:{CYAN}; margin:2px 0;">{pl['stats']}</div>
+                <div style="font-size:11.5px; color:{MUTED}; line-height:1.35;">{pl['tactic']}</div>
+            </div>
+            """, unsafe_allow_html=True)
+
     m = build_map(
         (lake["lat"], lake["lon"]),
         lake["zoom"],
@@ -522,9 +556,10 @@ elif page == "Tactical Map":
         cond.get("wind_from_deg"),
         cond.get("wind_mph"),
         wps,
-        lake_name=lake_key
+        show_range=show_ring,
+        lake_name=lake_key,
     )
-    out = st_folium(m, height=580, use_container_width=True, returned_objects=["last_clicked"], key=f"map:{lake_key}")
+    out = st_folium(m, height=560, use_container_width=True, returned_objects=["last_clicked"], key=f"map:{lake_key}")
     click = (out or {}).get("last_clicked")
 
     if click and st.session_state.get("last_click") != click:
