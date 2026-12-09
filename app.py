@@ -16,122 +16,67 @@ from lake_intel import get_lake_intel, get_ramps_for_lake, rank_shoreline_plays
 from lakes import LAKES
 from map_engine import build_map, search_kansas_lakes, wind_note
 
-st.set_page_config(page_title="Tactical Engine · Flores Fishing", page_icon="🎯", layout="wide")
+st.set_page_config(page_title="Flores Fishing · Tactical Engine", page_icon="🌻", layout="wide")
 
+# Flores Fishing palette (design system, Night theme). Names kept so the rest of the code reads the same.
 AMBER, CYAN, GREEN, RED, BG, CARD, BORDER, INK, MUTED = (
-    "#f59e0b", "#38bdf8", "#22c55e", "#ef4444", "#0b0e14", "#131722", "#232a3b", "#f1f5f9", "#94a3b8"
+    "#e2802f", "#8fb0d6", "#e8b04b", "#e0603f", "#1c1a24", "#262331", "#3a3646", "#f3f1f5", "#b9b3c2"
 )
+PETAL, PETAL_L, PETAL_D, INKDARK = "#e8b04b", "#f4d99c", "#c38a2f", "#2e2a38"
+STRIPES = ["#e9a43c", "#e2802f", "#e0603f", "#c8434a", "#a3466f", "#77558b", "#4c6a8f"]
+
+
+def _mark_svg(size=44):
+    """Sunflower mark from the Flores Fishing logo, drawn inline."""
+    import math as _m
+    def petal(r0, r1, w, a):
+        a = _m.radians(a); c, s_ = _m.cos(a), _m.sin(a)
+        P = lambda r, t: (256 + r * c - t * s_, 256 + r * s_ + t * c)
+        p0, tip, l, rr = P(r0, 0), P(r1, 0), P((r0 + r1) / 2, -w), P((r0 + r1) / 2, w)
+        return f"M{p0[0]:.0f},{p0[1]:.0f}Q{l[0]:.0f},{l[1]:.0f} {tip[0]:.0f},{tip[1]:.0f}Q{rr[0]:.0f},{rr[1]:.0f} {p0[0]:.0f},{p0[1]:.0f}Z"
+    back = "".join(petal(150, 252, 30, i * 15 + 7.5) for i in range(24))
+    front = "".join(petal(150, 226, 24, i * 15) for i in range(24))
+    return (f'<svg width="{size}" height="{size}" viewBox="0 0 512 512" aria-hidden="true">'
+            f'<path d="{back}" fill="{PETAL}" stroke="{PETAL_D}" stroke-width="6"/>'
+            f'<path d="{front}" fill="{PETAL_L}" stroke="{PETAL_D}" stroke-width="6"/>'
+            f'<circle cx="256" cy="256" r="168" fill="#fff" stroke="{INKDARK}" stroke-width="12"/>'
+            f'<text x="256" y="300" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="800" font-size="140" fill="{INKDARK}">FF</text></svg>')
+
+
+BAND = '<div class="ff-band">' + "".join(f'<span style="background:{c}"></span>' for c in STRIPES) + "</div>"
 
 st.markdown(f"""<style>
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap');
-
-html, body, [class*="css"], .stMarkdown, p, label {{
-    font-family: 'Inter', sans-serif;
-    color: {INK};
-}}
-h1, h2, h3 {{
-    font-family: 'Space Grotesk', sans-serif !important;
-    font-weight: 700 !important;
-    letter-spacing: -0.02em;
-}}
-.block-container {{
-    padding-top: 2.6rem !important;
-    padding-bottom: 2rem !important;
-    max-width: 1280px;
-}}
-.hud-header {{
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: linear-gradient(90deg, #131722 0%, #192030 100%);
-    border: 1px solid {BORDER};
-    border-left: 4px solid {AMBER};
-    border-radius: 10px;
-    padding: 12px 18px;
-    margin-bottom: 12px;
-}}
-.hud-title {{
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 20px;
-    font-weight: 700;
-    color: {INK};
-    margin: 0;
-}}
-.hud-sub {{
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    color: {AMBER};
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-}}
-.hud-card {{
-    background: {CARD};
-    border: 1px solid {BORDER};
-    border-radius: 10px;
-    padding: 14px 16px;
-    margin-bottom: 10px;
-}}
-.hud-label {{
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: {MUTED};
-    margin-bottom: 4px;
-}}
-.hud-val {{
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 24px;
-    font-weight: 700;
-    color: {INK};
-    line-height: 1.15;
-}}
-.hud-delta {{
-    font-size: 12px;
-    color: {CYAN};
-    margin-top: 4px;
-}}
-.tactical-box {{
-    background: linear-gradient(135deg, #131926 0%, #182234 100%);
-    border: 1px solid #2d3b55;
-    border-left: 4px solid {CYAN};
-    border-radius: 10px;
-    padding: 16px 18px;
-    margin: 10px 0 14px 0;
-}}
-.tactical-grid {{
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-    gap: 12px;
-    margin-top: 10px;
-}}
-.tactical-cell {{
-    background: rgba(11, 14, 20, 0.65);
-    border: 1px solid {BORDER};
-    border-radius: 8px;
-    padding: 10px 12px;
-}}
-.tag-pill {{
-    display: inline-block;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    background: #1c2333;
-    border: 1px solid #334155;
-    color: {CYAN};
-    padding: 2px 8px;
-    border-radius: 999px;
-    margin: 2px 4px 2px 0;
-}}
-[data-testid="stMetric"] {{
-    background: {CARD};
-    border: 1px solid {BORDER};
-    border-radius: 10px;
-    padding: 12px 14px;
-}}
-[data-testid="stMetricValue"] {{
-    font-family: 'JetBrains Mono', monospace;
-    font-weight: 700;
-}}
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Archivo:wght@400;500;600&display=swap');
+html, body, [class*="css"], .stMarkdown, p, label, input, textarea, button {{ font-family: Archivo, "Helvetica Neue", Arial, sans-serif; }}
+h1, h2, h3, h4 {{ font-family: Montserrat, sans-serif !important; font-weight: 800 !important; letter-spacing: -0.015em; }}
+.block-container {{ padding-top: 2.4rem !important; padding-bottom: 2rem !important; max-width: 1280px; }}
+.ff-band {{ display:grid; grid-template-columns:repeat(7,1fr); height:8px; border-radius:2px; overflow:hidden; margin:0 0 14px; }}
+.hud-header {{ display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap;
+    background:{CARD}; border-radius:10px 10px 0 0; padding:14px 18px; margin-bottom:0; }}
+.hud-brand {{ display:flex; align-items:center; gap:12px; }}
+.hud-title {{ font-family:Montserrat,sans-serif; font-size:22px; font-weight:800; color:{INK}; margin:0; line-height:1.1; }}
+.hud-sub {{ font-family:Montserrat,sans-serif; font-size:12px; font-weight:700; color:{AMBER}; letter-spacing:.06em; }}
+.hud-right {{ text-align:right; font-size:13px; color:{MUTED}; line-height:1.4; }}
+.hud-card {{ background:{CARD}; border-radius:10px; padding:14px 16px; margin-bottom:10px; }}
+.hud-label {{ font-family:Montserrat,sans-serif; font-size:12px; font-weight:700; color:{MUTED}; margin-bottom:4px; }}
+.hud-val {{ font-family:Montserrat,sans-serif; font-size:26px; font-weight:800; color:{INK}; line-height:1.1; font-variant-numeric:tabular-nums; }}
+.hud-delta {{ font-size:13px; color:{CYAN}; margin-top:4px; }}
+.tactical-box {{ background:{CARD}; border-radius:10px; padding:16px 18px; margin:10px 0 14px 0; }}
+.tactical-grid {{ display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:12px; margin-top:10px; }}
+.tactical-cell {{ background:{BG}; border-radius:8px; padding:10px 12px; }}
+.tag-pill {{ display:inline-block; font-size:12px; font-weight:600; background:{BG}; border:1px solid {BORDER};
+    color:{CYAN}; padding:2px 9px; border-radius:999px; margin:2px 4px 2px 0; }}
+.unproven {{ display:inline-block; font-family:Montserrat,sans-serif; font-size:11px; font-weight:700; color:{INKDARK};
+    background:{PETAL}; padding:2px 8px; border-radius:999px; margin-left:6px; vertical-align:middle; }}
+[data-testid="stMetric"] {{ background:{CARD}; border-radius:10px; padding:12px 14px; }}
+[data-testid="stMetricValue"] {{ font-family:Montserrat,sans-serif; font-weight:800; font-size:clamp(20px, 1.9vw, 30px) !important; }}
+[data-testid="stMetricValue"] > div {{ overflow:visible !important; text-overflow:clip !important; }}
+.vs table {{ width:100%; border-collapse:collapse; font-size:14px; }}
+.vs th, .vs td {{ text-align:left; padding:9px 8px; border-top:1px solid {BORDER}; vertical-align:top; }}
+.vs th {{ color:{MUTED}; font-weight:600; border-top:0; }}
+.vs td.us {{ background:rgba(226,128,47,.10); font-weight:600; }}
+.vs .yes {{ color:{PETAL}; font-weight:700; }} .vs .no {{ color:{MUTED}; }}
+.vs-wrap {{ overflow-x:auto; }}
 </style>""", unsafe_allow_html=True)
 
 eng = db.get_engine()
@@ -163,10 +108,10 @@ def style_chart(fig, h=250):
         margin=dict(l=8, r=8, t=26, b=8),
         paper_bgcolor=CARD,
         plot_bgcolor=CARD,
-        font=dict(color=INK, family="Inter", size=11),
+        font=dict(color=INK, family="Archivo", size=12),
         legend=dict(orientation="h", y=1.14, bgcolor="rgba(0,0,0,0)"),
-        xaxis=dict(gridcolor="#1e2536", showline=False),
-        yaxis=dict(gridcolor="#1e2536", showline=False),
+        xaxis=dict(gridcolor="#3a3646", showline=False),
+        yaxis=dict(gridcolor="#3a3646", showline=False),
     )
     return fig
 
@@ -226,8 +171,8 @@ def deep_dive_readout(cond: dict, lake_key: str) -> dict:
 
 # ---------- Sidebar (KKA Presets + Statewide Kansas Lake Search) ----------
 with st.sidebar:
-    st.markdown("### 🎯 FLORES FISHING")
-    st.caption("THE ATTEMPT // TACTICAL ENGINE v3.0")
+    st.markdown(f'<div style="display:flex;align-items:center;gap:10px">{_mark_svg(40)}<div><div style="font:800 17px/1.1 Montserrat,sans-serif;color:{INK}">FLORES FISHING</div><div style="font-size:12px;color:{MUTED}">Tactical Engine · Kansas</div></div></div>', unsafe_allow_html=True)
+    st.markdown(BAND, unsafe_allow_html=True)
 
     mode_sel = st.radio("Water Body Source", ["2027 KKA Schedule", "Search Any Kansas Lake"], horizontal=True)
 
@@ -282,20 +227,17 @@ with st.sidebar:
     else:
         st.warning("Temp storage active. Add `db_url` in Secrets to lock data forever.", icon="⚠️")
 
-# ---------- Top HUD Header & One-Thumb Pill Nav ----------
+# ---------- Header: sunflower mark, lake, sunset band ----------
 st.markdown(f"""
 <div class="hud-header">
-    <div>
-        <div class="hud-sub">THE ATTEMPT // KANSAS KAYAK TOURNAMENT SYSTEM</div>
-        <div class="hud-title">{lake_name}</div>
+    <div class="hud-brand">{_mark_svg(46)}
+        <div><div class="hud-sub">FLORES FISHING · TACTICAL ENGINE</div><div class="hud-title">{lake_name}</div></div>
     </div>
-    <div style="text-align:right; font-family:'JetBrains Mono',monospace; font-size:12px; color:{MUTED};">
-        FORAGE + SHORELINE FETCH<br><span style="color:{CYAN};">LVS 34 + NED RIG</span>
-    </div>
-</div>
+    <div class="hud-right">Kansas reservoirs, built for kayaks<br><span style="color:{CYAN};">Live water · wind · your graded calls</span></div>
+</div>{BAND}
 """, unsafe_allow_html=True)
 
-PAGES = ["Pre-Launch", "Tactical Map", "The Call", "Pattern DB", "Data Explorer"]
+PAGES = ["Pre-Launch", "Tactical Map", "The Call", "Pattern DB", "Data Explorer", "Why Flores"]
 cur_page = st.session_state.get("page", "Pre-Launch")
 nav = st.segmented_control("Navigation", PAGES, default=cur_page, selection_mode="single", label_visibility="collapsed")
 if nav:
@@ -364,7 +306,7 @@ if page == "Pre-Launch":
             fig = go.Figure()
             fig.add_trace(go.Scatter(
                 x=level["time"], y=level["value"],
-                fill="tozeroy", fillcolor="rgba(56, 189, 248, 0.12)",
+                fill=None,
                 line=dict(color=CYAN, width=2.5), name="Elevation (ft)"
             ))
             if offset is not None:
@@ -420,7 +362,7 @@ if page == "Pre-Launch":
             fig.add_trace(go.Scatter(x=wx["time"], y=wx["gust_mph"], name="Gusts", line=dict(color=RED, width=1.2, dash="dot")))
             fig.add_trace(go.Scatter(
                 x=wx["time"], y=wx["wind_mph"], name="Sustained Wind",
-                fill="tozeroy", fillcolor="rgba(245, 158, 11, 0.12)",
+                fill="tozeroy", fillcolor="rgba(226, 128, 47, 0.14)",
                 line=dict(color=AMBER, width=2.5)
             ))
             fig.add_hline(y=safe_s, line_color=GREEN, line_dash="dot")
@@ -431,7 +373,7 @@ if page == "Pre-Launch":
     # ---------- Lake Forage & Fisheries Biology Strip ----------
     st.markdown(f"""
     <div class="hud-card" style="border-left: 4px solid {AMBER}; padding: 12px 16px; margin-top: 6px;">
-        <div class="hud-label">🐟 LAKE FORAGE & FISHERIES SAMPLING INTEL · {lake_key.upper()}</div>
+        <div class="hud-label">🐟 Lake forage and fisheries notes · {lake_key}<span class="unproven">DRAFT · NOT FROM KDWP YET</span></div>
         <div style="font-size:13px; color:{INK}; margin-bottom:4px;">
             <b>Bass Mix:</b> {intel['species']} &nbsp;|&nbsp; <b>Primary Forage:</b> <span style="color:{AMBER};">{intel['forage']}</span>
         </div>
@@ -439,8 +381,9 @@ if page == "Pre-Launch":
     </div>
     """, unsafe_allow_html=True)
 
-    # ---------- Deep Dive+ Tactical Readout Card ----------
-    st.markdown("#### 🧠 Deep Dive+ Tactical Readout (Kansas Kayak Engine)")
+    # ---------- Default playbook card (graded like any other rule) ----------
+    st.markdown("#### The Flores Read")
+    st.caption("A starting playbook from today's conditions. It's unproven until graded: send it to The Call and the Scorecard tracks how often it holds.")
     in1, in2, in3 = st.columns([1, 1, 1.5])
     wtf = in1.number_input("Water Temp (°F)", 32.0, 95.0, float(cond.get("water_temp_f", 58.0)), 0.5)
     sec = in2.number_input("Secchi Clarity (in)", 0.0, 240.0, float(cond.get("secchi_in", 24.0)), 1.0)
@@ -451,28 +394,28 @@ if page == "Pre-Launch":
     st.markdown(f"""
     <div class="tactical-box">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
-            <span style="font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:16px; color:{CYAN};">
-                ⚡ LIVE CONDITION GAME PLAN · {lake_key.upper()}
+            <span style="font-family:Montserrat,sans-serif; font-weight:700; font-size:16px; color:{CYAN};">
+                Starting playbook · {lake_key}<span class="unproven">UNPROVEN</span>
             </span>
             <div>{tags_html}</div>
         </div>
         <div class="tactical-grid">
             <div class="tactical-cell">
-                <div class="hud-label">1. TARGET STRUCTURE & DEPTH</div>
+                <div class="hud-label">1. Structure and depth</div>
                 <div style="font-weight:600; font-size:14px; color:{INK};">{plan['zone']}</div>
                 <div style="font-size:12px; color:{AMBER}; margin-top:4px;">{plan['depth']}</div>
             </div>
             <div class="tactical-cell">
-                <div class="hud-label">2. NED RIG PRESCRIPTION</div>
+                <div class="hud-label">2. Ned rig starting point</div>
                 <div style="font-weight:600; font-size:14px; color:{INK};">{plan['head']}</div>
                 <div style="font-size:12px; color:{CYAN}; margin-top:4px;">{plan['color']}</div>
             </div>
             <div class="tactical-cell">
-                <div class="hud-label">3. GARMIN LVS 34 RULE</div>
+                <div class="hud-label">3. LiveScope approach</div>
                 <div style="font-size:12.5px; color:{INK}; line-height:1.4;">{plan['sonar']}</div>
             </div>
             <div class="tactical-cell">
-                <div class="hud-label">4. LEAVE IN THE TRUCK</div>
+                <div class="hud-label">4. Leave in the truck</div>
                 <div style="font-size:12.5px; color:{MUTED}; line-height:1.4;">{plan['drop']}</div>
             </div>
         </div>
@@ -480,8 +423,13 @@ if page == "Pre-Launch":
     """, unsafe_allow_html=True)
 
     b1, b2 = st.columns([1, 1])
-    if b1.button("📲 Send This Game Plan to 'Lock a Call'", type="primary", use_container_width=True):
+    if b1.button("📲 Send this to The Call", type="primary", use_container_width=True):
+        _rules = db.frame(eng, db.rules)
+        _pb = "Default playbook (starting rules, unproven)"
+        _hit = _rules[_rules["text"] == _pb] if not _rules.empty else _rules
+        pb_id = int(_hit.iloc[0]["id"]) if not _hit.empty else db.add(eng, db.rules, dict(text=_pb, tags="", active=True, created=db.now_iso()))
         st.session_state["prefill"] = dict(
+            rule_id=pb_id,
             area=plan["zone"],
             depth=plan["depth"],
             bait=f"{plan['head']} · {plan['color']}",
@@ -543,7 +491,7 @@ elif page == "Tactical Map":
             <div class="hud-card" style="border-left: 4px solid {pl['color']}; padding: 10px 12px; margin-bottom: 8px;">
                 <div class="hud-label" style="color:{pl['color']};">{pl['role']}</div>
                 <div style="font-weight:700; font-size:14px; color:{INK};">{pl['target']}</div>
-                <div style="font-family:'JetBrains Mono',monospace; font-size:11px; color:{CYAN}; margin:2px 0;">{pl['stats']}</div>
+                <div style="font-family:Montserrat,sans-serif; font-size:11px; color:{CYAN}; margin:2px 0;">{pl['stats']}</div>
                 <div style="font-size:11.5px; color:{MUTED}; line-height:1.35;">{pl['tactic']}</div>
             </div>
             """, unsafe_allow_html=True)
@@ -629,7 +577,9 @@ elif page == "The Call":
             exp = c.number_input("Keepers Expected", 0, 20, 5)
             conf = st.slider("Confidence Call Holds (%)", 5, 95, 65, 5)
             why = st.text_area("The Read / Hypothesis", value=pf.get("why", ""), height=90)
-            used = st.multiselect("Rules Backing This Call", [f"{r.id} · {r.text[:60]}" for r in rules.itertuples()] if not rules.empty else [])
+            _opts = [f"{r.id} · {r.text[:60]}" for r in rules.itertuples()] if not rules.empty else []
+            _def = [o for o in _opts if pf.get("rule_id") is not None and o.split(" · ")[0] == str(pf.get("rule_id"))]
+            used = st.multiselect("Rules Backing This Call", _opts, default=_def)
             if st.form_submit_button("🔒 Lock Pre-Launch Call (Permanent)", type="primary"):
                 if not area or not bait:
                     st.error("Area and bait are required.")
@@ -831,3 +781,35 @@ elif page == "Data Explorer":
             except Exception as e:
                 st.error(f"Not saved: {e}")
         b.download_button(f"Download {tname}.csv", before.to_csv(index=False), f"{tname}.csv", "text/csv")
+
+
+# ======================= WHY FLORES =======================
+elif page == "Why Flores":
+    st.markdown("### Built for Kansas kayaks, not borrowed from tour coverage")
+    st.markdown(
+        "The big bass apps are built on pro tournament coverage and work best on famous lakes. "
+        "Kansas reservoirs and kayak anglers sit at the edge of that data. This engine starts from Kansas water, "
+        "your launch, and your own graded record.")
+    Y, N = '<span class="yes">Yes</span>', '<span class="no">No</span>'
+    rows = [
+        ("Price", '<b>Free</b> while in beta', "Plus $4.99/mo or $39.99/yr; Pro $9.99–19.99/mo or $79.99/yr", "Tiers from $6.99 to $12.99/mo; $12.99–69.99/yr"),
+        ("Where its picks come from", "Live government water data, your waypoints, and your own graded calls",
+         "Pro tournament results and satellite clarity; strongest on well-known tournament lakes", "Pro anglers' picks plus AI"),
+        ("Live lake level vs conservation pool (USGS)", Y, "Lake hydro and flow", "Not listed"),
+        ("Kayak wind rating with your own limits", Y, "Wind effects, not kayak-specific", "Wind overlay on saved spots"),
+        ("Wind exposure scored on the real Kansas shoreline", Y, "Wave impacts", N),
+        ("Save your own waypoints and notes", Y, "Reviewers say no pins or notes", "Saved locations"),
+        ("Lock a call before you fish, grade it after", Y, N, N),
+        ("Every rule keeps a hit rate", Y, N, N),
+        ("Says where every number came from", Y, "Pro intel, not community reports", "Not explained"),
+    ]
+    html = '<div class="vs-wrap vs"><table><thead><tr><th></th><th>Flores Tactical Engine</th><th>Deep Dive</th><th>BassForce</th></tr></thead><tbody>'
+    html += "".join(f'<tr><td>{a}</td><td class="us">{b}</td><td>{c}</td><td>{d}</td></tr>' for a, b, c, d in rows)
+    html += "</tbody></table></div>"
+    st.markdown(html, unsafe_allow_html=True)
+    st.caption("Competitor details from their App Store and Google Play listings and Wired2Fish's June 2025 Deep Dive review, checked December 2026. "
+               "Prices vary by store and change; check the listing before you quote them.")
+    c1, c2, c3 = st.columns(3)
+    c1.markdown(f'<div class="hud-card"><div class="hud-label">Made by</div><div style="color:{INK}">A former fisheries biologist who fishes the KKA in a kayak.</div></div>', unsafe_allow_html=True)
+    c2.markdown(f'<div class="hud-card"><div class="hud-label">The promise</div><div style="color:{INK}">No pick without its source. No call without a grade.</div></div>', unsafe_allow_html=True)
+    c3.markdown(f'<div class="hud-card"><div class="hud-label">Coming</div><div style="color:{INK}">KDWP survey data for every 2027 KKA lake.</div></div>', unsafe_allow_html=True)

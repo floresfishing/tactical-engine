@@ -5,7 +5,8 @@ import math
 from engine import compass
 from map_engine import fetch_lake_polygons, score_shoreline_segments
 
-# Verified Kansas Reservoir Biology, Forage Base & Launch Ramps
+# DRAFT notes, not verified. Species percentages and biology lines were AI-drafted and are NOT from KDWP.
+# Replace them with KDWP survey data before showing them publicly. Ramp coordinates need checking on the map.
 KANSAS_INTEL: dict[str, dict] = {
     "Milford": {
         "species": "Largemouth (55%) · Smallmouth (35%) · Spotted (10%)",
