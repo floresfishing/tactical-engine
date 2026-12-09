@@ -522,7 +522,7 @@ elif page == "Tactical Map":
         cond.get("wind_from_deg"),
         cond.get("wind_mph"),
         wps,
-        show_range=show_ring,
+        lake_name=lake_key
     )
     out = st_folium(m, height=580, use_container_width=True, returned_objects=["last_clicked"], key=f"map:{lake_key}")
     click = (out or {}).get("last_clicked")
