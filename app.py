@@ -13,7 +13,7 @@ import apis
 import db
 import engine as E
 from lakes import LAKES
-from map_engine import build_map, wind_note
+from map_engine import build_map, search_kansas_lakes, wind_note
 
 st.set_page_config(page_title="Tactical Engine · Flores Fishing", page_icon="🎯", layout="wide")
 
@@ -34,7 +34,7 @@ h1, h2, h3 {{
     letter-spacing: -0.02em;
 }}
 .block-container {{
-    padding-top: 2.8rem !important;
+    padding-top: 2.6rem !important;
     padding-bottom: 2rem !important;
     max-width: 1280px;
 }}
@@ -151,6 +151,11 @@ def c_wx(lat, lon):
     return apis.get_weather(lat, lon)
 
 
+@st.cache_data(ttl=86400, show_spinner=False)
+def c_ks_search(q: str):
+    return search_kansas_lakes(q)
+
+
 def style_chart(fig, h=250):
     fig.update_layout(
         height=h,
@@ -173,7 +178,6 @@ def deep_dive_readout(cond: dict, lake_key: str) -> dict:
     wt = float(cond.get("water_temp_f") or 58.0)
     secchi = float(cond.get("secchi_in") or 24.0)
 
-    # 1. Structure & Depth Zone
     if offset is not None and offset >= 0.6:
         zone = "Flooded Shoreline Willows, Riprap & Buckbrush"
         depth = "2–7 ft (freshly submerged bank cover)"
@@ -195,7 +199,6 @@ def deep_dive_readout(cond: dict, lake_key: str) -> dict:
         depth = "6–12 ft (staging transitions)"
         drop = "Don't camp on community holes if LVS 34 shows empty cover."
 
-    # 2. Ned Rig Weight & Profile Prescription
     if wind >= 16 or "12–" in depth or "10–" in depth:
         head = "3/16 oz or 1/4 oz Mushroom / Weedless Head"
     elif wind >= 10:
@@ -210,9 +213,8 @@ def deep_dive_readout(cond: dict, lake_key: str) -> dict:
     else:
         color = "Shad / Translucent Smoke or Green Pumpkin Goby"
 
-    # 3. Garmin LVS 34 Execution Rule
     if wind >= 15:
-        sonar = "Set LVS 34 forward range to 45–50 ft, bump Color Gain to 82%, and target leeward point eddies. Pitch past cover-locked marks and dead-stick on tight line."
+        sonar = "Set LVS 34 forward range to 45–50 ft, bump Color Gain to 82%, and target green leeward point eddies. Pitch past cover-locked marks and dead-stick on tight line."
     elif wt < 52:
         sonar = "Set forward range to 60 ft. Watch bottom-hugging marks—if they nose down without eating in 3 casts, switch from 1/8 oz to 1/10 oz hover or move."
     else:
@@ -221,25 +223,51 @@ def deep_dive_readout(cond: dict, lake_key: str) -> dict:
     return dict(zone=zone, depth=depth, head=head, color=color, sonar=sonar, drop=drop, lake=lake_key)
 
 
-# ---------- Sidebar (Settings & Lake Selector) ----------
+# ---------- Sidebar (KKA Presets + Statewide Kansas Lake Search) ----------
 with st.sidebar:
     st.markdown("### 🎯 FLORES FISHING")
-    st.caption("THE ATTEMPT // TACTICAL ENGINE v2")
-    names = list(LAKES) + ["Custom lake"]
-    default_idx = names.index(st.session_state["lake"]) if st.session_state.get("lake") in names else 1
-    lake_name = st.selectbox("Target Reservoir", names, index=default_idx)
-    st.session_state["lake"] = lake_name
+    st.caption("THE ATTEMPT // TACTICAL ENGINE v2.1")
 
-    if lake_name == "Custom lake":
-        cl = st.text_input("Lake Name", "Custom")
-        lat = st.number_input("Latitude", value=38.5, format="%.4f")
-        lon = st.number_input("Longitude", value=-96.0, format="%.4f")
-        pool = st.number_input("Conservation pool (ft)", value=0.0)
-        lake = {"lat": lat, "lon": lon, "zoom": 12, "pool_ft": pool or None, "verify": True, "note": ""}
-        lake_key = cl
+    mode_sel = st.radio("Water Body Source", ["2027 KKA Schedule", "Search Any Kansas Lake"], horizontal=True)
+
+    if mode_sel == "Search Any Kansas Lake":
+        ks_q = st.text_input("Type any KS lake name", placeholder="Cheney, Tuttle, Clinton, Chase...")
+        matches = c_ks_search(ks_q) if ks_q else []
+        if matches:
+            chosen_lbl = st.selectbox("Select Kansas Lake", [m["label"] for m in matches])
+            picked = next(m for m in matches if m["label"] == chosen_lbl)
+            lake_name = picked["label"]
+            lake_key = picked["name"]
+            lake = {
+                "lat": picked["lat"],
+                "lon": picked["lon"],
+                "zoom": picked["zoom"],
+                "pool_ft": None,
+                "verify": False,
+                "note": f"Statewide USGS NHD Waterbody · {picked['lat']:.4f}, {picked['lon']:.4f}",
+            }
+        else:
+            if ks_q:
+                st.caption("No matching Kansas lake found yet—try a shorter name like 'Clinton' or 'Chase'.")
+            lake_name = "Milford (Apr 24)"
+            lake = LAKES[lake_name]
+            lake_key = "Milford"
     else:
-        lake = LAKES[lake_name]
-        lake_key = lake_name.split(" (")[0]
+        names = list(LAKES) + ["Custom coordinates"]
+        default_idx = names.index(st.session_state["lake"]) if st.session_state.get("lake") in names else 1
+        lake_name = st.selectbox("Target Reservoir", names, index=default_idx)
+        st.session_state["lake"] = lake_name
+
+        if lake_name == "Custom coordinates":
+            cl = st.text_input("Lake Name", "Custom")
+            lat = st.number_input("Latitude", value=38.5, format="%.4f")
+            lon = st.number_input("Longitude", value=-96.0, format="%.4f")
+            pool = st.number_input("Conservation pool (ft)", value=0.0)
+            lake = {"lat": lat, "lon": lon, "zoom": 12, "pool_ft": pool or None, "verify": True, "note": ""}
+            lake_key = cl
+        else:
+            lake = LAKES[lake_name]
+            lake_key = lake_name.split(" (")[0]
 
     with st.expander("Kayak Wind Thresholds"):
         safe_s = st.number_input("Safe sustained max (mph)", value=10, step=1)
@@ -261,7 +289,7 @@ st.markdown(f"""
         <div class="hud-title">{lake_name}</div>
     </div>
     <div style="text-align:right; font-family:'JetBrains Mono',monospace; font-size:12px; color:{MUTED};">
-        LVS 34 + NED RIG<br><span style="color:{CYAN};">LIVE TELEMETRY</span>
+        STATEWIDE SHORELINE FETCH<br><span style="color:{CYAN};">LVS 34 + NED RIG</span>
     </div>
 </div>
 """, unsafe_allow_html=True)
@@ -364,11 +392,7 @@ if page == "Pre-Launch":
             sus, gst = float(w["wind_mph"].max()), float(w["gust_mph"].max())
             frm = float(w["wind_from_deg"].median())
             rating = E.wind_rating(sus, gst, (safe_s, safe_g), (grind_s, grind_g))
-            r_col = {
-                "Safe": GREEN,
-                "Chop": AMBER,
-                "Small-Craft Grind": RED,
-            }[rating]
+            r_col = {"Safe": GREEN, "Chop": AMBER, "Small-Craft Grind": RED}[rating]
 
             st.markdown(f"""
             <div class="hud-card" style="border-left: 4px solid {r_col}; padding: 12px 16px;">
@@ -479,23 +503,33 @@ elif page == "Tactical Map":
     wps = db.frame(eng, db.waypoints)
     wps = wps[wps["lake"] == lake_key] if not wps.empty else wps
 
-    c1, c2, c3 = st.columns([1.1, 1.1, 2])
-    mode = c1.segmented_control("Tap Action", ["Set launch", "Drop waypoint"], default="Set launch", selection_mode="single") or "Set launch"
-    radius = c2.select_slider("Kayak Range (mi)", [1.0, 1.5, 2.0, 3.0, 4.0, 5.0], value=3.0)
+    c1, c2, c3 = st.columns([1.2, 1.0, 2.0])
+    mode = c1.segmented_control("Tap Action", ["Drop waypoint", "Pin launch"], default="Drop waypoint", selection_mode="single") or "Drop waypoint"
+    show_ring = c2.checkbox("Show range ring", value=False)
+    radius = c2.select_slider("Range (mi)", [1.0, 1.5, 2.0, 3.0, 4.0, 5.0], value=3.0, label_visibility="collapsed") if show_ring else 3.0
     ramp = st.session_state.get(f"ramp:{lake_key}")
 
     if cond.get("wind_from_deg") is not None:
         c3.info(wind_note(cond["wind_from_deg"], cond["wind_mph"]))
     else:
-        c3.caption("💡 Open Pre-Launch first so the map draws live wind streamlines and calm leeward pockets for your tournament day.")
+        c3.caption("💡 Open Pre-Launch first so the shoreline highlights wave severity for your tournament day.")
 
-    m = build_map((lake["lat"], lake["lon"]), lake["zoom"], ramp, radius, cond.get("wind_from_deg"), cond.get("wind_mph"), wps)
-    out = st_folium(m, height=560, use_container_width=True, returned_objects=["last_clicked"], key=f"map:{lake_key}")
+    m = build_map(
+        (lake["lat"], lake["lon"]),
+        lake["zoom"],
+        ramp,
+        radius,
+        cond.get("wind_from_deg"),
+        cond.get("wind_mph"),
+        wps,
+        show_range=show_ring,
+    )
+    out = st_folium(m, height=580, use_container_width=True, returned_objects=["last_clicked"], key=f"map:{lake_key}")
     click = (out or {}).get("last_clicked")
 
     if click and st.session_state.get("last_click") != click:
         st.session_state["last_click"] = click
-        if mode == "Set launch":
+        if mode == "Pin launch":
             st.session_state[f"ramp:{lake_key}"] = (click["lat"], click["lng"])
             st.rerun()
         else:
