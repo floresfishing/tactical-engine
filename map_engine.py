@@ -379,6 +379,7 @@ def build_map(
     waypoints: pd.DataFrame,
     show_range: bool = False,
     lake_name: str = "",
+    watermark: str | None = "SCOUTED ON THE ATTEMPT · @FISHFLORES3",
 ) -> folium.Map:
     m = folium.Map(location=center, zoom_start=zoom, tiles=None, control_scale=True)
 
@@ -515,14 +516,24 @@ def build_map(
         ).add_to(m)
 
     legend_html = """
-    <div style="position: fixed; bottom: 22px; left: 14px; z-index: 9999; background: rgba(11, 14, 20, 0.92);
-                border: 1px solid #2d3748; border-radius: 8px; padding: 9px 13px; color: #f1f5f9;
-                font-family: sans-serif; font-size: 11px; line-height: 1.55; backdrop-filter: blur(6px);">
-        <div style="font-weight: 700; color: #f59e0b; margin-bottom: 3px; letter-spacing: 0.06em;">SHORELINE WAVE EXPOSURE</div>
-        <div><span style="color:#22c55e;">▬</span> Calm Leeward &nbsp; <span style="color:#38bdf8;">▬</span> Light Ripple</div>
-        <div><span style="color:#f59e0b;">▬</span> Heavy Chop &nbsp; <span style="color:#ef4444;">▬</span> Blown-Out Bank</div>
+    <div style="position: fixed; bottom: 22px; left: 14px; z-index: 9999; background: rgba(28, 26, 36, 0.92);
+                border-radius: 8px; padding: 9px 13px; color: #f3f1f5;
+                font-family: Archivo, Arial, sans-serif; font-size: 12px; line-height: 1.55;">
+        <div style="font-family: Montserrat, Arial, sans-serif; font-weight: 800; color: #e2802f; margin-bottom: 3px;">Shoreline wave exposure</div>
+        <div><span style="color:#22c55e;">▬</span> Calm pocket &nbsp; <span style="color:#38bdf8;">▬</span> Light ripple</div>
+        <div><span style="color:#f59e0b;">▬</span> Heavy chop &nbsp; <span style="color:#ef4444;">▬</span> Blown-out bank</div>
     </div>
     """
+    if watermark:
+        stripes = "".join(f'<span style="flex:1;background:{c}"></span>' for c in
+                          ["#e9a43c", "#e2802f", "#e0603f", "#c8434a", "#a3466f", "#77558b", "#4c6a8f"])
+        m.get_root().html.add_child(folium.Element(f"""
+    <div style="position: fixed; bottom: 22px; right: 14px; z-index: 9999; pointer-events: none;
+                background: rgba(28, 26, 36, 0.88); border-radius: 8px; overflow: hidden; color: #f3f1f5;">
+        <div style="padding: 7px 12px 6px; font-family: Montserrat, Arial, sans-serif; font-weight: 800;
+                    font-size: 12px; letter-spacing: .04em; white-space: nowrap;">🌻 {watermark}</div>
+        <div style="display:flex; height:4px;">{stripes}</div>
+    </div>"""))
     m.get_root().html.add_child(folium.Element(legend_html))
     folium.LayerControl(collapsed=True).add_to(m)
     return m

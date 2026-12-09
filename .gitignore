@@ -1,3 +1,4 @@
 attempt.db
 .streamlit/secrets.toml
 __pycache__/
+.science_cache.json

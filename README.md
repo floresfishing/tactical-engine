@@ -1,4 +1,4 @@
-# THE ATTEMPT // Kansas Reservoir Tactical Engine
+# THE ATTEMPT // Kansas Lake Intel & Wind Scout
 Flores Fishing's pre-trip brain for the 2027 KKA lakes. Free data only: USGS water levels and dam release, Open-Meteo wind and pressure.
 
 **Four modules**
@@ -50,3 +50,19 @@ streamlit run app.py
 - No field logger here on purpose: Field Station is the on-water logger.
 - Bone Creek is a city lake and probably has no USGS gage. Wind and weather still work there.
 - USGS is moving its data service to a new address over the next year or so. If the Water panel ever stops loading while wind still works, that's why. Tell Claude and it's a one-file fix in `apis.py`.
+
+## Public Scout and Owner mode
+
+The app opens on an access screen. Followers unlock the public **Lake Scout** (live water, wind rating, shoreline wave map, plain-English lake science and stewardship, open-access research) with the access code. Your Owner PIN also unlocks **The Call**, **Pattern DB** and **Data Explorer**. Visitors' pins and waypoints stay in their own session and never touch the database.
+
+Set these in Streamlit → app → Settings → **Secrets** (never in the code; this repo is public):
+
+```
+access_code = "ATTEMPT"        # the follower code you post in your TikTok bio and newsletter
+admin_pin   = "pick-a-long-one" # your Owner PIN. If it's missing, Owner mode is off.
+youtube_url = "https://www.youtube.com/@yourchannel"   # optional: adds a YouTube button to the gate
+openalex_key = ""               # optional free key from openalex.org: raises the research search limit
+db_url = "postgresql://..."     # Supabase, so your data is permanent
+```
+
+`science_engine.py` pulls open-access papers from OpenAlex (no key needed; each search is cached for a day) and writes the plain-English lake explanations and stewardship tips from the live conditions.

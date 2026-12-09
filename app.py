@@ -1,6 +1,7 @@
 """THE ATTEMPT // Kansas Reservoir Tactical Engine — Flores Fishing."""
 from __future__ import annotations
 
+import hmac
 import json
 from datetime import datetime
 
@@ -14,9 +15,10 @@ import db
 import engine as E
 from lake_intel import get_lake_intel, get_ramps_for_lake, rank_shoreline_plays
 from lakes import LAKES
+import science_engine as SCI
 from map_engine import build_map, search_kansas_lakes, wind_note
 
-st.set_page_config(page_title="Flores Fishing · Tactical Engine", page_icon="🌻", layout="wide")
+st.set_page_config(page_title="The Attempt · Kansas Lake Intel & Wind Scout", page_icon="🌻", layout="wide")
 
 # Flores Fishing palette (design system, Night theme). Names kept so the rest of the code reads the same.
 AMBER, CYAN, GREEN, RED, BG, CARD, BORDER, INK, MUTED = (
@@ -169,6 +171,78 @@ def deep_dive_readout(cond: dict, lake_key: str) -> dict:
     return dict(zone=zone, depth=depth, head=head, color=color, sonar=sonar, drop=drop, lake=lake_key)
 
 
+# ---------- Access gate: free for followers, Owner PIN unlocks private tournament tools ----------
+TIKTOK_URL = "https://www.tiktok.com/@fishflores3"
+BEEHIIV_URL = "https://theattempt.beehiiv.com"
+OWNER_PAGES = ["The Call", "Pattern DB", "Data Explorer"]
+
+
+def _secret(name: str, default: str | None = None) -> str | None:
+    try:
+        v = st.secrets.get(name, default)
+    except Exception:
+        v = default
+    return str(v).strip() if v not in (None, "") else None
+
+
+ACCESS_CODE = _secret("access_code", "ATTEMPT")
+ADMIN_PIN = _secret("admin_pin")          # set in Streamlit Secrets only. No default: the repo is public.
+YOUTUBE_URL = _secret("youtube_url")
+
+
+def _matches(entered: str, real: str | None) -> bool:
+    return bool(real) and hmac.compare_digest(entered.strip().upper().encode(), real.strip().upper().encode())
+
+
+def access_gate() -> None:
+    if st.session_state.get("role") in ("follower", "owner"):
+        return
+    links = [("TikTok @fishflores3", TIKTOK_URL), ("The Attempt newsletter", BEEHIIV_URL)]
+    if YOUTUBE_URL:
+        links.insert(1, ("YouTube", YOUTUBE_URL))
+    link_html = "".join(f'<a href="{u}" target="_blank" style="display:inline-block;margin:4px 8px 4px 0;padding:8px 14px;'
+                        f'border-radius:999px;background:{BG};color:{INK};text-decoration:none;font-weight:600;font-size:14px">{t} ↗</a>'
+                        for t, u in links)
+    st.markdown(f"""
+    <div style="max-width:620px;margin:6vh auto 0;background:{CARD};border-radius:12px;overflow:hidden">
+      {BAND}
+      <div style="padding:26px 26px 18px">
+        <div style="display:flex;align-items:center;gap:12px">{_mark_svg(52)}
+          <div><div class="hud-sub">THE ATTEMPT</div>
+          <div style="font:800 26px/1.1 Montserrat,sans-serif;color:{INK}">Kansas Lake Intel &amp; Wind Scout</div></div>
+        </div>
+        <p style="color:{INK};font-size:16px;margin:16px 0 6px">Live lake levels, kayak wind ratings, the shoreline the wind is
+        hammering, and plain-English lake science, for any Kansas lake.</p>
+        <p style="color:{MUTED};font-size:15px;margin:0 0 12px">It's free for people who follow along. The access code is in
+        my TikTok bio and every issue of the newsletter.</p>
+        {link_html}
+      </div>
+    </div>""", unsafe_allow_html=True)
+    _, mid, _ = st.columns([1, 2, 1])
+    with mid:
+        tries = st.session_state.get("gate_tries", 0)
+        if tries >= 6:
+            st.error("Too many tries. Reload the page to try again.")
+            st.stop()
+        with st.form("gate"):
+            code = st.text_input("Access code", type="password", placeholder="Code from the bio or newsletter")
+            if st.form_submit_button("Unlock the Scout", type="primary", use_container_width=True):
+                if _matches(code, ADMIN_PIN):
+                    st.session_state["role"] = "owner"
+                    st.rerun()
+                elif _matches(code, ACCESS_CODE):
+                    st.session_state["role"] = "follower"
+                    st.rerun()
+                else:
+                    st.session_state["gate_tries"] = tries + 1
+                    st.error("That code didn't work. Check the TikTok bio or the latest newsletter.")
+    st.stop()
+
+
+access_gate()
+OWNER = st.session_state.get("role") == "owner"
+
+
 # ---------- Sidebar (KKA Presets + Statewide Kansas Lake Search) ----------
 with st.sidebar:
     st.markdown(f'<div style="display:flex;align-items:center;gap:10px">{_mark_svg(40)}<div><div style="font:800 17px/1.1 Montserrat,sans-serif;color:{INK}">FLORES FISHING</div><div style="font-size:12px;color:{MUTED}">Tactical Engine · Kansas</div></div></div>', unsafe_allow_html=True)
@@ -222,27 +296,38 @@ with st.sidebar:
         grind_g = st.number_input("Grind gusts min (mph)", value=22, step=1)
 
     st.divider()
-    if db.is_persistent(eng):
-        st.success("Database: Cloud Connected (Permanent)", icon="🟢")
+    if OWNER:
+        if db.is_persistent(eng):
+            st.success("Owner mode · database connected (permanent)", icon="🟢")
+        else:
+            st.warning("Owner mode · temp storage. Add `db_url` in Secrets to keep data.", icon="⚠️")
     else:
-        st.warning("Temp storage active. Add `db_url` in Secrets to lock data forever.", icon="⚠️")
+        st.caption("Public Scout: your pins and waypoints stay on this device for this visit only.")
+    if st.button("Lock", use_container_width=True):
+        for k in ("role", "page"):
+            st.session_state.pop(k, None)
+        st.rerun()
 
 # ---------- Header: sunflower mark, lake, sunset band ----------
 st.markdown(f"""
 <div class="hud-header">
     <div class="hud-brand">{_mark_svg(46)}
-        <div><div class="hud-sub">FLORES FISHING · TACTICAL ENGINE</div><div class="hud-title">{lake_name}</div></div>
+        <div><div class="hud-sub">THE ATTEMPT // KANSAS LAKE INTEL &amp; WIND SCOUT</div><div class="hud-title">{lake_name}</div></div>
     </div>
     <div class="hud-right">Kansas reservoirs, built for kayaks<br><span style="color:{CYAN};">Live water · wind · your graded calls</span></div>
 </div>{BAND}
 """, unsafe_allow_html=True)
 
-PAGES = ["Pre-Launch", "Tactical Map", "The Call", "Pattern DB", "Data Explorer", "Why Flores"]
-cur_page = st.session_state.get("page", "Pre-Launch")
+PAGES = ["Lake Scout"] + (OWNER_PAGES if OWNER else []) + ["Why Flores"]
+cur_page = st.session_state.get("page", "Lake Scout")
+if cur_page not in PAGES:
+    cur_page = "Lake Scout"
 nav = st.segmented_control("Navigation", PAGES, default=cur_page, selection_mode="single", label_visibility="collapsed")
 if nav:
     st.session_state["page"] = nav
-page = st.session_state.get("page", "Pre-Launch")
+page = st.session_state.get("page", "Lake Scout")
+if page not in PAGES:          # owner pages never render for followers, even with a stale session value
+    page = "Lake Scout"
 
 if lake.get("note"):
     st.caption(f"ℹ️ {lake['note']}")
@@ -252,7 +337,7 @@ intel = get_lake_intel(lake_key)
 
 
 # ======================= 1. PRE-LAUNCH =======================
-if page == "Pre-Launch":
+if page == "Lake Scout":
     left, right = st.columns([1, 1], gap="medium")
 
     with left:
@@ -284,6 +369,9 @@ if page == "Pre-Launch":
             trend = E.water_trend(d48)
             is_elev = lvl_code in ("62614", "62615", "00062")
             offset = now_lvl - lake["pool_ft"] if (is_elev and lake.get("pool_ft")) else None
+            if offset is not None and abs(offset) > 30:   # gage doesn't belong to this lake
+                st.warning(f"That gage reads {offset:+.0f} ft from this lake's normal pool, so it's probably on another lake or river. Pick the gage named for this lake.")
+                offset = None
 
             m1, m2, m3 = st.columns(3)
             m1.metric("Elevation", f"{now_lvl:,.2f} ft", f"{d48:+.2f} ft / 48h" if d48 is not None else None)
@@ -370,8 +458,8 @@ if page == "Pre-Launch":
             fig.add_vline(x=now, line_color=MUTED)
             st.plotly_chart(style_chart(fig, 215), use_container_width=True)
 
-    # ---------- Lake Forage & Fisheries Biology Strip ----------
-    st.markdown(f"""
+    # ---------- Lake Forage & Fisheries Biology Strip (owner only until KDWP data replaces the drafts) ----------
+    if OWNER: st.markdown(f"""
     <div class="hud-card" style="border-left: 4px solid {AMBER}; padding: 12px 16px; margin-top: 6px;">
         <div class="hud-label">🐟 Lake forage and fisheries notes · {lake_key}<span class="unproven">DRAFT · NOT FROM KDWP YET</span></div>
         <div style="font-size:13px; color:{INK}; margin-bottom:4px;">
@@ -381,13 +469,20 @@ if page == "Pre-Launch":
     </div>
     """, unsafe_allow_html=True)
 
-    # ---------- Default playbook card (graded like any other rule) ----------
+    # ---------- What you can see from the boat (feeds the science panel) ----------
+    in1, in2, in3 = st.columns([1, 1, 1.5])
+    wtf = in1.number_input("Water temp (°F)", 32.0, 95.0, float(cond.get("water_temp_f", 58.0)), 0.5,
+                           help="Filled from USGS when the gage reports it. Change it to what your graph says.")
+    sec = in2.number_input("How far down you can see (in)", 0.0, 240.0, float(cond.get("secchi_in", 24.0)), 1.0,
+                           help="Water clarity. Lower a white lure until it disappears and guess the inches.")
+    cond.update(water_temp_f=wtf, secchi_in=sec, clarity=E.clarity_tag(sec), temp_band=E.temp_tag(wtf))
+    st.session_state["_wtf"], st.session_state["_sec"] = wtf, sec
+
+if page == "Lake Scout" and OWNER:
+    wtf, sec = st.session_state["_wtf"], st.session_state["_sec"]
+    # ---------- Default playbook card (owner only, graded like any other rule) ----------
     st.markdown("#### The Flores Read")
     st.caption("A starting playbook from today's conditions. It's unproven until graded: send it to The Call and the Scorecard tracks how often it holds.")
-    in1, in2, in3 = st.columns([1, 1, 1.5])
-    wtf = in1.number_input("Water Temp (°F)", 32.0, 95.0, float(cond.get("water_temp_f", 58.0)), 0.5)
-    sec = in2.number_input("Secchi Clarity (in)", 0.0, 240.0, float(cond.get("secchi_in", 24.0)), 1.0)
-    cond.update(water_temp_f=wtf, secchi_in=sec, clarity=E.clarity_tag(sec), temp_band=E.temp_tag(wtf))
 
     plan = deep_dive_readout(cond, lake_key)
     tags_html = "".join(f'<span class="tag-pill">{t}</span>' for t in E.build_tags(cond))
@@ -459,17 +554,22 @@ if page == "Pre-Launch":
             st.success(f"Saved as Environment #{eid}.")
 
 
-# ======================= 2. TACTICAL MAP =======================
-elif page == "Tactical Map":
-    wps = db.frame(eng, db.waypoints)
-    wps = wps[wps["lake"] == lake_key] if not wps.empty else wps
+# ======================= 2. WIND SCOUT MAP (part of Lake Scout) =======================
+if page == "Lake Scout":
+    st.markdown("### Wind Scout")
+    if OWNER:
+        wps = db.frame(eng, db.waypoints)
+        wps = wps[wps["lake"] == lake_key] if not wps.empty else wps
+    else:
+        _mine = [w for w in st.session_state.get("public_wps", []) if w["lake"] == lake_key]
+        wps = pd.DataFrame(_mine, columns=["lake", "name", "lat", "lon", "structure", "substrate", "depth_ft", "notes", "created"])
 
     ramps_dict = get_ramps_for_lake(lake_key)
     ramp_choices = ["Tap map to pin custom ramp"] + list(ramps_dict.keys())
 
     c1, c2, c3 = st.columns([1.2, 1.3, 1.7])
     mode = c1.segmented_control("Tap Action", ["Drop waypoint", "Pin launch"], default="Drop waypoint", selection_mode="single") or "Drop waypoint"
-    picked_ramp = c2.selectbox("1-Click Verified Launch Ramp", ramp_choices)
+    picked_ramp = c2.selectbox("Launch ramp (check it on the map)", ramp_choices)
     if picked_ramp != "Tap map to pin custom ramp":
         st.session_state[f"ramp:{lake_key}"] = ramps_dict[picked_ramp]
 
@@ -529,10 +629,12 @@ elif page == "Tactical Map":
             dep = d.number_input("Depth (ft)", 0.0, 120.0, 8.0, 0.5)
             nt = st.text_input("LVS 34 / Cover Notes")
             if st.form_submit_button("Save Waypoint", type="primary"):
-                db.add(eng, db.waypoints, dict(
-                    lake=lake_key, name=nm, lat=pend[0], lon=pend[1], structure=stc,
-                    substrate=sub, depth_ft=dep or None, notes=nt, created=db.now_iso()
-                ))
+                row = dict(lake=lake_key, name=nm, lat=pend[0], lon=pend[1], structure=stc,
+                           substrate=sub, depth_ft=dep or None, notes=nt, created=db.now_iso())
+                if OWNER:
+                    db.add(eng, db.waypoints, row)
+                else:  # visitors never write to the database
+                    st.session_state.setdefault("public_wps", []).append(row)
                 st.session_state.pop("pending_wp", None)
                 st.rerun()
 
@@ -540,9 +642,41 @@ elif page == "Tactical Map":
         st.markdown("#### Saved Waypoints")
         st.dataframe(wps[["name", "structure", "substrate", "depth_ft", "lat", "lon", "notes"]], hide_index=True, use_container_width=True)
 
+    # ---------- Plain-English Lake Science & Stewardship ----------
+    eco = SCI.explain_lake_ecology(cond, lake_key, intel)
+    st.markdown(f"""
+    <div class="hud-card" style="margin-top:14px">
+      <div class="hud-sub">PLAIN-ENGLISH LAKE SCIENCE &amp; STEWARDSHIP</div>
+      <div style="font:800 20px/1.25 Montserrat,sans-serif;color:{INK};margin:4px 0 2px">{eco['headline']}</div>
+    </div>""", unsafe_allow_html=True)
+    k1, k2, k3 = st.columns(3)
+    for col, title, items, accent in (
+        (k1, "What's happening in the lake right now", eco["whats_happening"], CYAN),
+        (k2, "Why the fish are acting like this", eco["why_fish_behave"], AMBER),
+        (k3, "How to help your fishery today", eco["stewardship_actions"], GREEN),
+    ):
+        body = "".join(f'<li style="margin:0 0 8px">{t}</li>' for t in items)
+        col.markdown(f"""<div class="hud-card" style="height:100%"><div style="font:800 15px/1.3 Montserrat,sans-serif;color:{accent};margin-bottom:8px">{title}</div>
+        <ol style="margin:0;padding-left:18px;color:{INK};font-size:14.5px;line-height:1.5">{body}</ol></div>""", unsafe_allow_html=True)
 
-# ======================= 3. THE CALL =======================
-elif page == "The Call":
+    papers = SCI.fetch_open_science(cond, lake_key)
+    topic = SCI.science_query(cond, lake_key)[1]
+    with st.expander(f"📚 The research behind it: {topic}"):
+        if not papers:
+            st.caption("Couldn't reach the open research library right now. Try again in a minute.")
+        for p_ in papers:
+            meta = " · ".join(x for x in [str(p_.get("year") or ""), p_.get("journal") or "", f"cited {p_.get('cited_by', 0)} times"] if x)
+            st.markdown(f"**{p_['title']}**  \n<span style='color:{MUTED};font-size:13px'>{meta}</span>", unsafe_allow_html=True)
+            st.markdown(f"> {p_['takeaway']}")
+            if p_.get("url"):
+                st.markdown(f"[Read the full paper (free)]({p_['url']})")
+        if papers:
+            st.caption("Open-access papers from OpenAlex, most cited first. The summary lines are quoted from each paper's abstract."
+                       + (" Showing saved results; the live search didn't answer." if papers[0].get("cached") else ""))
+
+
+# ======================= 3. THE CALL (owner only) =======================
+elif page == "The Call" and OWNER:
     rules = db.frame(eng, db.rules)
     calls = db.frame(eng, db.calls)
 
@@ -669,7 +803,7 @@ elif page == "The Call":
 
 
 # ======================= 4. PATTERN DB =======================
-elif page == "Pattern DB":
+elif page == "Pattern DB" and OWNER:
     STRUCT = ["Channel Ledge", "Current Seam", "Flooded Shoreline Timber", "Main-Lake Rock Point", "Roadbed", "Brush Pile", "Other"]
     SUBS = ["Rock", "Gravel", "Clay", "Silt", "Wood/Timber"]
     PRES = ["Vertical FFS Strolling", "Finesse Bottom-Contact", "Reaction Moving", "Flipping/Punching"]
@@ -762,7 +896,7 @@ elif page == "Pattern DB":
 
 
 # ======================= 5. DATA EXPLORER =======================
-elif page == "Data Explorer":
+elif page == "Data Explorer" and OWNER:
     tname = st.selectbox("Select Table", list(db.PATTERN_TABLES) + ["calls (read-only: locked)"])
     if tname.startswith("calls"):
         dfc = db.frame(eng, db.calls)
