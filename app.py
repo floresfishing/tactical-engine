@@ -2,8 +2,9 @@
 from __future__ import annotations
 
 import hmac
+import re
 import json
-from datetime import datetime
+from datetime import date, datetime
 
 import pandas as pd
 import plotly.graph_objects as go
@@ -185,7 +186,7 @@ def _secret(name: str, default: str | None = None) -> str | None:
     return str(v).strip() if v not in (None, "") else None
 
 
-ACCESS_CODE = _secret("access_code", "ATTEMPT")
+ACCESS_CODE = _secret("access_code")      # no default: until you set one, only the Owner PIN gets in (pre-launch)
 ADMIN_PIN = _secret("admin_pin")          # set in Streamlit Secrets only. No default: the repo is public.
 YOUTUBE_URL = _secret("youtube_url")
 
@@ -194,27 +195,72 @@ def _matches(entered: str, real: str | None) -> bool:
     return bool(real) and hmac.compare_digest(entered.strip().upper().encode(), real.strip().upper().encode())
 
 
+def _next_kka() -> tuple[str, str, date | None]:
+    """Next 2027 KKA Saturday from lakes.py names like 'Milford (Apr 24)'."""
+    today = date.today()
+    best = None
+    for name in LAKES:
+        m_ = re.search(r"([A-Z][a-z]{2}) (\d{1,2})(?:-\d{1,2})?\)$", name)
+        if not m_:
+            continue
+        d = datetime.strptime(f"{m_.group(1)} {m_.group(2)} 2027", "%b %d %Y").date()
+        if d >= today and (best is None or d < best[2]):
+            best = (name, name.split(" (")[0], d)
+    return best or ("Milford (Apr 24)", "Milford", None)
+
+
+def _teaser() -> str:
+    """One live line so the first screen shows the tool working, not a password box."""
+    name, short, d = _next_kka()
+    lk = LAKES[name]
+    when = f"{(d - date.today()).days} days out" if d else ""
+    try:
+        wx = c_wx(lk["lat"], lk["lon"])
+        now = pd.Timestamp.now(tz="America/Chicago")
+        w = wx[(wx["time"] >= now.floor("h")) & (wx["time"] <= now + pd.Timedelta(hours=6))]
+        sus, gst, frm = float(w["wind_mph"].max()), float(w["gust_mph"].max()), float(w["wind_from_deg"].median())
+        rating = E.wind_rating(sus, gst)
+        col = {"Safe": GREEN, "Chop": AMBER, "Small-Craft Grind": RED}[rating]
+        live = (f'<span style="color:{col};font-weight:800">{rating}</span> for kayaks right now: '
+                f'{sus:.0f} mph from the {E.compass(frm)}, gusts {gst:.0f}.')
+    except Exception:
+        live = "Live wind and lake level load as soon as you're in."
+    return (f'<div style="font:700 12px Montserrat,sans-serif;color:{MUTED}">NEXT KKA SATURDAY · {short.upper()} · {when}</div>'
+            f'<div style="font-size:16px;color:{INK};margin-top:4px">{live}</div>')
+
+
 def access_gate() -> None:
     if st.session_state.get("role") in ("follower", "owner"):
         return
+    prelaunch = ACCESS_CODE is None
     links = [("TikTok @fishflores3", TIKTOK_URL), ("The Attempt newsletter", BEEHIIV_URL)]
     if YOUTUBE_URL:
         links.insert(1, ("YouTube", YOUTUBE_URL))
-    link_html = "".join(f'<a href="{u}" target="_blank" style="display:inline-block;margin:4px 8px 4px 0;padding:8px 14px;'
+    link_html = "".join(f'<a href="{u}" target="_blank" style="display:inline-block;margin:4px 8px 4px 0;padding:9px 15px;'
                         f'border-radius:999px;background:{BG};color:{INK};text-decoration:none;font-weight:600;font-size:14px">{t} ↗</a>'
                         for t, u in links)
+    tiles = "".join(
+        f'<div style="background:{BG};border-radius:10px;padding:12px 14px"><div style="font:800 15px/1.25 Montserrat,sans-serif;color:{c}">{h}</div>'
+        f'<div style="color:{MUTED};font-size:14px;margin-top:4px">{b}</div></div>'
+        for h, b, c in (
+            ("Is the lake up or down?", "Live USGS level vs normal pool, the 48-hour trend and dam release.", CYAN),
+            ("Can I paddle it today?", "A kayak wind rating and a map of which banks are getting hammered.", AMBER),
+            ("What are the fish doing?", "Plain-English lake science, plus what you can do to protect the fishery.", GREEN),
+        ))
+    ask = ("Opening spring 2027, before the first KKA Saturday. Get on the newsletter and you'll have the code first."
+           if prelaunch else "Free for people who follow along. The code is in my TikTok bio and every newsletter.")
     st.markdown(f"""
-    <div style="max-width:620px;margin:6vh auto 0;background:{CARD};border-radius:12px;overflow:hidden">
+    <div style="max-width:720px;margin:4vh auto 0;background:{CARD};border-radius:12px;overflow:hidden">
       {BAND}
-      <div style="padding:26px 26px 18px">
-        <div style="display:flex;align-items:center;gap:12px">{_mark_svg(52)}
-          <div><div class="hud-sub">THE ATTEMPT</div>
-          <div style="font:800 26px/1.1 Montserrat,sans-serif;color:{INK}">Kansas Lake Intel &amp; Wind Scout</div></div>
-        </div>
-        <p style="color:{INK};font-size:16px;margin:16px 0 6px">Live lake levels, kayak wind ratings, the shoreline the wind is
-        hammering, and plain-English lake science, for any Kansas lake.</p>
-        <p style="color:{MUTED};font-size:15px;margin:0 0 12px">It's free for people who follow along. The access code is in
-        my TikTok bio and every issue of the newsletter.</p>
+      <div style="padding:26px 26px 20px">
+        <div style="display:flex;align-items:center;gap:12px">{_mark_svg(48)}
+          <div class="hud-sub">THE ATTEMPT // KANSAS LAKE SCOUT</div></div>
+        <div style="font:800 clamp(30px,6vw,44px)/1.05 Montserrat,sans-serif;color:{INK};letter-spacing:-.02em;margin:14px 0 8px">
+          Know the lake before you launch.</div>
+        <p style="color:{MUTED};font-size:16px;margin:0 0 16px">Built in Kansas by a fisheries biologist who fishes the KKA out of a kayak.</p>
+        <div style="background:{BG};border-radius:10px;padding:14px 16px;margin-bottom:12px">{_teaser()}</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-bottom:16px">{tiles}</div>
+        <p style="color:{INK};font-size:15px;margin:0 0 8px">{ask}</p>
         {link_html}
       </div>
     </div>""", unsafe_allow_html=True)
@@ -224,18 +270,22 @@ def access_gate() -> None:
         if tries >= 6:
             st.error("Too many tries. Reload the page to try again.")
             st.stop()
+        label = "Owner sign-in" if prelaunch else "Access code"
         with st.form("gate"):
-            code = st.text_input("Access code", type="password", placeholder="Code from the bio or newsletter")
-            if st.form_submit_button("Unlock the Scout", type="primary", use_container_width=True):
+            code = st.text_input(label, type="password",
+                                 placeholder="Owner PIN" if prelaunch else "Code from the bio or newsletter")
+            if st.form_submit_button("Open the Scout", type="primary", use_container_width=True):
                 if _matches(code, ADMIN_PIN):
                     st.session_state["role"] = "owner"
                     st.rerun()
-                elif _matches(code, ACCESS_CODE):
+                elif not prelaunch and _matches(code, ACCESS_CODE):
                     st.session_state["role"] = "follower"
                     st.rerun()
                 else:
                     st.session_state["gate_tries"] = tries + 1
-                    st.error("That code didn't work. Check the TikTok bio or the latest newsletter.")
+                    st.error("That code didn't work." if prelaunch else
+                             "That code didn't work. Check the TikTok bio or the latest newsletter.")
+    st.caption("Wind ratings and lake data are information, not a safety guarantee. Check conditions yourself and wear your PFD.")
     st.stop()
 
 

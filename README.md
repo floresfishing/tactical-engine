@@ -58,7 +58,7 @@ The app opens on an access screen. Followers unlock the public **Lake Scout** (l
 Set these in Streamlit → app → Settings → **Secrets** (never in the code; this repo is public):
 
 ```
-access_code = "ATTEMPT"        # the follower code you post in your TikTok bio and newsletter
+access_code = "pick-a-code"    # leave this OUT until launch: with no code set, only your Owner PIN gets in
 admin_pin   = "pick-a-long-one" # your Owner PIN. If it's missing, Owner mode is off.
 youtube_url = "https://www.youtube.com/@yourchannel"   # optional: adds a YouTube button to the gate
 openalex_key = ""               # optional free key from openalex.org: raises the research search limit
