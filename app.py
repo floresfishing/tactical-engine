@@ -587,7 +587,32 @@ if page == "Can I go?" and OWNER and w is not None:
     wtf, sec = st.session_state["_wtf"], st.session_state["_sec"]
     # ---------- Default playbook card (owner only, graded like any other rule) ----------
     st.markdown("#### The Flores Read")
-    st.caption("A starting playbook from today's conditions. It's unproven until graded: send it to The Call and the Scorecard tracks how often it holds.")
+    # Playbook vs. your own rules: both keep score, so the season decides which one to trust
+    try:
+        _rules = db.frame(eng, db.rules)
+        _calls = db.frame(eng, db.calls)
+        _g = _calls[_calls["held"].notna()] if not _calls.empty else _calls
+        _pb = _rules[_rules["text"] == "Default playbook (starting rules, unproven)"] if not _rules.empty else _rules
+        _pb_id = str(int(_pb.iloc[0]["id"])) if not _pb.empty else None
+        cites = lambda rid: _g[_g["rule_ids"].fillna("").apply(lambda x: rid in x.split(","))] if (rid and not _g.empty) else _g.iloc[0:0]
+        _pbc = cites(_pb_id)
+        _mine = E.matching_rules(_rules[_rules["text"] != "Default playbook (starting rules, unproven)"], E.build_tags(cond)) if not _rules.empty else _rules
+        pb_rec = f"{int(_pbc['held'].astype(bool).sum())} of {len(_pbc)} held" if len(_pbc) else "no graded calls yet"
+        mine_rec = []
+        for r_ in (_mine.itertuples() if not _mine.empty else []):
+            rc = cites(str(r_.id))
+            mine_rec.append(f"<li>{r_.text[:90]} <span style='color:{MUTED}'>({int(rc['held'].astype(bool).sum())}/{len(rc)} held)</span></li>")
+        st.markdown(f"""
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-bottom:8px">
+          <div class="hud-card" style="margin:0"><div class="hud-label">The playbook's record</div>
+            <div style="font:800 22px Montserrat,sans-serif;color:{AMBER}">{pb_rec}</div>
+            <div style="color:{MUTED};font-size:13px">Starting rules. Trust them only as far as this number.</div></div>
+          <div class="hud-card" style="margin:0"><div class="hud-label">Your rules that fit today</div>
+            {"<ul style='margin:4px 0 0;padding-left:18px;color:" + INK + ";font-size:14px'>" + "".join(mine_rec) + "</ul>" if mine_rec
+             else f"<div style='color:{MUTED};font-size:14px'>None yet. Write one in Workshop → The Call → My Rulebook.</div>"}</div>
+        </div>""", unsafe_allow_html=True)
+    except Exception:
+        st.caption("A starting playbook from today's conditions. It's unproven until graded.")
 
     plan = deep_dive_readout(cond, lake_key)
     tags_html = "".join(f'<span class="tag-pill">{t}</span>' for t in E.build_tags(cond))
