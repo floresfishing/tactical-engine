@@ -53,12 +53,16 @@ streamlit run app.py
 
 ## Public Scout and Owner mode
 
+Once `public = "true"`, add `?owner=1` to the app link to get the Owner sign-in.
+
+
 The app opens on an access screen. Followers unlock the public **Lake Scout** (live water, wind rating, shoreline wave map, plain-English lake science and stewardship, open-access research) with the access code. Your Owner PIN also unlocks **The Call**, **Pattern DB** and **Data Explorer**. Visitors' pins and waypoints stay in their own session and never touch the database.
 
 Set these in Streamlit → app → Settings → **Secrets** (never in the code; this repo is public):
 
 ```
-access_code = "pick-a-code"    # leave this OUT until launch: with no code set, only your Owner PIN gets in
+public = "false"                # LAUNCH SWITCH. "true" = anyone with the link goes straight to Lake Scout, no code
+access_code = ""                # optional follower code; leave empty. With public = false and no code, only your PIN gets in
 admin_pin   = "pick-a-long-one" # your Owner PIN. If it's missing, Owner mode is off.
 youtube_url = "https://www.youtube.com/@yourchannel"   # optional: adds a YouTube button to the gate
 openalex_key = ""               # optional free key from openalex.org: raises the research search limit

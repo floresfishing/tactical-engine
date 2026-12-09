@@ -19,7 +19,7 @@ from lakes import LAKES
 import science_engine as SCI
 from map_engine import build_map, search_kansas_lakes, wind_note
 
-st.set_page_config(page_title="The Attempt · Kansas Lake Intel & Wind Scout", page_icon="🌻", layout="wide")
+st.set_page_config(page_title="Lake Scout · Flores Fishing", page_icon="🌻", layout="wide")
 
 # Flores Fishing palette (design system, Night theme). Names kept so the rest of the code reads the same.
 AMBER, CYAN, GREEN, RED, BG, CARD, BORDER, INK, MUTED = (
@@ -189,6 +189,7 @@ def _secret(name: str, default: str | None = None) -> str | None:
 ACCESS_CODE = _secret("access_code")      # no default: until you set one, only the Owner PIN gets in (pre-launch)
 ADMIN_PIN = _secret("admin_pin")          # set in Streamlit Secrets only. No default: the repo is public.
 YOUTUBE_URL = _secret("youtube_url")
+PUBLIC = (_secret("public") or "").lower() in ("true", "yes", "1", "on")   # launch switch: open to everyone, no code
 
 
 def _matches(entered: str, real: str | None) -> bool:
@@ -232,7 +233,10 @@ def _teaser() -> str:
 def access_gate() -> None:
     if st.session_state.get("role") in ("follower", "owner"):
         return
-    prelaunch = ACCESS_CODE is None
+    if PUBLIC and not st.query_params.get("owner"):
+        st.session_state["role"] = "follower"     # launched: straight to the lake, nothing to unlock
+        return
+    prelaunch = ACCESS_CODE is None or PUBLIC
     links = [("TikTok @fishflores3", TIKTOK_URL), ("The Attempt newsletter", BEEHIIV_URL)]
     if YOUTUBE_URL:
         links.insert(1, ("YouTube", YOUTUBE_URL))
@@ -353,7 +357,7 @@ with st.sidebar:
             st.warning("Owner mode · temp storage. Add `db_url` in Secrets to keep data.", icon="⚠️")
     else:
         st.caption("Public Scout: your pins and waypoints stay on this device for this visit only.")
-    if st.button("Lock", use_container_width=True):
+    if (OWNER or not PUBLIC) and st.button("Lock", use_container_width=True):
         for k in ("role", "page"):
             st.session_state.pop(k, None)
         st.rerun()
@@ -362,7 +366,7 @@ with st.sidebar:
 st.markdown(f"""
 <div class="hud-header">
     <div class="hud-brand">{_mark_svg(46)}
-        <div><div class="hud-sub">THE ATTEMPT // KANSAS LAKE INTEL &amp; WIND SCOUT</div><div class="hud-title">{lake_name}</div></div>
+        <div><div class="hud-sub">LAKE SCOUT · FLORES FISHING</div><div class="hud-title">{lake_name}</div></div>
     </div>
     <div class="hud-right">Kansas reservoirs, built for kayaks<br><span style="color:{CYAN};">Live water · wind · your graded calls</span></div>
 </div>{BAND}
@@ -724,6 +728,15 @@ if page == "Lake Scout":
             st.caption("Open-access papers from OpenAlex, most cited first. The summary lines are quoted from each paper's abstract."
                        + (" Showing saved results; the live search didn't answer." if papers[0].get("cached") else ""))
 
+
+    # ---------- Quiet credit line: no wall, no pitch ----------
+    st.markdown(f"""
+    <div style="margin:22px 0 6px;padding-top:14px;border-top:1px solid {BORDER};color:{MUTED};font-size:14px;line-height:1.6">
+      Built in Kansas by Flores Fishing. The 2027 season story lives in
+      <a href="{BEEHIIV_URL}" target="_blank" style="color:{INK}">The Attempt newsletter</a> and on
+      <a href="{TIKTOK_URL}" target="_blank" style="color:{INK}">TikTok</a>.<br>
+      Wind ratings and lake data are information, not a safety guarantee. Check conditions yourself and wear your PFD.
+    </div>""", unsafe_allow_html=True)
 
 # ======================= 3. THE CALL (owner only) =======================
 elif page == "The Call" and OWNER:
