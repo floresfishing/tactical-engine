@@ -10,10 +10,12 @@ LAKES = {
         "note": "City water-supply lake; likely no USGS lake gage. Wind and weather still work.",
     },
     "Milford (Apr 24)": {
+        "gauges": {"inflow": ["06856600"], "lake": ["06857050"], "outflow": ["06857100"]},
         "lat": 39.0833, "lon": -96.8978, "zoom": 11,
         "pool_ft": 1144.4, "verify": False, "note": "",
     },
     "Wilson (May 22)": {
+        "gauges": {"inflow": ["06867000", "06867500"], "lake": ["06868100"], "outflow": ["06868200"]},
         "lat": 38.9403, "lon": -98.5567, "zoom": 12,
         "pool_ft": 1516.0, "verify": False, "note": "",
     },
@@ -23,6 +25,7 @@ LAKES = {
         "note": "Lake not confirmed. Use Custom lake with the real coordinates.",
     },
     "Melvern (Jul 31)": {
+        "gauges": {"inflow": ["06910800"], "lake": ["06910997"], "outflow": ["06911000"]},
         "lat": 38.4896, "lon": -95.7993, "zoom": 12,
         "pool_ft": 1036.0, "verify": True, "note": "",
     },
@@ -35,6 +38,7 @@ LAKES = {
         "pool_ft": 1339.0, "verify": True, "note": "Pool and coordinates not yet verified.",
     },
     "Perry (Sep 25-26)": {
+        "gauges": {"inflow": [], "lake": ["06890898"], "outflow": ["06890900"]},
         "lat": 39.1772, "lon": -95.4517, "zoom": 11,
         "pool_ft": 891.5, "verify": False, "note": "",
     },

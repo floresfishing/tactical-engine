@@ -119,6 +119,18 @@ def c_iv(site):
     return apis.get_iv(site)
 
 
+@st.cache_data(ttl=30 * 86400, show_spinner=False, persist="disk")
+def c_gauges(lat, lon):
+    """Inflow / lake / outflow gauges from the USGS river network. Slow (10-20 s) the first time, then cached."""
+    g = apis.lake_gauges(lat, lon)
+    return {k: [x["site_no"] for x in v] for k, v in g.items()}
+
+
+@st.cache_data(ttl=900, show_spinner=False)
+def c_flow(site):
+    return apis.latest_flow(site)
+
+
 @st.cache_data(ttl=900, show_spinner=False)
 def c_wx(lat, lon):
     return apis.get_weather(lat, lon)
@@ -332,58 +344,8 @@ OWNER = st.session_state.get("role") == "owner"
 
 # ---------- Sidebar (KKA Presets + Statewide Kansas Lake Search) ----------
 with st.sidebar:
-    st.markdown(f'<div style="display:flex;align-items:center;gap:10px">{_mark_svg(40)}<div><div style="font:800 17px/1.1 Montserrat,sans-serif;color:{INK}">FLORES FISHING</div><div style="font-size:12px;color:{MUTED}">Tactical Engine · Kansas</div></div></div>', unsafe_allow_html=True)
+    st.markdown(f'<div style="display:flex;align-items:center;gap:10px">{_mark_svg(40)}<div><div style="font:800 17px/1.1 Montserrat,sans-serif;color:{INK}">FLORES FISHING</div><div style="font-size:12px;color:{MUTED}">Lake Scout · Kansas</div></div></div>', unsafe_allow_html=True)
     st.markdown(BAND, unsafe_allow_html=True)
-
-    mode_sel = st.radio("Water Body Source", ["2027 KKA Schedule", "Search a lake"], horizontal=True)
-
-    if mode_sel == "Search a lake":
-        import map_engine as _ME   # tolerate a stale module after a hot update: fall back to Kansas only
-        state = st.selectbox("State", ['Kansas', 'Alabama', 'Alaska', 'Arizona', 'Arkansas', 'California', 'Colorado', 'Connecticut', 'Delaware', 'Florida', 'Georgia', 'Hawaii', 'Idaho', 'Illinois', 'Indiana', 'Iowa', 'Kentucky', 'Louisiana', 'Maine', 'Maryland', 'Massachusetts', 'Michigan', 'Minnesota', 'Mississippi', 'Missouri', 'Montana', 'Nebraska', 'Nevada', 'New Hampshire', 'New Jersey', 'New Mexico', 'New York', 'North Carolina', 'North Dakota', 'Ohio', 'Oklahoma', 'Oregon', 'Pennsylvania', 'Rhode Island', 'South Carolina', 'South Dakota', 'Tennessee', 'Texas', 'Utah', 'Vermont', 'Virginia', 'Washington', 'West Virginia', 'Wisconsin', 'Wyoming'], index=0)
-        ks_q = st.text_input("Lake name", placeholder="Milford, Murray, Hartwell...")
-        try:
-            matches = c_ks_search(ks_q, state) if ks_q else []
-        except RuntimeError:
-            matches = None
-        if matches:
-            chosen_lbl = st.selectbox("Pick the lake", [m["label"] for m in matches])
-            st.session_state["search_pick"] = next(m for m in matches if m["label"] == chosen_lbl) | {"state": state}
-        elif ks_q:
-            st.caption("The lake search didn't answer. Try again in a moment." if matches is None else
-                       f"No lake called '{ks_q}' in {state}. Showing your last lake.")
-        picked = st.session_state.get("search_pick")
-        if picked:
-            lake_key = picked["name"]
-            lake_name = picked["name"]
-            # A KKA lake we already know gets its verified pool level and zoom
-            from map_engine import core_name as _core
-            known = next((k for k in LAKES if picked.get("state") == "Kansas" and _core(k.split(" (")[0]) == _core(picked["name"])), None)
-            if known:
-                lake = dict(LAKES[known], lat=LAKES[known]["lat"], lon=LAKES[known]["lon"])
-                lake_key = known.split(" (")[0]
-            else:
-                lake = {"lat": picked["lat"], "lon": picked["lon"], "zoom": picked["zoom"], "pool_ft": None,
-                        "verify": False, "note": ""}
-        else:
-            lake_name = "Milford (Apr 24)"
-            lake = LAKES[lake_name]
-            lake_key = "Milford"
-    else:
-        names = list(LAKES) + ["Custom coordinates"]
-        default_idx = names.index(st.session_state["lake"]) if st.session_state.get("lake") in names else 1
-        lake_name = st.selectbox("Target Reservoir", names, index=default_idx)
-        st.session_state["lake"] = lake_name
-
-        if lake_name == "Custom coordinates":
-            cl = st.text_input("Lake Name", "Custom")
-            lat = st.number_input("Latitude", value=38.5, format="%.4f")
-            lon = st.number_input("Longitude", value=-96.0, format="%.4f")
-            pool = st.number_input("Conservation pool (ft)", value=0.0)
-            lake = {"lat": lat, "lon": lon, "zoom": 12, "pool_ft": pool or None, "verify": True, "note": ""}
-            lake_key = cl
-        else:
-            lake = LAKES[lake_name]
-            lake_key = lake_name.split(" (")[0]
 
     with st.expander("Kayak Wind Thresholds"):
         safe_s = st.number_input("Safe sustained max (mph)", value=10, step=1)
@@ -403,6 +365,74 @@ with st.sidebar:
         for k in ("role", "page", "nav", "workshop_sel"):
             st.session_state.pop(k, None)
         st.rerun()
+
+# ---------- Lake picker: one box, right on the screen ----------
+def _resolve_lake() -> tuple[str, dict, str]:
+    """Returns (display name, lake dict, short key). Priority: what was just picked, the link's ?lake=, the last
+    lake, then the next KKA lake."""
+    qp = st.query_params
+    pick = st.session_state.get("lake_pick")
+    if not pick and qp.get("lat") and qp.get("lon"):
+        try:
+            pick = {"name": qp.get("lake", "Shared lake"), "lat": float(qp["lat"]), "lon": float(qp["lon"]), "zoom": 12}
+        except ValueError:
+            pick = None
+    if not pick:
+        nm = _next_kka()[0]
+        pick = {"kka": nm}
+    if pick.get("kka"):
+        k = pick["kka"]
+        return k.split(" (")[0], LAKES[k], k.split(" (")[0]
+    from map_engine import core_name as _core
+    known = next((k for k in LAKES if _core(k.split(" (")[0]) == _core(pick["name"])
+                  and abs(LAKES[k]["lat"] - pick["lat"]) < 0.3 and abs(LAKES[k]["lon"] - pick["lon"]) < 0.3), None)
+    if known:
+        return known.split(" (")[0], LAKES[known], known.split(" (")[0]
+    return pick["name"], {"lat": pick["lat"], "lon": pick["lon"], "zoom": pick.get("zoom", 12), "pool_ft": None,
+                          "verify": False, "note": ""}, pick["name"]
+
+
+_COORD = re.compile(r"^\s*(-?\d{1,2}\.\d+)\s*[, ]\s*(-?\d{1,3}\.\d+)\s*$")
+pc1, pc2 = st.columns([3, 2])
+q = pc1.text_input("Lake", placeholder="Type a lake: Melvern · Lake Russell SC · or paste 34.05, -82.68",
+                   label_visibility="collapsed", key="lake_q")
+kka_names = list(LAKES)
+kka_pick = pc2.selectbox("KKA lakes", ["2027 KKA lakes…"] + kka_names, label_visibility="collapsed", key="kka_q")
+if kka_pick != "2027 KKA lakes…" and st.session_state.get("_kka_last") != kka_pick:
+    st.session_state["_kka_last"] = kka_pick
+    st.session_state["lake_pick"] = {"kka": kka_pick}
+if q and st.session_state.get("_q_last") != q:
+    st.session_state["_q_last"] = q
+    m_ = _COORD.match(q)
+    if m_:
+        st.session_state["lake_pick"] = {"name": f"{float(m_.group(1)):.4f}, {float(m_.group(2)):.4f}",
+                                         "lat": float(m_.group(1)), "lon": float(m_.group(2)), "zoom": 12}
+    else:
+        # "Lake Russell SC" / "Murray, South Carolina": let the lookup read the state from the text
+        try:
+            hits = c_ks_search(q, "")
+        except RuntimeError:
+            hits = None
+        if hits:
+            st.session_state["lake_hits"] = hits
+            st.session_state["lake_pick"] = hits[0]
+        else:
+            st.session_state["lake_hits"] = []
+            st.warning("Couldn't reach the lake lookup. Try again in a moment." if hits is None else
+                       f"No lake called '{q}'. Add the state, like '{q} Kansas', or paste coordinates.")
+hits = st.session_state.get("lake_hits") or []
+if len(hits) > 1 and st.session_state.get("lake_pick") in hits:
+    labels = [h["label"] for h in hits]
+    cur = labels.index(st.session_state["lake_pick"]["label"])
+    sel = st.selectbox("Not the right one?", labels, index=cur, key="hit_sel")
+    if sel != labels[cur]:
+        st.session_state["lake_pick"] = hits[labels.index(sel)]
+        st.rerun()
+lake_name, lake, lake_key = _resolve_lake()
+try:   # the link always carries the lake, so a shared link opens on it
+    st.query_params.update({"lake": lake_name, "lat": f"{lake['lat']:.5f}", "lon": f"{lake['lon']:.5f}"})
+except Exception:
+    pass
 
 # ---------- Header: sunflower mark, lake, sunset band ----------
 st.markdown(f"""
@@ -474,16 +504,43 @@ intel = get_lake_intel(lake_key)
 
 # ---------- Shared data stage: every card reads the same conditions (cached, cheap) ----------
 level = flow = None
+_IN_SER, _OUT_SER = [], []
 lvl_code = site = None
 offset = None
 wx = None
 w = None
 if page in CARDS:
+    for _k in ("water_level_ft", "water_change_48h", "water_trend", "pool_offset_ft", "gage", "flow_cfs",
+               "inflow_cfs", "inflow_d48", "outflow_cfs"):
+        cond.pop(_k, None)          # never let the last lake's water numbers show on this one
     try:
         sites = c_sites(lake["lat"], lake["lon"])
     except Exception:
         sites = pd.DataFrame(columns=["site_no", "station_nm", "miles"])
-    site = st.session_state.get(f"gage:{lake_key}") or (str(sites.iloc[0]["site_no"]) if not sites.empty else None)
+    gauges = lake.get("gauges")
+    if gauges is None:
+        try:
+            with st.spinner("Finding this lake's river gauges (first visit only)…"):
+                gauges = c_gauges(round(lake["lat"], 4), round(lake["lon"], 4))
+        except Exception:
+            gauges = {"inflow": [], "lake": [], "outflow": []}
+    # Only a gauge named for a lake/reservoir counts as the lake level; a random creek stage is worse than nothing
+    _lakeish = sites[sites["station_nm"].str.contains(r"\bL(?:K|AKE)\b|\bRES", case=False, regex=True)] if not sites.empty else sites
+    auto_site = (gauges.get("lake") or [None])[0] or (str(_lakeish.iloc[0]["site_no"]) if not _lakeish.empty else None)
+    _chosen = st.session_state.get(f"gage:{lake_key}")
+    site = auto_site if _chosen is None else (_chosen or None)
+    # inflow (upstream rivers, summed) and outflow (below the dam)
+    # Trust the river trace only when it ran through the lake's own gauge; otherwise the lake's
+    # center sat in a side arm and the "inflow" is just a creek
+    _trusted = bool(gauges.get("lake"))
+    infl = [c_flow(x) for x in gauges.get("inflow", [])[:2]] if _trusted else []
+    infl = [f for f in infl if f[0] is not None]
+    outf = [c_flow(x) for x in gauges.get("outflow", [])[:1]] if _trusted else []
+    outf = [f for f in outf if f[0] is not None]
+    cond["inflow_cfs"] = sum(f[0] for f in infl) if infl else None
+    cond["inflow_d48"] = sum((f[1] or 0) for f in infl) if infl else None
+    cond["outflow_cfs"] = outf[0][0] if outf else None
+    _IN_SER, _OUT_SER = [f[2] for f in infl], [f[2] for f in outf]   # kept out of cond so locked calls stay small
     series = {}
     if site:
         try:
@@ -541,11 +598,22 @@ if page == "Can I go?":
         elif level is not None and not level.empty:
             water = f"Gage at {cond['water_level_ft']:,.1f} ft"
         else:
-            water = "No live lake level at this gage"
-        if cond.get("water_change_48h") is not None:
+            water = ""
+        if water and cond.get("water_change_48h") is not None:
             water += f", {cond['water_trend']} {abs(cond['water_change_48h']):.1f} ft in 48 h"
-        rel = f" · Dam release {cond['flow_cfs']:,.0f} cfs" if cond.get("flow_cfs") else ""
+        def _trend_word(d):
+            return "" if d is None else (" ↑ rising" if d > 5 else " ↓ dropping" if d < -5 else " steady")
+        flows = []
+        if cond.get("inflow_cfs") is not None:
+            flows.append(f"In <b>{cond['inflow_cfs']:,.0f} cfs</b>{_trend_word(cond.get('inflow_d48'))}")
+        if cond.get("outflow_cfs") is not None:
+            flows.append(f"Out <b>{cond['outflow_cfs']:,.0f} cfs</b>")
+        elif cond.get("flow_cfs"):
+            flows.append(f"Out <b>{cond['flow_cfs']:,.0f} cfs</b>")
+        rel = ("<br>🏞️ " + " · ".join(flows)) if flows else ""
         press = {"falling": "Pressure falling (weather coming)", "rising": "Pressure rising (after a front)", "steady": "Pressure steady"}.get(cond.get("pressure_trend") or "", "")
+        cc = cond.get("cloud_pct") or 0
+        sky = "☀️ Sunny" if cc < 25 else "🌤️ Mostly sunny" if cc < 50 else "⛅ Partly cloudy" if cc < 75 else "☁️ Overcast"
         st.markdown(f"""
         <div class="hud-card" style="padding:18px 20px;border-top:4px solid {r_col}">
           <div class="hud-label">{st.session_state['day'].strftime('%A %b %d')} · {st.session_state['hours'][0]}:00–{st.session_state['hours'][1]}:00</div>
@@ -563,8 +631,9 @@ if page == "Can I go?":
           <div style="font-size:18px;color:{INK};margin-bottom:10px">{r_line}</div>
           <div style="font-size:16px;color:{INK};line-height:1.7">
             💨 <b>{cond['wind_mph']:.0f} mph</b> from the <b>{E.compass(cond['wind_from_deg'])}</b>, gusts <b>{cond['gust_mph']:.0f}</b><br>
-            🌊 {water}{rel}<br>
-            🌡️ Air {w['air_f'].min():.0f}–{w['air_f'].max():.0f}°F · {cond['cloud_pct']:.0f}% clouds · {press}
+            {("🌊 " + water) if water else "🌊 No lake-level gauge on this lake"}{rel}<br>
+            {sky} ({cc:.0f}% clouds) · Air {w['air_f'].min():.0f}–{w['air_f'].max():.0f}°F<br>
+            🧭 {press}
           </div>
           <div style="margin-top:14px">{BAND}</div>
         </div>""", unsafe_allow_html=True)
@@ -573,9 +642,10 @@ if page == "Can I go?":
             f'<div style="flex:1;min-width:0;text-align:center"><div style="height:46px;border-radius:6px;background:'
             f'{ {"Safe": GREEN, "Chop": AMBER, "Small-Craft Grind": RED}[E.wind_rating(float(r.wind_mph), float(r.gust_mph), (safe_s, safe_g), (grind_s, grind_g))]};'
             f'display:flex;align-items:center;justify-content:center;font:800 13px Montserrat,sans-serif;color:#2e2a38">{r.wind_mph:.0f}</div>'
-            f'<div style="font-size:11px;color:{MUTED};margin-top:3px">{r.time.strftime("%-I%p").lower()}</div></div>'
+            f'<div style="font-size:15px;margin-top:3px">{"☀️" if r.cloud_pct < 25 else "🌤️" if r.cloud_pct < 50 else "⛅" if r.cloud_pct < 75 else "☁️"}</div>'
+            f'<div style="font-size:11px;color:{MUTED}">{r.time.strftime("%-I%p").lower()}</div></div>'
             for r in w.itertuples())
-        st.markdown(f'<div class="hud-card" style="padding:12px 14px"><div class="hud-label">Hour by hour (mph)</div>'
+        st.markdown(f'<div class="hud-card" style="padding:12px 14px"><div class="hud-label">Hour by hour: wind (mph) and sky</div>'
                     f'<div style="display:flex;gap:4px">{_hrs}</div></div>', unsafe_allow_html=True)
         # The log earns its keep here: your own record in conditions like today's (owner only)
         if OWNER:
@@ -594,7 +664,7 @@ if page == "Can I go?":
                 pass
         if cond["wind_rating"] != "Small-Craft Grind":
             st.caption("Next: **Where do I go?** shows the calm banks and the hammered ones.")
-        if st.toggle("Show the charts"):
+        if st.toggle("Show the charts (wind, river in/out, lake level)"):
             fig = go.Figure()
             fig.add_trace(go.Scatter(x=wx["time"], y=wx["gust_mph"], name="Gusts", line=dict(color=RED, width=1.2, dash="dot")))
             fig.add_trace(go.Scatter(x=wx["time"], y=wx["wind_mph"], name="Wind", fill="tozeroy",
@@ -603,6 +673,14 @@ if page == "Can I go?":
             fig.add_hline(y=grind_s, line_color=RED, line_dash="dot")
             fig.add_vline(x=pd.Timestamp.now(tz="America/Chicago"), line_color=MUTED)
             st.plotly_chart(style_chart(fig, 220), use_container_width=True)
+            if _IN_SER or _OUT_SER:
+                fig3 = go.Figure()
+                for i_, ser in enumerate(_IN_SER):
+                    fig3.add_trace(go.Scatter(x=ser["time"], y=ser["value"], name="Inflow" if i_ == 0 else f"Inflow {i_ + 1}", line=dict(color=GREEN, width=2.5)))
+                for ser in _OUT_SER:
+                    fig3.add_trace(go.Scatter(x=ser["time"], y=ser["value"], name="Outflow (dam)", line=dict(color=AMBER, width=2.5)))
+                fig3.update_layout(title=dict(text="River in vs dam out (cfs)", font=dict(size=13)))
+                st.plotly_chart(style_chart(fig3, 220), use_container_width=True)
             if level is not None and not level.empty:
                 fig2 = go.Figure(go.Scatter(x=level["time"], y=level["value"], line=dict(color=CYAN, width=2.5), name="Lake level (ft)"))
                 if offset is not None:
@@ -616,11 +694,13 @@ if page == "Can I go?":
         if _sites.empty:
             st.caption("No USGS gages found near this lake.")
         else:
-            opts = [f"{r.site_no} · {r.station_nm} ({r.miles:.1f} mi)" for r in _sites.itertuples()]
-            cur = next((i_ for i_, o in enumerate(opts) if o.startswith(str(site))), 0)
-            pick = st.selectbox("Gage", opts, index=cur, label_visibility="collapsed")
-            if pick.split(" · ")[0] != str(site):
-                st.session_state[f"gage:{lake_key}"] = pick.split(" · ")[0]
+            NONE = "No lake gauge (don't show a level)"
+            opts = [NONE] + [f"{r.site_no} · {r.station_nm} ({r.miles:.1f} mi)" for r in _sites.itertuples()]
+            cur = next((i_ for i_, o in enumerate(opts) if site and o.startswith(str(site))), 0)
+            pick = st.selectbox("Gage", opts, index=cur, label_visibility="collapsed", key=f"gsel:{lake_key}")
+            new = None if pick == NONE else pick.split(" · ")[0]
+            if new != (str(site) if site else None):
+                st.session_state[f"gage:{lake_key}"] = new or ""
                 st.rerun()
 
 if page == "Can I go?" and OWNER and w is not None:
