@@ -105,7 +105,10 @@ def c_wx(lat, lon):
 @st.cache_data(ttl=86400, show_spinner=False)
 def c_ks_search(q: str, state: str = "Kansas"):
     try:
-        return search_kansas_lakes(q, state)
+        res = search_kansas_lakes(q, state)
+        if res is None:
+            raise RuntimeError("search failed")   # raising keeps a failure out of the cache
+        return res
     except TypeError:          # older map_engine still loaded: Kansas-only search
         return search_kansas_lakes(q)
 
@@ -313,7 +316,10 @@ with st.sidebar:
         import map_engine as _ME   # tolerate a stale module after a hot update: fall back to Kansas only
         state = st.selectbox("State", list(getattr(_ME, "STATE_BBOX", {"Kansas": None})), index=0)
         ks_q = st.text_input("Lake name", placeholder="Milford, Murray, Hartwell...")
-        matches = c_ks_search(ks_q, state) if ks_q else []
+        try:
+            matches = c_ks_search(ks_q, state) if ks_q else []
+        except RuntimeError:
+            matches = None
         if matches:
             chosen_lbl = st.selectbox("Select Kansas Lake", [m["label"] for m in matches])
             picked = next(m for m in matches if m["label"] == chosen_lbl)
@@ -329,7 +335,8 @@ with st.sidebar:
             }
         else:
             if ks_q:
-                st.caption("No matching Kansas lake found yet—try a shorter name like 'Clinton' or 'Chase'.")
+                st.caption("The lake search didn't answer. Try again in a moment." if matches is None else
+                           f"No lake by that name in {state}. Try one word, like 'Murray' or 'Hartwell'.")
             lake_name = "Milford (Apr 24)"
             lake = LAKES[lake_name]
             lake_key = "Milford"

@@ -153,16 +153,21 @@ def search_kansas_lakes(query_text: str, state: str = "Kansas") -> list[dict]:
         "spatialRel": "esriSpatialRelIntersects",
         "outFields": "gnis_name,areasqkm",
         "returnGeometry": "true",
-        "maxAllowableOffset": "0.0004",
+        "maxAllowableOffset": "0.01" if state != "Kansas" else "0.0004",  # coarse outline for big-state search; the map fetches full detail later
+        "orderByFields": "areasqkm DESC",
+        "resultRecordCount": "40",
         "outSR": "4326",
         "f": "geojson",
     }
     try:
-        r = requests.get(NHD_WATERBODY_URL, params=params, timeout=14, headers={"User-Agent": "FloresFishing-TacticalEngine/1.0"})
+        r = requests.get(NHD_WATERBODY_URL, params=params, timeout=25, headers={"User-Agent": "FloresFishing-TacticalEngine/1.0"})
         r.raise_for_status()
-        feats = r.json().get("features", [])
+        js = r.json()
+        if "error" in js:
+            raise RuntimeError(js["error"])
+        feats = js.get("features", [])
     except Exception:
-        return []
+        return None   # the search failed (timeout or service error), not "no lake by that name"
 
     parsed: list[dict] = []
     seen = set()
@@ -193,7 +198,8 @@ def search_kansas_lakes(query_text: str, state: str = "Kansas") -> list[dict]:
         seen.add(dedup_key)
 
         zoom = 11 if acres > 6000 else 12 if acres > 1200 else 13 if acres > 250 else 14
-        _POLY_CACHE[(round(clat, 4), round(clon, 4), name.lower())] = (outers, inners)
+        if state == "Kansas":   # only cache full-detail outlines; coarse ones would blur the map
+            _POLY_CACHE[(round(clat, 4), round(clon, 4), name.lower())] = (outers, inners)
         parsed.append({
             "label": f"{name} ({acres:,} acres)",
             "name": name,
