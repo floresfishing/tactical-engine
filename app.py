@@ -104,13 +104,16 @@ def c_wx(lat, lon):
 
 @st.cache_data(ttl=86400, show_spinner=False)
 def c_ks_search(q: str, state: str = "Kansas"):
-    try:
-        res = search_kansas_lakes(q, state)
-        if res is None:
-            raise RuntimeError("search failed")   # raising keeps a failure out of the cache
-        return res
-    except TypeError:          # older map_engine still loaded: Kansas-only search
-        return search_kansas_lakes(q)
+    import map_engine as _ME
+    res = _ME.find_lake(q, state) if hasattr(_ME, "find_lake") else None
+    if res is None:                       # name lookup down: fall back to the USGS outline search
+        try:
+            res = search_kansas_lakes(q, state)
+        except TypeError:
+            res = search_kansas_lakes(q)
+    if res is None:
+        raise RuntimeError("search failed")   # raising keeps a failure out of the cache
+    return res
 
 
 def style_chart(fig, h=250):
@@ -314,7 +317,7 @@ with st.sidebar:
 
     if mode_sel == "Search a lake":
         import map_engine as _ME   # tolerate a stale module after a hot update: fall back to Kansas only
-        state = st.selectbox("State", list(getattr(_ME, "STATE_BBOX", {"Kansas": None})), index=0)
+        state = st.selectbox("State", ['Kansas', 'Alabama', 'Alaska', 'Arizona', 'Arkansas', 'California', 'Colorado', 'Connecticut', 'Delaware', 'Florida', 'Georgia', 'Hawaii', 'Idaho', 'Illinois', 'Indiana', 'Iowa', 'Kentucky', 'Louisiana', 'Maine', 'Maryland', 'Massachusetts', 'Michigan', 'Minnesota', 'Mississippi', 'Missouri', 'Montana', 'Nebraska', 'Nevada', 'New Hampshire', 'New Jersey', 'New Mexico', 'New York', 'North Carolina', 'North Dakota', 'Ohio', 'Oklahoma', 'Oregon', 'Pennsylvania', 'Rhode Island', 'South Carolina', 'South Dakota', 'Tennessee', 'Texas', 'Utah', 'Vermont', 'Virginia', 'Washington', 'West Virginia', 'Wisconsin', 'Wyoming'], index=0)
         ks_q = st.text_input("Lake name", placeholder="Milford, Murray, Hartwell...")
         try:
             matches = c_ks_search(ks_q, state) if ks_q else []

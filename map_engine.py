@@ -140,6 +140,44 @@ STATE_BBOX: dict[str, str] = {
 }
 
 
+NOMINATIM_URL = "https://nominatim.openstreetmap.org/search"
+_WATER_TYPES = {"water", "reservoir", "lake", "pond", "lagoon", "dam", "bay"}
+
+
+def find_lake(query_text: str, state: str = "") -> list[dict] | None:
+    """Name lookup through OpenStreetMap (free, any US lake). Returns points; the map draws the shoreline later.
+    None means the lookup itself failed; [] means no lake by that name."""
+    clean = "".join(c for c in query_text.strip() if c.isalnum() or c in " -'.,").strip()
+    if len(clean) < 2:
+        return []
+    q = f"{clean}, {state}, USA" if state else f"{clean}, USA"
+    try:
+        r = requests.get(NOMINATIM_URL, timeout=10, params={"q": q, "format": "jsonv2", "limit": 15, "countrycodes": "us"},
+                         headers={"User-Agent": "FloresFishing-LakeScout/1.0 (theattempt@floresfishing.com)"})
+        r.raise_for_status()
+        rows = r.json()
+    except Exception:
+        return None
+    out, seen = [], set()
+    for row in rows:
+        kind = f"{row.get('category', row.get('class', ''))}/{row.get('type', '')}"
+        if not any(t in kind for t in _WATER_TYPES) and "natural/water" not in kind:
+            continue
+        name = (row.get("name") or row.get("display_name", "").split(",")[0]).strip()
+        lat, lon = float(row["lat"]), float(row["lon"])
+        key = (name.lower(), round(lat, 1), round(lon, 1))
+        if not name or key in seen:
+            continue
+        seen.add(key)
+        bb = [float(x) for x in row.get("boundingbox", [lat, lat, lon, lon])]
+        span_mi = max(bb[1] - bb[0], (bb[3] - bb[2]) * 0.8) * 69.0
+        zoom = 10 if span_mi > 25 else 11 if span_mi > 10 else 12 if span_mi > 4 else 13 if span_mi > 1.5 else 14
+        place = ", ".join(p.strip() for p in row.get("display_name", "").split(",")[1:3])
+        out.append({"label": f"{name} · {place}" if place else name, "name": name, "lat": round(lat, 5),
+                    "lon": round(lon, 5), "acres": 0, "zoom": zoom})
+    return out
+
+
 def search_kansas_lakes(query_text: str, state: str = "Kansas") -> list[dict]:
     """Search named lakes and reservoirs in a state (Kansas by default) via USGS NHD."""
     clean = "".join(c for c in query_text.strip() if c.isalnum() or c in " -'").strip()
