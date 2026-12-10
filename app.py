@@ -25,7 +25,7 @@ def _reload_changed_modules() -> None:
         if not path:
             continue
         mt = os.path.getmtime(path)
-        if name in seen and seen[name] != mt:
+        if name not in seen or seen[name] != mt:   # first run after an update, or the file changed since
             importlib.reload(mod)
         seen[name] = mt
     sys._ff_mtimes = seen
