@@ -212,7 +212,7 @@ def search_kansas_lakes(query_text: str, state: str = "Kansas") -> list[dict]:
 
     for f in feats:
         props = f.get("properties") or {}
-        name = (props.get("gnis_name") or "").strip()
+        name = (_prop(props, "gnis_name") or "").strip()
         geom = f.get("geometry") or {}
         outers, inners = extract_geojson_rings(geom)
         if not name or not outers:
@@ -221,7 +221,7 @@ def search_kansas_lakes(query_text: str, state: str = "Kansas") -> list[dict]:
         clat = sum(p[0] for p in all_pts) / len(all_pts)
         clon = sum(p[1] for p in all_pts) / len(all_pts)
 
-        raw_sqkm = props.get("areasqkm")
+        raw_sqkm = _prop(props, "areasqkm")
         if raw_sqkm is not None and float(raw_sqkm) > 0:
             acres = round(float(raw_sqkm) * 247.105)
         else:
@@ -251,6 +251,21 @@ def search_kansas_lakes(query_text: str, state: str = "Kansas") -> list[dict]:
     return parsed[:25]
 
 
+def _prop(props: dict, key: str):
+    """NHD returns GNIS_NAME / AREASQKM in caps in GeoJSON; read either case."""
+    return props.get(key, props.get(key.upper(), props.get(key.lower())))
+
+
+_SKIP_WORDS = {"lake", "reservoir", "res", "the", "of", "lk", "pond"}
+
+
+def core_name(lake_name: str) -> str:
+    """'Lake Hartwell' and 'Hartwell Lake' both -> 'hartwell'."""
+    words = ["".join(c for c in w if c.isalnum() or c in "-'") for w in lake_name.lower().replace("(", " ").split()]
+    words = [w for w in words if w and w not in _SKIP_WORDS]
+    return max(words, key=len) if words else lake_name.strip().lower()
+
+
 def _pick_best_feature(feats: list[dict], lat: float, lon: float, lake_name: str):
     best_outers: list[list[tuple[float, float]]] = []
     best_inners: list[list[tuple[float, float]]] = []
@@ -259,7 +274,7 @@ def _pick_best_feature(feats: list[dict], lat: float, lon: float, lake_name: str
 
     for f in feats:
         props = f.get("properties") or {}
-        gname = (props.get("gnis_name") or "").lower()
+        gname = (_prop(props, "gnis_name") or "").lower()
         outers, inners = extract_geojson_rings(f.get("geometry") or {})
         if not outers:
             continue
@@ -283,6 +298,27 @@ def _pick_best_feature(feats: list[dict], lat: float, lon: float, lake_name: str
     return best_outers, best_inners
 
 
+def _stitch_named(feats: list[dict], core: str):
+    """Big reservoirs come back from NHD in pieces that share one name. Group by name and keep the
+    biggest group whose name holds the core word, with every piece of it."""
+    groups: dict[str, list[dict]] = {}
+    for f in feats:
+        nm = (_prop(f.get("properties") or {}, "gnis_name") or "").strip()
+        if core and core.lower() in nm.lower():
+            groups.setdefault(nm.lower(), []).append(f)
+    if not groups:
+        return [], []
+    def area(fs):
+        return sum(float(_prop(f.get("properties") or {}, "areasqkm") or 0) for f in fs)
+    best = max(groups.values(), key=area)
+    outers, inners = [], []
+    for f in best:
+        o, i = extract_geojson_rings(f.get("geometry") or {})
+        outers += o
+        inners += i
+    return outers, inners
+
+
 def fetch_lake_polygons(lat: float, lon: float, lake_name: str = "") -> tuple[list[list[tuple[float, float]]], list[list[tuple[float, float]]]]:
     """Fetch exact shoreline polygon from USGS NHD Waterbody REST service (covers all KS lakes)."""
     ckey = (round(lat, 4), round(lon, 4), lake_name.strip().lower())
@@ -292,11 +328,12 @@ def fetch_lake_polygons(lat: float, lon: float, lake_name: str = "") -> tuple[li
     pad = 0.045  # ~3 mile search envelope around target coordinate
     clean_name = "".join(c for c in lake_name.strip() if c.isalnum() or c in " -'").strip()
 
+    core = "".join(c for c in core_name(clean_name) if c.isalnum() or c in " -").strip()
     queries = []
-    if len(clean_name) >= 3:
+    if len(core) >= 3:
         queries.append({
-            "where": f"UPPER(gnis_name) LIKE '%{clean_name.upper()}%'",
-            "geometry": f"{lon - 0.14},{lat - 0.14},{lon + 0.14},{lat + 0.14}",
+            "where": f"UPPER(gnis_name) LIKE '%{core.upper()}%'",
+            "geometry": f"{lon - 0.35},{lat - 0.35},{lon + 0.35},{lat + 0.35}",
             "geometryType": "esriGeometryEnvelope",
             "inSR": "4326",
             "spatialRel": "esriSpatialRelIntersects",
@@ -325,6 +362,11 @@ def fetch_lake_polygons(lat: float, lon: float, lake_name: str = "") -> tuple[li
             r = requests.get(NHD_WATERBODY_URL, params=params, timeout=14, headers={"User-Agent": "FloresFishing-TacticalEngine/1.0"})
             r.raise_for_status()
             feats = r.json().get("features", [])
+            if feats and params["where"] != "1=1":
+                outers, inners = _stitch_named(feats, core)
+                if outers:
+                    _POLY_CACHE[ckey] = (outers, inners)
+                    return outers, inners
             if feats:
                 outers, inners = _pick_best_feature(feats, lat, lon, lake_name)
                 if outers:
