@@ -144,39 +144,57 @@ NOMINATIM_URL = "https://nominatim.openstreetmap.org/search"
 _WATER_TYPES = {"water", "reservoir", "lake", "pond", "lagoon", "dam", "bay"}
 
 
+def _nominatim(q: str) -> list[dict]:
+    r = requests.get(NOMINATIM_URL, timeout=10, params={"q": q, "format": "jsonv2", "limit": 15, "countrycodes": "us"},
+                     headers={"User-Agent": "FloresFishing-LakeScout/1.0 (theattempt@floresfishing.com)"})
+    r.raise_for_status()
+    return r.json()
+
+
 def find_lake(query_text: str, state: str = "") -> list[dict] | None:
     """Name lookup through OpenStreetMap (free, any US lake). Returns points; the map draws the shoreline later.
-    None means the lookup itself failed; [] means no lake by that name."""
-    clean = "".join(c for c in query_text.strip() if c.isalnum() or c in " -'.,").strip()
+    A bare name often matches only the town ('Melvern'), so it retries as '<name> Lake', 'Lake <name>',
+    '<name> Reservoir'. None means the lookup itself failed; [] means no lake by that name."""
+    import time
+    clean = "".join(c for c in query_text.strip() if c.isalnum() or c in " -'.").strip()
     if len(clean) < 2:
         return []
-    q = f"{clean}, {state}, USA" if state else f"{clean}, USA"
-    try:
-        r = requests.get(NOMINATIM_URL, timeout=10, params={"q": q, "format": "jsonv2", "limit": 15, "countrycodes": "us"},
-                         headers={"User-Agent": "FloresFishing-LakeScout/1.0 (theattempt@floresfishing.com)"})
-        r.raise_for_status()
-        rows = r.json()
-    except Exception:
+    low = clean.lower()
+    variants = [clean]
+    if "lake" not in low and "reservoir" not in low:
+        variants += [f"{clean} Lake", f"Lake {clean}", f"{clean} Reservoir"]
+    out, seen, any_ok = [], set(), False
+    for n, v in enumerate(variants):
+        q = f"{v}, {state}, USA" if state else f"{v}, USA"
+        try:
+            if n:
+                time.sleep(1.0)          # OpenStreetMap's free service allows about one request a second
+            rows = _nominatim(q)
+            any_ok = True
+        except Exception:
+            continue
+        for row in rows:
+            kind = f"{row.get('category', row.get('class', ''))}/{row.get('type', '')}"
+            if not any(t in kind for t in _WATER_TYPES) and "natural/water" not in kind:
+                continue
+            name = (row.get("name") or row.get("display_name", "").split(",")[0]).strip()
+            lat, lon = float(row["lat"]), float(row["lon"])
+            key = (name.lower(), round(lat, 1), round(lon, 1))
+            if not name or key in seen:
+                continue
+            seen.add(key)
+            bb = [float(x) for x in row.get("boundingbox", [lat, lat, lon, lon])]
+            span_mi = max(bb[1] - bb[0], (bb[3] - bb[2]) * 0.8) * 69.0
+            zoom = 10 if span_mi > 25 else 11 if span_mi > 10 else 12 if span_mi > 4 else 13 if span_mi > 1.5 else 14
+            place = ", ".join(p.strip() for p in row.get("display_name", "").split(",")[1:3])
+            out.append({"label": f"{name} · {place}" if place else name, "name": name, "lat": round(lat, 5),
+                        "lon": round(lon, 5), "acres": 0, "zoom": zoom, "span": span_mi})
+        if out:
+            break
+    if not any_ok:
         return None
-    out, seen = [], set()
-    for row in rows:
-        kind = f"{row.get('category', row.get('class', ''))}/{row.get('type', '')}"
-        if not any(t in kind for t in _WATER_TYPES) and "natural/water" not in kind:
-            continue
-        name = (row.get("name") or row.get("display_name", "").split(",")[0]).strip()
-        lat, lon = float(row["lat"]), float(row["lon"])
-        key = (name.lower(), round(lat, 1), round(lon, 1))
-        if not name or key in seen:
-            continue
-        seen.add(key)
-        bb = [float(x) for x in row.get("boundingbox", [lat, lat, lon, lon])]
-        span_mi = max(bb[1] - bb[0], (bb[3] - bb[2]) * 0.8) * 69.0
-        zoom = 10 if span_mi > 25 else 11 if span_mi > 10 else 12 if span_mi > 4 else 13 if span_mi > 1.5 else 14
-        place = ", ".join(p.strip() for p in row.get("display_name", "").split(",")[1:3])
-        out.append({"label": f"{name} · {place}" if place else name, "name": name, "lat": round(lat, 5),
-                    "lon": round(lon, 5), "acres": 0, "zoom": zoom})
+    out.sort(key=lambda x: -x["span"])          # the big reservoir before the dam or a cove
     return out
-
 
 def search_kansas_lakes(query_text: str, state: str = "Kansas") -> list[dict]:
     """Search named lakes and reservoirs in a state (Kansas by default) via USGS NHD."""

@@ -11,6 +11,28 @@ import plotly.graph_objects as go
 import streamlit as st
 from streamlit_folium import st_folium
 
+
+def _reload_changed_modules() -> None:
+    """Streamlit Cloud pulls new code but can keep old helper modules in memory, so a new app.py
+    meets an old map_engine.py and crashes. Reload any of our modules whose file changed."""
+    import importlib
+    import os
+    import sys
+    seen = getattr(sys, "_ff_mtimes", {})
+    for name in ("lakes", "apis", "engine", "db", "map_engine", "lake_intel", "science_engine"):
+        mod = sys.modules.get(name)
+        path = getattr(mod, "__file__", None) if mod else None
+        if not path:
+            continue
+        mt = os.path.getmtime(path)
+        if name in seen and seen[name] != mt:
+            importlib.reload(mod)
+        seen[name] = mt
+    sys._ff_mtimes = seen
+
+
+_reload_changed_modules()
+
 import apis
 import db
 import engine as E
@@ -106,7 +128,7 @@ def c_wx(lat, lon):
 def c_ks_search(q: str, state: str = "Kansas"):
     import map_engine as _ME
     res = _ME.find_lake(q, state) if hasattr(_ME, "find_lake") else None
-    if res is None:                       # name lookup down: fall back to the USGS outline search
+    if not res:                           # name lookup down or empty: try the USGS lake map by name
         try:
             res = search_kansas_lakes(q, state)
         except TypeError:
@@ -324,22 +346,25 @@ with st.sidebar:
         except RuntimeError:
             matches = None
         if matches:
-            chosen_lbl = st.selectbox("Select Kansas Lake", [m["label"] for m in matches])
-            picked = next(m for m in matches if m["label"] == chosen_lbl)
-            lake_name = picked["label"]
+            chosen_lbl = st.selectbox("Pick the lake", [m["label"] for m in matches])
+            st.session_state["search_pick"] = next(m for m in matches if m["label"] == chosen_lbl) | {"state": state}
+        elif ks_q:
+            st.caption("The lake search didn't answer. Try again in a moment." if matches is None else
+                       f"No lake called '{ks_q}' in {state}. Showing your last lake.")
+        picked = st.session_state.get("search_pick")
+        if picked:
             lake_key = picked["name"]
-            lake = {
-                "lat": picked["lat"],
-                "lon": picked["lon"],
-                "zoom": picked["zoom"],
-                "pool_ft": None,
-                "verify": False,
-                "note": f"Statewide USGS NHD Waterbody · {picked['lat']:.4f}, {picked['lon']:.4f}",
-            }
+            lake_name = picked["name"]
+            # A KKA lake we already know gets its verified pool level and zoom
+            from map_engine import core_name as _core
+            known = next((k for k in LAKES if picked.get("state") == "Kansas" and _core(k.split(" (")[0]) == _core(picked["name"])), None)
+            if known:
+                lake = dict(LAKES[known], lat=LAKES[known]["lat"], lon=LAKES[known]["lon"])
+                lake_key = known.split(" (")[0]
+            else:
+                lake = {"lat": picked["lat"], "lon": picked["lon"], "zoom": picked["zoom"], "pool_ft": None,
+                        "verify": False, "note": ""}
         else:
-            if ks_q:
-                st.caption("The lake search didn't answer. Try again in a moment." if matches is None else
-                           f"No lake by that name in {state}. Try one word, like 'Murray' or 'Hartwell'.")
             lake_name = "Milford (Apr 24)"
             lake = LAKES[lake_name]
             lake_key = "Milford"
