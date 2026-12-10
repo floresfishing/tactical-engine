@@ -124,14 +124,30 @@ def extract_geojson_rings(geom: dict) -> tuple[list[list[tuple[float, float]]], 
     return outers, inners
 
 
-def search_kansas_lakes(query_text: str) -> list[dict]:
-    """Search every named lake, reservoir, and state fishing lake in Kansas via USGS NHD."""
+# Approximate state bounding boxes (west,south,east,north) for the lake search. Kansas first.
+STATE_BBOX: dict[str, str] = {
+    "Kansas": KS_BBOX,
+    "Arkansas": "-94.62,33.0,-89.64,36.5",
+    "Colorado": "-109.06,36.99,-102.04,41.0",
+    "Georgia": "-85.61,30.36,-80.84,35.0",
+    "Missouri": "-95.77,35.99,-89.10,40.61",
+    "Nebraska": "-104.05,40.0,-95.31,43.0",
+    "North Carolina": "-84.33,33.84,-75.46,36.59",
+    "Oklahoma": "-103.0,33.62,-94.43,37.0",
+    "South Carolina": "-83.36,32.03,-78.54,35.22",
+    "Tennessee": "-90.31,34.98,-81.65,36.68",
+    "Texas": "-106.65,25.84,-93.51,36.5",
+}
+
+
+def search_kansas_lakes(query_text: str, state: str = "Kansas") -> list[dict]:
+    """Search named lakes and reservoirs in a state (Kansas by default) via USGS NHD."""
     clean = "".join(c for c in query_text.strip() if c.isalnum() or c in " -'").strip()
     if len(clean) < 2:
         return []
     params = {
         "where": f"UPPER(gnis_name) LIKE '%{clean.upper()}%' AND (areasqkm >= 0.03 OR areasqkm IS NULL)",
-        "geometry": KS_BBOX,
+        "geometry": STATE_BBOX.get(state, KS_BBOX),
         "geometryType": "esriGeometryEnvelope",
         "inSR": "4326",
         "spatialRel": "esriSpatialRelIntersects",

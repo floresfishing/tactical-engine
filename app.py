@@ -103,8 +103,8 @@ def c_wx(lat, lon):
 
 
 @st.cache_data(ttl=86400, show_spinner=False)
-def c_ks_search(q: str):
-    return search_kansas_lakes(q)
+def c_ks_search(q: str, state: str = "Kansas"):
+    return search_kansas_lakes(q, state)
 
 
 def style_chart(fig, h=250):
@@ -304,11 +304,13 @@ with st.sidebar:
     st.markdown(f'<div style="display:flex;align-items:center;gap:10px">{_mark_svg(40)}<div><div style="font:800 17px/1.1 Montserrat,sans-serif;color:{INK}">FLORES FISHING</div><div style="font-size:12px;color:{MUTED}">Tactical Engine · Kansas</div></div></div>', unsafe_allow_html=True)
     st.markdown(BAND, unsafe_allow_html=True)
 
-    mode_sel = st.radio("Water Body Source", ["2027 KKA Schedule", "Search Any Kansas Lake"], horizontal=True)
+    mode_sel = st.radio("Water Body Source", ["2027 KKA Schedule", "Search a lake"], horizontal=True)
 
-    if mode_sel == "Search Any Kansas Lake":
-        ks_q = st.text_input("Type any KS lake name", placeholder="Cheney, Tuttle, Clinton, Chase...")
-        matches = c_ks_search(ks_q) if ks_q else []
+    if mode_sel == "Search a lake":
+        from map_engine import STATE_BBOX
+        state = st.selectbox("State", list(STATE_BBOX), index=0)
+        ks_q = st.text_input("Lake name", placeholder="Milford, Murray, Hartwell...")
+        matches = c_ks_search(ks_q, state) if ks_q else []
         if matches:
             chosen_lbl = st.selectbox("Select Kansas Lake", [m["label"] for m in matches])
             picked = next(m for m in matches if m["label"] == chosen_lbl)
