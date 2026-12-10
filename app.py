@@ -103,7 +103,9 @@ h1, h2, h3, h4 {{ font-family: Montserrat, sans-serif !important; font-weight: 8
 .vs .yes {{ color:{PETAL}; font-weight:700; }} .vs .no {{ color:{MUTED}; }}
 .vs-wrap {{ overflow-x:auto; }}
 [data-testid="stButtonGroup"] button {{ font-family:Montserrat,sans-serif !important; font-weight:700 !important; min-height:44px; }}
-@media (max-width: 640px) {{ .hud-right {{ display:none; }} .hud-title {{ font-size:19px; }} .block-container {{ padding-top:1.2rem !important; }} }}
+@media (max-width: 640px) {{ .hud-right {{ display:none; }} .hud-title {{ font-size:22px; }} .block-container {{ padding-top:3.6rem !important; padding-left:.8rem !important; padding-right:.8rem !important; }}
+  [data-testid="stElementContainer"]:has([data-testid="stButtonGroup"]), [data-testid="stButtonGroup"], [data-testid="stButtonGroup"] div:has(button) {{ display:flex !important; flex-wrap:nowrap !important; width:100% !important; max-width:100% !important; }}
+  [data-testid="stButtonGroup"] button {{ flex:1 1 0 !important; min-width:0 !important; padding:6px 4px !important; font-size:13px !important; white-space:normal !important; line-height:1.15 !important; }} }}
 </style>""", unsafe_allow_html=True)
 
 eng = db.get_engine()
@@ -377,6 +379,20 @@ def _resolve_lake() -> tuple[str, dict, str]:
             pick = {"name": qp.get("lake", "Shared lake"), "lat": float(qp["lat"]), "lon": float(qp["lon"]), "zoom": 12}
         except ValueError:
             pick = None
+    if not pick and qp.get("lake"):
+        from map_engine import core_name as _c
+        want = _c(qp["lake"])
+        k = next((k for k in LAKES if _c(k.split(" (")[0]) == want), None)
+        if k:
+            pick = {"kka": k}
+        else:
+            try:
+                h = c_ks_search(qp["lake"], "")
+                pick = h[0] if h else None
+            except Exception:
+                pick = None
+        if pick:
+            st.session_state["lake_pick"] = pick
     if not pick:
         nm = _next_kka()[0]
         pick = {"kka": nm}
@@ -392,9 +408,14 @@ def _resolve_lake() -> tuple[str, dict, str]:
                           "verify": False, "note": ""}, pick["name"]
 
 
+def _ampm(h: int) -> str:
+    return f"{h % 12 or 12}{'am' if h < 12 else 'pm'}"
+
+
+_HDR = st.container()          # header sits above the search box; filled in once the lake is known
 _COORD = re.compile(r"^\s*(-?\d{1,2}\.\d+)\s*[, ]\s*(-?\d{1,3}\.\d+)\s*$")
 pc1, pc2 = st.columns([3, 2])
-q = pc1.text_input("Lake", placeholder="Type a lake: Melvern · Lake Russell SC · or paste 34.05, -82.68",
+q = pc1.text_input("Lake", placeholder="Search a lake (Melvern, Lake Murray SC) or paste GPS",
                    label_visibility="collapsed", key="lake_q")
 kka_names = list(LAKES)
 kka_pick = pc2.selectbox("KKA lakes", ["2027 KKA lakes…"] + kka_names, label_visibility="collapsed", key="kka_q")
@@ -435,7 +456,7 @@ except Exception:
     pass
 
 # ---------- Header: sunflower mark, lake, sunset band ----------
-st.markdown(f"""
+_HDR.markdown(f"""
 <div class="hud-header">
     <div class="hud-brand">{_mark_svg(46)}
         <div><div class="hud-sub">LAKE SCOUT · FLORES FISHING</div><div class="hud-title">{lake_name}</div></div>
@@ -572,7 +593,8 @@ if page in CARDS:
         days = sorted({d for d in wx["time"].dt.date if d >= now.date()})
         c_day, c_hr = st.columns([1, 1.4])
         day = c_day.selectbox("Fishing day", days, format_func=lambda d: d.strftime("%a %b %d"), key="day", label_visibility="collapsed")
-        h1, h2 = c_hr.slider("Hours on the water", 4, 20, (6, 14), key="hours", label_visibility="collapsed")
+        h1, h2 = c_hr.select_slider("On the water", options=list(range(4, 21)), value=(6, 14), key="hours",
+                                     format_func=_ampm)
         w = E.wind_window(wx, day, h1, h2)
         sus, gst = float(w["wind_mph"].max()), float(w["gust_mph"].max())
         frm = float(w["wind_from_deg"].median())
@@ -616,9 +638,9 @@ if page == "Can I go?":
         sky = "☀️ Sunny" if cc < 25 else "🌤️ Mostly sunny" if cc < 50 else "⛅ Partly cloudy" if cc < 75 else "☁️ Overcast"
         st.markdown(f"""
         <div class="hud-card" style="padding:18px 20px;border-top:4px solid {r_col}">
-          <div class="hud-label">{st.session_state['day'].strftime('%A %b %d')} · {st.session_state['hours'][0]}:00–{st.session_state['hours'][1]}:00</div>
+          <div class="hud-label">{st.session_state['day'].strftime('%A %b %d')} · {_ampm(st.session_state['hours'][0])}–{_ampm(st.session_state['hours'][1])}</div>
           <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
-            <div style="font:800 clamp(40px,9vw,64px)/1 Montserrat,sans-serif;color:{r_col};letter-spacing:-.02em;margin:6px 0 4px">{cond['wind_rating'].upper()}</div>
+            <div style="font:800 clamp(30px,8vw,64px)/1.02 Montserrat,sans-serif;color:{r_col};letter-spacing:-.02em;margin:6px 0 4px">{cond['wind_rating'].upper()}</div>
             <svg width="78" height="78" viewBox="0 0 100 100" aria-label="Wind direction">
               <circle cx="50" cy="50" r="44" fill="none" stroke="{BORDER}" stroke-width="3"/>
               <text x="50" y="16" text-anchor="middle" font-size="11" fill="{MUTED}" font-family="Montserrat">N</text>
@@ -892,9 +914,9 @@ if page == "Where do I go?":
 # ======================= CARD 3: WHAT'S GOING ON? =======================
 if page == "What's going on?":
     i1, i2 = st.columns(2)
-    wtf = i1.number_input("Water temp (°F)", 32.0, 95.0, float(cond.get("water_temp_f", 58.0)), 0.5,
+    wtf = i1.number_input("Water temp (°F)", 32.0, 95.0, float(cond.get("water_temp_f", 58.0)), 0.5, format="%.1f",
                           help="Filled from USGS when the gage reports it. Change it to what your graph says.")
-    sec = i2.number_input("How far down you can see (in)", 0.0, 240.0, float(cond.get("secchi_in", 24.0)), 1.0,
+    sec = i2.number_input("How far down you can see (in)", 0.0, 240.0, float(cond.get("secchi_in", 24.0)), 1.0, format="%.0f",
                           help="Water clarity. Lower a white lure until it disappears.")
     if wtf != cond.get("water_temp_f"):
         st.session_state["water_temp_user"] = True
