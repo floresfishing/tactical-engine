@@ -104,7 +104,10 @@ def c_wx(lat, lon):
 
 @st.cache_data(ttl=86400, show_spinner=False)
 def c_ks_search(q: str, state: str = "Kansas"):
-    return search_kansas_lakes(q, state)
+    try:
+        return search_kansas_lakes(q, state)
+    except TypeError:          # older map_engine still loaded: Kansas-only search
+        return search_kansas_lakes(q)
 
 
 def style_chart(fig, h=250):
@@ -307,8 +310,8 @@ with st.sidebar:
     mode_sel = st.radio("Water Body Source", ["2027 KKA Schedule", "Search a lake"], horizontal=True)
 
     if mode_sel == "Search a lake":
-        from map_engine import STATE_BBOX
-        state = st.selectbox("State", list(STATE_BBOX), index=0)
+        import map_engine as _ME   # tolerate a stale module after a hot update: fall back to Kansas only
+        state = st.selectbox("State", list(getattr(_ME, "STATE_BBOX", {"Kansas": None})), index=0)
         ks_q = st.text_input("Lake name", placeholder="Milford, Murray, Hartwell...")
         matches = c_ks_search(ks_q, state) if ks_q else []
         if matches:
