@@ -58,7 +58,22 @@ exec_t = Table("Tactical_Executions", meta,
     Column("Fish_Reaction_Notes", Text), Column("Bait_ID", Integer, ForeignKey("Bait_Catalog.Bait_ID")),
     Column("Finish", String(20)), Column("Verified", Boolean, default=False))
 
-PATTERN_TABLES = {"Environmental_Conditions": (env_t, "Environment_ID"), "Tournament_Events": (event_t, "Event_ID"),
+# ---- Trip & Sonar Log: one row per trip, with the live read saved at log time ----
+trips = Table("trips", meta,
+    Column("id", Integer, primary_key=True, autoincrement=True),
+    Column("created", String(40)), Column("lake", String(80)), Column("fish_date", String(20)),
+    Column("trip_type", String(30)), Column("drive_folder", String(160)),
+    Column("structure", String(60)), Column("depth_strata", String(20)),
+    Column("sonar_behavior", String(40)), Column("sonar_notes", Text),
+    Column("head_oz", String(10)), Column("plastic_color", String(120)), Column("line", String(80)),
+    Column("hypothesis", Text), Column("keepers", Integer), Column("total_lbs", Float), Column("outcome", String(20)),
+    Column("notes", Text),
+    Column("pool_elev_ft", Float), Column("pool_offset_ft", Float), Column("level_change_48h", Float),
+    Column("level_trend", String(20)), Column("water_temp_f", Float), Column("wind_mph", Float),
+    Column("gust_mph", Float), Column("wind_dir", String(8)), Column("pressure_inhg", Float),
+    Column("pressure_trend", String(20)), Column("gage", String(20)))
+
+PATTERN_TABLES = {"trips": (trips, "id"), "Environmental_Conditions": (env_t, "Environment_ID"), "Tournament_Events": (event_t, "Event_ID"),
                   "Tactical_Executions": (exec_t, "Execution_ID"), "Bait_Catalog": (bait_t, "Bait_ID"),
                   "waypoints": (waypoints, "id"), "rules": (rules, "id")}
 

@@ -19,7 +19,7 @@ def _reload_changed_modules() -> None:
     import os
     import sys
     seen = getattr(sys, "_ff_mtimes", {})
-    for name in ("lakes", "apis", "engine", "db", "map_engine", "lake_intel", "science_engine"):
+    for name in ("lakes", "apis", "engine", "db", "map_engine", "lake_intel", "science_engine", "post_pack"):
         mod = sys.modules.get(name)
         path = getattr(mod, "__file__", None) if mod else None
         if not path:
@@ -39,6 +39,7 @@ import engine as E
 from lake_intel import get_lake_intel, get_ramps_for_lake, rank_shoreline_plays
 from lakes import LAKES, lake_key_for
 import science_engine as SCI
+import post_pack as PP
 from map_engine import build_map, search_kansas_lakes, wind_note
 
 st.set_page_config(page_title="The Attempt // Kansas Lake Intel & Wind Scout", page_icon="🌻", layout="wide")
@@ -365,7 +366,7 @@ with st.sidebar:
     else:
         st.caption("Public Scout: your pins and waypoints stay on this device for this visit only.")
     if (OWNER or not PUBLIC) and st.button("Lock", use_container_width=True):
-        for k in ("role", "page", "nav", "workshop_sel"):
+        for k in ("role", "page", "nav", "old_tool"):
             st.session_state.pop(k, None)
         st.rerun()
 
@@ -497,13 +498,14 @@ def render_about() -> None:
 
 SCOUT = "Lake Scout & Ecology"
 CARDS = [SCOUT]          # one mobile screen: water + wind, shoreline map, lake science
-PAGES = CARDS + (["Workshop"] if OWNER else [])
+TRIP, PACK = "Trip & Sonar Log", "Desktop Post Pack"
+PAGES = CARDS + ([TRIP, PACK] if OWNER else [])   # owner tabs; the older tools live under Trip & Sonar Log
 cur_page = st.session_state.get("page", CARDS[0])
 if cur_page not in PAGES:
     cur_page = CARDS[0]
 if "_goto" in st.session_state:          # a button asked to jump pages on this run
     _g = st.session_state.pop("_goto")
-    st.session_state["nav"], st.session_state["workshop_sel"] = _g
+    st.session_state["nav"], st.session_state["old_tool"] = _g
 if st.session_state.get("nav") not in PAGES:
     st.session_state["nav"] = cur_page
 nav = (st.segmented_control("Navigation", PAGES, selection_mode="single", label_visibility="collapsed", key="nav")
@@ -511,14 +513,8 @@ nav = (st.segmented_control("Navigation", PAGES, selection_mode="single", label_
 if nav:
     st.session_state["page"] = nav
 page = st.session_state.get("page", CARDS[0])
-if page not in PAGES:          # the Workshop never renders for visitors, even with a stale session value
+if page not in PAGES:          # owner tabs never render for visitors, even with a stale session value
     page = CARDS[0]
-WORKSHOP = None
-if page == "Workshop":
-    if st.session_state.get("workshop_sel") not in OWNER_PAGES:
-        st.session_state["workshop_sel"] = OWNER_PAGES[0]
-    WORKSHOP = st.segmented_control("Workshop", OWNER_PAGES, selection_mode="single",
-                                    label_visibility="collapsed", key="workshop_sel") or OWNER_PAGES[0]
 
 if lake.get("note"):
     st.caption(f"ℹ️ {lake['note']}")
@@ -533,7 +529,7 @@ lvl_code = site = None
 offset = None
 wx = None
 w = None
-if page in CARDS:
+if page in CARDS or (OWNER and page in (TRIP, PACK)):   # the trip log auto-fills from the same live read
     for _k in ("water_level_ft", "water_change_48h", "water_trend", "pool_offset_ft", "gage", "flow_cfs",
                "inflow_cfs", "inflow_d48", "outflow_cfs"):
         cond.pop(_k, None)          # never let the last lake's water numbers show on this one
@@ -608,6 +604,8 @@ if page in CARDS:
         frm = float(w["wind_from_deg"].median())
         rating = E.wind_rating(sus, gst, (safe_s, safe_g), (grind_s, grind_g))
         dp, ptrend = E.pressure_trend(wx, now)
+        _pn = wx[wx["time"] <= now]["pressure_hpa"].dropna()
+        cond["pressure_inhg"] = round(float(_pn.iloc[-1]) * 0.02953, 2) if not _pn.empty else None
         cloud = float(w["cloud_pct"].mean())
         cond.update(fish_date=str(day), wind_mph=sus, gust_mph=gst, wind_from_deg=frm, wind_rating=rating,
                     pressure_change_48h=dp, pressure_trend=ptrend, cloud_pct=cloud)
@@ -816,7 +814,7 @@ if page == SCOUT and OWNER and w is not None:
             bait=f"{plan['head']} · {plan['color']}",
             why=f"LVS 34 Plan: {plan['sonar']} | Ignoring: {plan['drop']}",
         )
-        st.session_state["_goto"] = ("Workshop", "The Call")
+        st.session_state["_goto"] = (TRIP, "The Call")
         st.rerun()
 
     with b2.expander("💾 Log Today's Conditions to Pattern DB"):
@@ -988,8 +986,8 @@ if page in CARDS:
       Wind ratings and lake data are information, not a safety guarantee. Check conditions yourself and wear your PFD.
     </div>""", unsafe_allow_html=True)
 
-# ======================= WORKSHOP (owner only) =======================
-elif page == "Workshop" and OWNER and WORKSHOP == "The Call":
+# ======================= OLDER OWNER TOOLS (rendered from Trip & Sonar Log) =======================
+def _tool_the_call() -> None:
     rules = db.frame(eng, db.rules)
     calls = db.frame(eng, db.calls)
 
@@ -1116,7 +1114,7 @@ elif page == "Workshop" and OWNER and WORKSHOP == "The Call":
 
 
 # ======================= 4. PATTERN DB =======================
-elif page == "Workshop" and OWNER and WORKSHOP == "Pattern DB":
+def _tool_pattern_db() -> None:
     STRUCT = ["Channel Ledge", "Current Seam", "Flooded Shoreline Timber", "Main-Lake Rock Point", "Roadbed", "Brush Pile", "Other"]
     SUBS = ["Rock", "Gravel", "Clay", "Silt", "Wood/Timber"]
     PRES = ["Vertical FFS Strolling", "Finesse Bottom-Contact", "Reaction Moving", "Flipping/Punching"]
@@ -1209,7 +1207,7 @@ elif page == "Workshop" and OWNER and WORKSHOP == "Pattern DB":
 
 
 # ======================= 5. DATA EXPLORER =======================
-elif page == "Workshop" and OWNER and WORKSHOP == "Data Explorer":
+def _tool_data_explorer() -> None:
     tname = st.selectbox("Select Table", list(db.PATTERN_TABLES) + ["calls (read-only: locked)"])
     if tname.startswith("calls"):
         dfc = db.frame(eng, db.calls)
@@ -1228,3 +1226,139 @@ elif page == "Workshop" and OWNER and WORKSHOP == "Data Explorer":
             except Exception as e:
                 st.error(f"Not saved: {e}")
         b.download_button(f"Download {tname}.csv", before.to_csv(index=False), f"{tname}.csv", "text/csv")
+
+
+# ======================= OWNER: TRIP & SONAR LOG + DESKTOP POST PACK =======================
+DEPTHS = ["0–5 ft", "5–10 ft", "10–15 ft", "15–20 ft", "20–30 ft", "30+ ft"]
+SONAR_READS = ["Cover-Locked", "Open-Water Roamers", "Mixed"]
+HEADS = ["1/10", "1/8", "3/16", "1/4"]
+OUTCOMES = ["Held", "Pivoted", "Blew Up"]
+
+
+def _live_read() -> dict:
+    """Today's read for the lake on screen, in trips-table column names."""
+    frm = cond.get("wind_from_deg")
+    return dict(
+        pool_elev_ft=cond.get("water_level_ft"), pool_offset_ft=cond.get("pool_offset_ft"),
+        level_change_48h=cond.get("water_change_48h"), level_trend=cond.get("water_trend"),
+        water_temp_f=cond.get("water_temp_f"), wind_mph=cond.get("wind_mph"), gust_mph=cond.get("gust_mph"),
+        wind_dir=E.compass(frm) if frm is not None else None, pressure_inhg=cond.get("pressure_inhg"),
+        pressure_trend=cond.get("pressure_trend"), gage=str(cond["gage"]) if cond.get("gage") else None)
+
+
+def _default_folder(d: date) -> str:
+    """01_Bone_Creek_Mar20 for a KKA preset, else Lake_Name_Mon00."""
+    for i, k in enumerate(LAKES, 1):
+        if lake_key_for(k) == lake_key:
+            m_ = re.search(r"\(([A-Z][a-z]{2}) (\d{1,2})", k)
+            tag = f"{m_.group(1)}{m_.group(2)}" if m_ else d.strftime("%b%d")
+            return f"{i:02d}_{lake_key.replace(' ', '_')}_{tag}"
+    return f"{re.sub(r'[^A-Za-z0-9]+', '_', lake_key).strip('_')}_{d.strftime('%b%d')}"
+
+
+def _show_pack(row: dict) -> None:
+    eco = SCI.explain_lake_ecology({"water_temp_f": row.get("water_temp_f"), "pool_offset_ft": row.get("pool_offset_ft"),
+                                    "water_trend": row.get("level_trend"), "wind_mph": row.get("wind_mph"),
+                                    "pressure_trend": row.get("pressure_trend"), "fish_date": row.get("fish_date")},
+                                   row.get("lake") or lake_key, intel)
+    md = PP.build_post_pack(row, stewardship=(eco.get("stewardship_actions") or [None])[0])
+    fname = f"post_pack_{re.sub(r'[^A-Za-z0-9]+', '_', str(row.get('drive_folder') or row.get('lake') or 'trip')).strip('_')}.md"
+    st.download_button("⬇️ Download Post Pack (.md)", md, fname, "text/markdown", type="primary", use_container_width=True)
+    st.caption("Tap the copy icon on the box to copy it all, then paste it to Claude on your desktop.")
+    st.code(md, language="markdown")
+
+
+def _trips() -> pd.DataFrame:
+    return db.frame(eng, db.trips)
+
+
+if page == TRIP and OWNER:
+    live = _live_read()
+    st.markdown(f'<div class="hud-card" style="font-size:14.5px;color:{INK};line-height:1.6">'
+                f'<div class="hud-label">Live read · {lake_key} · auto-filled into the log</div>'
+                + "<br>".join(PP.telemetry_lines(live)) + "</div>", unsafe_allow_html=True)
+    with st.form("trip_log", clear_on_submit=True):
+        st.markdown("#### Log Trip & Sonar Read")
+        a, b = st.columns(2)
+        t_date = a.date_input("Date", date.today())
+        t_type = b.radio("Trip", ["Pre-Fish", "Tournament Day"], horizontal=True)
+        t_folder = st.text_input("Google Drive folder", _default_folder(t_date),
+                                 help="Folder name inside Fishing Footage Vault, e.g. 01_Bone_Creek_Mar20")
+        a, b = st.columns(2)
+        t_struct = a.selectbox("Primary structure", E.STRUCTURES)
+        t_depth = b.selectbox("Depth", DEPTHS, index=1)
+        a, b = st.columns([1, 1.4])
+        t_sonar = a.radio("LVS 34 read", SONAR_READS, horizontal=False)
+        t_sonar_n = b.text_input("Gain / range notes", placeholder="Gain 62%, 60 ft forward, fish 2 ft off timber")
+        a, b, c = st.columns([1, 1.4, 1])
+        t_head = a.select_slider("Ned head (oz)", HEADS, value="1/8")
+        t_plastic = b.text_input("Plastic / color", placeholder="TRD, green pumpkin")
+        t_line = c.text_input("Line", placeholder="8 lb fluoro")
+        t_hyp = st.text_area("Hypothesis tested", height=70,
+                             placeholder="Rising water pushes bass into the newest flooded willows on wind-blown banks")
+        a, b, c = st.columns(3)
+        t_keep = a.number_input("Keepers", 0, 50, 0)
+        t_lbs = b.number_input("Total weight (lb)", 0.0, 100.0, 0.0, 0.25)
+        t_wt = c.number_input("Water temp (°F)", 32.0, 95.0, float(live["water_temp_f"] or 58.0), 0.5)
+        t_out = st.radio("Honest outcome", OUTCOMES, horizontal=True)
+        t_notes = st.text_input("Anything else", "")
+        if st.form_submit_button("Save trip", type="primary", use_container_width=True):
+            tid = db.add(eng, db.trips, dict(
+                created=db.now_iso(), lake=lake_key, fish_date=str(t_date), trip_type=t_type,
+                drive_folder=t_folder.strip(), structure=t_struct, depth_strata=t_depth, sonar_behavior=t_sonar,
+                sonar_notes=t_sonar_n, head_oz=t_head, plastic_color=t_plastic, line=t_line, hypothesis=t_hyp,
+                keepers=int(t_keep), total_lbs=float(t_lbs) or None, outcome=t_out, notes=t_notes,
+                **{**live, "water_temp_f": t_wt}))
+            st.session_state["flash_trip"] = tid
+            st.rerun()
+    if st.session_state.get("flash_trip"):
+        st.success(f"Trip #{st.session_state.pop('flash_trip')} saved.")
+
+    st.markdown("#### Past trips")
+    trips = _trips()
+    q_ = st.text_input("Search trips", placeholder="lake, folder, structure, bait, outcome…", label_visibility="collapsed")
+    if q_ and not trips.empty:
+        hay = trips.astype(str).apply(lambda r: " ".join(r).lower(), axis=1)
+        trips = trips[hay.str.contains(re.escape(q_.lower()))]
+    if trips.empty:
+        st.caption("No trips yet." if not q_ else "No trips match that search.")
+    else:
+        st.dataframe(trips[["id", "fish_date", "lake", "trip_type", "structure", "depth_strata", "sonar_behavior",
+                            "head_oz", "plastic_color", "keepers", "total_lbs", "outcome", "drive_folder", "hypothesis"]],
+                     hide_index=True, use_container_width=True)
+        a, b = st.columns([2, 1])
+        pick = a.selectbox("Trip", trips["id"].tolist(), label_visibility="collapsed",
+                           format_func=lambda i: " · ".join(str(x) for x in trips.loc[trips["id"] == i, ["id", "fish_date", "lake", "trip_type"]].iloc[0]))
+        if b.button("Build Desktop Post Pack", use_container_width=True):
+            st.session_state["pack_trip"] = int(pick)
+        if st.session_state.get("pack_trip") in trips["id"].tolist():
+            _show_pack(trips[trips["id"] == st.session_state["pack_trip"]].iloc[0].to_dict())
+
+    st.divider()
+    old = st.segmented_control("Older tools", OWNER_PAGES, selection_mode="single", key="old_tool")
+    if old == "The Call":
+        _tool_the_call()
+    elif old == "Pattern DB":
+        _tool_pattern_db()
+    elif old == "Data Explorer":
+        _tool_data_explorer()
+
+elif page == PACK and OWNER:
+    st.markdown("#### Build Desktop Post Pack")
+    trips = _trips()
+    src = st.radio("From", ["A logged trip", "Current live lake read"], horizontal=True,
+                   index=0 if not trips.empty else 1)
+    if src == "A logged trip":
+        if trips.empty:
+            st.caption("No trips logged yet. Log one in Trip & Sonar Log, or use the current live lake read.")
+        else:
+            pick = st.selectbox("Trip", trips["id"].tolist(),
+                                format_func=lambda i: " · ".join(str(x) for x in trips.loc[trips["id"] == i, ["id", "fish_date", "lake", "trip_type", "outcome"]].iloc[0]))
+            _show_pack(trips[trips["id"] == pick].iloc[0].to_dict())
+    else:
+        a, b = st.columns(2)
+        p_type = a.radio("Trip", ["Pre-Fish", "Tournament Day"], horizontal=True)
+        p_folder = b.text_input("Google Drive folder", _default_folder(date.today()))
+        p_hyp = st.text_area("Hypothesis", height=70, placeholder="What you expect the bass to do, and why")
+        _show_pack({**_live_read(), "lake": lake_key, "fish_date": str(cond.get("fish_date") or date.today()),
+                    "trip_type": p_type, "drive_folder": p_folder, "hypothesis": p_hyp})

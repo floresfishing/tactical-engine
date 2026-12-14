@@ -58,6 +58,10 @@ streamlit run app.py
 Once `public = "true"`, add `?owner=1` to the app link to get the Owner sign-in.
 
 
+**Owner mode** has two tabs next to Lake Scout:
+- **Trip & Sonar Log**: a one-screen form (trip type, Drive folder, structure, depth, LVS 34 read, Ned rig, hypothesis, keepers/weight, Held / Pivoted / Blew Up). It saves the lake's live read with it (USGS pool and 48 h trend, water temp, wind, barometer) to the `trips` table, with a searchable list of past trips below. The Call, Pattern DB and Data Explorer are under **Older tools** at the bottom.
+- **Desktop Post Pack**: pick a logged trip or today's live read and get one markdown brief: the `Fishing Footage Vault/<folder>/Ready_To_Post` and `Sonar_Logs` paths, the hypothesis and telemetry, the execution and result, and drafts of a 15-second short + pinned comment, a YouTube description and a Beehiiv debrief. Copy it or download the .md and hand it to Claude on your desktop.
+
 The app opens on an access screen. Followers of @fishflores3 and newsletter subscribers unlock the public **Lake Scout** (live water, wind rating, shoreline wave map, plain-English lake science and stewardship, open-access research) with the access code. Your Owner PIN also unlocks **The Call**, **Pattern DB** and **Data Explorer**. Visitors' pins and waypoints stay in their own session and never touch the database.
 
 Set these in Streamlit → app → Settings → **Secrets** (never in the code; this repo is public):
