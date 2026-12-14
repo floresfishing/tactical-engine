@@ -967,7 +967,7 @@ elif page == SCOUT:
             stc = b.selectbox("Structure", E.STRUCTURES)
             sub = c.selectbox("Bottom", E.SUBSTRATES)
             dep = d.number_input("Depth (ft)", 0.0, 120.0, 8.0, 0.5)
-            nt = st.text_input("LVS 34 / Cover Notes")
+            nt = st.text_input("Notes")
             if st.form_submit_button("Save Waypoint", type="primary"):
                 row = dict(lake=lake_key, name=nm, lat=pend[0], lon=pend[1], structure=stc,
                            substrate=sub, depth_ft=dep or None, notes=nt, created=db.now_iso())
@@ -1347,7 +1347,7 @@ def _show_pack(row: dict) -> None:
                                     "water_trend": row.get("level_trend"), "wind_mph": row.get("wind_mph"),
                                     "pressure_trend": row.get("pressure_trend"), "fish_date": row.get("fish_date")},
                                    row.get("lake") or lake_key, intel)
-    md = PP.build_post_pack(row, stewardship=(eco.get("stewardship_actions") or [None])[0])
+    md = PP.build_post_pack(row, stewardship=(eco.get("stewardship_actions") or [None])[0], ecology=eco)
     fname = f"post_pack_{re.sub(r'[^A-Za-z0-9]+', '_', str(row.get('drive_folder') or row.get('lake') or 'trip')).strip('_')}.md"
     st.download_button("⬇️ Download Post Pack (.md)", md, fname, "text/markdown", type="primary", use_container_width=True)
     st.caption("Tap the copy icon on the box to copy it all, then paste it to Claude on your desktop.")

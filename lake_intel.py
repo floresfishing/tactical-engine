@@ -226,10 +226,10 @@ def rank_shoreline_plays(
     if calm:
         c = calm[0]
         plays.append({
-            "role": "🟩 BEST CALM POCKET (LVS 34 CONTROL)",
+            "role": "🟩 BEST CALM POCKET",
             "target": f"{c['sector']} Shoreline / Coves",
             "stats": f"{c['dist_mi']:.1f} mi @ {c['heading']} · Max fetch {c['max_fetch']:.2f} mi",
-            "tactic": "Protected leeward bank—clean boat positioning for hovering 1/10 oz Ned rigs on cover-locked fish.",
+            "tactic": "Wind is blowing away from this bank, so the water stays flat: easy boat control and a calm paddle.",
             "color": "#22c55e",
         })
 
@@ -241,7 +241,7 @@ def rank_shoreline_plays(
             "role": "🟧 BEST WIND-BLOWN BAIT BANK",
             "target": f"{s['sector']} Main Points & Riprap",
             "stats": f"{s['dist_mi']:.1f} mi @ {s['heading']} · Max fetch {s['max_fetch']:.2f} mi",
-            "tactic": "Shad & crawfish stacking on current/chop seam—step up to 3/16 oz mushroom head and cast into the mud line.",
+            "tactic": "Moderate chop: wind-driven current pushes plankton and baitfish toward this bank, and waves stir up a mud line.",
             "color": "#f59e0b",
         })
 
