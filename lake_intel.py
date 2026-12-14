@@ -44,7 +44,7 @@ KANSAS_INTEL: dict[str, dict] = {
     "Melvern": {
         "species": "Largemouth (60%) · Smallmouth (30%) · Spotted (10%)",
         "forage": "Gizzard Shad · Crawfish · Logperch",
-        "biology": "Clearer rock-and-gravel highland basin; steep bluff ledges, roadbeds, and chunk-rock points excel for finesse Ned rigs and LVS 34 roamers.",
+        "biology": "Clearer rock-and-gravel highland basin; steep bluff ledges, roadbeds, and chunk-rock points.",
         "ramps": {
             "Coeur d'Alene Ramp": (38.5042, -95.7145),
             "Turkey Point Ramp": (38.5195, -95.7480),
@@ -64,7 +64,7 @@ KANSAS_INTEL: dict[str, dict] = {
     "Hillsdale": {
         "species": "Largemouth (88%) · Spotted (8%) · Smallmouth (4%)",
         "forage": "Gizzard Shad · Bluegill",
-        "biology": "Heavy standing timber and dense brush piles; high catch-per-unit-effort (CPUE) on cover-locked bass using LVS 34 pitches.",
+        "biology": "Heavy standing timber and dense brush piles; bass relate tightly to cover.",
         "ramps": {
             "Jayhawk Marina Ramp": (38.6625, -94.9045),
             "Scott Creek Ramp": (38.6880, -94.9280),
@@ -91,7 +91,7 @@ KANSAS_INTEL: dict[str, dict] = {
     "Wilson": {
         "species": "Largemouth (50%) · Smallmouth (40%) · Spotted (10%)",
         "forage": "Gizzard Shad · Crawfish · Alewife/Shiner",
-        "biology": "Clearest major reservoir in Kansas; deep rock ledges, submerged cedars, and bluff walls reward light 1/10 oz finesse and long-range LVS 34.",
+        "biology": "Clearest major reservoir in Kansas; deep rock ledges, submerged cedars, and bluff walls.",
         "ramps": {
             "Hell Creek Ramp": (38.9225, -98.4890),
             "Minooka Park Ramp": (38.9510, -98.5140),

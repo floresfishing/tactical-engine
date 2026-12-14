@@ -146,12 +146,13 @@ def build_post_pack(t: dict, stewardship: str | None = None, ecology: dict | Non
         f"- **0–3 s (on screen):** {water_hook}. Here's what that does to a lake.",
         f"- **3–10 s:** {wind}",
         f"- **10–15 s:** [Rebuild clip: PDL 120 circuit / dual batteries / GoPro + DJI Mic Mini power.] "
-        f"Year 3 of The Attempt. Follow {HANDLE} for the next one.",
+        f"Year 3 of The Attempt: rebuilding my Old Town PDL 120 and testing it on Kansas water. Follow {HANDLE}.",
         f"- **Pinned comment:** Follow {HANDLE} for the live water and wind read before every trip. The full "
         f"breakdown is in this week's newsletter: {NEWSLETTER} · What does your lake look like today?",
         "",
         "### b) YouTube description",
-        f"The Attempt, Year 3: rebuilding the kayak and reading Kansas water in real time. Today: {lake}, {date}.",
+        f"The Attempt, Year 3: rebuilding my Old Town PDL 120 and testing hypotheses on Kansas water in real time. "
+        f"Today: {lake}, {date}.",
         "",
         "The public read:",
         *[f"- {x}" for x in tele],
@@ -161,7 +162,7 @@ def build_post_pack(t: dict, stewardship: str | None = None, ecology: dict | Non
         "",
         "In the garage: [PDL 120 trolling motor circuit fix · dual-battery layout · continuous GoPro / DJI Mic Mini power]",
         "",
-        f"Free live water and wind read for Kansas lakes, plus the full story: {NEWSLETTER}",
+        f"Free live water and wind read for Kansas lakes, plus the 2027 Season Log: {NEWSLETTER}",
         f"Follow along: {HANDLE} on TikTok, Instagram and YouTube.",
         "",
         "Chapters: 0:00 [The water] · [0:00] [The wind] · [0:00] [The rebuild] · [0:00] [What I'm testing next]",
@@ -175,8 +176,8 @@ def build_post_pack(t: dict, stewardship: str | None = None, ecology: dict | Non
         "",
         f"**The lake and the bass.** {happening} {behave}",
         "",
-        "**The rebuild.** [This week in the garage: trolling motor circuit, battery layout, camera and mic power. "
-        "What broke, what worked.]",
+        "**The rebuild.** [This week on the Old Town PDL 120: trolling motor circuit, dual-battery layout, "
+        "continuous GoPro / DJI Mic Mini power. What broke, what worked.]",
         "",
         "**The hypothesis habit.** [What you're testing in general terms, without lakes, spots or baits.]",
         "",

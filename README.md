@@ -58,13 +58,16 @@ streamlit run app.py
 Once `public = "true"`, add `?owner=1` to the app link to get the Owner sign-in.
 
 
-**Under the Lake Scout map** (everyone):
-- **Download Transparent Lake Outline PNG**: 1080×1080, true transparent background, north up, in Crisp White (#FFFFFF) or K-State Lavender (#8B72BE), for CapCut overlays.
-- **Freeze 7:00 PM Cutoff Card**: the 2027 KKA pre-fishing cutoff is 7:00 PM the evening before. One tap freezes the pool offset and 48 h trend, the wind window for the fishing day and hours you picked, and the three calmest leeward pockets from the shoreline map. It stays for this visit (never saved to the database) and can be downloaded as .md.
+**Free vs. Pro Scout.** The free Lake Scout shows live USGS pool elevation and 48 h trend, wind speed and direction, the kayak wind rating, the shoreline wind-fetch map with a 1-click ramp picker, the plain-English lake science card and the transparent lake outline PNG. The **Pro Scout** toggle in the sidebar unlocks three tools built only on public data:
+- **72-hour launch planner**: daylight wind by the hour for the next 3 days against your own limits, the 2-hour-plus safe windows, and how much open water (fetch) the wind crosses to reach each ramp or your launch pin in each window.
+- **Your own pins**: tap to pin a launch or drop spots; a table shows each pin's distance and heading from the launch and its fetch and wave feel right now. Visitors' pins stay in their browser tab and never reach the database.
+- **7:00 PM Cutoff Card**: the 2027 KKA pre-fishing cutoff is 7:00 PM the evening before. One tap freezes the pool offset and 48 h trend, the fishing-day wind window and how the wind shifts across it, and the three calmest leeward shorelines. Session only, downloadable as .md.
+
+Set `pro_code` in Secrets to open Pro Scout. With no `pro_code`, the toggle says Pro Scout isn't open yet. Owner mode always has the Pro tools. Pro never sees Owner data.
 
 **Owner mode** has two tabs next to Lake Scout:
 - **Trip & Sonar Log**: a one-screen form (trip type, Drive folder, structure, depth, LVS 34 read, Ned rig, hypothesis, keepers/weight, Held / Pivoted / Blew Up). It saves the lake's live read with it (USGS pool and 48 h trend, water temp, wind, barometer) to the `trips` table, with a searchable list of past trips below. The Call, Pattern DB and Data Explorer are under **Older tools** at the bottom.
-- **Desktop Post Pack**: pick a logged trip or today's live read. The brief has the Drive paths (`Fishing Footage Vault/<folder>/Ready_To_Post` and `Sonar_Logs`), a **PRIVATE, owner-only** section with the trip log (hypothesis, structure, depth, sonar read, rig, result), and public drafts (15-second short + pinned comment, YouTube description, Beehiiv debrief). The drafts use only public USGS water levels, wind-fetch physics, general seasonal bass biology and the Year 3 rebuild story: no waypoints, pre-fish reads, gameplans, LiveScope claims or access code. Copy it or download the .md.
+- **Desktop Post Pack**: pick a logged trip or today's live read. The brief has the Drive paths (`Fishing Footage Vault/<folder>/Ready_To_Post` and `Sonar_Logs`), a **PRIVATE, owner-only** section with the trip log (hypothesis, structure, depth, sonar read, rig, result), and public drafts (15-second short + pinned comment, YouTube description, Beehiiv debrief). The drafts use only public USGS water levels, wind-fetch physics, general seasonal bass biology and the Year 3 Old Town PDL 120 rebuild story: no waypoints, pre-fish reads, gameplans, LiveScope claims or access code. Copy it or download the .md.
 
 The app opens on an access screen. Followers of @fishflores3 and newsletter subscribers unlock the public **Lake Scout** (live water, wind rating, shoreline wave map, plain-English lake science and stewardship, open-access research) with the access code. Your Owner PIN also unlocks **The Call**, **Pattern DB** and **Data Explorer**. Visitors' pins and waypoints stay in their own session and never touch the database.
 
@@ -74,6 +77,7 @@ Set these in Streamlit → app → Settings → **Secrets** (never in the code; 
 public = "false"                # LAUNCH SWITCH. "true" = anyone with the link goes straight to Lake Scout, no code
 access_code = "ATTEMPT"         # follower code (ATTEMPT if you leave this line out). Set it to "" for pre-launch: only your PIN gets in
 admin_pin   = "pick-a-long-one" # your Owner PIN. Secrets only, never in the code. If it's missing, Owner mode is off.
+pro_code    = "pick-one"        # Pro Scout code. Secrets only, no default. If it's missing, Pro Scout stays closed.
 youtube_url = "https://www.youtube.com/@yourchannel"   # optional: adds a YouTube button to the gate
 openalex_key = ""               # optional free key from openalex.org: raises the research search limit
 db_url = "postgresql://..."     # Supabase, so your data is permanent

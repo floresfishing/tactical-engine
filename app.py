@@ -40,7 +40,8 @@ from lake_intel import calm_pockets, get_lake_intel, get_ramps_for_lake, rank_sh
 from lakes import LAKES, lake_key_for
 import science_engine as SCI
 import post_pack as PP
-from map_engine import OUTLINE_COLORS, build_map, fetch_lake_polygons, lake_outline_png, search_kansas_lakes, wind_note
+from map_engine import (OUTLINE_COLORS, build_map, distance_mi, fetch_label, fetch_lake_polygons, lake_outline_png,
+                        point_fetch_mi, search_kansas_lakes, wind_note)
 
 st.set_page_config(page_title="The Attempt // Kansas Lake Intel & Wind Scout", page_icon="🌻", layout="wide")
 
@@ -146,6 +147,21 @@ def c_outline(lat, lon, key, color):
     return lake_outline_png(outers, inners, color=color) if outers else None
 
 
+def _wind_shift(win) -> str | None:
+    """How the wind turns across the fishing window: 'S → NW (swings 135°)' or None."""
+    try:
+        if win is None or len(win) < 2:
+            return None
+        a, b = float(win["wind_from_deg"].iloc[0]), float(win["wind_from_deg"].iloc[-1])
+        turn = abs((b - a + 180) % 360 - 180)
+        t0, t1 = win["time"].iloc[0], win["time"].iloc[-1]
+        span = f"{_ampm(t0.hour)}–{_ampm(t1.hour)}"
+        return (f"Holds from the {E.compass(a)} {span}" if turn < 30 else
+                f"Shifts {E.compass(a)} → {E.compass(b)} ({turn:.0f}°) {span}")
+    except Exception:
+        return None
+
+
 def _cutoff_lines(c: dict) -> list[str]:
     """The cutoff card's facts as plain lines (shared by the on-screen card and the .md download)."""
     out = []
@@ -163,6 +179,8 @@ def _cutoff_lines(c: dict) -> list[str]:
                    f"gusts {c['gust']:.0f} · {c.get('rating') or ''}")
     else:
         out.append("Wind window: forecast didn't load")
+    if c.get("shift"):
+        out.append(f"Wind shift: {c['shift']}")
     return out
 
 
@@ -221,60 +239,6 @@ def style_chart(fig, h=250):
     return fig
 
 
-def deep_dive_readout(cond: dict, lake_key: str) -> dict:
-    """Kansas Reservoir + Ned Rig + LVS 34 Tactical Engine."""
-    offset = cond.get("pool_offset_ft")
-    trend = cond.get("water_trend") or "stable"
-    wind = float(cond.get("wind_mph") or 10.0)
-    wt = float(cond.get("water_temp_f") or 58.0)
-    secchi = float(cond.get("secchi_in") or 24.0)
-
-    if offset is not None and offset >= 0.6:
-        zone = "Flooded Shoreline Willows, Riprap & Buckbrush"
-        depth = "2–7 ft (freshly submerged bank cover)"
-        drop = "Skip deep offshore roadbeds; bait and bass push tight to newly flooded bank cover."
-    elif trend == "falling" or (offset is not None and offset <= -1.0):
-        zone = "Main-Lake Channel Swings, Roadbeds & Rock-to-Mud Transitions"
-        depth = "10–18 ft (first drop off spawning/feeding flats)"
-        drop = "Avoid dead shallow flats; falling water pulls fish out to primary channel breaks."
-    elif wt < 50:
-        zone = "Steep Bluff Ends, Channel Ledges & Deep Brush Piles"
-        depth = "12–22 ft (vertical wintering/staging rock)"
-        drop = "Skip flat wind-swept mud banks; fish tight vertical rock near deep water."
-    elif wt > 78:
-        zone = "Offshore Roadbeds, Bridge Pilings & Wind-Blown Main Points"
-        depth = "10–16 ft (thermocline edge / current seams)"
-        drop = "Abandon beat-up shallow marina banks after 8:30 AM."
-    else:
-        zone = "Secondary Rock Points, Creek-Mouth Ledges & Isolated Brush"
-        depth = "6–12 ft (staging transitions)"
-        drop = "Don't camp on community holes if LVS 34 shows empty cover."
-
-    if wind >= 16 or "12–" in depth or "10–" in depth:
-        head = "3/16 oz or 1/4 oz Mushroom / Weedless Head"
-    elif wind >= 10:
-        head = "1/8 oz Standard Mushroom Head"
-    else:
-        head = "1/10 oz Finesse / Hover Head"
-
-    if secchi < 14:
-        color = "High-Contrast Black/Blue or Junebug (2.75\" TRD)"
-    elif secchi <= 30:
-        color = "Natural Green Pumpkin / PB&J (2.75\" TRD)"
-    else:
-        color = "Shad / Translucent Smoke or Green Pumpkin Goby"
-
-    if wind >= 15:
-        sonar = "Set LVS 34 forward range to 45–50 ft, bump Color Gain to 82%, and target green leeward point eddies. Pitch past cover-locked marks and dead-stick on tight line."
-    elif wt < 52:
-        sonar = "Set forward range to 60 ft. Watch bottom-hugging marks—if they nose down without eating in 3 casts, switch from 1/8 oz to 1/10 oz hover or move."
-    else:
-        sonar = "Scan 60–70 ft ahead for suspended roamers off rock points. Pitch 6 ft past the mark, pendulum-fall into their eye line, and twitch once."
-
-    return dict(zone=zone, depth=depth, head=head, color=color, sonar=sonar, drop=drop, lake=lake_key)
-
-
-# ---------- Access gate: free for followers, Owner PIN unlocks private tournament tools ----------
 TIKTOK_URL = "https://www.tiktok.com/@fishflores3"
 BEEHIIV_URL = "https://theattempt.beehiiv.com"
 OWNER_PAGES = ["The Call", "Pattern DB", "Data Explorer"]
@@ -292,6 +256,7 @@ ACCESS_CODE = _secret("access_code", "ATTEMPT")   # follower code. Set access_co
 ADMIN_PIN = _secret("admin_pin")          # Streamlit Secrets ONLY. Never give it a default here: this repo is public and
                                           # anyone who reads the code could open Owner mode and edit your logs.
 YOUTUBE_URL = _secret("youtube_url")
+PRO_CODE = _secret("pro_code")            # Pro Scout code: Streamlit Secrets ONLY, no default. Missing = Pro Scout closed.
 PUBLIC = (_secret("public") or "").lower() in ("true", "yes", "1", "on")   # launch switch: open to everyone, no code
 
 
@@ -398,6 +363,7 @@ def access_gate() -> None:
 
 access_gate()
 OWNER = st.session_state.get("role") == "owner"
+PRO = OWNER or bool(st.session_state.get("pro"))   # set again after the sidebar, where Pro Scout unlocks
 
 
 # ---------- Sidebar (KKA Presets + Statewide Kansas Lake Search) ----------
@@ -411,6 +377,31 @@ with st.sidebar:
         grind_s = st.number_input("Grind sustained min (mph)", value=15, step=1)
         grind_g = st.number_input("Grind gusts min (mph)", value=22, step=1)
 
+    # ---------- Pro Scout: public-data tools, unlocked by a code (owner always has them) ----------
+    st.divider()
+    if OWNER:
+        st.caption("🧭 Pro Scout tools are on (Owner).")
+    elif st.session_state.get("pro"):
+        st.success("Pro Scout unlocked", icon="🧭")
+    elif st.toggle("🧭 Pro Scout", key="pro_toggle",
+                   help="72-hour launch planner, your own pins with distance and fetch, and the 7:00 PM cutoff card. "
+                        "All built on public water and wind data."):
+        if PRO_CODE is None:
+            st.caption(f"Pro Scout isn't open yet. [Follow the 2027 Season Log]({BEEHIIV_URL}) to hear first.")
+        elif st.session_state.get("pro_tries", 0) >= 6:
+            st.caption("Too many tries. Reload the page to try again.")
+        else:
+            with st.form("pro_form"):
+                _pc = st.text_input("Pro Scout code", type="password")
+                if st.form_submit_button("Unlock", use_container_width=True):
+                    if _matches(_pc, PRO_CODE):
+                        st.session_state["pro"] = True
+                        st.rerun()
+                    else:
+                        st.session_state["pro_tries"] = st.session_state.get("pro_tries", 0) + 1
+                        st.error("That code didn't work.")
+            st.caption(f"Access comes with the [2027 Season Log]({BEEHIIV_URL}).")
+
     st.divider()
     if OWNER:
         if db.is_persistent(eng):
@@ -420,9 +411,11 @@ with st.sidebar:
     else:
         st.caption("Public Scout: your pins and waypoints stay on this device for this visit only.")
     if (OWNER or not PUBLIC) and st.button("Lock", use_container_width=True):
-        for k in ("role", "page", "nav", "old_tool"):
+        for k in ("role", "page", "nav", "old_tool", "pro"):
             st.session_state.pop(k, None)
         st.rerun()
+
+PRO = OWNER or bool(st.session_state.get("pro"))
 
 # ---------- Lake picker: one box, right on the screen ----------
 def _resolve_lake() -> tuple[str, dict, str]:
@@ -528,13 +521,13 @@ def render_about() -> None:
         "Kansas reservoirs and kayak anglers sit at the edge of that data. Lake Scout starts from Kansas water and your launch.")
     Y, N = '<span class="yes">Yes</span>', '<span class="no">No</span>'
     rows = [
-        ("Price", '<b>Free</b>', "Plus $4.99/mo or $39.99/yr; Pro $9.99–19.99/mo or $79.99/yr", "Tiers from $6.99 to $12.99/mo; $12.99–69.99/yr"),
+        ("Price", '<b>Free</b> · Pro Scout tools with a code', "Plus $4.99/mo or $39.99/yr; Pro $9.99–19.99/mo or $79.99/yr", "Tiers from $6.99 to $12.99/mo; $12.99–69.99/yr"),
         ("Where its picks come from", "Live government water and weather data, scored for kayaks on the real shoreline",
          "Pro tournament results and satellite clarity; strongest on well-known tournament lakes", "Pro anglers' picks plus AI"),
         ("Live lake level vs conservation pool (USGS)", Y, "Lake hydro and flow", "Not listed"),
         ("Kayak wind rating with your own limits", Y, "Wind effects, not kayak-specific", "Wind overlay on saved spots"),
         ("Wind exposure scored on the real Kansas shoreline", Y, "Wave impacts", N),
-        ("Save your own waypoints and notes", Y, "Reviewers say no pins or notes", "Saved locations"),
+        ("Save your own pins, with distance and fetch", "Pro Scout (stays on your device)", "Reviewers say no pins or notes", "Saved locations"),
         ("Plain-English lake science and how to protect the fishery", Y, N, N),
         ("Says where every number came from", Y, "Pro intel, not community reports", "Not explained"),
     ]
@@ -793,85 +786,27 @@ if page == SCOUT:
 
 if page == SCOUT and OWNER and w is not None:
     wtf, sec = st.session_state["_wtf"], st.session_state["_sec"]
-    # ---------- Default playbook card (owner only, graded like any other rule) ----------
-    st.markdown("#### The Flores Read")
-    # Playbook vs. your own rules: both keep score, so the season decides which one to trust
+    # ---------- Hypothesis check (owner only): your own rules that fit today, and how they've graded ----------
+    st.markdown("#### Hypothesis check (owner only)")
     try:
         _rules = db.frame(eng, db.rules)
         _calls = db.frame(eng, db.calls)
         _g = _calls[_calls["held"].notna()] if not _calls.empty else _calls
-        _pb = _rules[_rules["text"] == "Default playbook (starting rules, unproven)"] if not _rules.empty else _rules
-        _pb_id = str(int(_pb.iloc[0]["id"])) if not _pb.empty else None
         cites = lambda rid: _g[_g["rule_ids"].fillna("").apply(lambda x: rid in x.split(","))] if (rid and not _g.empty) else _g.iloc[0:0]
-        _pbc = cites(_pb_id)
-        _mine = E.matching_rules(_rules[_rules["text"] != "Default playbook (starting rules, unproven)"], E.build_tags(cond)) if not _rules.empty else _rules
-        pb_rec = f"{int(_pbc['held'].astype(bool).sum())} of {len(_pbc)} held" if len(_pbc) else "no graded calls yet"
+        _active = _rules[_rules["text"] != "Default playbook (starting rules, unproven)"] if not _rules.empty else _rules
+        _mine = E.matching_rules(_active, E.build_tags(cond)) if not _active.empty else _active
         mine_rec = []
         for r_ in (_mine.itertuples() if not _mine.empty else []):
             rc = cites(str(r_.id))
             mine_rec.append(f"<li>{r_.text[:90]} <span style='color:{MUTED}'>({int(rc['held'].astype(bool).sum())}/{len(rc)} held)</span></li>")
-        st.markdown(f"""
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-bottom:8px">
-          <div class="hud-card" style="margin:0"><div class="hud-label">The playbook's record</div>
-            <div style="font:800 22px Montserrat,sans-serif;color:{AMBER}">{pb_rec}</div>
-            <div style="color:{MUTED};font-size:13px">Starting rules. Trust them only as far as this number.</div></div>
-          <div class="hud-card" style="margin:0"><div class="hud-label">Your rules that fit today</div>
+        st.markdown(f"""<div class="hud-card"><div class="hud-label">Your hypotheses that fit today's water</div>
             {"<ul style='margin:4px 0 0;padding-left:18px;color:" + INK + ";font-size:14px'>" + "".join(mine_rec) + "</ul>" if mine_rec
-             else f"<div style='color:{MUTED};font-size:14px'>None yet. Write one in Workshop → The Call → My Rulebook.</div>"}</div>
-        </div>""", unsafe_allow_html=True)
+             else f"<div style='color:{MUTED};font-size:14px'>None yet. Write one in Trip &amp; Sonar Log → Older tools → The Call → My Rulebook.</div>"}</div>""",
+                    unsafe_allow_html=True)
     except Exception:
-        st.caption("A starting playbook from today's conditions. It's unproven until graded.")
+        st.caption("Your rules and their records show here once you've written and graded a few.")
 
-    plan = deep_dive_readout(cond, lake_key)
-    tags_html = "".join(f'<span class="tag-pill">{t}</span>' for t in E.build_tags(cond))
-    st.markdown(f"""
-    <div class="tactical-box">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
-            <span style="font-family:Montserrat,sans-serif; font-weight:700; font-size:16px; color:{CYAN};">
-                Starting playbook · {lake_key}<span class="unproven">UNPROVEN</span>
-            </span>
-            <div>{tags_html}</div>
-        </div>
-        <div class="tactical-grid">
-            <div class="tactical-cell">
-                <div class="hud-label">1. Structure and depth</div>
-                <div style="font-weight:600; font-size:14px; color:{INK};">{plan['zone']}</div>
-                <div style="font-size:12px; color:{AMBER}; margin-top:4px;">{plan['depth']}</div>
-            </div>
-            <div class="tactical-cell">
-                <div class="hud-label">2. Ned rig starting point</div>
-                <div style="font-weight:600; font-size:14px; color:{INK};">{plan['head']}</div>
-                <div style="font-size:12px; color:{CYAN}; margin-top:4px;">{plan['color']}</div>
-            </div>
-            <div class="tactical-cell">
-                <div class="hud-label">3. LiveScope approach</div>
-                <div style="font-size:12.5px; color:{INK}; line-height:1.4;">{plan['sonar']}</div>
-            </div>
-            <div class="tactical-cell">
-                <div class="hud-label">4. Leave in the truck</div>
-                <div style="font-size:12.5px; color:{MUTED}; line-height:1.4;">{plan['drop']}</div>
-            </div>
-        </div>
-    </div>
-    """, unsafe_allow_html=True)
-
-    b1, b2 = st.columns([1, 1])
-    if b1.button("📲 Send this to The Call", type="primary", use_container_width=True):
-        _rules = db.frame(eng, db.rules)
-        _pb = "Default playbook (starting rules, unproven)"
-        _hit = _rules[_rules["text"] == _pb] if not _rules.empty else _rules
-        pb_id = int(_hit.iloc[0]["id"]) if not _hit.empty else db.add(eng, db.rules, dict(text=_pb, tags="", active=True, created=db.now_iso()))
-        st.session_state["prefill"] = dict(
-            rule_id=pb_id,
-            area=plan["zone"],
-            depth=plan["depth"],
-            bait=f"{plan['head']} · {plan['color']}",
-            why=f"LVS 34 Plan: {plan['sonar']} | Ignoring: {plan['drop']}",
-        )
-        st.session_state["_goto"] = (TRIP, "The Call")
-        st.rerun()
-
-    with b2.expander("💾 Log Today's Conditions to Pattern DB"):
+    with st.expander("💾 Log Today's Conditions to Pattern DB"):
         src = st.text_input("Source", "USGS + Open-Meteo", key="quick_src")
         if st.button("Save to Environmental_Conditions", use_container_width=True):
             cap = lambda t: t.capitalize() if t else None
@@ -892,6 +827,63 @@ if page == SCOUT and OWNER and w is not None:
             st.success(f"Saved as Environment #{eid}.")
 
 
+# ======================= A2: 72-HOUR LAUNCH PLANNER (Pro Scout) =======================
+if page == SCOUT and PRO and wx is not None and not wx.empty:
+    _section("72-hour launch planner", "PRO SCOUT · WIND WINDOWS · RAMP EXPOSURE")
+    _now = pd.Timestamp.now(tz="America/Chicago").floor("h")
+    h72 = wx[(wx["time"] >= _now) & (wx["time"] < _now + pd.Timedelta(hours=72))].copy()
+    _lim = ((safe_s, safe_g), (grind_s, grind_g))
+    h72["rating"] = [E.wind_rating(float(a_), float(b_), *_lim) for a_, b_ in zip(h72["wind_mph"], h72["gust_mph"])]
+    _RC = {"Safe": GREEN, "Chop": AMBER, "Small-Craft Grind": RED}
+    _day_rows = []
+    for d_, g_ in h72[(h72["time"].dt.hour >= 5) & (h72["time"].dt.hour <= 20)].groupby(h72["time"].dt.date):
+        cells = "".join(f'<div title="{r.time.strftime("%-I%p").lower()} · {r.wind_mph:.0f} mph, gusts {r.gust_mph:.0f}" '
+                        f'style="flex:1;min-width:0;height:26px;border-radius:4px;background:{_RC[r.rating]};font:700 10px Montserrat,sans-serif;'
+                        f'color:#2e2a38;display:flex;align-items:center;justify-content:center">{r.wind_mph:.0f}</div>'
+                        for r in g_.itertuples())
+        _day_rows.append(f'<div style="display:flex;gap:6px;align-items:center;margin:4px 0"><div style="width:64px;font-size:12px;color:{MUTED}">'
+                         f'{pd.Timestamp(d_).strftime("%a %d")}</div><div style="display:flex;gap:3px;flex:1">{cells}</div></div>')
+    st.markdown(f'<div class="hud-card" style="padding:12px 14px"><div class="hud-label">Daylight wind by hour (mph) · '
+                f'green safe · amber chop · red grind (your limits)</div>{"".join(_day_rows)}</div>', unsafe_allow_html=True)
+    # Safe launch windows: 2+ daylight hours in a row inside your limits
+    _wins, _run = [], []
+    for r in h72.itertuples():
+        ok = r.rating == "Safe" and 5 <= r.time.hour <= 20
+        if ok and _run and (r.time - _run[-1].time) == pd.Timedelta(hours=1):
+            _run.append(r)
+        else:
+            if len(_run) >= 2:
+                _wins.append(_run)
+            _run = [r] if ok else []
+    if len(_run) >= 2:
+        _wins.append(_run)
+    _launches = dict(get_ramps_for_lake(lake_key))
+    _pin = st.session_state.get(f"ramp:{lake_key}")
+    if _pin and tuple(_pin) not in [tuple(v) for v in _launches.values()]:
+        _launches["Your launch pin"] = tuple(_pin)
+    try:
+        _po, _pi = fetch_lake_polygons(lake["lat"], lake["lon"], lake_key) if not lake.get("statewide") else ([], [])
+    except Exception:
+        _po, _pi = [], []
+    if not _wins:
+        st.caption("No 2-hour-plus safe daylight windows in the next 72 hours with your wind limits.")
+    else:
+        _rows = []
+        for run in _wins[:8]:
+            mph = sum(r.wind_mph for r in run) / len(run)
+            frm = run[len(run) // 2].wind_from_deg
+            row = {"Window": f"{run[0].time.strftime('%a %b %d')} · {_ampm(run[0].time.hour)}–{_ampm(run[-1].time.hour + 1)}",
+                   "Wind": f"{mph:.0f} mph {E.compass(frm)}, gusts {max(r.gust_mph for r in run):.0f}"}
+            for nm, (la, lo) in list(_launches.items())[:4]:
+                f_ = point_fetch_mi(la, lo, frm, _po, _pi) if _po else None
+                row[nm] = f"{fetch_label(f_, mph)} · {f_:.2f} mi fetch" if f_ is not None else "—"
+            _rows.append(row)
+        st.dataframe(pd.DataFrame(_rows), hide_index=True, use_container_width=True)
+        st.caption("Ramp columns: how much open water the wind crosses before it reaches that ramp. "
+                   "Short fetch = calmer launch and landing." if _launches else
+                   "Pick a ramp or pin your launch on the map to see how exposed it is in each window.")
+
+
 # ======================= B: SHORELINE WAVE EXPOSURE MAP =======================
 if page == SCOUT and lake.get("statewide"):
     _section("Where do I go?", "SHORELINE WAVE EXPOSURE")
@@ -907,14 +899,20 @@ elif page == SCOUT:
         wps = pd.DataFrame(_mine, columns=["lake", "name", "lat", "lon", "structure", "substrate", "depth_ft", "notes", "created"])
 
     ramps_dict = get_ramps_for_lake(lake_key)
-    ramp_choices = ["Tap map to pin custom ramp"] + list(ramps_dict.keys())
+    _first = "Tap map to pin custom ramp" if PRO else "Pick a launch ramp"
+    ramp_choices = [_first] + list(ramps_dict.keys())
 
     if cond.get("wind_from_deg") is not None:
         st.markdown(f'<div class="hud-card" style="padding:12px 16px;font-size:15px;color:{INK}">{wind_note(cond["wind_from_deg"], cond["wind_mph"]).split(" Green bank")[0]}</div>', unsafe_allow_html=True)
     c1, c2 = st.columns([1, 1.3])
-    mode = c1.segmented_control("Tap the map to", ["Pin launch", "Drop waypoint"], default="Pin launch", selection_mode="single") or "Pin launch"
+    if PRO:   # pins are a Pro Scout tool; visitors' pins live in this browser session only
+        mode = c1.segmented_control("Tap the map to", ["Pin launch", "Drop waypoint"], default="Pin launch", selection_mode="single") or "Pin launch"
+    else:
+        mode = None
+        c1.caption("🧭 **Pro Scout** adds your own pins with distance and fetch, a 72-hour launch planner and the "
+                   "7:00 PM cutoff card. Open it from the sidebar.")
     picked_ramp = c2.selectbox("Launch ramp (check it on the map)", ramp_choices)
-    if picked_ramp != "Tap map to pin custom ramp":
+    if picked_ramp != _first:
         st.session_state[f"ramp:{lake_key}"] = ramps_dict[picked_ramp]
 
     show_ring = c2.checkbox("Show range ring", value=False)
@@ -950,7 +948,7 @@ elif page == SCOUT:
     out = st_folium(m, height=470, use_container_width=True, returned_objects=["last_clicked"], key=f"map:{lake_key}")
     click = (out or {}).get("last_clicked")
 
-    if click and st.session_state.get("last_click") != click:
+    if PRO and click and st.session_state.get("last_click") != click:
         st.session_state["last_click"] = click
         if mode == "Pin launch":
             st.session_state[f"ramp:{lake_key}"] = (click["lat"], click["lng"])
@@ -978,9 +976,27 @@ elif page == SCOUT:
                 st.session_state.pop("pending_wp", None)
                 st.rerun()
 
-    if not wps.empty:
-        st.markdown("#### Saved Waypoints")
-        st.dataframe(wps[["name", "structure", "substrate", "depth_ft", "lat", "lon", "notes"]], hide_index=True, use_container_width=True)
+    if PRO and not wps.empty:
+        st.markdown("#### Your pins: distance and fetch")
+        st.caption("Fetch = open water the wind crosses before it reaches the pin. Longer fetch, bigger waves. "
+                   + ("" if OWNER else "These pins stay in this browser tab only; nothing is saved on the server."))
+        try:
+            _po, _pi = fetch_lake_polygons(lake["lat"], lake["lon"], lake_key)
+        except Exception:
+            _po, _pi = [], []
+        _frm, _mph = cond.get("wind_from_deg"), float(cond.get("wind_mph") or 0)
+        _ref = ramp or (lake["lat"], lake["lon"])
+        _rows = []
+        for r_ in wps.itertuples():
+            d_, b_ = distance_mi(_ref, (r_.lat, r_.lon))
+            f_ = point_fetch_mi(r_.lat, r_.lon, _frm, _po, _pi) if (_frm is not None and _po) else None
+            _rows.append({"Pin": r_.name or "(unnamed)",
+                          f"From {'launch' if ramp else 'lake center'} (mi)": round(d_, 2),
+                          "Heading": f"{b_:.0f}° {E.compass(b_)}",
+                          "Fetch now (mi)": f_,
+                          "Waves now": fetch_label(f_, _mph) if f_ is not None else "—",
+                          "Structure": r_.structure, "Depth (ft)": r_.depth_ft, "Notes": r_.notes})
+        st.dataframe(pd.DataFrame(_rows), hide_index=True, use_container_width=True)
 
     # ---------- Transparent lake outline for CapCut ----------
     oc1, oc2 = st.columns([1, 1.4])
@@ -997,9 +1013,9 @@ elif page == SCOUT:
     else:
         oc2.caption("Lake outline isn't available right now (the shoreline map didn't load).")
 
-    # ---------- 7:00 PM tournament-eve cutoff card ----------
+    # ---------- 7:00 PM tournament-eve cutoff card (Pro Scout) ----------
     _ck = f"cutoff:{lake_key}"
-    if st.button("🕖 Freeze 7:00 PM Cutoff Card", use_container_width=True,
+    if PRO and st.button("🕖 Freeze 7:00 PM Cutoff Card", use_container_width=True,
                  help="2027 KKA pre-fishing ends at 7:00 PM the evening before the event. Freeze tonight's read."):
         _pk = calm_pockets((lake["lat"], lake["lon"]), lake_key, cond.get("wind_from_deg"), cond.get("wind_mph"), ramp=ramp)
         st.session_state[_ck] = dict(
@@ -1007,8 +1023,8 @@ elif page == SCOUT:
             level=cond.get("water_level_ft"), trend=cond.get("water_trend"), d48=cond.get("water_change_48h"),
             day=st.session_state.get("day"), hours=st.session_state.get("hours"), wind=cond.get("wind_mph"),
             gust=cond.get("gust_mph"), frm=cond.get("wind_from_deg"), rating=cond.get("wind_rating"),
-            pockets=[dict(p_) for p_ in _pk])
-    _cut = st.session_state.get(_ck)
+            pockets=[dict(p_) for p_ in _pk], shift=_wind_shift(w))
+    _cut = st.session_state.get(_ck) if PRO else None
     if _cut:
         st.markdown(cutoff_card_html(lake_name, _cut), unsafe_allow_html=True)
         st.download_button("⬇️ Save cutoff card (.md)", cutoff_card_md(lake_name, _cut),
@@ -1066,9 +1082,9 @@ if page in CARDS:
     # ---------- Quiet credit line: no wall, no pitch ----------
     st.markdown(f"""
     <div style="margin:22px 0 6px;padding-top:14px;border-top:1px solid {BORDER};color:{MUTED};font-size:14px;line-height:1.6">
-      Built in Kansas by Flores Fishing. The 2027 season story lives in
-      <a href="{BEEHIIV_URL}" target="_blank" style="color:{INK}">The Attempt newsletter</a> and on
-      <a href="{TIKTOK_URL}" target="_blank" style="color:{INK}">TikTok</a>.<br>
+      Built in Kansas by Flores Fishing · The Attempt, Year 3: rebuilding an Old Town PDL 120 and testing
+      hypotheses on Kansas water in real time.<br>
+      <a href="{BEEHIIV_URL}" target="_blank" style="color:{INK}">Follow the 2027 Season Log &amp; Pro Wind Scout Access</a><br>
       Wind ratings and lake data are information, not a safety guarantee. Check conditions yourself and wear your PFD.
     </div>""", unsafe_allow_html=True)
 
@@ -1227,7 +1243,7 @@ def _tool_pattern_db() -> None:
                 so = b.selectbox("Sonar Mode", SONAR, index=1)
                 bopts = ["(none)"] + [f"{r.Bait_ID} · {r.Category} · {r.Weight_Oz} oz · {r.Color_Class}" for r in baits.sort_values("Bait_ID").itertuples()]
                 bt = st.selectbox("Bait", bopts, index=2 if len(bopts) > 2 else 0)
-                nt = st.text_area("LVS 34 / Fish Reaction Notes")
+                nt = st.text_area("Sonar / Fish Reaction Notes")
                 if st.form_submit_button("Save Execution", type="primary"):
                     db.add(eng, db.exec_t, dict(
                         Event_ID=int(ev.split(" · ")[0]), Angler_Name=ang, Primary_Structure=ps, Substrate_Type=sb,
@@ -1374,7 +1390,7 @@ if page == TRIP and OWNER:
         t_struct = a.selectbox("Primary structure", E.STRUCTURES)
         t_depth = b.selectbox("Depth", DEPTHS, index=1)
         a, b = st.columns([1, 1.4])
-        t_sonar = a.radio("LVS 34 read", SONAR_READS, horizontal=False)
+        t_sonar = a.radio("Sonar read", SONAR_READS, horizontal=False)
         t_sonar_n = b.text_input("Gain / range notes", placeholder="Gain 62%, 60 ft forward, fish 2 ft off timber")
         a, b, c = st.columns([1, 1.4, 1])
         t_head = a.select_slider("Ned head (oz)", HEADS, value="1/8")

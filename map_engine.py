@@ -704,3 +704,42 @@ def lake_outline_png(
     buf = io.BytesIO()
     img.save(buf, format="PNG")
     return buf.getvalue()
+
+
+# ---------------- Point tools (Pro Scout): distance and fetch for one spot ----------------
+def distance_mi(a: tuple[float, float], b: tuple[float, float]) -> tuple[float, float]:
+    """Great-circle miles and initial bearing (degrees) from a to b."""
+    la1, lo1, la2, lo2 = map(math.radians, (a[0], a[1], b[0], b[1]))
+    d = 2 * math.asin(math.sqrt(math.sin((la2 - la1) / 2) ** 2 +
+                                math.cos(la1) * math.cos(la2) * math.sin((lo2 - lo1) / 2) ** 2)) * 3958.8
+    brg = math.degrees(math.atan2(math.sin(lo2 - lo1) * math.cos(la2),
+                                  math.cos(la1) * math.sin(la2) - math.sin(la1) * math.cos(la2) * math.cos(lo2 - lo1)))
+    return d, (brg + 360) % 360
+
+
+def point_fetch_mi(
+    lat: float, lon: float, wind_from_deg: float,
+    outers: list[list[tuple[float, float]]], inners: list[list[tuple[float, float]]],
+    step_mi: float = 0.04, max_mi: float = 8.0, shore_slack_mi: float = 0.15,
+) -> float:
+    """Open water the wind crosses before it reaches this spot (the fetch), in miles. A spot on the bank, like a
+    ramp, is allowed a short walk out to the water first. 0 means the wind arrives over land."""
+    if not outers:
+        return 0.0
+    start = 0.0
+    while start <= shore_slack_mi and not is_water(*offset(lat, lon, start, wind_from_deg), outers, inners):
+        start += step_mi
+    if start > shore_slack_mi:
+        return 0.0
+    d = start
+    while d < max_mi and is_water(*offset(lat, lon, d + step_mi, wind_from_deg), outers, inners):
+        d += step_mi
+    return round(d - start + step_mi / 2, 2)
+
+
+def fetch_label(fetch_mi: float, mph: float) -> str:
+    """Rough wave feel from fetch and wind, for a kayak."""
+    if mph < 5 or fetch_mi < 0.1:
+        return "Sheltered"
+    load = mph * math.sqrt(max(fetch_mi, 0.0))
+    return "Light ripple" if load < 8 else "Chop" if load < 16 else "Rough"
