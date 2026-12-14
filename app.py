@@ -36,11 +36,11 @@ _reload_changed_modules()
 import apis
 import db
 import engine as E
-from lake_intel import get_lake_intel, get_ramps_for_lake, rank_shoreline_plays
+from lake_intel import calm_pockets, get_lake_intel, get_ramps_for_lake, rank_shoreline_plays
 from lakes import LAKES, lake_key_for
 import science_engine as SCI
 import post_pack as PP
-from map_engine import build_map, search_kansas_lakes, wind_note
+from map_engine import OUTLINE_COLORS, build_map, fetch_lake_polygons, lake_outline_png, search_kansas_lakes, wind_note
 
 st.set_page_config(page_title="The Attempt // Kansas Lake Intel & Wind Scout", page_icon="🌻", layout="wide")
 
@@ -140,6 +140,60 @@ def c_wx(lat, lon):
 
 
 @st.cache_data(ttl=86400, show_spinner=False)
+@st.cache_data(ttl=86400, show_spinner=False)
+def c_outline(lat, lon, key, color):
+    outers, inners = fetch_lake_polygons(lat, lon, key)
+    return lake_outline_png(outers, inners, color=color) if outers else None
+
+
+def _cutoff_lines(c: dict) -> list[str]:
+    """The cutoff card's facts as plain lines (shared by the on-screen card and the .md download)."""
+    out = []
+    if c.get("offset") is not None:
+        t = f", {c['trend']} {abs(c['d48']):.1f} ft in 48 h" if c.get("d48") is not None and c.get("trend") else ""
+        out.append(f"Pool: {c['offset']:+.1f} ft vs normal pool{t}")
+    elif c.get("level") is not None:
+        out.append(f"Gage: {c['level']:,.1f} ft" + (f", {c['trend']}" if c.get("trend") else ""))
+    else:
+        out.append("Pool: no lake gage reading")
+    if c.get("wind") is not None:
+        day = c["day"].strftime("%a %b %d") if c.get("day") else "fishing day"
+        hrs = f" {_ampm(c['hours'][0])}–{_ampm(c['hours'][1])}" if c.get("hours") else ""
+        out.append(f"Wind window ({day}{hrs}): {c['wind']:.0f} mph from the {E.compass(c['frm'])}, "
+                   f"gusts {c['gust']:.0f} · {c.get('rating') or ''}")
+    else:
+        out.append("Wind window: forecast didn't load")
+    return out
+
+
+def cutoff_card_md(name: str, c: dict) -> str:
+    md = [f"# 7:00 PM Cutoff Card · {name}", f"Frozen {c['frozen'].strftime('%a %b %d, %I:%M %p').replace(' 0', ' ')}", ""]
+    md += [f"- {x}" for x in _cutoff_lines(c)]
+    md += ["", "## Top calm leeward pockets"]
+    md += ([f"{i}. {p['sector']} shoreline · {p['dist_mi']:.1f} mi @ {p['heading']} · max fetch {p['max_fetch']:.2f} mi"
+            for i, p in enumerate(c["pockets"], 1)] or ["(shoreline map didn't load)"])
+    return "\n".join(md) + "\n"
+
+
+def cutoff_card_html(name: str, c: dict) -> str:
+    late = c["frozen"].hour >= 19
+    stamp = c["frozen"].strftime("%a %b %d · %I:%M %p").replace(" 0", " ")
+    facts = "<br>".join(_cutoff_lines(c))
+    early = "" if late else f'<span style="color:{MUTED};font:600 12px Montserrat,sans-serif"> (before 7:00 PM)</span>'
+    pk = "".join(f'<li style="margin:0 0 4px"><b>{p["sector"]} shoreline</b> · {p["dist_mi"]:.1f} mi @ {p["heading"]}'
+                 f' <span style="color:{MUTED}">· max fetch {p["max_fetch"]:.2f} mi</span></li>' for p in c["pockets"])
+    pk = pk or f'<li style="color:{MUTED}">Shoreline map didn\'t load, so no pockets ranked.</li>'
+    return f"""
+    <div class="hud-card" style="border-top:4px solid {AMBER};padding:16px 18px">
+      <div class="hud-label">7:00 PM CUTOFF CARD · {name.upper()}</div>
+      <div style="font:800 18px Montserrat,sans-serif;color:{INK};margin:2px 0 8px">Frozen {stamp}{early}</div>
+      <div style="font-size:15px;color:{INK};line-height:1.6">{facts}</div>
+      <div class="hud-label" style="margin-top:10px">Top calm leeward pockets</div>
+      <ol style="margin:4px 0 0;padding-left:20px;color:{INK};font-size:14.5px">{pk}</ol>
+      <div style="margin-top:12px">{BAND}</div>
+    </div>"""
+
+
 def c_ks_search(q: str, state: str = "Kansas"):
     import map_engine as _ME
     res = _ME.find_lake(q, state) if hasattr(_ME, "find_lake") else None
@@ -927,6 +981,38 @@ elif page == SCOUT:
     if not wps.empty:
         st.markdown("#### Saved Waypoints")
         st.dataframe(wps[["name", "structure", "substrate", "depth_ft", "lat", "lon", "notes"]], hide_index=True, use_container_width=True)
+
+    # ---------- Transparent lake outline for CapCut ----------
+    oc1, oc2 = st.columns([1, 1.4])
+    o_col = oc1.radio("Outline color", list(OUTLINE_COLORS), horizontal=True, key="outline_col")
+    try:
+        _png = c_outline(lake["lat"], lake["lon"], lake_key, OUTLINE_COLORS[o_col])
+    except Exception:
+        _png = None
+    if _png:
+        oc2.download_button("⬇️ Download Transparent Lake Outline PNG", _png,
+                            f"{re.sub(r'[^A-Za-z0-9]+', '_', lake_key).strip('_')}_outline_{o_col.split()[-1].lower()}.png",
+                            "image/png", use_container_width=True)
+        oc2.caption("1080×1080, transparent background, north up.")
+    else:
+        oc2.caption("Lake outline isn't available right now (the shoreline map didn't load).")
+
+    # ---------- 7:00 PM tournament-eve cutoff card ----------
+    _ck = f"cutoff:{lake_key}"
+    if st.button("🕖 Freeze 7:00 PM Cutoff Card", use_container_width=True,
+                 help="2027 KKA pre-fishing ends at 7:00 PM the evening before the event. Freeze tonight's read."):
+        _pk = calm_pockets((lake["lat"], lake["lon"]), lake_key, cond.get("wind_from_deg"), cond.get("wind_mph"), ramp=ramp)
+        st.session_state[_ck] = dict(
+            frozen=pd.Timestamp.now(tz="America/Chicago"), offset=cond.get("pool_offset_ft"),
+            level=cond.get("water_level_ft"), trend=cond.get("water_trend"), d48=cond.get("water_change_48h"),
+            day=st.session_state.get("day"), hours=st.session_state.get("hours"), wind=cond.get("wind_mph"),
+            gust=cond.get("gust_mph"), frm=cond.get("wind_from_deg"), rating=cond.get("wind_rating"),
+            pockets=[dict(p_) for p_ in _pk])
+    _cut = st.session_state.get(_ck)
+    if _cut:
+        st.markdown(cutoff_card_html(lake_name, _cut), unsafe_allow_html=True)
+        st.download_button("⬇️ Save cutoff card (.md)", cutoff_card_md(lake_name, _cut),
+                           f"cutoff_{re.sub(r'[^A-Za-z0-9]+', '_', lake_key).strip('_')}.md", "text/markdown")
 
 # ======================= C: LAKE SCIENCE & STEWARDSHIP =======================
 if page == SCOUT:

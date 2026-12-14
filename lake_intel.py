@@ -146,14 +146,15 @@ def _dist_and_bearing(lat1: float, lon1: float, lat2: float, lon2: float) -> tup
     return dist, brg
 
 
-def rank_shoreline_plays(
+def _sector_summaries(
     center: tuple[float, float],
     lake_key: str,
     wind_from_deg: float | None,
     wind_mph: float | None,
     ramp: tuple[float, float] | None = None,
 ) -> list[dict]:
-    """Group shoreline wave exposure into 8 lake sectors and return top tactical kayak plays."""
+    """Shoreline wave exposure grouped into compass sectors of the lake: exposure (0 calm .. 1 blown out),
+    longest fetch, and distance/heading from the launch (or the lake center)."""
     if wind_from_deg is None or not wind_mph:
         return []
 
@@ -190,6 +191,33 @@ def rank_shoreline_plays(
             "dist_mi": avg_dist,
             "heading": f"{avg_brg:.0f}° ({compass(avg_brg)})",
         })
+    return summaries
+
+
+def calm_pockets(
+    center: tuple[float, float],
+    lake_key: str,
+    wind_from_deg: float | None,
+    wind_mph: float | None,
+    ramp: tuple[float, float] | None = None,
+    n: int = 3,
+) -> list[dict]:
+    """The n most sheltered (leeward) shoreline sectors, calmest first; ties go to the closer one."""
+    rows = _sector_summaries(center, lake_key, wind_from_deg, wind_mph, ramp)
+    return sorted(rows, key=lambda x: (round(x["norm"], 2), x["dist_mi"]))[:n]
+
+
+def rank_shoreline_plays(
+    center: tuple[float, float],
+    lake_key: str,
+    wind_from_deg: float | None,
+    wind_mph: float | None,
+    ramp: tuple[float, float] | None = None,
+) -> list[dict]:
+    """Group shoreline wave exposure into 8 lake sectors and return top tactical kayak plays."""
+    summaries = _sector_summaries(center, lake_key, wind_from_deg, wind_mph, ramp)
+    if not summaries:
+        return []
 
     plays: list[dict] = []
 

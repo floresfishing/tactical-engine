@@ -58,6 +58,10 @@ streamlit run app.py
 Once `public = "true"`, add `?owner=1` to the app link to get the Owner sign-in.
 
 
+**Under the Lake Scout map** (everyone):
+- **Download Transparent Lake Outline PNG**: 1080×1080, true transparent background, north up, in Crisp White (#FFFFFF) or K-State Lavender (#8B72BE), for CapCut overlays.
+- **Freeze 7:00 PM Cutoff Card**: the 2027 KKA pre-fishing cutoff is 7:00 PM the evening before. One tap freezes the pool offset and 48 h trend, the wind window for the fishing day and hours you picked, and the three calmest leeward pockets from the shoreline map. It stays for this visit (never saved to the database) and can be downloaded as .md.
+
 **Owner mode** has two tabs next to Lake Scout:
 - **Trip & Sonar Log**: a one-screen form (trip type, Drive folder, structure, depth, LVS 34 read, Ned rig, hypothesis, keepers/weight, Held / Pivoted / Blew Up). It saves the lake's live read with it (USGS pool and 48 h trend, water temp, wind, barometer) to the `trips` table, with a searchable list of past trips below. The Call, Pattern DB and Data Explorer are under **Older tools** at the bottom.
 - **Desktop Post Pack**: pick a logged trip or today's live read and get one markdown brief: the `Fishing Footage Vault/<folder>/Ready_To_Post` and `Sonar_Logs` paths, the hypothesis and telemetry, the execution and result, and drafts of a 15-second short + pinned comment, a YouTube description and a Beehiiv debrief. Copy it or download the .md and hand it to Claude on your desktop.

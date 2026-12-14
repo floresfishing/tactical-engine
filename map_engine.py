@@ -657,3 +657,50 @@ def build_map(
     m.get_root().html.add_child(folium.Element(legend_html))
     folium.LayerControl(collapsed=True).add_to(m)
     return m
+
+
+# ---------------- Transparent lake outline (CapCut overlay) ----------------
+OUTLINE_COLORS = {"Crisp White": "#FFFFFF", "K-State Lavender": "#8B72BE"}
+
+
+def lake_outline_png(
+    outers: list[list[tuple[float, float]]],
+    inners: list[list[tuple[float, float]]] | None = None,
+    color: str = "#FFFFFF",
+    size: int = 1080,
+    stroke_px: int = 6,
+    pad_frac: float = 0.08,
+) -> bytes:
+    """Shoreline (and island) outline on a fully transparent RGBA square, centered, north up.
+    Drawn at 3x and scaled down so the line edges stay smooth."""
+    import io
+    from PIL import Image, ImageDraw
+
+    rings = [r for r in (outers or []) + (inners or []) if len(r) >= 3]
+    if not rings:
+        raise ValueError("no shoreline to draw")
+    lat0 = sum(p[0] for r in rings for p in r) / sum(len(r) for r in rings)
+    kx = math.cos(math.radians(lat0))
+    xs = [p[1] * kx for r in rings for p in r]
+    ys = [p[0] for r in rings for p in r]
+    w, h = max(xs) - min(xs), max(ys) - min(ys)
+    ss = 3
+    big = size * ss
+    span = max(w, h) or 1e-9
+    scale = big * (1 - 2 * pad_frac) / span
+    ox = (big - w * scale) / 2 - min(xs) * scale
+    oy = (big - h * scale) / 2 + max(ys) * scale
+
+    rgb = tuple(int(color.lstrip("#")[i:i + 2], 16) for i in (0, 2, 4))
+    mask = Image.new("L", (big, big), 0)        # draw the line as alpha only, so every pixel is the exact color
+    draw = ImageDraw.Draw(mask)
+    for r in rings:
+        pts = [(p[1] * kx * scale + ox, oy - p[0] * scale) for p in r]
+        if pts[0] != pts[-1]:
+            pts.append(pts[0])
+        draw.line(pts, fill=255, width=stroke_px * ss, joint="curve")
+    img = Image.new("RGBA", (size, size), rgb + (0,))
+    img.putalpha(mask.resize((size, size), Image.LANCZOS))
+    buf = io.BytesIO()
+    img.save(buf, format="PNG")
+    return buf.getvalue()
