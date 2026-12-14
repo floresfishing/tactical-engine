@@ -97,6 +97,24 @@ KANSAS_INTEL: dict[str, dict] = {
             "Minooka Park Ramp": (38.9510, -98.5140),
         },
     },
+    # 2027 KKA Event #1. Ramps left empty until their coordinates are checked against KDWP / city maps:
+    # the app falls back to "tap the map to pin your launch". Add verified ramps as "Name": (lat, lon).
+    "Bone Creek": {
+        "species": "Largemouth · Spotted",
+        "forage": "Gizzard Shad · Bluegill · Crawfish",
+        "biology": "Deep, clear city water-supply lake (44–50 ft max across Bone Creek and Cedar Creek). Standing timber, "
+                   "old creek channels and stump flats hold bass; a 2026 largemouth stocking means plenty of small fish "
+                   "in the mix, so handle and release the young ones fast.",
+        "ramps": {},
+    },
+    # 2027 KKA Event #6 (USACE Tulsa District). Ramps left empty until verified; see note above.
+    "Big Hill": {
+        "species": "Largemouth · Smallmouth",
+        "forage": "Gizzard Shad · Crawfish · Bluegill",
+        "biology": "Clear-to-stained highland creek basin. Standing timber in the creek arms, chunk-rock points on the "
+                   "main lake, and old creek channels that bass follow between deep and shallow water.",
+        "ramps": {},
+    },
 }
 
 
