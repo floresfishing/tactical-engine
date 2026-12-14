@@ -11,6 +11,7 @@ import math
 
 VAULT = "Fishing Footage Vault"
 NEWSLETTER = "https://theattempt.beehiiv.com"
+HANDLE = "@fishflores3"   # posts point here; they never mention an access code
 COMPASS = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"]
 
 OUTCOME_LINE = {
@@ -116,9 +117,9 @@ def build_post_pack(t: dict, stewardship: str | None = None) -> str:
         "### a) 15-second short (TikTok / Reels)",
         f"- **0–3 s (on screen):** {water_hook}. Here's what I bet the bass would do.",
         f"- **3–10 s:** {hyp} LVS 34 showed {sonar.lower()} on {struct.lower()}, {depth}. {head} oz Ned, {plastic}.",
-        f"- **10–15 s:** {out_line} {catch}.",
-        f"- **Pinned comment:** The full read (water, wind, what the sonar showed and why) is in this week's "
-        f"The Attempt: {NEWSLETTER} · What would you have changed?",
+        f"- **10–15 s:** {out_line} {catch}. Follow {HANDLE} for the next one.",
+        f"- **Pinned comment:** Follow {HANDLE} for every trip's read and grade. The full breakdown (water, wind, "
+        f"what the sonar showed and why) is in this week's newsletter: {NEWSLETTER} · What would you have changed?",
         "",
         "### b) YouTube description",
         f"{kind} at {lake}, {date}. The hypothesis going in: {hyp}",
@@ -130,6 +131,7 @@ def build_post_pack(t: dict, stewardship: str | None = None) -> str:
         f"How it went: {out_line} {catch}.",
         "",
         f"Every trip's data, the hypothesis before it, and the honest grade after: {NEWSLETTER}",
+        f"Follow along: {HANDLE} on TikTok, Instagram and YouTube.",
         "",
         "Chapters: 0:00 [The read] · [0:00] [The plan] · [0:00] [On the water] · [0:00] [The grade]",
         "",
@@ -149,5 +151,6 @@ def build_post_pack(t: dict, stewardship: str | None = None) -> str:
     ]
     if stewardship:
         md += [f"**For the lake.** {stewardship}", ""]
-    md += ["[Close: the next event and what you'll test there.]", ""]
+    md += ["[Close: the next event and what you'll test there.]", "",
+           f"Follow the season day to day at {HANDLE}.", ""]
     return "\n".join(md)
