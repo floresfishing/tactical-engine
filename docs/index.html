@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Flores Fishing</title>
+<meta name="description" content="Kansas kayak fishing by a former fisheries biologist. Free lake scout, the 2027 season story, and one fish fact every episode.">
+<meta property="og:title" content="Flores Fishing">
+<meta property="og:description" content="Free lake scout, The Attempt newsletter, and the 2027 Kansas Kayak Anglers season.">
+<meta property="og:image" content="logo.png">
+<meta name="theme-color" content="#2e2a38">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#ffffff; --surface:#f4f3f6; --line:#dcd8e0; --ink:#2e2a38; --muted:#5e5868; --accent:#a4431a;
+  --amber:#e9a43c; --orange:#e2802f; --coral:#e0603f; --red:#c8434a; --plum:#a3466f; --violet:#77558b; --blue:#4c6a8f;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --paper:#1c1a24; --surface:#262331; --line:#3a3646; --ink:#f3f1f5; --muted:#b9b3c2; --accent:#f29a55; }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 Archivo,"Helvetica Neue",Arial,sans-serif;
+  padding:0 max(16px,env(safe-area-inset-right)) calc(32px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+.band{height:8px;margin:0 calc(-1*max(16px,env(safe-area-inset-left)));
+  background:linear-gradient(90deg,var(--amber) 0 14.3%,var(--orange) 0 28.6%,var(--coral) 0 42.9%,var(--red) 0 57.1%,var(--plum) 0 71.4%,var(--violet) 0 85.7%,var(--blue) 0)}
+main{max-width:520px;margin:0 auto}
+header{text-align:center;padding:28px 0 8px}
+header img{width:150px;height:auto;display:block;margin:0 auto 10px}
+h1{font:800 30px/1.05 Montserrat,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.01em;margin:0}
+.tag{color:var(--muted);margin:8px auto 0;max-width:30em}
+.code{font:600 12px/1 Archivo,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-top:14px}
+nav{display:grid;gap:12px;margin:24px 0}
+a.link{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:12px;min-height:64px;padding:12px 16px;
+  border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);text-decoration:none;transition:transform .12s,border-color .12s}
+a.link:hover{border-color:var(--orange);transform:translateY(-1px)}
+a.link:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+a.link.lead{background:var(--orange);border-color:var(--orange);color:#2e2a38}
+.ico{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;font-size:22px;background:var(--paper)}
+.lead .ico{background:rgba(255,255,255,.35)}
+.t{font:700 16px/1.2 Montserrat,"Helvetica Neue",Arial,sans-serif}
+.s{font-size:14px;color:var(--muted);margin-top:2px}
+.lead .s{color:#2e2a38}
+.go{font-size:20px;opacity:.6}
+section{margin:30px 0}
+h2{font:800 13px/1 Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
+ol.sched{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+ol.sched li{display:grid;grid-template-columns:8px 72px 1fr;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+ol.sched .dot{width:8px;height:28px;border-radius:2px}
+ol.sched .d{font:700 15px/1 Montserrat,sans-serif;font-variant-numeric:tabular-nums}
+ol.sched .n{font-size:15px}
+ol.sched .n small{color:var(--muted);font-size:13px}
+.credit{font-size:13px;color:var(--muted);margin-top:10px}
+.social{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.social a{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;min-height:44px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-weight:600;font-size:14px}
+.social a:hover{border-color:var(--orange)}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:28px}
+footer p{margin:4px 0}
+</style>
+</head>
+<body>
+<div class="band" aria-hidden="true"></div>
+<main>
+  <header>
+    <img src="logo.png" alt="Flores Fishing sunflower logo" width="150" height="155">
+    <h1>Flores Fishing</h1>
+    <p class="tag">Kansas kayak fishing by a former fisheries biologist. Every episode ends with one fact about the fish.</p>
+    <div class="code">The Attempt · 2027 season</div>
+  </header>
+
+  <nav aria-label="Links">
+    <a class="link lead" href="https://tactical-engine-mjgkvg8kwbzwrksmhevzfx.streamlit.app">
+      <span class="ico" aria-hidden="true">🌻</span>
+      <span><div class="t">Lake Scout</div><div class="s">Free wind, water and launch check for any lake</div></span>
+      <span class="go" aria-hidden="true">→</span>
+    </a>
+    <a class="link" href="https://theattempt.beehiiv.com">
+      <span class="ico" aria-hidden="true">📬</span>
+      <span><div class="t">The Attempt newsletter</div><div class="s">Calls made before, graded after. Free.</div></span>
+      <span class="go" aria-hidden="true">→</span>
+    </a>
+    <a class="link" href="https://www.tiktok.com/@fishflores3">
+      <span class="ico" aria-hidden="true">▶️</span>
+      <span><div class="t">Watch the episodes</div><div class="s">Tournament days, scouting, and the fish behind them</div></span>
+      <span class="go" aria-hidden="true">→</span>
+    </a>
+  </nav>
+
+  <section aria-labelledby="h-sched">
+    <h2 id="h-sched">2027 Kansas Kayak Anglers season</h2>
+    <ol class="sched">
+      <li><span class="dot" style="background:var(--amber)"></span><span class="d">Mar 20</span><span class="n">Dirty South <small>· Bone Creek</small></span></li>
+      <li><span class="dot" style="background:var(--orange)"></span><span class="d">Apr 24</span><span class="n">The Milf <small>· Milford</small></span></li>
+      <li><span class="dot" style="background:var(--coral)"></span><span class="d">May 22</span><span class="n">Wilson</span></li>
+      <li><span class="dot" style="background:var(--red)"></span><span class="d">Jun 26</span><span class="n">Road Runner</span></li>
+      <li><span class="dot" style="background:var(--plum)"></span><span class="d">Jul 31</span><span class="n">Melvern</span></li>
+      <li><span class="dot" style="background:var(--violet)"></span><span class="d">Aug 28</span><span class="n">Big Hill</span></li>
+      <li><span class="dot" style="background:var(--blue)"></span><span class="d">Sep 25–26</span><span class="n">Perry</span></li>
+    </ol>
+    <p class="credit">Events run by Kansas Kayak Anglers. I just fish them and tell the story.</p>
+  </section>
+
+  <section aria-labelledby="h-follow">
+    <h2 id="h-follow" style="text-align:center">Follow along</h2>
+    <div class="social">
+      <a href="https://www.tiktok.com/@fishflores3">TikTok</a>
+      <a href="https://theattempt.beehiiv.com">Newsletter</a>
+    </div>
+  </section>
+
+  <footer>
+    <p>@fishflores3 · Emporia, Kansas</p>
+    <p>Wind and lake data are information, not a safety guarantee. Wear your PFD.</p>
+  </footer>
+</main>
+</body>
+</html>
