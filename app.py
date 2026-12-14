@@ -37,11 +37,11 @@ import apis
 import db
 import engine as E
 from lake_intel import get_lake_intel, get_ramps_for_lake, rank_shoreline_plays
-from lakes import LAKES
+from lakes import LAKES, lake_key_for
 import science_engine as SCI
 from map_engine import build_map, search_kansas_lakes, wind_note
 
-st.set_page_config(page_title="Lake Scout · Flores Fishing", page_icon="🌻", layout="wide")
+st.set_page_config(page_title="The Attempt // Kansas Lake Intel & Wind Scout", page_icon="🌻", layout="wide")
 
 # Flores Fishing palette (design system, Night theme). Names kept so the rest of the code reads the same.
 AMBER, CYAN, GREEN, RED, BG, CARD, BORDER, INK, MUTED = (
@@ -233,8 +233,9 @@ def _secret(name: str, default: str | None = None) -> str | None:
     return str(v).strip() if v not in (None, "") else None
 
 
-ACCESS_CODE = _secret("access_code")      # no default: until you set one, only the Owner PIN gets in (pre-launch)
-ADMIN_PIN = _secret("admin_pin")          # set in Streamlit Secrets only. No default: the repo is public.
+ACCESS_CODE = _secret("access_code", "ATTEMPT")   # follower code. Set access_code = "" in Secrets to go back to pre-launch (PIN only)
+ADMIN_PIN = _secret("admin_pin")          # Streamlit Secrets ONLY. Never give it a default here: this repo is public and
+                                          # anyone who reads the code could open Owner mode and edit your logs.
 YOUTUBE_URL = _secret("youtube_url")
 PUBLIC = (_secret("public") or "").lower() in ("true", "yes", "1", "on")   # launch switch: open to everyone, no code
 
@@ -248,7 +249,7 @@ def _next_kka() -> tuple[str, str, date | None]:
     today = date.today()
     best = None
     for name in LAKES:
-        m_ = re.search(r"([A-Z][a-z]{2}) (\d{1,2})(?:-\d{1,2})?\)$", name)
+        m_ = re.search(r"([A-Z][a-z]{2}) (\d{1,2})(?:[-–]\d{1,2})?\)$", name)
         if not m_:
             continue
         d = datetime.strptime(f"{m_.group(1)} {m_.group(2)} 2027", "%b %d %Y").date()
@@ -299,13 +300,13 @@ def access_gate() -> None:
             ("What are the fish doing?", "Plain-English lake science, plus what you can do to protect the fishery.", GREEN),
         ))
     ask = ("Opening spring 2027, before the first KKA Saturday. Get on the newsletter and you'll have the code first."
-           if prelaunch else "Free for people who follow along. The code is in my TikTok bio and every newsletter.")
+           if prelaunch else "Free for followers of @fishflores3 and subscribers at theattempt.beehiiv.com. The code is in my TikTok bio and every newsletter.")
     st.markdown(f"""
     <div style="max-width:720px;margin:4vh auto 0;background:{CARD};border-radius:12px;overflow:hidden">
       {BAND}
       <div style="padding:26px 26px 20px">
         <div style="display:flex;align-items:center;gap:12px">{_mark_svg(48)}
-          <div class="hud-sub">THE ATTEMPT // KANSAS LAKE SCOUT</div></div>
+          <div class="hud-sub">THE ATTEMPT // KANSAS LAKE INTEL &amp; WIND SCOUT</div></div>
         <div style="font:800 clamp(30px,6vw,44px)/1.05 Montserrat,sans-serif;color:{INK};letter-spacing:-.02em;margin:14px 0 8px">
           Know the lake before you launch.</div>
         <p style="color:{MUTED};font-size:16px;margin:0 0 16px">Built in Kansas by a fisheries biologist who fishes the KKA out of a kayak.</p>
@@ -382,7 +383,7 @@ def _resolve_lake() -> tuple[str, dict, str]:
     if not pick and qp.get("lake"):
         from map_engine import core_name as _c
         want = _c(qp["lake"])
-        k = next((k for k in LAKES if _c(k.split(" (")[0]) == want), None)
+        k = next((k for k in LAKES if want in (_c(k.split(" (")[0]), _c(lake_key_for(k)))), None)
         if k:
             pick = {"kka": k}
         else:
@@ -398,12 +399,12 @@ def _resolve_lake() -> tuple[str, dict, str]:
         pick = {"kka": nm}
     if pick.get("kka"):
         k = pick["kka"]
-        return k.split(" (")[0], LAKES[k], k.split(" (")[0]
+        return k.split(" (")[0], LAKES[k], lake_key_for(k)
     from map_engine import core_name as _core
-    known = next((k for k in LAKES if _core(k.split(" (")[0]) == _core(pick["name"])
+    known = next((k for k in LAKES if _core(pick["name"]) in (_core(k.split(" (")[0]), _core(lake_key_for(k)))
                   and abs(LAKES[k]["lat"] - pick["lat"]) < 0.3 and abs(LAKES[k]["lon"] - pick["lon"]) < 0.3), None)
     if known:
-        return known.split(" (")[0], LAKES[known], known.split(" (")[0]
+        return known.split(" (")[0], LAKES[known], lake_key_for(known)
     return pick["name"], {"lat": pick["lat"], "lon": pick["lon"], "zoom": pick.get("zoom", 12), "pool_ft": None,
                           "verify": False, "note": ""}, pick["name"]
 
@@ -459,7 +460,7 @@ except Exception:
 _HDR.markdown(f"""
 <div class="hud-header">
     <div class="hud-brand">{_mark_svg(46)}
-        <div><div class="hud-sub">LAKE SCOUT · FLORES FISHING</div><div class="hud-title">{lake_name}</div></div>
+        <div><div class="hud-sub">THE ATTEMPT // KANSAS LAKE INTEL &amp; WIND SCOUT</div><div class="hud-title">{lake_name}</div></div>
     </div>
     <div class="hud-right">Kansas reservoirs, built for kayaks<br><span style="color:{CYAN};">Live water · wind · {"your graded calls" if OWNER else "what the fish are doing"}</span></div>
 </div>{BAND}
@@ -494,7 +495,8 @@ def render_about() -> None:
     c3.markdown(f'<div class="hud-card"><div class="hud-label">Coming</div><div style="color:{INK}">KDWP survey data for every 2027 KKA lake.</div></div>', unsafe_allow_html=True)
 
 
-CARDS = ["Can I go?", "Where do I go?", "What's going on?"]
+SCOUT = "Lake Scout & Ecology"
+CARDS = [SCOUT]          # one mobile screen: water + wind, shoreline map, lake science
 PAGES = CARDS + (["Workshop"] if OWNER else [])
 cur_page = st.session_state.get("page", CARDS[0])
 if cur_page not in PAGES:
@@ -504,7 +506,8 @@ if "_goto" in st.session_state:          # a button asked to jump pages on this 
     st.session_state["nav"], st.session_state["workshop_sel"] = _g
 if st.session_state.get("nav") not in PAGES:
     st.session_state["nav"] = cur_page
-nav = st.segmented_control("Navigation", PAGES, selection_mode="single", label_visibility="collapsed", key="nav")
+nav = (st.segmented_control("Navigation", PAGES, selection_mode="single", label_visibility="collapsed", key="nav")
+       if OWNER else SCOUT)   # visitors have one page, so no tab bar
 if nav:
     st.session_state["page"] = nav
 page = st.session_state.get("page", CARDS[0])
@@ -554,9 +557,14 @@ if page in CARDS:
     # Trust the river trace only when it ran through the lake's own gauge; otherwise the lake's
     # center sat in a side arm and the "inflow" is just a creek
     _trusted = bool(gauges.get("lake"))
-    infl = [c_flow(x) for x in gauges.get("inflow", [])[:2]] if _trusted else []
+    def _flow(x):        # a USGS outage must never take the whole screen down
+        try:
+            return c_flow(x)
+        except Exception:
+            return (None, None, None)
+    infl = [_flow(x) for x in gauges.get("inflow", [])[:2]] if _trusted else []
     infl = [f for f in infl if f[0] is not None]
-    outf = [c_flow(x) for x in gauges.get("outflow", [])[:1]] if _trusted else []
+    outf = [_flow(x) for x in gauges.get("outflow", [])[:1]] if _trusted else []
     outf = [f for f in outf if f[0] is not None]
     cond["inflow_cfs"] = sum(f[0] for f in infl) if infl else None
     cond["inflow_d48"] = sum((f[1] or 0) for f in infl) if infl else None
@@ -608,8 +616,14 @@ if page in CARDS:
     cond.update(clarity=E.clarity_tag(sec), temp_band=E.temp_tag(wtf))
     st.session_state["_wtf"], st.session_state["_sec"] = wtf, sec
 
-# ======================= CARD 1: CAN I GO? =======================
-if page == "Can I go?":
+def _section(title: str, sub: str) -> None:
+    st.markdown(f'<div style="margin:18px 0 6px"><div class="hud-sub">{sub}</div>'
+                f'<div style="font:800 20px/1.2 Montserrat,sans-serif;color:{INK}">{title}</div></div>', unsafe_allow_html=True)
+
+
+# ======================= A: WATER + WIND =======================
+if page == SCOUT:
+    _section("Can I go?", "LIVE USGS POOL · 48H TREND · OUTFLOW · KAYAK WIND")
     if w is None:
         st.warning("Wind forecast isn't loading right now. Try again in a minute.")
     else:
@@ -685,7 +699,7 @@ if page == "Can I go?":
             except Exception:
                 pass
         if cond["wind_rating"] != "Small-Craft Grind":
-            st.caption("Next: **Where do I go?** shows the calm banks and the hammered ones.")
+            st.caption("Scroll down: the map shows the calm banks and the hammered ones.")
         if st.toggle("Show the charts (wind, river in/out, lake level)"):
             fig = go.Figure()
             fig.add_trace(go.Scatter(x=wx["time"], y=wx["gust_mph"], name="Gusts", line=dict(color=RED, width=1.2, dash="dot")))
@@ -725,7 +739,7 @@ if page == "Can I go?":
                 st.session_state[f"gage:{lake_key}"] = new or ""
                 st.rerun()
 
-if page == "Can I go?" and OWNER and w is not None:
+if page == SCOUT and OWNER and w is not None:
     wtf, sec = st.session_state["_wtf"], st.session_state["_sec"]
     # ---------- Default playbook card (owner only, graded like any other rule) ----------
     st.markdown("#### The Flores Read")
@@ -826,8 +840,13 @@ if page == "Can I go?" and OWNER and w is not None:
             st.success(f"Saved as Environment #{eid}.")
 
 
-# ======================= CARD 2: WHERE DO I GO? =======================
-if page == "Where do I go?":
+# ======================= B: SHORELINE WAVE EXPOSURE MAP =======================
+if page == SCOUT and lake.get("statewide"):
+    _section("Where do I go?", "SHORELINE WAVE EXPOSURE")
+    st.info("This event can be on any Kansas State Fishing Lake. Search the lake by name in the box at the top "
+            "(for example, 'Butler State Fishing Lake') to load its wind map, ramps and water.")
+elif page == SCOUT:
+    _section("Where do I go?", "SHORELINE WAVE EXPOSURE · GREEN = CALM · RED = BLOWN OUT")
     if OWNER:
         wps = db.frame(eng, db.waypoints)
         wps = wps[wps["lake"] == lake_key] if not wps.empty else wps
@@ -911,8 +930,9 @@ if page == "Where do I go?":
         st.markdown("#### Saved Waypoints")
         st.dataframe(wps[["name", "structure", "substrate", "depth_ft", "lat", "lon", "notes"]], hide_index=True, use_container_width=True)
 
-# ======================= CARD 3: WHAT'S GOING ON? =======================
-if page == "What's going on?":
+# ======================= C: LAKE SCIENCE & STEWARDSHIP =======================
+if page == SCOUT:
+    _section("What's going on?", "PLAIN-ENGLISH LAKE SCIENCE & STEWARDSHIP")
     i1, i2 = st.columns(2)
     wtf = i1.number_input("Water temp (°F)", 32.0, 95.0, float(cond.get("water_temp_f", 58.0)), 0.5, format="%.1f",
                           help="Filled from USGS when the gage reports it. Change it to what your graph says.")

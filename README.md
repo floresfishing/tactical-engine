@@ -46,7 +46,9 @@ streamlit run app.py
 
 ## Good to know
 - Free apps fall asleep after a few days with no visits. The first open after that takes about 30 seconds to wake up.
-- Lakes marked `verify=True` in `lakes.py` have a value I couldn't confirm (Melvern and Big Hill pools, Big Hill coordinates, Bone Creek pool). Road Runner's lake isn't set yet: use **Custom lake** until it is.
+- `lakes.py` follows the official 2027 KKA Roadrunner Series schedule. Lakes marked `verify=True` have a value I couldn't confirm (Melvern and Big Hill pools, Bone Creek pool). Event #4 (State Lake Roadrunner) can be any Kansas State Fishing Lake: search it by name in the lake box.
+- Bone Creek and Big Hill have lake notes but no launch ramps yet: their coordinates still need checking. Until then, tap the map to pin your launch. Add checked ramps in `lake_intel.py`.
+- A preset's `key` keeps your logged data attached when its display name changes (Perry Championship still files under "Perry").
 - No field logger here on purpose: Field Station is the on-water logger.
 - Bone Creek is a city lake and probably has no USGS gage. Wind and weather still work there.
 - USGS is moving its data service to a new address over the next year or so. If the Water panel ever stops loading while wind still works, that's why. Tell Claude and it's a one-file fix in `apis.py`.
@@ -56,14 +58,14 @@ streamlit run app.py
 Once `public = "true"`, add `?owner=1` to the app link to get the Owner sign-in.
 
 
-The app opens on an access screen. Followers unlock the public **Lake Scout** (live water, wind rating, shoreline wave map, plain-English lake science and stewardship, open-access research) with the access code. Your Owner PIN also unlocks **The Call**, **Pattern DB** and **Data Explorer**. Visitors' pins and waypoints stay in their own session and never touch the database.
+The app opens on an access screen. Followers of @fishflores3 and newsletter subscribers unlock the public **Lake Scout** (live water, wind rating, shoreline wave map, plain-English lake science and stewardship, open-access research) with the access code. Your Owner PIN also unlocks **The Call**, **Pattern DB** and **Data Explorer**. Visitors' pins and waypoints stay in their own session and never touch the database.
 
 Set these in Streamlit → app → Settings → **Secrets** (never in the code; this repo is public):
 
 ```
 public = "false"                # LAUNCH SWITCH. "true" = anyone with the link goes straight to Lake Scout, no code
-access_code = ""                # optional follower code; leave empty. With public = false and no code, only your PIN gets in
-admin_pin   = "pick-a-long-one" # your Owner PIN. If it's missing, Owner mode is off.
+access_code = "ATTEMPT"         # follower code (ATTEMPT if you leave this line out). Set it to "" for pre-launch: only your PIN gets in
+admin_pin   = "pick-a-long-one" # your Owner PIN. Secrets only, never in the code. If it's missing, Owner mode is off.
 youtube_url = "https://www.youtube.com/@yourchannel"   # optional: adds a YouTube button to the gate
 openalex_key = ""               # optional free key from openalex.org: raises the research search limit
 db_url = "postgresql://..."     # Supabase, so your data is permanent
