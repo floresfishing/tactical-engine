@@ -22,7 +22,9 @@ import requests
 
 OPENALEX_URL = "https://api.openalex.org/works"
 MAILTO = "theattempt@floresfishing.com"
-TIMEOUT = 8
+TIMEOUT = 6   # seconds; the app never waits longer than this for research
+HOT_F = 76.0  # above this, warm water holds little oxygen and handling stress climbs
+COLD_F = 50.0
 CACHE_FILE = Path(__file__).with_name(".science_cache.json")
 CACHE_TTL_S = 24 * 3600
 
@@ -90,15 +92,15 @@ def science_query(cond: dict, lake_key: str = "") -> tuple[str, str]:
     wt = _num(cond, "water_temp_f")
     off = _num(cond, "pool_offset_ft")
     trend = (cond.get("water_trend") or "").lower()
-    if wt is not None and wt >= 80:
-        return ("black bass catch and release mortality water temperature", "Hot water and catch-and-release survival")
-    if off is not None and abs(off) >= 1.0 or trend in ("rising", "falling"):
-        return ("reservoir water level fluctuation largemouth bass", "How water-level swings change a reservoir's bass")
-    if wt is not None and wt < 50:
-        return ("black bass winter temperature metabolism", "How cold water slows bass down")
+    if wt is not None and wt > HOT_F:
+        return ('"largemouth bass" barotrauma OR thermal', "Hot water, deep fish and catch-and-release survival")
+    if wt is not None and wt < COLD_F:
+        return ('"largemouth bass" barotrauma OR thermal', "Cold water, deep fish and how bass handle it")
+    if (off is not None and abs(off) >= 1.0) or trend in ("rising", "falling"):
+        return ('"largemouth bass" reservoir water level', "How water-level swings change a reservoir's bass")
     if wt is not None and 58 <= wt <= 72 and _month(cond) in (3, 4, 5, 6):
-        return ("largemouth bass nest guarding angling", "Spawning bass and what catching them does")
-    return ("gizzard shad reservoir largemouth bass", "Gizzard shad, the fuel of Kansas reservoirs")
+        return ('"largemouth bass" nest guarding angling', "Spawning bass and what catching them does")
+    return ('"gizzard shad" reservoir foraging', "Gizzard shad, the fuel of Kansas reservoirs")
 
 
 # ---------------------------------------------------------------- 1. open science
@@ -133,7 +135,7 @@ def fetch_open_science(cond: dict, lake_key: str) -> list[dict]:
     params: dict[str, Any] = {
         "search": query,
         "filter": "is_oa:true,has_abstract:true",
-        "per-page": 3,
+        "per_page": 3,
         "sort": "cited_by_count:desc",
         "mailto": MAILTO,
         "select": "title,publication_year,primary_location,open_access,doi,abstract_inverted_index,cited_by_count",
@@ -231,7 +233,7 @@ def explain_lake_ecology(cond: dict, lake_key: str, intel: dict | None = None) -
                              "fish are.")
             behave.append("As water warms toward 60°F, bass eat more and start moving shallower. As it cools, they "
                           "feed hard and follow the bait.")
-        elif wt <= 78:
+        elif wt <= HOT_F:
             happening.append(f"The water is in the comfortable range for bass ({wt:.0f}°F). Their bodies run fast "
                              "and they digest food quickly.")
             behave.append("Warm, comfortable water means bass need to eat often, so they spread out to wherever the "
@@ -242,8 +244,9 @@ def explain_lake_ecology(cond: dict, lake_key: str, intel: dict | None = None) -
                              "layer can run low on oxygen.")
             behave.append("Bass need both cooler water and enough oxygen, so they hold where both exist: shade, wind-"
                           "mixed banks and the depth just above where oxygen runs out.")
-            acts.append((1, "Keep fish wet. Hot water holds less oxygen and fish tire fast, so unhook them in the "
-                            "water when you can, keep any photo under about 15 seconds, and release right away."))
+            acts.append((1, f"Keep air time under 15 seconds. Above {HOT_F:.0f}°F the water holds little oxygen and a "
+                            "fought bass is already out of breath, so unhook it in the water when you can, take the "
+                            "photo fast and get it back in."))
         if 58 <= wt <= 72 and month in (3, 4, 5, 6):
             happening.append("Spawning season: bass are building and guarding nests in the shallows.")
             acts.append((2, "If you catch a bass off a nest, release it right where you caught it, fast. Every minute "
@@ -251,10 +254,11 @@ def explain_lake_ecology(cond: dict, lake_key: str, intel: dict | None = None) -
         if month in (9, 10, 11) and wt < 70:
             happening.append("Fall cooling: the warm top layer is cooling down and mixing with the water below, and "
                              "bait moves into the creek arms.")
-        if wt < 50 or wt > 80:
-            acts.append((2, "Deep fish need care. Bass pulled up from about 20-25 ft or deeper can come up bloated and "
-                            "unable to swim down. If one floats, use a descending device to send it back to depth, and "
-                            "check KDWP guidance before venting."))
+        if wt < COLD_F or wt > HOT_F:
+            acts.append((2, "Bring a descending device. This is when bass sit deep, and fish pulled up from deeper "
+                            "than about 18–20 ft can come up with a swollen swim bladder and can't swim back down. "
+                            "Clip a floating fish to a descender and send it back to depth, or vent it properly "
+                            "(follow KDWP's how-to), then release it right away."))
 
     # --- clarity
     if secchi is not None:
@@ -285,8 +289,12 @@ def explain_lake_ecology(cond: dict, lake_key: str, intel: dict | None = None) -
                       "cover; the light change likely matters more than the pressure itself.")
 
     # --- always-on stewardship
-    acts.append((4, "Clean, drain, dry. Kansas law says to drain livewells and bilges and pull drain plugs before you "
-                    "hit the road. Zebra mussels and invasive carp travel lake to lake on boats and in bait buckets."))
+    acts.append((4, "Clean, drain, dry. Pull plants and mud off the hull, rudder and paddle; drain the livewell, bilge "
+                    "and any bait bucket and pull the drain plug before you leave the ramp (Kansas law); let the boat "
+                    "dry before the next lake. Zebra mussels and invasive carp travel lake to lake this way."))
+    acts.append((5, "Leave the shoreline standing. Willows, buttonbush and native grass hold the bank together, feed "
+                    "the bugs and baitfish bass eat, and set how many fish a lake can carry. Launch at ramps and "
+                    "don't cut or trample cover."))
     acts.append((5, "Pack out line and soft plastics. Old plastics don't break down, and fish and birds eat them."))
     acts.append((6, "Don't move live fish or wild-caught bait between lakes. It's how invasive species spread."))
 
