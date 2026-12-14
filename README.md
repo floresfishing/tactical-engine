@@ -47,7 +47,7 @@ streamlit run app.py
 ## Good to know
 - Free apps fall asleep after a few days with no visits. The first open after that takes about 30 seconds to wake up.
 - `lakes.py` follows the official 2027 KKA Roadrunner Series schedule. Lakes marked `verify=True` have a value I couldn't confirm (Melvern and Big Hill pools, Bone Creek pool). Event #4 (State Lake Roadrunner) can be any Kansas State Fishing Lake: search it by name in the lake box.
-- Bone Creek and Big Hill have lake notes but no launch ramps yet: their coordinates still need checking. Until then, tap the map to pin your launch. Add checked ramps in `lake_intel.py`.
+- Bone Creek and Big Hill each have one launch ramp in `lake_intel.py`. Add more there as "Name": (lat, lon).
 - A preset's `key` keeps your logged data attached when its display name changes (Perry Championship still files under "Perry").
 - No field logger here on purpose: Field Station is the on-water logger.
 - Bone Creek is a city lake and probably has no USGS gage. Wind and weather still work there.

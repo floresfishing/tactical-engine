@@ -30,7 +30,7 @@ LAKES = {
         "gauges": {"inflow": [], "lake": [], "outflow": []},
         "lat": 38.5000, "lon": -96.5000, "zoom": 7,
         "pool_ft": None, "verify": False,
-        "note": "2027 KKA Event #4 · Use Statewide Kansas Lake Search in sidebar to pick any KS State Fishing Lake",
+        "note": "2027 KKA Event #4 · Use Statewide Kansas Lake Search at the top of the page to pick any KS State Fishing Lake",
     },
     "Melvern (Jul 31)": {
         "gauges": {"inflow": ["06910800"], "lake": ["06910997"], "outflow": ["06911000"]},
