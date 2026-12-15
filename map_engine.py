@@ -485,6 +485,8 @@ def score_shoreline_segments(
         scored.append((p1, p2, fetch_mi, norm, compass((wind_from_deg + 180) % 360)))
 
     if cache_key and scored:
+        if len(_SHORE_CACHE) > 300:      # the what-if simulator can ask for hundreds of wind cases; keep memory flat
+            _SHORE_CACHE.clear()
         _SHORE_CACHE[cache_key] = scored
     return scored
 
