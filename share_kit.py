@@ -93,3 +93,64 @@ a.btn{{background:#161B22;color:#E6EDF3;border:1px solid #30363D;margin-top:8px}
   }});
 }})();
 </script></body></html>"""
+
+
+_PHONE = re.compile(r"iPhone|iPad|iPod|Android|Mobile", re.I)
+
+
+def is_phone(user_agent: str | None) -> bool:
+    """Phones and tablets: where a download can replace the app (home-screen apps have no back button)."""
+    return bool(_PHONE.search(user_agent or ""))
+
+
+def text_share_html(text: str, filename: str, title: str) -> str:
+    """Share / Copy for a small text file (the cutoff card): the share sheet when the phone has one, else a copy
+    button. Never a download, which in a home-screen app replaces the app with no way back."""
+    b64 = base64.b64encode(text.encode()).decode()
+    fn = html.escape(filename, quote=True)
+    ttl = html.escape(title, quote=True)
+    return f"""<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{{margin:0;font:14px/1.4 Archivo,-apple-system,Arial,sans-serif;color:#E6EDF3;background:transparent}}
+.row{{display:flex;gap:8px}}
+button{{flex:1;font:700 15px Montserrat,-apple-system,Arial,sans-serif;padding:12px 10px;border-radius:10px;border:1px solid #30363D;
+  background:#161B22;color:#E6EDF3;min-height:44px;cursor:pointer}}
+#ff-share{{background:#2BD687;color:#0E1117;border:0}}
+.hint{{color:#8B949E;font-size:12.5px;margin-top:6px}}
+</style></head><body>
+<div class="row"><button id="ff-share" type="button">Share / Save card</button><button id="ff-copy" type="button">Copy card text</button></div>
+<div class="hint" id="ff-hint">Paste it into Notes or a text to keep tonight's read.</div>
+<script>
+(function() {{
+  var raw = atob("{b64}"), bytes = new Uint8Array(raw.length);
+  for (var i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
+  var text = new TextDecoder().decode(bytes);
+  var f = new File([bytes], "{fn}", {{type: 'text/markdown'}});
+  var share = document.getElementById('ff-share'), copy = document.getElementById('ff-copy'), hint = document.getElementById('ff-hint');
+  var canFiles = false;
+  try {{ canFiles = !!(navigator.canShare && navigator.canShare({{files: [f]}})); }} catch (e) {{}}
+  if (!canFiles && !navigator.share) share.style.display = 'none';
+  share.addEventListener('click', function() {{
+    (canFiles ? navigator.share({{files: [f], title: "{ttl}"}}) : navigator.share({{title: "{ttl}", text: text}})).catch(function() {{}});
+  }});
+  copy.addEventListener('click', function() {{
+    var done = function() {{ hint.textContent = 'Copied. Paste it into Notes or a text.'; }};
+    if (navigator.clipboard && navigator.clipboard.writeText) {{
+      navigator.clipboard.writeText(text).then(done, function() {{ hint.textContent = 'Copy was blocked here; use Share instead.'; }});
+    }} else {{ hint.textContent = 'Copy is not available here; use Share instead.'; }}
+  }});
+}})();
+</script></body></html>"""
+
+
+def cookie_html(name: str, value: str | None, max_age_s: int) -> str:
+    """A zero-height snippet that stores (or, with value None, removes) a cookie for this app's address. A home-screen
+    app can reopen at the address it was saved with, which has no ?access= pass; the cookie brings the pass back."""
+    if not re.fullmatch(r"[A-Za-z0-9_]+", name):
+        raise ValueError("bad cookie name")
+    val = "" if value is None else value
+    if not re.fullmatch(r"[A-Za-z0-9._-]*", val):
+        raise ValueError("bad cookie value")
+    age = 0 if value is None else int(max_age_s)
+    return (f"<script>document.cookie = '{name}={val}; Max-Age={age}; Path=/; SameSite=Lax'"
+            f" + (location.protocol === 'https:' ? '; Secure' : '');</script>")

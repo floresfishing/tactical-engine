@@ -45,3 +45,15 @@ def check(token: str | None, tier: str, code: str | None, now: float | None = No
     if exp < _day(now) or exp > _day(now) + PASS_DAYS:
         return False
     return hmac.compare_digest(sig, _sig(tier, exp, code))
+
+
+COOKIES = {"free": "ff_access", "pro": "ff_pro"}
+
+
+def from_cookie(tier: str) -> str | None:
+    """The pass this browser saved for `tier`, if any (read from the request's cookies)."""
+    try:
+        import streamlit as st
+        return st.context.cookies.get(COOKIES[tier])
+    except Exception:
+        return None

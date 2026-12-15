@@ -122,6 +122,8 @@ h1, h2, h3, h4 {{ font-family: Montserrat, sans-serif !important; font-weight: 8
 .st-key-ramp_box [data-testid="stButtonGroup"] button {{ flex:0 0 auto !important; white-space:nowrap !important; }}
 html, body, [data-testid="stAppViewContainer"] {{ overflow-x:hidden !important; max-width:100vw !important; }}
 iframe[title*="streamlit_folium"] {{ width:100% !important; max-width:100% !important; }}
+/* Touch screens: no table download/fullscreen toolbar (a download in a home-screen app has no way back). */
+@media (pointer: coarse) {{ [data-testid="stElementToolbar"] {{ display:none !important; }} }}
 .ff-tiles {{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; }}
 @media (max-width: 640px) {{ .ff-tiles {{ grid-template-columns:repeat(2,minmax(0,1fr)); }} }}
 @media (max-width: 640px) {{ .hud-right {{ display:none; }} .hud-title {{ font-size:22px; }} .block-container {{ padding-top:3.6rem !important; padding-left:.8rem !important; padding-right:.8rem !important; }}
@@ -351,6 +353,12 @@ def access_gate() -> None:
             st.session_state["role"] = "follower"
             return
         _drop_param("access")                     # expired, or the code has changed since
+    # A home-screen app can reopen at the address it was saved with (no ?access=): the cookie saved at unlock covers it.
+    _ck = None if FORGET else PASS.from_cookie("free")
+    if _ck and PASS.check(_ck, "free", ACCESS_CODE):
+        st.session_state["role"] = "follower"
+        st.query_params["access"] = _ck
+        return
     prelaunch = ACCESS_CODE is None or PUBLIC
     links = [(f"TikTok {C.HANDLE}", TIKTOK_URL), (C.NEWSLETTER_NAME, BEEHIIV_URL)]
     if YOUTUBE_URL:
@@ -415,26 +423,51 @@ def access_gate() -> None:
     st.stop()
 
 
+def _ua() -> str:
+    try:
+        return st.context.headers.get("User-Agent", "") or ""
+    except Exception:
+        return ""
+
+
+PHONE = SHARE.is_phone(_ua())
+
+
 def _in_app_note() -> None:
     """Instagram / TikTok / Facebook open links in their own browser, where saving pictures fails and leaving the app
     reloads the page. Say so once, at the top, with the one-tap way out."""
-    try:
-        ua = st.context.headers.get("User-Agent", "")
-    except Exception:
-        ua = ""
-    app_name = SHARE.in_app_browser(ua)
+    app_name = SHARE.in_app_browser(_ua())
     if app_name:
         st.info(SHARE.in_app_note(app_name), icon="📱")
 
 
+def _cookie(tier: str, value: str | None) -> None:
+    """Save (or with None, remove) this browser's signed pass, so a home-screen app that reopens without the link's
+    ?access= still comes back unlocked. Never used for the Owner PIN."""
+    components.html(SHARE.cookie_html(PASS.COOKIES[tier], value, PASS.PASS_DAYS * 86400), height=0)
+
+
+FORGET = bool(st.session_state.pop("_forget", False))    # just pressed Lock: ignore and clear saved passes
+if FORGET:
+    _cookie("free", None)
+    _cookie("pro", None)
 _in_app_note()
 access_gate()
 OWNER = st.session_state.get("role") == "owner"
-if not OWNER and not st.session_state.get("pro") and st.query_params.get("pro"):   # Pro, back after a tab reload
-    if PASS.check(st.query_params.get("pro"), "pro", PRO_CODE):
+if not OWNER and not st.session_state.get("pro"):   # Pro, back after a tab reload or a home-screen relaunch
+    _pp = st.query_params.get("pro") or (None if FORGET else PASS.from_cookie("pro"))
+    if _pp and PASS.check(_pp, "pro", PRO_CODE):
         st.session_state["pro"] = True
-    else:
+        st.query_params["pro"] = _pp
+    elif st.query_params.get("pro"):
         _drop_param("pro")
+# Keep the current passes in a cookie too (once per session each), for home-screen apps.
+if not OWNER:
+    for _tier, _param in (("free", "access"), ("pro", "pro")):
+        _tok = st.query_params.get(_param)
+        if _tok and st.session_state.get(f"_ck_{_tier}") != _tok:
+            _cookie(_tier, _tok)
+            st.session_state[f"_ck_{_tier}"] = _tok
 PRO = OWNER or bool(st.session_state.get("pro"))   # set again after the sidebar, where Pro Scout unlocks
 
 
@@ -485,10 +518,11 @@ with st.sidebar:
     else:
         st.caption("Public Scout: your pins and waypoints stay on this device for this visit only.")
     if (OWNER or not PUBLIC) and st.button("Lock", width="stretch"):
-        for k in ("role", "page", "nav", "old_tool", "pro"):
+        for k in ("role", "page", "nav", "old_tool", "pro", "_ck_free", "_ck_pro"):
             st.session_state.pop(k, None)
         _drop_param("access")
         _drop_param("pro")
+        st.session_state["_forget"] = True
         st.rerun()
 
 PRO = OWNER or bool(st.session_state.get("pro"))
@@ -1111,9 +1145,14 @@ def _tab_shoreline() -> None:
             _cut = st.session_state.get(_ck) if can("cutoff_card") else None
             if _cut:
                 st.markdown(cutoff_card_html(lake_name, _cut), unsafe_allow_html=True)
-                st.download_button("⬇️ Save cutoff card (.md)", cutoff_card_md(lake_name, _cut),
-                                   f"cutoff_{re.sub(r'[^A-Za-z0-9]+', '_', lake_key).strip('_')}.md", "text/markdown",
-                                   on_click="ignore")
+                if PHONE:   # a download in a home-screen app replaces the app with no way back
+                    components.html(SHARE.text_share_html(cutoff_card_md(lake_name, _cut),
+                                                          f"cutoff_{re.sub(r'[^A-Za-z0-9]+', '_', lake_key).strip('_')}.md",
+                                                          f"7:00 PM cutoff card · {lake_name}"), height=86)
+                else:
+                    st.download_button("⬇️ Save cutoff card (.md)", cutoff_card_md(lake_name, _cut),
+                                       f"cutoff_{re.sub(r'[^A-Za-z0-9]+', '_', lake_key).strip('_')}.md", "text/markdown",
+                                       on_click="ignore")
 
 
 

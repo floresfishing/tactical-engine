@@ -757,3 +757,85 @@ def test_outline_has_no_page_download_button(tmp_path, lake_ring, monkeypatch):
     assert not any("Outline" in getattr(b, "label", "") for b in at.get("download_button"))
     src = (ROOT / "app.py").read_text()
     assert src.count("download_button(") == src.count('on_click="ignore"')  # no download reloads the page
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# 9. Home-screen app (full screen, no back button): nothing downloads in place of the app, and a relaunch stays unlocked
+# ---------------------------------------------------------------------------------------------------------------------
+@pytest.mark.parametrize("ua,phone", [(SAFARI, True), (CHROME, True), (IG_IPHONE, True),
+                                      ("Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) AppleWebKit/605.1.15 Safari/605.1.15", False),
+                                      ("", False)])
+def test_phone_detection(ua, phone):
+    assert SHARE.is_phone(ua) is phone
+
+
+def test_cutoff_share_card_never_leaves_the_page():
+    page = SHARE.text_share_html("# 7:00 PM Cutoff Card · Perry\n- Pool: +0.4 ft", "cutoff_Perry.md", "Cutoff · Perry")
+    assert "navigator.share" in page and "clipboard.writeText" in page
+    assert "download=" not in page and "window.open" not in page and "location" not in page
+
+
+def test_cookie_snippet_is_safe():
+    set_ = SHARE.cookie_html("ff_access", PASS.make("free", FREE), 86400)
+    assert "ff_access=" in set_ and "Max-Age=86400" in set_ and "SameSite=Lax" in set_
+    assert FREE not in set_                                                   # the code itself never goes in a cookie
+    assert "Max-Age=0" in SHARE.cookie_html("ff_access", None, 86400)
+    for bad in ("x'; alert(1); '", "a b", "<script>"):
+        with pytest.raises(ValueError):
+            SHARE.cookie_html("ff_access", bad, 60)
+
+
+def _relaunch(tmp_path, monkeypatch, cookies: dict, sec=None):
+    monkeypatch.setattr(PASS, "from_cookie", lambda tier: cookies.get(tier))
+    at = AppTest.from_file(APP, default_timeout=180)
+    for k, v in (sec or {"admin_pin": PIN, "access_code": FREE, "pro_code": PRO}).items():
+        at.secrets[k] = v
+    at.secrets["db_url"] = f"sqlite:///{tmp_path / 'test.db'}"
+    at.run()
+    return at
+
+
+def test_home_screen_relaunch_without_the_link_stays_unlocked(tmp_path, monkeypatch):
+    at = _relaunch(tmp_path, monkeypatch, {"free": PASS.make("free", FREE), "pro": PASS.make("pro", PRO)})
+    assert errors(at) == []
+    assert role(at) == "follower" and at.session_state["pro"] is True
+    assert PASS.check(at.query_params["access"][0] if isinstance(at.query_params["access"], list)
+                      else at.query_params["access"], "free", FREE)
+
+
+@pytest.mark.parametrize("cookies", [{"free": "ATTEMPT"}, {"free": PASS.make("free", "OLD-CODE")},
+                                     {"free": PASS.make("pro", FREE)}, {"pro": PASS.make("pro", PRO)}])
+def test_bad_or_partial_cookie_does_not_unlock(tmp_path, monkeypatch, cookies):
+    at = _relaunch(tmp_path, monkeypatch, cookies)
+    assert role(at) is None                                                   # a Pro pass alone doesn't open the gate
+
+
+def test_lock_ignores_the_saved_pass(tmp_path, monkeypatch):
+    at = _relaunch(tmp_path, monkeypatch, {"free": PASS.make("free", FREE)})
+    assert role(at) == "follower"
+    next(b for b in at.button if b.label == "Lock").click()
+    at.run()
+    assert role(at) is None and "access" not in at.query_params              # back at the gate, cookie being cleared
+
+
+def test_owner_never_gets_a_cookie(tmp_path, monkeypatch):
+    calls = []
+    monkeypatch.setattr(SHARE, "cookie_html", lambda name, value, age: calls.append((name, value)) or "")
+    at = app({"admin_pin": PIN, "access_code": FREE}, tmp_path, pick=None)
+    sign_in(at, PIN)
+    assert role(at) == "owner" and calls == []
+
+
+def test_phone_cutoff_card_shares_instead_of_downloading(tmp_path, monkeypatch):
+    monkeypatch.setattr(apis, "get_weather", fake_weather)
+    monkeypatch.setattr(SHARE, "is_phone", lambda ua: True)
+    at = app({"admin_pin": PIN}, tmp_path, role="owner", pick="Perry Championship (Sep 25–26)")
+    next(b for b in at.button if "Freeze 7:00 PM Cutoff Card" in b.label).click()
+    at.run()
+    assert errors(at) == []
+    assert not any("cutoff" in getattr(b, "label", "").lower() for b in at.get("download_button"))
+
+
+def test_touch_screens_hide_table_download_toolbar():
+    assert '@media (pointer: coarse) {{ [data-testid="stElementToolbar"] {{ display:none !important; }} }}' \
+        in (ROOT / "app.py").read_text()
