@@ -1,12 +1,11 @@
 """THE ATTEMPT // the control file.
 
-Change dates, links and what's free vs Pro here. You never need to open app.py for these.
+Change dates, links and rules here. You never need to open app.py for these.
 After you edit this file, commit it on GitHub; the live app picks it up on its next load.
 
 What does NOT go here: codes, PINs and private links. Those live only in Streamlit Secrets
 (App settings → Secrets on share.streamlit.io), never in this public repo:
     access_code = "..."   # the follower code in your bio and newsletter. Missing = only the owner can get in.
-    pro_code    = "..."   # the Pro Scout code. Missing = Pro Scout stays closed.
     admin_pin   = "..."   # your Owner PIN. Missing = no Owner mode.
     youtube_url = "..."   # optional YouTube button on the welcome screen
     db_url      = "..."   # optional permanent database (Supabase). Missing = temporary storage.
@@ -47,18 +46,11 @@ STORY_LINE = ("Built in Kansas by Flores Fishing · The Attempt, Year 3: rebuild
               "hypotheses on Kansas water in real time.")
 
 # ---------------------------------------------------------------------------------------------
-# 3. FREE vs PRO SCOUT
-#    True  = needs the Pro Scout code (pro_code in Secrets).
-#    False = free for everyone who has the follower code.
-#    The owner always gets everything. Trip & Sonar Log, the database and the Post Pack are
-#    Owner-only and can't be switched on here.
+# 3. NO PAYWALL
+#    Every public tool is free for every visitor: water levels, the satellite shoreline map,
+#    the 72-hour wind window, the 5:00 AM Starting Point, pins, the simulator and the cutoff card.
+#    Trip & Sonar Log, the database and the Post Pack are Owner-only (admin_pin in Secrets).
 # ---------------------------------------------------------------------------------------------
-PRO_ONLY = {
-    "simulator": True,         # what-if water and wind simulator
-    "launch_planner": True,    # 72-hour launch windows with ramp exposure
-    "cutoff_card": True,       # 7:00 PM tournament-eve cutoff card
-    "pins": True,              # tap the map to pin a launch or drop waypoints, with distance and fetch
-}
 
 # ---------------------------------------------------------------------------------------------
 # 4. KAYAK WIND LIMITS (the starting values; anyone can change theirs in the sidebar)

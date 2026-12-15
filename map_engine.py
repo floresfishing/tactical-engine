@@ -5,10 +5,11 @@ import math
 import time
 import folium
 from branca.element import MacroElement
-from folium.plugins import AntPath
 from jinja2 import Template
+import numpy as np
 import pandas as pd
 
+import shore_engine
 from resilience import SourceDown, fetch
 
 from engine import compass
@@ -407,6 +408,21 @@ def wind_note(wind_from_deg: float, mph: float) -> str:
     )
 
 
+_EXPO_CACHE: dict = {}
+
+
+def shore_exposure(outers, inners, wind_from_deg: float, wind_mph: float, cache_key: tuple | None = None) -> dict:
+    """The high-density (~40 m) shoreline exposure for this wind, cached per lake and wind (see shore_engine.py)."""
+    if cache_key and cache_key in _EXPO_CACHE:
+        return _EXPO_CACHE[cache_key]
+    res = shore_engine.exposure(outers, inners, wind_from_deg, wind_mph)
+    if cache_key:
+        if len(_EXPO_CACHE) > 120:          # the what-if simulator can ask for many wind cases; keep memory flat
+            _EXPO_CACHE.clear()
+        _EXPO_CACHE[cache_key] = res
+    return res
+
+
 def score_shoreline_segments(
     outers: list[list[tuple[float, float]]],
     inners: list[list[tuple[float, float]]],
@@ -414,81 +430,22 @@ def score_shoreline_segments(
     wind_mph: float,
     cache_key: tuple | None = None,
 ) -> list[tuple[tuple[float, float], tuple[float, float], float, float, str]]:
-    """Compute wave exposure severity along every shoreline segment around the entire lake."""
+    """Every ~40 m piece of shoreline as (p1, p2, fetch_mi, exposure 0-1, wind-hit direction).
+    Exposure is the estimated wave height at the bank over 0.45 m, so under 0.33 = calm (emerald),
+    0.33-0.78 = chop (amber), over 0.78 = blown out (crimson)."""
     if cache_key and cache_key in _SHORE_CACHE:
         return _SHORE_CACHE[cache_key]
-
-    all_pts = [pt for ring in outers for pt in ring]
-    span_lat_mi = (max(p[0] for p in all_pts) - min(p[0] for p in all_pts)) * 69.0
-    step_mi = max(0.05, min(0.28, span_lat_mi / 26.0))
-    probe_mi = max(0.03, step_mi * 0.45)
-
-    wind_rad = math.radians(wind_from_deg)
-    w_dx = math.sin(wind_rad)
-    w_dy = math.cos(wind_rad)
-
-    raw_segs = []
-    max_score = 0.01
-
-    for ring in outers + inners:
-        for i in range(len(ring) - 1):
-            p1 = ring[i]
-            p2 = ring[i + 1]
-            mid_lat = (p1[0] + p2[0]) * 0.5
-            mid_lon = (p1[1] + p2[1]) * 0.5
-            cos_lat = math.cos(math.radians(mid_lat))
-
-            dx = (p2[1] - p1[1]) * cos_lat
-            dy = p2[0] - p1[0]
-            seg_len = math.hypot(dx, dy)
-            if seg_len < 1e-8:
-                continue
-
-            n1_deg = math.degrees(math.atan2(-dy, dx)) % 360
-            n2_deg = (n1_deg + 180) % 360
-
-            t1_lat, t1_lon = offset(mid_lat, mid_lon, probe_mi, n1_deg)
-            t2_lat, t2_lon = offset(mid_lat, mid_lon, probe_mi, n2_deg)
-
-            if is_water(t1_lat, t1_lon, outers, inners):
-                water_normal_deg = n1_deg
-                start_lat, start_lon = t1_lat, t1_lon
-            elif is_water(t2_lat, t2_lon, outers, inners):
-                water_normal_deg = n2_deg
-                start_lat, start_lon = t2_lat, t2_lon
-            else:
-                water_normal_deg = n1_deg
-                start_lat, start_lon = mid_lat, mid_lon
-
-            n_rad = math.radians(water_normal_deg)
-            alignment = w_dx * math.sin(n_rad) + w_dy * math.cos(n_rad)
-
-            if alignment <= -0.15:
-                fetch_mi = 0.0
-                score = 0.0
-            else:
-                fetch_mi = probe_mi
-                for s in range(1, 28):
-                    plat, plon = offset(start_lat, start_lon, s * step_mi, wind_from_deg)
-                    if is_water(plat, plon, outers, inners):
-                        fetch_mi += step_mi
-                    else:
-                        break
-                angle_factor = max(0.15, (alignment + 0.15) / 1.15)
-                score = fetch_mi * angle_factor
-
-            if score > max_score:
-                max_score = score
-            raw_segs.append((p1, p2, fetch_mi, score))
-
-    scored = []
-    wind_scale = min(1.25, max(0.55, wind_mph / 12.0))
-    for p1, p2, fetch_mi, score in raw_segs:
-        norm = min(1.0, (score / max_score) * wind_scale)
-        scored.append((p1, p2, fetch_mi, norm, compass((wind_from_deg + 180) % 360)))
-
+    res = shore_exposure(outers, inners, wind_from_deg, wind_mph, cache_key)
+    if not res.get("n"):
+        return []
+    fr = res["frame"]
+    p1, p2 = fr.latlon(res["p1"]), fr.latlon(res["p2"])
+    hit = compass((wind_from_deg + 180) % 360)
+    norm = np.minimum(1.0, res["hs_m"] / 0.45)
+    scored = [((float(a[0]), float(a[1])), (float(b[0]), float(b[1])), float(f) / MI_TO_M, float(n), hit)
+              for a, b, f, n in zip(p1, p2, res["fetch_m"], norm)]
     if cache_key and scored:
-        if len(_SHORE_CACHE) > 300:      # the what-if simulator can ask for hundreds of wind cases; keep memory flat
+        if len(_SHORE_CACHE) > 120:
             _SHORE_CACHE.clear()
         _SHORE_CACHE[cache_key] = scored
     return scored
@@ -532,101 +489,40 @@ def build_map(
     if not interactive:
         m.add_child(_ScrollThrough())
 
-    folium.TileLayer(
-        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}",
-        attr="Esri World Topo",
-        name="Topo / Creeks",
-    ).add_to(m)
+    # Satellite first (the default), a dark label layer on top so place names read over the imagery, topo as a backup.
     folium.TileLayer(
         "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
-        attr="Esri World Imagery",
-        name="Satellite",
+        attr="Imagery &copy; Esri, Maxar, Earthstar Geographics, and the GIS User Community",
+        name="Satellite", max_zoom=19, max_native_zoom=18,
+    ).add_to(m)
+    folium.TileLayer(
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}",
+        attr="&copy; Esri World Topo", name="Topo / Creeks", max_zoom=19,
+    ).add_to(m)
+    folium.TileLayer(
+        "https://{s}.basemaps.cartocdn.com/dark_only_labels/{z}/{x}/{y}{r}.png",
+        attr="&copy; OpenStreetMap contributors &copy; CARTO", name="Labels", overlay=True, control=True, show=True,
+        subdomains="abcd", max_zoom=19, opacity=0.9,
     ).add_to(m)
 
     outers, inners = fetch_lake_polygons(center[0], center[1], lake_name)
 
     if outers and wind_from_deg is not None and wind_mph:
-        to_deg = (wind_from_deg + 180) % 360
-        anim_delay = max(180, min(1100, int(1300 - wind_mph * 45)))
-
         for ring in outers:
-            folium.Polygon(ring, stroke=False, fill=True, fill_color="#0f172a", fill_opacity=0.20).add_to(m)
-
+            folium.Polygon(ring, stroke=False, fill=True, fill_color="#0b1220", fill_opacity=0.16).add_to(m)
         skey = (round(center[0], 4), round(center[1], 4), lake_name.lower(), round(wind_from_deg, 0), round(wind_mph, 0))
-        scored_segs = score_shoreline_segments(outers, inners, wind_from_deg, wind_mph, cache_key=skey)
-        for p1, p2, fetch_mi, norm, hit_dir in scored_segs:
-            if norm < 0.22:
-                col, wt, status = "#22c55e", 4.5, "CALM / PROTECTED LEEWARD BANK"
-            elif norm < 0.48:
-                col, wt, status = "#38bdf8", 5.0, "LIGHT RIPPLE / CROSS-WIND BANK"
-            elif norm < 0.74:
-                col, wt, status = "#f59e0b", 6.0, "HEAVY CHOP / WIND-BLOWN POINT"
-            else:
-                col, wt, status = "#ef4444", 7.5, f"HARDEST HIT WAVE BANK ({hit_dir}-facing)"
-
-            folium.PolyLine(
-                [p1, p2],
-                color=col,
-                weight=wt,
-                opacity=0.92,
-                tooltip=f"{status} · Open Fetch: {fetch_mi:.2f} mi @ {wind_mph:.0f} mph",
-            ).add_to(m)
-
-        all_pts = [pt for ring in outers for pt in ring]
-        min_lat = min(p[0] for p in all_pts)
-        max_lat = max(p[0] for p in all_pts)
-        min_lon = min(p[1] for p in all_pts)
-        max_lon = max(p[1] for p in all_pts)
-        step_mi = max(0.06, ((max_lat - min_lat) * 69.0) / 22.0)
-
-        ray_n = 11
-        for r_idx in range(1, ray_n):
-            frac = r_idx / ray_n
-            starts = [
-                (min_lat + frac * (max_lat - min_lat), min_lon),
-                (min_lat + frac * (max_lat - min_lat), max_lon),
-                (min_lat, min_lon + frac * (max_lon - min_lon)),
-                (max_lat, min_lon + frac * (max_lon - min_lon)),
-            ]
-            for s_lat, s_lon in starts:
-                seg: list[tuple[float, float]] = []
-                for step in range(44):
-                    plat, plon = offset(s_lat, s_lon, step * step_mi * 1.25, to_deg)
-                    if not (min_lat <= plat <= max_lat and min_lon <= plon <= max_lon):
-                        break
-                    if is_water(plat, plon, outers, inners):
-                        seg.append((plat, plon))
-                    else:
-                        if len(seg) >= 3:
-                            mid = len(seg) // 2
-                            AntPath(
-                                locations=seg[: mid + 1],
-                                color="#38bdf8",
-                                pulse_color="#e0f2fe",
-                                delay=anim_delay,
-                                dash_array=[10, 20],
-                                weight=2.2,
-                                opacity=0.75,
-                            ).add_to(m)
-                            AntPath(
-                                locations=seg[mid:],
-                                color="#ef4444",
-                                pulse_color="#fef08a",
-                                delay=anim_delay,
-                                dash_array=[10, 20],
-                                weight=3.2,
-                                opacity=0.88,
-                            ).add_to(m)
-                            folium.RegularPolygonMarker(
-                                seg[-1],
-                                number_of_sides=3,
-                                radius=5,
-                                rotation=to_deg - 90,
-                                color="#ef4444",
-                                fill_color="#fef08a",
-                                fill_opacity=0.95,
-                            ).add_to(m)
-                        seg = []
+        res = shore_exposure(outers, inners, wind_from_deg, wind_mph, cache_key=skey)
+        label = {"calm": "CALM · leeward pocket", "chop": "MODERATE CHOP", "blown": "BLOWN OUT · main-lake bank"}
+        for run in shore_engine.runs(res):
+            col = shore_engine.COLORS[run["cls"]]
+            lo, hi = run["fetch_m"]
+            tip = (f"{label[run['cls']]} · fetch {lo / MI_TO_M:.2f}–{hi / MI_TO_M:.2f} mi · "
+                   f"waves up to ~{run['hs_m'] * 3.281:.1f} ft @ {wind_mph:.0f} mph")
+            folium.PolyLine(run["latlon"], color=col, weight=11, opacity=0.22, interactive=False).add_to(m)   # glow
+            folium.PolyLine(run["latlon"], color=col, weight=3.6, opacity=0.97, tooltip=tip).add_to(m)
+        for shaft, head in shore_engine.wind_arrows(res):
+            folium.PolyLine(shaft, color="#E6EDF3", weight=2, opacity=0.75, interactive=False).add_to(m)
+            folium.PolyLine(head, color="#E6EDF3", weight=2, opacity=0.85, interactive=False).add_to(m)
     elif outers:
         for ring in outers:
             folium.PolyLine(ring, color="#38bdf8", weight=2.5, opacity=0.85).add_to(m)
@@ -682,8 +578,8 @@ def build_map(
     </style>
     <div class="ff-legend">
         <b>Shoreline wave exposure</b>
-        <div><span style="color:#22c55e;">▬</span> Calm pocket &nbsp; <span style="color:#38bdf8;">▬</span> Light ripple</div>
-        <div><span style="color:#f59e0b;">▬</span> Heavy chop &nbsp; <span style="color:#ef4444;">▬</span> Blown-out bank</div>
+        <div><span style="color:#10B981;">▬</span> Calm (&lt;0.5 ft) &nbsp; <span style="color:#F59E0B;">▬</span> Chop (0.5–1 ft)</div>
+        <div><span style="color:#EF4444;">▬</span> Blown out (1 ft+) &nbsp; <span style="color:#E6EDF3;">➝</span> wind</div>
     </div>
     """
     if watermark:
@@ -746,7 +642,7 @@ def lake_outline_png(
     return buf.getvalue()
 
 
-# ---------------- Point tools (Pro Scout): distance and fetch for one spot ----------------
+# ---------------- Point tools: distance and fetch for one spot ----------------
 def distance_mi(a: tuple[float, float], b: tuple[float, float]) -> tuple[float, float]:
     """Great-circle miles and initial bearing (degrees) from a to b."""
     la1, lo1, la2, lo2 = map(math.radians, (a[0], a[1], b[0], b[1]))
@@ -762,24 +658,34 @@ def point_fetch_mi(
     outers: list[list[tuple[float, float]]], inners: list[list[tuple[float, float]]],
     step_mi: float = 0.04, max_mi: float = 8.0, shore_slack_mi: float = 0.15,
 ) -> float:
-    """Open water the wind crosses before it reaches this spot (the fetch), in miles. A spot on the bank, like a
-    ramp, is allowed a short walk out to the water first. 0 means the wind arrives over land."""
-    if not outers:
+    """Open water the wind crosses before it reaches this spot (the fetch), in miles: a ray cast upwind against the
+    real shoreline. A spot on the bank, like a ramp, may sit up to `shore_slack_mi` from the water.
+    0 means the wind arrives over land. (`step_mi` is kept for old callers and no longer used.)"""
+    rings = [r for r in (outers or []) if len(r) >= 3] + [r for r in (inners or []) if len(r) >= 3]
+    if not rings:
         return 0.0
-    start = 0.0
-    while start <= shore_slack_mi and not is_water(*offset(lat, lon, start, wind_from_deg), outers, inners):
-        start += step_mi
-    if start > shore_slack_mi:
-        return 0.0
-    d = start
-    while d < max_mi and is_water(*offset(lat, lon, d + step_mi, wind_from_deg), outers, inners):
-        d += step_mi
-    return round(d - start + step_mi / 2, 2)
+    fr = shore_engine.Frame(lat, lon)
+    a_, b_ = [], []
+    for r in rings:
+        xy = shore_engine._closed(fr.xy(np.array(r, dtype=float)))
+        a_.append(xy[:-1])
+        b_.append(xy[1:])
+    A, B = np.vstack(a_), np.vstack(b_)
+    wr = math.radians(wind_from_deg)
+    up = np.array([[math.sin(wr), math.cos(wr)]])
+    p = np.zeros((1, 2))
+    max_m = max_mi * MI_TO_M
+    if not shore_engine.points_in_water(p, A, B)[0]:
+        to_water = float(shore_engine.ray_distance(p, up, A, B, max_m)[0])
+        if to_water > shore_slack_mi * MI_TO_M:
+            return 0.0
+        p = p + up * (to_water + 0.5)
+    return round(float(shore_engine.ray_distance(p, up, A, B, max_m)[0]) / MI_TO_M, 2)
 
 
 def fetch_label(fetch_mi: float, mph: float) -> str:
-    """Rough wave feel from fetch and wind, for a kayak."""
-    if mph < 5 or fetch_mi < 0.1:
+    """Wave feel for a kayak from fetch and wind, on the same wave-height bands as the shoreline colors."""
+    hs = float(shore_engine.wave_height_m(mph, max(fetch_mi, 0.0) * MI_TO_M))
+    if hs < 0.06:
         return "Sheltered"
-    load = mph * math.sqrt(max(fetch_mi, 0.0))
-    return "Light ripple" if load < 8 else "Chop" if load < 16 else "Rough"
+    return "Light ripple" if hs < shore_engine.CALM_M else "Chop" if hs < shore_engine.BLOWN_M else "Rough"

@@ -4,7 +4,7 @@ The link carries `?access=<pass>` (Free) or `?pro=<pass>` (Pro), never the code 
 HMAC-SHA256 signature keyed by the current code, so:
   - reading a pass off a shared link or a screenshot doesn't reveal the code;
   - a pass can't be edited to last longer or to unlock the other tier;
-  - changing access_code or pro_code in Streamlit Secrets cancels every pass already handed out;
+  - changing access_code in Streamlit Secrets cancels every pass already handed out;
   - a pass stops working on its own after PASS_DAYS.
 The Owner PIN never gets a pass: Owner mode lives in the session only and a reload always asks for the PIN again.
 """

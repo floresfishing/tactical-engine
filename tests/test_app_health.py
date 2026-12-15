@@ -32,7 +32,7 @@ ROOT = Path(__file__).resolve().parents[1]
 APP = str(ROOT / "app.py")
 KS_BBOX = (36.99, 40.01, -102.06, -94.58)      # Kansas: lat min/max, lon min/max
 
-FREE, PRO, PIN = "TEST-FREE-CODE", "TEST-PRO-CODE", "TEST-OWNER-PIN"   # made-up codes for these tests only
+FREE, PRO, PIN = "TEST-FREE-CODE", "TEST-OLD-PRO-CODE", "TEST-OWNER-PIN"   # made-up codes for these tests only
 MILFORD = "Milford (Apr 24)"
 BONE = "Bone Creek / Cedar Creek / Fort Scott (Mar 20)"
 
@@ -77,7 +77,7 @@ def fake_weather(_lat=None, _lon=None) -> pd.DataFrame:
                          "cloud_pct": 40.0, "air_f": 60.0})
 
 
-def app(secrets: dict, tmp_path, role=None, pick=MILFORD, pro=False, page=None) -> AppTest:
+def app(secrets: dict, tmp_path, role=None, pick=MILFORD, page=None) -> AppTest:
     at = AppTest.from_file(APP, default_timeout=180)
     for k, v in secrets.items():
         at.secrets[k] = v
@@ -86,8 +86,6 @@ def app(secrets: dict, tmp_path, role=None, pick=MILFORD, pro=False, page=None) 
         at.session_state["lake_pick"] = {"kka": pick}
     if role:
         at.session_state["role"] = role
-    if pro:
-        at.session_state["pro"] = True
     if page:
         at.session_state["page"] = page
     at.run()
@@ -172,7 +170,7 @@ def test_unknown_lake_goes_to_search():
 
 
 # ---------------------------------------------------------------------------------------------------------------------
-# 2. Gates: Free (access_code), Pro (pro_code), Owner (admin_pin), and what each one can touch
+# 2. Gates: Follower (access_code), Owner (admin_pin), and what each one can touch
 # ---------------------------------------------------------------------------------------------------------------------
 def test_gate_closed_when_access_code_missing(tmp_path):
     at = app({"admin_pin": PIN}, tmp_path, pick=None)
@@ -228,31 +226,19 @@ def test_follower_never_sees_owner_tools(tmp_path):
     assert "your pins and waypoints stay on this device" in t
 
 
-def test_pro_code_missing_keeps_pro_closed(tmp_path):
-    at = app({"admin_pin": PIN, "access_code": FREE}, tmp_path, role="follower")
-    at.toggle(key="pro_toggle").set_value(True)
-    at.run()
-    assert "Pro Scout isn't open yet" in text(at)
-    assert not any(ti.label == "Pro Scout code" for ti in at.text_input)
-
-
-def test_pro_code_unlocks_pro_tools(tmp_path):
-    at = app({"admin_pin": PIN, "access_code": FREE, "pro_code": PRO}, tmp_path, role="follower", pick=BONE)
-    assert not any("Simulate" in t.label for t in at.toggle)          # Free: no simulator
-    at.toggle(key="pro_toggle").set_value(True)
-    at.run()
-    box = next(ti for ti in at.text_input if ti.label == "Pro Scout code")
-    box.input("wrong")
-    next(b for b in at.button if b.label == "Unlock").click()
-    at.run()
-    assert not at.session_state["pro"] if "pro" in at.session_state else True
-    next(ti for ti in at.text_input if ti.label == "Pro Scout code").input(PRO.lower())
-    next(b for b in at.button if b.label == "Unlock").click()
-    at.run()
-    assert at.session_state["pro"] is True and not errors(at)
-    assert any("Simulate" in t.label for t in at.toggle)
-    assert role(at) == "follower"                                     # Pro is not Owner
+def test_no_paywall_every_public_tool_is_free(tmp_path, lake_ring, monkeypatch):
+    monkeypatch.setattr(apis, "get_weather", fake_weather)
+    at = app({"admin_pin": PIN, "access_code": FREE, "pro_code": "LEFTOVER"}, tmp_path, role="follower", pick=BONE)
+    assert errors(at) == []
+    keys = {t.key for t in at.toggle}
+    assert "map_pin" in keys and "map_pan" in keys and "pro_toggle" not in keys
+    assert any("Simulate" in t.label for t in at.toggle)                # the what-if simulator is open
+    assert not any("Pro Scout" in ti.label for ti in at.text_input)
+    assert "Pro Scout" not in text(at) and "72-hour launch planner" in text(at)
+    assert role(at) == "follower"                                       # free is still not Owner
     assert not any(getattr(s, "key", None) == "nav" for s in at.segmented_control)
+    src = (ROOT / "app.py").read_text() + (ROOT / "config.py").read_text()
+    assert "pro_code" not in src and "PRO_ONLY" not in src
 
 
 def _drop_waypoint(at: AppTest, name: str) -> AppTest:
@@ -271,7 +257,7 @@ def test_visitor_waypoints_stay_in_the_session(tmp_path, lake_ring):
     apis_weather = apis.get_weather
     try:
         apis.get_weather = fake_weather
-        at = app({"admin_pin": PIN, "access_code": FREE, "pro_code": PRO}, tmp_path, role="follower", pro=True, pick=BONE)
+        at = app({"admin_pin": PIN, "access_code": FREE}, tmp_path, role="follower", pick=BONE)
         before = waypoint_rows(tmp_path)
         _drop_waypoint(at, "Visitor Spot")
         assert not errors(at)
@@ -281,7 +267,7 @@ def test_visitor_waypoints_stay_in_the_session(tmp_path, lake_ring):
         own = app({"admin_pin": PIN}, tmp_path, role="owner", pick=BONE)
         _drop_waypoint(own, "Owner Secret Spot")
         assert waypoint_rows(tmp_path) == before + 1
-        again = app({"admin_pin": PIN, "access_code": FREE, "pro_code": PRO}, tmp_path, role="follower", pro=True, pick=BONE)
+        again = app({"admin_pin": PIN, "access_code": FREE}, tmp_path, role="follower", pick=BONE)
         assert "Owner Secret Spot" not in text(again)
         assert all("Owner Secret Spot" not in str(df.value.to_dict()) for df in again.dataframe)
     finally:
@@ -291,7 +277,7 @@ def test_visitor_waypoints_stay_in_the_session(tmp_path, lake_ring):
 def test_no_secret_values_in_the_repo():
     """The public repo carries no code values: every gate reads Streamlit Secrets with no default."""
     src = (ROOT / "app.py").read_text()
-    for name in ("access_code", "admin_pin", "pro_code", "youtube_url"):
+    for name in ("access_code", "admin_pin", "youtube_url"):
         assert re.search(rf'_secret\("{name}"\)', src), name
         assert not re.search(rf'_secret\("{name}",', src), f"{name} has a default"
 
@@ -555,7 +541,7 @@ def test_mobile_css_and_map_settings_in_app():
 
 def test_map_controls_default_off(tmp_path, lake_ring, monkeypatch):
     monkeypatch.setattr(apis, "get_weather", fake_weather)
-    at = app({"admin_pin": PIN, "access_code": FREE, "pro_code": PRO}, tmp_path, role="follower", pro=True, pick=BONE)
+    at = app({"admin_pin": PIN, "access_code": FREE}, tmp_path, role="follower", pick=BONE)
     assert errors(at) == []
     assert at.toggle(key="map_pan").value is False and at.toggle(key="map_pin").value is False
     assert not any("Drop waypoint" in (s.options or []) for s in at.segmented_control)
@@ -564,11 +550,11 @@ def test_map_controls_default_off(tmp_path, lake_ring, monkeypatch):
     assert errors(at) == []
 
 
-def test_free_visitor_has_pan_but_no_pin_toggle(tmp_path, lake_ring, monkeypatch):
+def test_free_visitor_has_pan_and_pin_toggles(tmp_path, lake_ring, monkeypatch):
     monkeypatch.setattr(apis, "get_weather", fake_weather)
     at = app({"admin_pin": PIN, "access_code": FREE}, tmp_path, role="follower", pick=BONE)
     keys = {t.key for t in at.toggle}
-    assert "map_pan" in keys and "map_pin" not in keys
+    assert "map_pan" in keys and "map_pin" in keys
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -626,20 +612,18 @@ def test_raw_code_or_bad_pass_in_link_does_not_unlock(tmp_path):
         assert "access" not in at.query_params                                  # the dead pass is cleared
 
 
-def test_pro_unlock_survives_a_tab_reload(tmp_path):
-    sec = {"admin_pin": PIN, "access_code": FREE, "pro_code": PRO}
+def test_old_pro_links_are_dropped_harmlessly(tmp_path):
     at = AppTest.from_file(APP, default_timeout=180)
-    for k, v in sec.items():
-        at.secrets[k] = v
+    at.secrets["access_code"] = FREE
     at.secrets["db_url"] = f"sqlite:///{tmp_path / 'test.db'}"
     at.query_params["access"] = PASS.make("free", FREE)
     at.query_params["pro"] = PASS.make("pro", PRO)
     at.run()
-    assert role(at) == "follower" and at.session_state["pro"] is True and errors(at) == []
+    assert role(at) == "follower" and errors(at) == [] and "pro" not in at.query_params
 
 
 def test_owner_pin_never_goes_in_the_link(tmp_path):
-    at = app({"admin_pin": PIN, "access_code": FREE, "pro_code": PRO}, tmp_path, pick=None)
+    at = app({"admin_pin": PIN, "access_code": FREE}, tmp_path, pick=None)
     sign_in(at, PIN)
     assert role(at) == "owner"
     qp = {k: (v[0] if isinstance(v, list) else v) for k, v in at.query_params.items()}
@@ -788,7 +772,7 @@ def test_cookie_snippet_is_safe():
 def _relaunch(tmp_path, monkeypatch, cookies: dict, sec=None):
     monkeypatch.setattr(PASS, "from_cookie", lambda tier: cookies.get(tier))
     at = AppTest.from_file(APP, default_timeout=180)
-    for k, v in (sec or {"admin_pin": PIN, "access_code": FREE, "pro_code": PRO}).items():
+    for k, v in (sec or {"admin_pin": PIN, "access_code": FREE}).items():
         at.secrets[k] = v
     at.secrets["db_url"] = f"sqlite:///{tmp_path / 'test.db'}"
     at.run()
@@ -796,9 +780,9 @@ def _relaunch(tmp_path, monkeypatch, cookies: dict, sec=None):
 
 
 def test_home_screen_relaunch_without_the_link_stays_unlocked(tmp_path, monkeypatch):
-    at = _relaunch(tmp_path, monkeypatch, {"free": PASS.make("free", FREE), "pro": PASS.make("pro", PRO)})
+    at = _relaunch(tmp_path, monkeypatch, {"free": PASS.make("free", FREE)})
     assert errors(at) == []
-    assert role(at) == "follower" and at.session_state["pro"] is True
+    assert role(at) == "follower"
     assert PASS.check(at.query_params["access"][0] if isinstance(at.query_params["access"], list)
                       else at.query_params["access"], "free", FREE)
 
@@ -807,7 +791,7 @@ def test_home_screen_relaunch_without_the_link_stays_unlocked(tmp_path, monkeypa
                                      {"free": PASS.make("pro", FREE)}, {"pro": PASS.make("pro", PRO)}])
 def test_bad_or_partial_cookie_does_not_unlock(tmp_path, monkeypatch, cookies):
     at = _relaunch(tmp_path, monkeypatch, cookies)
-    assert role(at) is None                                                   # a Pro pass alone doesn't open the gate
+    assert role(at) is None                                                   # an old Pro pass alone doesn't open the gate
 
 
 def test_lock_ignores_the_saved_pass(tmp_path, monkeypatch):
@@ -839,3 +823,119 @@ def test_phone_cutoff_card_shares_instead_of_downloading(tmp_path, monkeypatch):
 def test_touch_screens_hide_table_download_toolbar():
     assert '@media (pointer: coarse) {{ [data-testid="stElementToolbar"] {{ display:none !important; }} }}' \
         in (ROOT / "app.py").read_text()
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# 8. High-resolution shoreline engine, satellite map and the 5:00 AM Starting Point
+# ---------------------------------------------------------------------------------------------------------------------
+import shore_engine as SE  # noqa: E402
+import starting_point as SP  # noqa: E402
+
+
+def _box_lake(lat0=38.0, lon0=-97.0, w_m=5000.0, h_m=1200.0, island=True):
+    """A made-up 5 km east-west lake (with a small island) in lat/lon, outer ring counter-clockwise."""
+    fr = SE.Frame(lat0, lon0)
+    outer = np.array([[-w_m / 2, -h_m / 2], [w_m / 2, -h_m / 2], [w_m / 2, h_m / 2], [-w_m / 2, h_m / 2], [-w_m / 2, -h_m / 2]])
+    isl = np.array([[-150, -100], [-150, 100], [150, 100], [150, -100], [-150, -100]])
+    to_ll = lambda xy: [tuple(map(float, p)) for p in fr.latlon(xy)]   # noqa: E731
+    return [to_ll(outer)], ([to_ll(isl)] if island else [])
+
+
+def test_wave_height_physics():
+    assert SE.wave_height_m(0, 5000) == 0
+    hs = SE.wave_height_m(15, 5000) * 3.281
+    assert 0.7 < hs < 0.9                                   # ~0.8 ft: 15 mph over 5 km
+    assert SE.wave_height_m(25, 8000) > SE.wave_height_m(15, 8000) > SE.wave_height_m(15, 500)
+    assert [SE.wave_class(h) for h in (0.05, 0.2, 0.5)] == [0, 1, 2]
+
+
+def test_shoreline_sampled_every_40m_and_windward_bank_is_rough():
+    outers, inners = _box_lake()
+    res = SE.exposure(outers, inners, 270.0, 15.0)          # west wind
+    seg = np.hypot(*(res["p2"] - res["p1"]).T)
+    assert res["n"] > 300 and seg.max() <= SE.SPACING_M + 1e-6
+    face = res["facing_deg"]
+    east = (np.abs(((face - 270) + 180) % 360 - 180) < 20)  # east bank faces west, into the wind
+    west = (np.abs(((face - 90) + 180) % 360 - 180) < 20)
+    assert east.any() and west.any()
+    assert (res["cls"][east] >= 1).all()                     # windward east bank: chop or worse
+    assert (res["cls"][west] == 0).all()                     # leeward west bank: calm
+    assert res["fetch_m"][east].max() > 2000
+    runs = SE.runs(res)
+    assert runs and {r["cls"] for r in runs} >= {"calm", "chop"}
+    assert all(len(r["latlon"]) >= 2 for r in runs)
+    assert SE.wind_arrows(res, n=5)
+
+
+def test_island_shore_is_part_of_the_shoreline():
+    outers, inners = _box_lake()
+    with_isl = SE.exposure(outers, inners, 270.0, 15.0)["n"]
+    without = SE.exposure(outers, [], 270.0, 15.0)["n"]
+    assert with_isl > without
+
+
+def test_starting_point_season_and_depth():
+    assert SP.season(45, date(2027, 2, 1)) == "cold"
+    assert SP.season(54, date(2027, 3, 20)) == "prespawn"
+    assert SP.season(64, date(2027, 4, 24)) == "spawn"
+    assert SP.season(80, date(2027, 7, 31)) == "summer"
+    assert SP.season(66, date(2027, 10, 10)) == "fall"
+    assert SP.season(None, date(2027, 12, 15)) == "cold"     # no live reading: Kansas monthly typical
+    lo, hi, _ = SP.depth_zone(64, 0, date(2027, 4, 24))
+    hi_lo, hi_hi, why_hi = SP.depth_zone(64, 3.0, date(2027, 4, 24))
+    lo_lo, lo_hi, why_lo = SP.depth_zone(64, -4.0, date(2027, 4, 24))
+    assert hi_hi > hi and "flooded" in why_hi
+    assert lo_lo > lo and "first drop" in why_lo
+    assert SP.maps_url(38.123456, -97.5) == "https://www.google.com/maps/dir/?api=1&destination=38.12346,-97.50000"
+
+
+def test_starting_point_ramps_and_zones_use_public_data_only():
+    outers, inners = _box_lake(island=False)
+    fr = SE.Frame(38.0, -97.0)
+    west_ramp = tuple(map(float, fr.latlon(np.array([[-2490.0, 0.0]]))[0]))
+    east_ramp = tuple(map(float, fr.latlon(np.array([[2490.0, 0.0]]))[0]))
+    ramps = SP.best_ramps({"East Ramp": east_ramp, "West Ramp": west_ramp}, 270.0, 15.0, outers, inners, map_engine.point_fetch_mi)
+    assert ramps[0]["name"] == "West Ramp" and ramps[0]["fetch_mi"] < ramps[1]["fetch_mi"]
+    assert ramps[0]["url"].startswith("https://www.google.com/maps/dir/?api=1&destination=")
+    res = SE.exposure(outers, inners, 270.0, 15.0)
+    zs = SP.zones(res, 64, 0.5, today=date(2027, 4, 24), ref=(ramps[0]["lat"], ramps[0]["lon"]))
+    assert 1 <= len(zs) <= 3
+    assert all(z["cls"] != "blown" for z in zs)
+    assert all(z["title"] and z["depth"][0] < z["depth"][1] and "from_ramp_mi" in z for z in zs)
+    safe = SP.zones(res, 64, 0.5, safe_only=True, today=date(2027, 4, 24))
+    assert all(z["cls"] == "calm" for z in safe)
+
+
+def test_wind_at_reads_the_5am_forecast():
+    wx = fake_weather()
+    day = wx["time"].dt.date.iloc[-30]
+    w = SP.wind_at(wx, day, 5)
+    assert w and set(w) == {"mph", "gust", "from_deg"}
+    assert SP.wind_at(None, day) is None and SP.wind_at(wx, None) is None
+
+
+def test_map_is_satellite_with_tactical_labels_and_glowing_shoreline(lake_ring):
+    html = _map_html(False)
+    assert "World_Imagery" in html and "dark_only_labels" in html
+    assert "#10B981" in html and ("#F59E0B" in html or "#EF4444" in html)
+    assert "SCOUTED ON THE ATTEMPT · @FISHFLORES3" in html
+    assert re.search(r"dragging:\s*false", html)            # still by default: thumb scroll never trapped
+
+
+def test_5am_starting_point_card_renders_below_the_map(tmp_path, lake_ring, monkeypatch):
+    monkeypatch.setattr(apis, "get_weather", fake_weather)
+    at = app({"access_code": FREE}, tmp_path, role="follower", pick=BONE)
+    assert errors(at) == []
+    t = text(at)
+    assert "5:00 AM Starting Point" in t
+    assert "ZONE 1" in t and "BEST SAFE LAUNCH" in t
+    ramp = next(iter(get_ramps(BONE).values()))
+    assert f"https://www.google.com/maps/dir/?api=1&destination={ramp[0]:.5f},{ramp[1]:.5f}" in t
+    src = (ROOT / "app.py").read_text()
+    body = src[src.index("def _starting_point_card"):src.index("# ----- Tab 1:")]
+    assert "wps" not in body and "waypoints" not in body and "db." not in body   # zero private waypoints
+
+
+def get_ramps(pick):
+    from lake_intel import get_ramps_for_lake
+    return get_ramps_for_lake(lakes.LAKES[pick]["key"])
