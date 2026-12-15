@@ -65,3 +65,19 @@ PRO_ONLY = {
 # ---------------------------------------------------------------------------------------------
 WIND_SAFE = (10, 15)     # (sustained mph, gust mph): both under these = Safe
 WIND_GRIND = (15, 22)    # either at or over these = Small-Craft Grind; in between = Chop
+
+# ---------------------------------------------------------------------------------------------
+# 5. 2027 KKA RULES (shown on the 7:00 PM cutoff card and in each preset's note)
+#    Entered from the 2027 Kansas Kayak Anglers rules as Ernesto gave them. If KKA posts a change,
+#    edit the words here; the app and the cutoff card follow.
+# ---------------------------------------------------------------------------------------------
+PREFISH_CUTOFF_HOUR = 19        # 7:00 PM the evening before every stop
+KKA_RULES = [
+    ("Pre-fishing cutoff", "7:00 PM the evening before every stop."),
+    ("No portaging", "Launch from a legal public launch ramp only."),
+    ("Team side-pot (optional)", "$20, random-draw 2-person teams, 3 fish per angler."),
+]
+# Rules for one stop, by lake id from the schedule above.
+EVENT_RULES = {
+    "Perry": "Championship format: best 10 fish combined across both days (Sep 25–26), not 5 per day.",
+}

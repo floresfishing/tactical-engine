@@ -207,9 +207,16 @@ def _cutoff_lines(c: dict) -> list[str]:
     return out
 
 
+def _rules_for(c: dict) -> list[tuple[str, str]]:
+    """The 2027 KKA rules from config.py, plus this stop's own rule (Perry's championship format)."""
+    extra = C.EVENT_RULES.get(c.get("key") or "")
+    return list(C.KKA_RULES) + ([("This stop", extra)] if extra else [])
+
+
 def cutoff_card_md(name: str, c: dict) -> str:
     md = [f"# 7:00 PM Cutoff Card · {name}", f"Frozen {c['frozen'].strftime('%a %b %d, %I:%M %p').replace(' 0', ' ')}", ""]
     md += [f"- {x}" for x in _cutoff_lines(c)]
+    md += ["", f"## {C.SEASON} KKA rules"] + [f"- **{h}:** {t}" for h, t in _rules_for(c)]
     md += ["", "## Top calm leeward pockets"]
     md += ([f"{i}. {p['sector']} shoreline · {p['dist_mi']:.1f} mi @ {p['heading']} · max fetch {p['max_fetch']:.2f} mi"
             for i, p in enumerate(c["pockets"], 1)] or ["(shoreline map didn't load)"])
@@ -217,13 +224,14 @@ def cutoff_card_md(name: str, c: dict) -> str:
 
 
 def cutoff_card_html(name: str, c: dict) -> str:
-    late = c["frozen"].hour >= 19
+    late = c["frozen"].hour >= C.PREFISH_CUTOFF_HOUR
     stamp = c["frozen"].strftime("%a %b %d · %I:%M %p").replace(" 0", " ")
     facts = "<br>".join(_cutoff_lines(c))
     early = "" if late else f'<span style="color:{MUTED};font:600 12px Montserrat,sans-serif"> (before 7:00 PM)</span>'
     pk = "".join(f'<li style="margin:0 0 4px"><b>{p["sector"]} shoreline</b> · {p["dist_mi"]:.1f} mi @ {p["heading"]}'
                  f' <span style="color:{MUTED}">· max fetch {p["max_fetch"]:.2f} mi</span></li>' for p in c["pockets"])
     pk = pk or f'<li style="color:{MUTED}">Shoreline map didn\'t load, so no pockets ranked.</li>'
+    rules = "".join(f'<li style="margin:0 0 3px"><b>{h}:</b> {t}</li>' for h, t in _rules_for(c))
     return f"""
     <div class="hud-card" style="border-top:4px solid {AMBER};padding:16px 18px">
       <div class="hud-label">7:00 PM CUTOFF CARD · {name.upper()}</div>
@@ -231,6 +239,8 @@ def cutoff_card_html(name: str, c: dict) -> str:
       <div style="font-size:15px;color:{INK};line-height:1.6">{facts}</div>
       <div class="hud-label" style="margin-top:10px">Top calm leeward pockets</div>
       <ol style="margin:4px 0 0;padding-left:20px;color:{INK};font-size:14.5px">{pk}</ol>
+      <div class="hud-label" style="margin-top:10px">{C.SEASON} KKA rules</div>
+      <ul style="margin:4px 0 0;padding-left:20px;color:{INK};font-size:14px">{rules}</ul>
       <div style="margin-top:12px">{BAND}</div>
     </div>"""
 
@@ -950,6 +960,7 @@ def _tab_shoreline() -> None:
                 if picked_ramp and st.session_state.get(f"_ramp_last:{lake_key}") != picked_ramp:
                     st.session_state[f"_ramp_last:{lake_key}"] = picked_ramp
                     st.session_state[f"ramp:{lake_key}"] = ramps_dict[picked_ramp]
+                st.caption("KKA rule: no portaging. Launch from a legal public ramp like these.")
             else:
                 st.caption("No public ramps saved for this lake yet." + (" Tap the map to pin your launch." if can("pins") else ""))
 
@@ -969,7 +980,9 @@ def _tab_shoreline() -> None:
                     _rcol = GREEN if _rl == "Sheltered" or _rf < 0.3 else AMBER if _rf < 1.0 or _rmph < 12 else RED
                     st.markdown(f'<div class="hud-card" style="border-left:4px solid {_rcol};font-size:15px;color:{INK}">'
                                 f'🚩 <b>{_rname}</b>: <b style="color:{_rcol}">{_rl}</b> · a {view["wind_mph"]:.0f} mph '
-                                f'{E.compass(view["wind_from_deg"])} wind crosses {_rf:.2f} mi of open water before it reaches this ramp.</div>',
+                                f'{E.compass(view["wind_from_deg"])} wind crosses {_rf:.2f} mi of open water before it reaches this ramp.'
+                                + (" <span style=\"color:" + MUTED + "\">On tournament day it has to be a legal public ramp: KKA allows no portaging.</span>"
+                                   if _rname == "Your launch pin" else "") + '</div>',
                                 unsafe_allow_html=True)
 
 
@@ -1075,7 +1088,7 @@ def _tab_shoreline() -> None:
                          help="2027 KKA pre-fishing ends at 7:00 PM the evening before the event. Freeze tonight's read."):
                 _pk = calm_pockets((lake["lat"], lake["lon"]), lake_key, cond.get("wind_from_deg"), cond.get("wind_mph"), ramp=ramp)
                 st.session_state[_ck] = dict(
-                    frozen=pd.Timestamp.now(tz="America/Chicago"), offset=cond.get("pool_offset_ft"),
+                    frozen=pd.Timestamp.now(tz="America/Chicago"), key=lake_key, offset=cond.get("pool_offset_ft"),
                     level=cond.get("water_level_ft"), trend=cond.get("water_trend"), d48=cond.get("water_change_48h"),
                     day=st.session_state.get("day"), hours=st.session_state.get("hours"), wind=cond.get("wind_mph"),
                     gust=cond.get("gust_mph"), frm=cond.get("wind_from_deg"), rating=cond.get("wind_rating"),

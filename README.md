@@ -51,6 +51,7 @@ Everything you'd normally want to change is in one plain-English file, `config.p
 - **Links**: handle, TikTok, newsletter, Facebook, the map stamp and the footer story line.
 - **PRO_ONLY**: True = needs the Pro Scout code, False = free. Covers the simulator, the 72-hour planner, the cutoff card and pins.
 - **Wind limits**: the starting Safe / Grind thresholds.
+- **2027 KKA rules** (`KKA_RULES`, `EVENT_RULES`): the 7:00 PM pre-fish cutoff, no portaging (legal public ramps only), the optional $20 random-draw 2-person side-pot (3 fish per angler), and Perry's championship format (best 10 fish combined across both days). They show in every preset's note and on the 7:00 PM cutoff card; edit the words here if KKA posts a change.
 Codes, PINs and private links never go in `config.py`: they live only in Streamlit Secrets (list below). Map coordinates, gauges and pools stay in `lakes.py`.
 
 ## How Lake Scout is laid out

@@ -68,6 +68,10 @@ def _build() -> tuple[dict, dict]:
         info["key"] = lake_id
         tag = f"{config.SEASON} KKA Event #{i}"
         info["note"] = f"{tag} · {info['note']}" if info.get("note") else tag
+        info["note"] += (" · 7:00 PM pre-fish cutoff the night before · public ramps only, no portaging"
+                         " · optional $20 random-draw team side-pot")
+        if config.EVENT_RULES.get(lake_id):
+            info["note"] += f" · {config.EVENT_RULES[lake_id]}"
         name = f"{shown} ({_label(start, end)})"
         lakes[name] = info
         dates[name] = date.fromisoformat(start)

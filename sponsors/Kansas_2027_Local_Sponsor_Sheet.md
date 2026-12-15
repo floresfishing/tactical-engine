@@ -11,7 +11,7 @@ I'm Ernesto. I fish the Kansas Kayak Anglers series out of a kayak and film ever
 - **4.7% engagement** on TikTok (@fishflores3).
 - **Nearly 10,000 views** on my El Dorado episode. Kansas lake coverage is what people share.
 - **My own email list** at theattempt.beehiiv.com, so I reach readers directly instead of waiting on an algorithm.
-- **A free web app I built and run**: Kansas Wind & Lake Scout, with live lake levels and wind for Kansas reservoirs.
+- **A live web app I built and run**: Kansas Wind & Lake Scout. Free live lake levels, wind and plain-English lake science for every 2027 KKA lake.
 
 ## 2027 Kansas Kayak Anglers schedule
 

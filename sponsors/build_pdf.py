@@ -3,6 +3,7 @@
     python sponsors/build_pdf.py
 
 Needs Playwright with Chromium (pip install playwright && playwright install chromium).
+One Letter page: if an edit makes it spill over, shorten the words rather than the font.
 Edit the words in sheet.html and Kansas_2027_Local_Sponsor_Sheet.md together.
 """
 from pathlib import Path

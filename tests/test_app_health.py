@@ -645,3 +645,68 @@ def test_owner_pin_never_goes_in_the_link(tmp_path):
     qp = {k: (v[0] if isinstance(v, list) else v) for k, v in at.query_params.items()}
     assert "access" not in qp and "pro" not in qp
     assert all(PIN not in str(v) and PIN.lower() not in str(v).lower() for v in qp.values())
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# 7. 2027 KKA rules on the presets and the 7:00 PM cutoff card
+# ---------------------------------------------------------------------------------------------------------------------
+def test_rules_live_in_config():
+    heads = [h for h, _ in config.KKA_RULES]
+    assert heads == ["Pre-fishing cutoff", "No portaging", "Team side-pot (optional)"]
+    text_ = " ".join(t for _, t in config.KKA_RULES)
+    assert "7:00 PM" in text_ and "public launch ramp" in text_ and "$20" in text_ and "3 fish per angler" in text_
+    assert config.PREFISH_CUTOFF_HOUR == 19
+    assert "best 10 fish combined across both days" in config.EVENT_RULES["Perry"]
+
+
+@pytest.mark.parametrize("preset", list(lakes.LAKES))
+def test_every_preset_note_carries_the_rules(preset):
+    note = lakes.LAKES[preset]["note"]
+    assert "7:00 PM pre-fish cutoff" in note and "no portaging" in note and "$20" in note
+    assert ("best 10 fish" in note) == (lakes.lake_key_for(preset) == "Perry")
+
+
+def _frozen(key):
+    return dict(frozen=pd.Timestamp("2027-09-24 19:05", tz="America/Chicago"), key=key, offset=0.4, level=None,
+                trend="rising", d48=0.2, day=date(2027, 9, 25), hours=(6, 14), wind=9.0, gust=14.0, frm=200.0,
+                rating="Safe", pockets=[], shift=None)
+
+
+def test_cutoff_card_shows_the_rules(tmp_path, monkeypatch):
+    """Freeze the card at Perry in the app: the rules and the championship format are on it."""
+    monkeypatch.setattr(apis, "get_weather", fake_weather)
+    at = app({"admin_pin": PIN}, tmp_path, role="owner", pick="Perry Championship (Sep 25–26)")
+    next(b for b in at.button if "Freeze 7:00 PM Cutoff Card" in b.label).click()
+    at.run()
+    assert errors(at) == []
+    card = next(m.value for m in at.markdown if "7:00 PM CUTOFF CARD" in m.value)
+    for bit in ("2027 KKA rules", "Pre-fishing cutoff", "No portaging", "Team side-pot", "best 10 fish combined"):
+        assert bit in card, bit
+
+
+def test_cutoff_card_text_for_perry_and_milford():
+    src = (ROOT / "app.py").read_text()
+    start, end = src.index("def _cutoff_lines"), src.index("def c_ks_search")
+    import engine as E
+    ns = {"C": config, "E": E, "pd": pd, "MUTED": "#8B949E", "INK": "#E6EDF3", "AMBER": "#F5A524", "BAND": "",
+          "_ampm": lambda h: f"{h}"}
+    exec(compile("import streamlit as st\n" + src[start:end], "cutoff", "exec"), ns)
+    perry_md = ns["cutoff_card_md"]("Perry Championship (Sep 25–26)", _frozen("Perry"))
+    assert "## 2027 KKA rules" in perry_md and "No portaging" in perry_md and "$20" in perry_md
+    assert "best 10 fish combined across both days" in perry_md
+    milford_html = ns["cutoff_card_html"]("Milford (Apr 24)", _frozen("Milford"))
+    assert "Pre-fishing cutoff" in milford_html and "best 10 fish" not in milford_html
+    assert "(before 7:00 PM)" not in milford_html                     # frozen at 7:05 PM: no early warning
+
+
+def test_ramp_tap_in_tab_fragment(tmp_path, lake_ring, monkeypatch):
+    """Tapping a public ramp reruns just the shoreline tab and shows its exposure, with the no-portaging rule."""
+    monkeypatch.setattr(apis, "get_weather", fake_weather)
+    at = app({"admin_pin": PIN, "access_code": FREE}, tmp_path, role="follower", pick=BONE)
+    assert "no portaging" in text(at)
+    pills = [g for g in at.get("button_group") if str(getattr(g, "key", "")).startswith("ramp_pick:")]
+    assert pills, "no ramp pills"
+    pills[0].set_value([pills[0].options[0]] if isinstance(pills[0].value, list) else pills[0].options[0])
+    at.run()
+    assert errors(at) == []
+    assert "of open water before it reaches this ramp" in text(at)
