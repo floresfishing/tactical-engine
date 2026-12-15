@@ -22,7 +22,7 @@ def _reload_changed_modules() -> None:
     import os
     import sys
     seen = getattr(sys, "_ff_mtimes", {})
-    for name in ("config", "resilience", "access_pass", "lakes", "apis", "engine", "db", "map_engine", "lake_intel", "science_engine", "post_pack",
+    for name in ("config", "resilience", "access_pass", "share_kit", "lakes", "apis", "engine", "db", "map_engine", "lake_intel", "science_engine", "post_pack",
                  "usace_engine", "kdwp_sampler"):
         mod = sys.modules.get(name)
         path = getattr(mod, "__file__", None) if mod else None
@@ -38,6 +38,8 @@ def _reload_changed_modules() -> None:
 _reload_changed_modules()
 
 import access_pass as PASS
+import share_kit as SHARE
+import streamlit.components.v1 as components
 import apis
 import config as C
 import db
@@ -413,6 +415,19 @@ def access_gate() -> None:
     st.stop()
 
 
+def _in_app_note() -> None:
+    """Instagram / TikTok / Facebook open links in their own browser, where saving pictures fails and leaving the app
+    reloads the page. Say so once, at the top, with the one-tap way out."""
+    try:
+        ua = st.context.headers.get("User-Agent", "")
+    except Exception:
+        ua = ""
+    app_name = SHARE.in_app_browser(ua)
+    if app_name:
+        st.info(SHARE.in_app_note(app_name), icon="📱")
+
+
+_in_app_note()
 access_gate()
 OWNER = st.session_state.get("role") == "owner"
 if not OWNER and not st.session_state.get("pro") and st.query_params.get("pro"):   # Pro, back after a tab reload
@@ -1067,20 +1082,20 @@ def _tab_shoreline() -> None:
                                   "Structure": r_.structure, "Depth (ft)": r_.depth_ft, "Notes": r_.notes})
                 st.dataframe(pd.DataFrame(_rows), hide_index=True, width="stretch")
 
-            # ---------- Transparent lake outline for CapCut ----------
-            oc1, oc2 = st.columns([1, 1.4])
-            o_col = oc1.radio("Outline color", list(OUTLINE_COLORS), horizontal=True, key="outline_col")
+            # ---------- Transparent lake outline for CapCut / Instagram ----------
+            # Shown right here with a Share / Save button (the phone's share sheet) instead of a download that, inside
+            # Instagram's or TikTok's browser, opens the picture in place of the app and loses the page.
+            st.markdown('<div class="hud-label" style="margin-top:6px">Transparent lake outline</div>', unsafe_allow_html=True)
+            o_col = st.radio("Outline color", list(OUTLINE_COLORS), horizontal=True, key="outline_col")
             try:
                 _png = c_outline(lake["lat"], lake["lon"], lake_key, OUTLINE_COLORS[o_col])
             except Exception:
                 _png = None
             if _png:
-                oc2.download_button("⬇️ Download Transparent Lake Outline PNG", _png,
-                                    f"{re.sub(r'[^A-Za-z0-9]+', '_', lake_key).strip('_')}_outline_{o_col.split()[-1].lower()}.png",
-                                    "image/png", width="stretch")
-                oc2.caption("1080×1080, transparent background, north up.")
+                _fn = f"{re.sub(r'[^A-Za-z0-9]+', '_', lake_key).strip('_')}_outline_{o_col.split()[-1].lower()}.png"
+                components.html(SHARE.outline_share_html(_png, _fn, f"{lake_key} outline"), height=170)
             else:
-                oc2.caption("Lake outline isn't available right now (the shoreline map didn't load).")
+                st.caption("Lake outline isn't available right now (the shoreline map didn't load).")
 
             # ---------- 7:00 PM tournament-eve cutoff card (Pro Scout) ----------
             _ck = f"cutoff:{lake_key}"
@@ -1097,7 +1112,8 @@ def _tab_shoreline() -> None:
             if _cut:
                 st.markdown(cutoff_card_html(lake_name, _cut), unsafe_allow_html=True)
                 st.download_button("⬇️ Save cutoff card (.md)", cutoff_card_md(lake_name, _cut),
-                                   f"cutoff_{re.sub(r'[^A-Za-z0-9]+', '_', lake_key).strip('_')}.md", "text/markdown")
+                                   f"cutoff_{re.sub(r'[^A-Za-z0-9]+', '_', lake_key).strip('_')}.md", "text/markdown",
+                                   on_click="ignore")
 
 
 
@@ -1694,7 +1710,7 @@ def _tool_data_explorer() -> None:
     if tname.startswith("calls"):
         dfc = db.frame(eng, db.calls)
         st.dataframe(dfc, hide_index=True, width="stretch")
-        st.download_button("Download calls.csv", dfc.to_csv(index=False), "calls.csv", "text/csv")
+        st.download_button("Download calls.csv", dfc.to_csv(index=False), "calls.csv", "text/csv", on_click="ignore")
     else:
         table, pk = db.PATTERN_TABLES[tname]
         before = db.frame(eng, table)
@@ -1707,7 +1723,7 @@ def _tool_data_explorer() -> None:
                 st.rerun()
             except Exception as e:
                 st.error(f"Not saved: {e}")
-        b.download_button(f"Download {tname}.csv", before.to_csv(index=False), f"{tname}.csv", "text/csv")
+        b.download_button(f"Download {tname}.csv", before.to_csv(index=False), f"{tname}.csv", "text/csv", on_click="ignore")
 
 
 # ======================= OWNER: TRIP & SONAR LOG + DESKTOP POST PACK =======================
@@ -1745,7 +1761,8 @@ def _show_pack(row: dict) -> None:
                                    row.get("lake") or lake_key, intel)
     md = PP.build_post_pack(row, stewardship=(eco.get("stewardship_actions") or [None])[0], ecology=eco)
     fname = f"post_pack_{re.sub(r'[^A-Za-z0-9]+', '_', str(row.get('drive_folder') or row.get('lake') or 'trip')).strip('_')}.md"
-    st.download_button("⬇️ Download Post Pack (.md)", md, fname, "text/markdown", type="primary", width="stretch")
+    st.download_button("⬇️ Download Post Pack (.md)", md, fname, "text/markdown", type="primary", width="stretch",
+                       on_click="ignore")
     st.caption("Tap the copy icon on the box to copy it all, then paste it to Claude on your desktop.")
     st.code(md, language="markdown")
 

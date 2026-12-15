@@ -710,3 +710,50 @@ def test_ramp_tap_in_tab_fragment(tmp_path, lake_ring, monkeypatch):
     at.run()
     assert errors(at) == []
     assert "of open water before it reaches this ramp" in text(at)
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# 8. Saving the outline on a phone without leaving the app (Instagram / TikTok in-app browsers)
+# ---------------------------------------------------------------------------------------------------------------------
+import share_kit as SHARE  # noqa: E402
+
+IG_IPHONE = ("Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) "
+             "Mobile/22B83 Instagram 357.0.0.25.101 (iPhone15,3; iOS 18_1; en_US; en; scale=3.00; 1290x2796)")
+TT_ANDROID = ("Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 "
+              "Chrome/126.0 Mobile Safari/537.36 trill_350102 BytedanceWebview/d8a21c6 musical_ly_35.1.2")
+FB_IPHONE = "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 [FBAN/FBIOS;FBAV/470.0]"
+SAFARI = ("Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) "
+          "Version/18.1 Mobile/15E148 Safari/604.1")
+CHROME = "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36"
+
+
+@pytest.mark.parametrize("ua,name", [(IG_IPHONE, "Instagram"), (TT_ANDROID, "TikTok"), (FB_IPHONE, "Facebook"),
+                                     (SAFARI, None), (CHROME, None), ("", None), (None, None)])
+def test_in_app_browser_detection(ua, name):
+    assert SHARE.in_app_browser(ua) == name
+
+
+def test_in_app_note_points_to_the_real_browser():
+    note = SHARE.in_app_note("Instagram")
+    assert "Instagram" in note and "Open in browser" in note
+
+
+def test_outline_share_card_never_leaves_the_page(lake_ring):
+    png = map_engine.lake_outline_png([lake_ring], color="#FFFFFF")
+    page = SHARE.outline_share_html(png, 'Bone_Creek_outline_white.png', 'Bone Creek outline')
+    assert "navigator.share" in page and "canShare" in page                 # phone share sheet when it can
+    assert "Press and hold the picture" in page                              # fallback that stays on the page
+    assert 'download="Bone_Creek_outline_white.png"' in page                 # computers still get a download
+    assert "window.open" not in page and "location" not in page and "target=" not in page
+    import base64 as b64
+    src = re.search(r'src="data:image/png;base64,([^"]+)"', page).group(1)
+    assert b64.b64decode(src) == png                                         # the exact PNG, untouched
+
+
+def test_outline_has_no_page_download_button(tmp_path, lake_ring, monkeypatch):
+    monkeypatch.setattr(apis, "get_weather", fake_weather)
+    at = app({"admin_pin": PIN, "access_code": FREE}, tmp_path, role="follower", pick=BONE)
+    assert errors(at) == []
+    assert not any("Outline" in getattr(b, "label", "") for b in at.get("download_button"))
+    src = (ROOT / "app.py").read_text()
+    assert src.count("download_button(") == src.count('on_click="ignore"')  # no download reloads the page
