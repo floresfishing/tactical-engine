@@ -387,7 +387,7 @@ with st.sidebar:
     elif st.session_state.get("pro"):
         st.success("Pro Scout unlocked", icon="🧭")
     elif st.toggle("🧭 Pro Scout", key="pro_toggle",
-                   help="72-hour launch planner, your own pins with distance and fetch, and the 7:00 PM cutoff card. "
+                   help="What-if water and wind simulator, 72-hour launch planner, your own pins with distance and fetch, and the 7:00 PM cutoff card. "
                         "All built on public water and wind data."):
         if PRO_CODE is None:
             st.caption(f"Pro Scout isn't open yet. [Follow the 2027 Season Log]({BEEHIIV_URL}) to hear first.")
@@ -688,7 +688,7 @@ def _section(title: str, sub: str) -> None:
 
 # ======================= A: WATER + WIND =======================
 if page == SCOUT:
-    _section("Can I go?", "LIVE USGS POOL · 48H TREND · OUTFLOW · KAYAK WIND")
+    _section("Can I go?", "LIVE USGS + CORPS POOL · 48H TREND · DAM RELEASE · KAYAK WIND")
     if w is None:
         st.warning("Wind forecast isn't loading right now. Try again in a minute.")
     else:
@@ -934,7 +934,7 @@ if page == SCOUT and PRO and wx is not None and not wx.empty:
 SIM = False
 view = cond           # what the map and the science read: today's conditions, or the simulated ones
 _PTS = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"]
-if page == SCOUT:
+if page == SCOUT and PRO:      # the what-if simulator is a Pro Scout tool
     SIM = st.toggle("🧪 Simulate conditions (what-if)", key="sim_on",
                     help="Move the water level, wind and temperature and watch the wave map and the lake science change. "
                          "Nothing you simulate is saved or logged.")
@@ -986,7 +986,7 @@ elif page == SCOUT:
         mode = c1.segmented_control("Tap the map to", ["Pin launch", "Drop waypoint"], default="Pin launch", selection_mode="single") or "Pin launch"
     else:
         mode = None
-        c1.caption("🧭 **Pro Scout** adds your own pins with distance and fetch, a 72-hour launch planner and the "
+        c1.caption("🧭 **Pro Scout** adds the what-if simulator, your own pins with distance and fetch, a 72-hour launch planner and the "
                    "7:00 PM cutoff card. Open it from the sidebar.")
     picked_ramp = c2.selectbox("Launch ramp (check it on the map)", ramp_choices)
     if picked_ramp != _first:
@@ -1197,7 +1197,8 @@ if page == SCOUT:
     _kdef = ["State Fishing Lake"] if (lake.get("statewide") and "State Fishing Lake" in _kinds_all) else _kinds_all
     _kinds = f1.multiselect("Lake type", _kinds_all, default=_kdef, key="kd_kinds")
     _sp_all = sorted(x for x in _kd["species"].unique() if x)
-    _sp = f2.selectbox("Species", _sp_all, key="kd_sp") if _sp_all else None
+    _sp = (f2.selectbox("Species", _sp_all, key="kd_sp",
+                        index=_sp_all.index("Largemouth bass") if "Largemouth bass" in _sp_all else 0) if _sp_all else None)
     if lake.get("statewide"):
         st.caption("Scouting the June 26 State Lake Roadrunner? Rank the State Fishing Lakes, then open one on the map.")
     _ranked = KD.rank(_kd, _kmode, _kinds or None, _sp)
@@ -1211,7 +1212,8 @@ if page == SCOUT:
                  column_config={"Source": st.column_config.LinkColumn("Source", display_text="KDWP")})
     st.caption("Density = how many catchable bass biologists sampled (numbers). Preferred and Lunker = how many of "
                "those were quality and big fish. KDWP rates reservoirs and small lakes in separate groups, so "
-               "compare a lake with its own type.")
+               "compare a lake with its own type. Numbers: KDWP 2026 Kansas Fishing Forecast and its Black Bass "
+               "Combined table (largemouth, smallmouth and spotted together). A blank row means KDWP's table doesn't list that lake.")
     g1, g2 = st.columns([2, 1])
     _go = g1.selectbox("Scout one of these lakes", ["Pick a lake…"] + list(_ranked["lake"]), key="kd_go", label_visibility="collapsed")
     if _go != "Pick a lake…" and g2.button("Open on the scout map", use_container_width=True, key="kd_open"):

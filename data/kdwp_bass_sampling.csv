@@ -1,14 +1,27 @@
 lake,kind,species,survey_year,density_rating,preferred_rating,lunker_rating,biggest_fish_lbs,source_url
 Bone Creek,Public lake,Largemouth bass,,,,,,
-Milford,Federal reservoir,Largemouth bass,,,,,,
-Wilson,Federal reservoir,Largemouth bass,,,,,,
-Melvern,Federal reservoir,Largemouth bass,,,,,,
-Big Hill,Federal reservoir,Largemouth bass,,,,,,
-Perry,Federal reservoir,Largemouth bass,,,,,,
-Lyon SFL,State Fishing Lake,Largemouth bass,,,,,,
-Douglas SFL,State Fishing Lake,Largemouth bass,,,,,,
+Milford,Federal reservoir,Largemouth bass,,4.03,2.06,0.00,5.62,
+Wilson,Federal reservoir,Largemouth bass,,29.39,22.70,0.26,4.84,https://ksoutdoors.gov/content/download/906/4568/version/29/file/Fishing+Forecast+26+WEB.pdf
+Melvern,Federal reservoir,Largemouth bass,,10.43,2.57,0.00,2.43,https://kdwpt.ks.gov/Fishing/Where-to-Fish-in-Kansas/Fishing-Locations-Public-Waters/Fishing-in-Southeast-Kansas/Melvern-Reservoir
+Big Hill,Federal reservoir,Largemouth bass,,26.00,8.00,0.86,6.81,https://ksoutdoors.gov/content/download/906/4568/version/29/file/Fishing+Forecast+26+WEB.pdf
+Perry,Federal reservoir,Largemouth bass,,4.26,2.06,0.15,4.83,https://kdwpt.ks.gov/Fishing/Where-to-Fish-in-Kansas/Fishing-Locations-Public-Waters/Fishing-in-Northeast-Kansas/Perry-Reservoir
+Lyon SFL,State Fishing Lake,Largemouth bass,,54.75,29.65,0.00,3.83,https://ksoutdoors.gov/content/download/906/4568/version/29/file/Fishing+Forecast+26+WEB.pdf
+Douglas SFL,State Fishing Lake,Largemouth bass,,44.82,2.82,0.35,6.46,https://ksoutdoors.gov/content/download/906/4568/version/29/file/Fishing+Forecast+26+WEB.pdf
 Woodson SFL,State Fishing Lake,Largemouth bass,,,,,,
-Cowley SFL,State Fishing Lake,Largemouth bass,,,,,,
+Cowley SFL,State Fishing Lake,Largemouth bass,,77.65,44.47,0.71,4.69,https://ksoutdoors.gov/content/download/906/4568/version/29/file/Fishing+Forecast+26+WEB.pdf
 Chase SFL,State Fishing Lake,Largemouth bass,,,,,,
-Pottawatomie SFL #1,State Fishing Lake,Largemouth bass,,,,,,
+Pottawatomie SFL #1,State Fishing Lake,Largemouth bass,,61.95,2.92,0.46,4.75,https://ksoutdoors.gov/content/download/906/4568/version/29/file/Fishing+Forecast+26+WEB.pdf
 Pottawatomie SFL #2,State Fishing Lake,Largemouth bass,,,,,,
+Bone Creek,Public lake,Black bass (combined),,27.00,16.29,1.07,5.41,https://ksoutdoors.gov/Fishing/Fishing-Forecast/Black-Bass-Combined
+Milford,Federal reservoir,Black bass (combined),,10.59,4.59,0.09,5.62,https://ksoutdoors.gov/Fishing/Fishing-Forecast/Black-Bass-Combined
+Wilson,Federal reservoir,Black bass (combined),,45.74,29.56,0.26,4.84,https://ksoutdoors.gov/Fishing/Fishing-Forecast/Black-Bass-Combined
+Melvern,Federal reservoir,Black bass (combined),,26.29,8.00,0.00,2.86,https://ksoutdoors.gov/Fishing/Fishing-Forecast/Black-Bass-Combined
+Big Hill,Federal reservoir,Black bass (combined),,30.71,9.14,0.86,6.81,https://ksoutdoors.gov/Fishing/Fishing-Forecast/Black-Bass-Combined
+Perry,Federal reservoir,Black bass (combined),,6.03,3.24,0.15,4.83,https://ksoutdoors.gov/Fishing/Fishing-Forecast/Black-Bass-Combined
+Lyon SFL,State Fishing Lake,Black bass (combined),,54.75,29.65,0.00,3.83,https://ksoutdoors.gov/Fishing/Fishing-Forecast/Black-Bass-Combined
+Douglas SFL,State Fishing Lake,Black bass (combined),,44.82,2.82,0.35,6.46,https://ksoutdoors.gov/Fishing/Fishing-Forecast/Black-Bass-Combined
+Woodson SFL,State Fishing Lake,Black bass (combined),,26.02,2.29,0.00,3.57,https://ksoutdoors.gov/Fishing/Fishing-Forecast/Black-Bass-Combined
+Cowley SFL,State Fishing Lake,Black bass (combined),,77.65,44.47,0.71,4.69,https://ksoutdoors.gov/Fishing/Fishing-Forecast/Black-Bass-Combined
+Chase SFL,State Fishing Lake,Black bass (combined),,23.00,5.00,0.67,4.90,https://ksoutdoors.gov/Fishing/Fishing-Forecast/Black-Bass-Combined
+Pottawatomie SFL #1,State Fishing Lake,Black bass (combined),,61.95,2.92,0.46,4.75,https://ksoutdoors.gov/Fishing/Fishing-Forecast/Black-Bass-Combined
+Pottawatomie SFL #2,State Fishing Lake,Black bass (combined),,19.12,2.41,0.35,4.67,https://ksoutdoors.gov/Fishing/Fishing-Forecast/Black-Bass-Combined
