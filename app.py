@@ -295,6 +295,10 @@ ADMIN_PIN = _secret("admin_pin")          # Streamlit Secrets ONLY. Never give i
                                           # anyone who reads the code could open Owner mode and edit your logs.
 YOUTUBE_URL = _secret("youtube_url")
 PUBLIC = (_secret("public") or "").lower() in ("true", "yes", "1", "on")   # launch switch: open to everyone, no code
+# "Remember this phone" for Owner mode: signed with the PIN plus a server-only secret, never the PIN alone (access_pass.py).
+_DBU = _secret("db_url") or ""
+OWNER_KEY = PASS.owner_key(ADMIN_PIN, _secret("remember_secret")
+                           or (_DBU if re.match(r"^[a-z0-9+]+://[^:/@]+:[^@]+@", _DBU) else None))   # a db_url with a password
 
 
 def _matches(entered: str, real: str | None) -> bool:
@@ -342,6 +346,12 @@ def _drop_param(name: str) -> None:
 
 def access_gate() -> None:
     if st.session_state.get("role") in ("follower", "owner"):
+        return
+    # A phone the owner chose to remember: its cookie holds a signed Owner pass (never the PIN, never in the link).
+    _own = None if FORGET else PASS.from_cookie("owner")
+    if _own and OWNER_KEY and PASS.check(_own, "owner", OWNER_KEY):
+        st.session_state["role"] = "owner"
+        st.session_state["_owner_pass"] = _own
         return
     if PUBLIC and not st.query_params.get("owner"):
         st.session_state["role"] = "follower"     # launched: straight to the lake, nothing to unlock
@@ -402,9 +412,16 @@ def access_gate() -> None:
         with st.form("gate"):
             code = st.text_input(label, type="password",
                                  placeholder="Owner PIN" if prelaunch else "Code from the bio or newsletter")
+            remember = st.checkbox(f"Remember this phone for Owner mode ({PASS.OWNER_DAYS} days)", value=False,
+                                   key="remember_owner", disabled=OWNER_KEY is None,
+                                   help="Owner PIN only. Keeps Owner mode open on this phone with a signed pass in a cookie "
+                                        "(never the PIN). Lock or 'Forget this phone' clears it."
+                                        + (" Needs remember_secret in Secrets first." if OWNER_KEY is None and ADMIN_PIN else ""))
             if st.form_submit_button("Open the Scout", type="primary", width="stretch"):
                 if _matches(code, ADMIN_PIN):
                     st.session_state["role"] = "owner"
+                    if remember and OWNER_KEY:
+                        st.session_state["_owner_pass_new"] = PASS.make("owner", OWNER_KEY, days=PASS.OWNER_DAYS)
                     st.rerun()
                 elif not prelaunch and _matches(code, ACCESS_CODE):
                     st.session_state["role"] = "follower"
@@ -445,15 +462,22 @@ def _in_app_note() -> None:
 def _cookie(tier: str, value: str | None) -> None:
     """Save (or with None, remove) this browser's signed pass, so a home-screen app that reopens without the link's
     ?access= still comes back unlocked. Never used for the Owner PIN."""
-    components.html(SHARE.cookie_html(PASS.COOKIES[tier], value, PASS.PASS_DAYS * 86400), height=0)
+    days = PASS.OWNER_DAYS if tier == "owner" else PASS.PASS_DAYS
+    components.html(SHARE.cookie_html(PASS.COOKIES[tier], value, days * 86400), height=0)
 
 
 FORGET = bool(st.session_state.pop("_forget", False))    # just pressed Lock: ignore and clear saved passes
 if FORGET:
     _cookie("free", None)
+    _cookie("owner", None)
+if st.session_state.pop("_forget_phone", False):         # "Forget this phone": Owner stays open for this visit only
+    _cookie("owner", None)
 _in_app_note()
 access_gate()
 OWNER = st.session_state.get("role") == "owner"
+if OWNER and st.session_state.get("_owner_pass_new"):    # just signed in with "Remember this phone" ticked
+    st.session_state["_owner_pass"] = st.session_state.pop("_owner_pass_new")
+    _cookie("owner", st.session_state["_owner_pass"])
 _drop_param("pro")                    # old Pro links from before everything went free
 # Keep the current passes in a cookie too (once per session each), for home-screen apps.
 if not OWNER:
@@ -481,10 +505,18 @@ with st.sidebar:
             st.success("Owner mode · database connected (permanent)", icon="🟢")
         else:
             st.warning("Owner mode · temp storage. Add `db_url` in Secrets to keep data.", icon="⚠️")
+        _op = st.session_state.get("_owner_pass")
+        if _op and PASS.expires_day(_op):
+            _until = date.fromordinal(date(1970, 1, 1).toordinal() + PASS.expires_day(_op))
+            st.caption(f"📱 This phone is remembered for Owner mode until {_until:%b %d, %Y}.")
+            if st.button("Forget this phone", width="stretch"):
+                st.session_state.pop("_owner_pass", None)
+                st.session_state["_forget_phone"] = True
+                st.rerun()
     else:
         st.caption("Public Scout: your pins and waypoints stay on this device for this visit only.")
     if (OWNER or not PUBLIC) and st.button("Lock", width="stretch"):
-        for k in ("role", "page", "nav", "old_tool", "_ck_free"):
+        for k in ("role", "page", "nav", "old_tool", "_ck_free", "_owner_pass", "_owner_pass_new"):
             st.session_state.pop(k, None)
         _drop_param("access")
         st.session_state["_forget"] = True

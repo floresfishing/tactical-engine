@@ -802,7 +802,7 @@ def test_lock_ignores_the_saved_pass(tmp_path, monkeypatch):
     assert role(at) is None and "access" not in at.query_params              # back at the gate, cookie being cleared
 
 
-def test_owner_never_gets_a_cookie(tmp_path, monkeypatch):
+def test_owner_gets_no_cookie_unless_they_ask(tmp_path, monkeypatch):
     calls = []
     monkeypatch.setattr(SHARE, "cookie_html", lambda name, value, age: calls.append((name, value)) or "")
     at = app({"admin_pin": PIN, "access_code": FREE}, tmp_path, pick=None)
@@ -823,6 +823,87 @@ def test_phone_cutoff_card_shares_instead_of_downloading(tmp_path, monkeypatch):
 def test_touch_screens_hide_table_download_toolbar():
     assert '@media (pointer: coarse) {{ [data-testid="stElementToolbar"] {{ display:none !important; }} }}' \
         in (ROOT / "app.py").read_text()
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# 7b. "Remember this phone" for Owner mode
+# ---------------------------------------------------------------------------------------------------------------------
+PEPPER = "TEST-REMEMBER-SECRET"
+OWN_SEC = {"admin_pin": PIN, "access_code": FREE, "remember_secret": PEPPER}
+
+
+def test_owner_pass_never_holds_the_pin_and_dies_with_a_pin_change():
+    key = PASS.owner_key(PIN, PEPPER)
+    tok = PASS.make("owner", key, days=PASS.OWNER_DAYS, now=0)
+    assert PIN not in tok and PIN.lower() not in tok.lower() and PEPPER not in tok
+    assert PASS.check(tok, "owner", key, now=86400 * PASS.OWNER_DAYS)
+    assert not PASS.check(tok, "owner", key, now=86400 * (PASS.OWNER_DAYS + 1))      # expires
+    assert not PASS.check(tok, "owner", PASS.owner_key("NEW-PIN", PEPPER), now=0)      # new PIN: phone signed out
+    assert not PASS.check(tok, "owner", PASS.owner_key(PIN, "NEW-SECRET"), now=0)
+    assert not PASS.check(tok, "free", key, now=0)                                     # not a follower pass either
+    assert not PASS.check(PASS.make("free", FREE, now=0), "owner", key, now=0)
+    assert not PASS.check(PASS.make("owner", PIN, now=0), "owner", key, now=0)         # signed with the bare PIN: no
+    assert PASS.owner_key(PIN, None) is None and PASS.owner_key(None, PEPPER) is None  # never from the PIN alone
+
+
+def _sign_in_remember(at, code):
+    at.checkbox(key="remember_owner").check()
+    sign_in(at, code)
+
+
+def test_remember_this_phone_sets_an_owner_cookie_but_no_link(tmp_path, monkeypatch):
+    calls = []
+    monkeypatch.setattr(SHARE, "cookie_html", lambda name, value, age: calls.append((name, value, age)) or "")
+    at = app(OWN_SEC, tmp_path, pick=None)
+    _sign_in_remember(at, PIN)
+    assert role(at) == "owner" and errors(at) == []
+    own = [c for c in calls if c[0] == "ff_owner"]
+    assert len(own) == 1 and own[0][2] == PASS.OWNER_DAYS * 86400
+    assert PASS.check(own[0][1], "owner", PASS.owner_key(PIN, PEPPER))
+    qp = {k: (v[0] if isinstance(v, list) else v) for k, v in at.query_params.items()}
+    assert all(own[0][1] != v and PIN not in str(v) for v in qp.values())             # never in the link
+    assert "remembered for Owner mode until" in text(at)
+
+
+def test_remembered_phone_reopens_in_owner_mode(tmp_path, monkeypatch):
+    tok = PASS.make("owner", PASS.owner_key(PIN, PEPPER), days=PASS.OWNER_DAYS)
+    at = _relaunch(tmp_path, monkeypatch, {"owner": tok}, sec=OWN_SEC)
+    assert errors(at) == [] and role(at) == "owner"
+
+
+@pytest.mark.parametrize("tok", [PASS.make("owner", PIN), PASS.make("owner", PASS.owner_key("OLD-PIN", PEPPER)),
+                                 PASS.make("free", FREE), "garbage"])
+def test_bad_owner_cookie_does_not_open_owner_mode(tmp_path, monkeypatch, tok):
+    at = _relaunch(tmp_path, monkeypatch, {"owner": tok}, sec=OWN_SEC)
+    assert role(at) != "owner"
+
+
+def test_no_remembering_without_a_server_secret(tmp_path, monkeypatch):
+    tok = PASS.make("owner", PASS.owner_key(PIN, "anything"))
+    at = _relaunch(tmp_path, monkeypatch, {"owner": tok}, sec={"admin_pin": PIN, "access_code": FREE})
+    assert role(at) is None
+    assert at.checkbox(key="remember_owner").disabled                              # a sqlite db_url isn't a secret
+
+
+def test_a_password_db_url_can_sign_remembered_phones():
+    src = (ROOT / "app.py").read_text()
+    assert 'remember_secret' in src and r'[^:/@]+:[^@]+@' in src
+
+
+def test_forget_this_phone_and_lock_clear_the_owner_cookie(tmp_path, monkeypatch):
+    calls = []
+    monkeypatch.setattr(SHARE, "cookie_html", lambda name, value, age: calls.append((name, value)) or "")
+    tok = PASS.make("owner", PASS.owner_key(PIN, PEPPER), days=PASS.OWNER_DAYS)
+    at = _relaunch(tmp_path, monkeypatch, {"owner": tok}, sec=OWN_SEC)
+    next(b for b in at.button if b.label == "Forget this phone").click()
+    at.run()
+    assert ("ff_owner", None) in calls and role(at) == "owner"                     # still Owner for this visit
+    assert not any(b.label == "Forget this phone" for b in at.button)
+    calls.clear()
+    at2 = _relaunch(tmp_path, monkeypatch, {"owner": tok}, sec=OWN_SEC)
+    next(b for b in at2.button if b.label == "Lock").click()
+    at2.run()
+    assert role(at2) is None and ("ff_owner", None) in calls                        # Lock forgets the phone too
 
 
 # ---------------------------------------------------------------------------------------------------------------------
