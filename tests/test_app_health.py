@@ -1,0 +1,529 @@
+"""Smoke tests for THE ATTEMPT // Kansas Lake Intel & Wind Scout.
+
+Run from the repo root:   pip install -r requirements-dev.txt && pytest
+Everything runs offline: conftest.py unplugs the network, and tests that need an answer hand one in.
+No real codes or PINs live here; the gate tests make up their own.
+"""
+from __future__ import annotations
+
+import io
+import math
+import re
+from datetime import date, datetime, timezone
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import pytest
+import requests
+from sqlalchemy import create_engine, func, select
+from streamlit.testing.v1 import AppTest
+
+import apis
+import config
+import db
+import kdwp_sampler as KD
+import lakes
+import map_engine
+import resilience
+import usace_engine as U
+
+ROOT = Path(__file__).resolve().parents[1]
+APP = str(ROOT / "app.py")
+KS_BBOX = (36.99, 40.01, -102.06, -94.58)      # Kansas: lat min/max, lon min/max
+
+FREE, PRO, PIN = "TEST-FREE-CODE", "TEST-PRO-CODE", "TEST-OWNER-PIN"   # made-up codes for these tests only
+MILFORD = "Milford (Apr 24)"
+BONE = "Bone Creek / Cedar Creek / Fort Scott (Mar 20)"
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Helpers
+# ---------------------------------------------------------------------------------------------------------------------
+class FakeResponse:
+    def __init__(self, status=200, payload=None, text=""):
+        self.status_code, self._payload, self.text = status, payload, text
+
+    def json(self):
+        if self._payload is None:
+            raise ValueError("no JSON")
+        return self._payload
+
+    def raise_for_status(self):
+        if self.status_code >= 400:
+            raise requests.HTTPError(f"{self.status_code}")
+
+
+class Script:
+    """A stand-in for requests.get that plays back a list of answers (FakeResponse or an exception) and counts calls."""
+
+    def __init__(self, *steps):
+        self.steps, self.calls = list(steps), 0
+
+    def __call__(self, *_a, **_k):
+        self.calls += 1
+        step = self.steps.pop(0) if len(self.steps) > 1 else self.steps[0]
+        if isinstance(step, BaseException):
+            raise step
+        return step
+
+
+def fake_weather(_lat=None, _lon=None) -> pd.DataFrame:
+    now = pd.Timestamp.now(tz="America/Chicago").floor("h")
+    t = pd.date_range(now - pd.Timedelta(hours=48), now + pd.Timedelta(hours=96), freq="h")
+    h = np.arange(len(t))
+    return pd.DataFrame({"time": t, "wind_mph": 6 + 4 * (np.sin(h / 7) + 1), "gust_mph": 10 + 5 * (np.sin(h / 7) + 1),
+                         "wind_from_deg": (180 + h * 3) % 360, "pressure_hpa": 1013 + np.sin(h / 20) * 4,
+                         "cloud_pct": 40.0, "air_f": 60.0})
+
+
+def app(secrets: dict, tmp_path, role=None, pick=MILFORD, pro=False, page=None) -> AppTest:
+    at = AppTest.from_file(APP, default_timeout=180)
+    for k, v in secrets.items():
+        at.secrets[k] = v
+    at.secrets["db_url"] = f"sqlite:///{tmp_path / 'test.db'}"
+    if pick:
+        at.session_state["lake_pick"] = {"kka": pick}
+    if role:
+        at.session_state["role"] = role
+    if pro:
+        at.session_state["pro"] = True
+    if page:
+        at.session_state["page"] = page
+    at.run()
+    return at
+
+
+def text(at: AppTest) -> str:
+    parts = [m.value for m in at.markdown] + [c.value for c in at.caption] + [i.value for i in at.info] \
+        + [w.value for w in at.warning] + [e.value for e in at.error] + [s.value for s in at.success]
+    return re.sub(r"\s+", " ", " ".join(parts))
+
+
+def errors(at: AppTest) -> list[str]:
+    return [e.message[:400] for e in at.exception]
+
+
+def role(at: AppTest):
+    return at.session_state["role"] if "role" in at.session_state else None
+
+
+def sign_in(at: AppTest, code: str) -> AppTest:
+    at.text_input[0].input(code)
+    at.button[0].click()
+    at.run()
+    return at
+
+
+def waypoint_rows(tmp_path) -> int:
+    eng = create_engine(f"sqlite:///{tmp_path / 'test.db'}")
+    with eng.connect() as c:
+        return c.execute(select(func.count()).select_from(db.waypoints)).scalar_one()
+
+
+@pytest.fixture
+def lake_ring(monkeypatch):
+    """A made-up oval shoreline at Bone Creek so map and outline code have a polygon without the NHD service."""
+    lk = lakes.LAKES[BONE]
+    lat, lon = lk["lat"], lk["lon"]
+    ring = [(lat + 0.012 * math.sin(t / 60 * 2 * math.pi), lon + 0.02 * math.cos(t / 60 * 2 * math.pi)) for t in range(61)]
+    monkeypatch.setitem(map_engine._POLY_CACHE, (round(lat, 4), round(lon, 4), lk["key"].strip().lower()), ([ring], []))
+    return ring
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# 1. The 2027 KKA schedule
+# ---------------------------------------------------------------------------------------------------------------------
+EXPECTED = [
+    ("2027-03-20", "Bone Creek"), ("2027-04-24", "Milford"), ("2027-05-22", "Wilson"),
+    ("2027-06-26", "State Lake Roadrunner"), ("2027-07-31", "Melvern"), ("2027-08-28", "Big Hill"), ("2027-09-25", "Perry"),
+]
+
+
+def test_seven_presets_in_schedule_order():
+    assert config.SEASON == 2027
+    assert len(config.KKA_SCHEDULE) == 7 and len(lakes.LAKES) == 7
+    got = [(str(lakes.EVENT_DATES[n]), lakes.lake_key_for(n)) for n in lakes.LAKES]
+    assert got == EXPECTED
+    assert list(lakes.LAKES)[-1] == "Perry Championship (Sep 25–26)"
+
+
+@pytest.mark.parametrize("preset", list(lakes.LAKES))
+def test_preset_lookup_and_coordinates(preset):
+    info = lakes.LAKES[preset]
+    lat, lon = info["lat"], info["lon"]
+    assert KS_BBOX[0] <= lat <= KS_BBOX[1] and KS_BBOX[2] <= lon <= KS_BBOX[3], f"{preset} is outside Kansas"
+    key = lakes.lake_key_for(preset)
+    assert lakes.preset_for_key(key) == preset
+    assert info["note"].startswith("2027 KKA Event #")
+    assert KD.scout_target(key) == {"kka": preset}
+
+
+def test_next_event_walks_the_calendar():
+    assert lakes.next_event(date(2027, 1, 1)) == ("Bone Creek / Cedar Creek / Fort Scott (Mar 20)", date(2027, 3, 20))
+    assert lakes.next_event(date(2027, 4, 24))[0] == MILFORD                       # event day still counts
+    assert lakes.next_event(date(2027, 4, 25))[0].startswith("Wilson")
+    assert lakes.next_event(date(2027, 12, 1)) == ("Perry Championship (Sep 25–26)", None)   # season over
+
+
+def test_unknown_lake_goes_to_search():
+    assert lakes.preset_for_key("Lyon SFL") is None
+    assert KD.scout_target("Lyon SFL") == {"search": "Lyon State Fishing Lake Kansas"}
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# 2. Gates: Free (access_code), Pro (pro_code), Owner (admin_pin), and what each one can touch
+# ---------------------------------------------------------------------------------------------------------------------
+def test_gate_closed_when_access_code_missing(tmp_path):
+    at = app({"admin_pin": PIN}, tmp_path, pick=None)
+    assert not errors(at)
+    t = text(at)
+    assert "Not open to followers yet" in t and "add access_code" in t
+    sign_in(at, "ATTEMPT")                     # the old built-in code must not work any more
+    assert role(at) is None
+    assert "didn't work" in text(at)
+
+
+def test_gate_with_no_secrets_at_all_lets_nobody_in(tmp_path):
+    at = app({}, tmp_path, pick=None)
+    sign_in(at, "")
+    assert role(at) is None
+    sign_in(at, "anything")
+    assert role(at) is None
+
+
+def test_free_code_opens_follower_mode(tmp_path):
+    at = app({"admin_pin": PIN, "access_code": FREE}, tmp_path, pick=None)
+    assert "Free for followers" in text(at)
+    sign_in(at, "wrong")
+    assert role(at) is None
+    sign_in(at, f"  {FREE.lower()} ")          # case and spaces don't matter
+    assert role(at) == "follower" and not errors(at)
+
+
+def test_gate_locks_after_six_misses(tmp_path):
+    at = app({"admin_pin": PIN, "access_code": FREE}, tmp_path, pick=None)
+    for _ in range(6):
+        sign_in(at, "nope")
+    assert "Too many tries" in text(at)        # the sixth miss says so right away
+    at.run()
+    assert len(at.text_input) == 0             # and the next load has no box left to keep guessing in
+    assert role(at) is None
+
+
+def test_owner_pin_opens_owner_mode(tmp_path):
+    at = app({"admin_pin": PIN, "access_code": FREE}, tmp_path, pick=None)
+    sign_in(at, PIN)
+    assert role(at) == "owner" and not errors(at)
+    nav = at.segmented_control(key="nav")
+    assert {"Trip & Sonar Log", "Desktop Post Pack"} <= set(nav.options)
+
+
+def test_follower_never_sees_owner_tools(tmp_path):
+    at = app({"admin_pin": PIN, "access_code": FREE}, tmp_path, role="follower", page="Trip & Sonar Log")
+    assert not errors(at)
+    assert not any(getattr(s, "key", None) == "nav" for s in at.segmented_control)
+    t = text(at)
+    assert "Log Trip & Sonar Read" not in t and "Owner mode" not in t
+    assert "your pins and waypoints stay on this device" in t
+
+
+def test_pro_code_missing_keeps_pro_closed(tmp_path):
+    at = app({"admin_pin": PIN, "access_code": FREE}, tmp_path, role="follower")
+    at.toggle(key="pro_toggle").set_value(True)
+    at.run()
+    assert "Pro Scout isn't open yet" in text(at)
+    assert not any(ti.label == "Pro Scout code" for ti in at.text_input)
+
+
+def test_pro_code_unlocks_pro_tools(tmp_path):
+    at = app({"admin_pin": PIN, "access_code": FREE, "pro_code": PRO}, tmp_path, role="follower", pick=BONE)
+    assert not any("Simulate" in t.label for t in at.toggle)          # Free: no simulator
+    at.toggle(key="pro_toggle").set_value(True)
+    at.run()
+    box = next(ti for ti in at.text_input if ti.label == "Pro Scout code")
+    box.input("wrong")
+    next(b for b in at.button if b.label == "Unlock").click()
+    at.run()
+    assert not at.session_state["pro"] if "pro" in at.session_state else True
+    next(ti for ti in at.text_input if ti.label == "Pro Scout code").input(PRO.lower())
+    next(b for b in at.button if b.label == "Unlock").click()
+    at.run()
+    assert at.session_state["pro"] is True and not errors(at)
+    assert any("Simulate" in t.label for t in at.toggle)
+    assert role(at) == "follower"                                     # Pro is not Owner
+    assert not any(getattr(s, "key", None) == "nav" for s in at.segmented_control)
+
+
+def _drop_waypoint(at: AppTest, name: str) -> AppTest:
+    next(s for s in at.segmented_control if "Drop waypoint" in (s.options or [])).set_value("Drop waypoint")
+    at.session_state["pending_wp"] = (37.62, -94.75)
+    at.run()
+    next(ti for ti in at.text_input if ti.label == "Spot Name").input(name)
+    next(b for b in at.button if b.label == "Save Waypoint").click()
+    at.run()
+    return at
+
+
+def test_visitor_waypoints_stay_in_the_session(tmp_path, lake_ring):
+    apis_weather = apis.get_weather
+    try:
+        apis.get_weather = fake_weather
+        at = app({"admin_pin": PIN, "access_code": FREE, "pro_code": PRO}, tmp_path, role="follower", pro=True, pick=BONE)
+        before = waypoint_rows(tmp_path)
+        _drop_waypoint(at, "Visitor Spot")
+        assert not errors(at)
+        assert [w["name"] for w in at.session_state["public_wps"]] == ["Visitor Spot"]
+        assert waypoint_rows(tmp_path) == before                     # nothing written to the database
+        # The owner's saved spots never show up for a visitor
+        own = app({"admin_pin": PIN}, tmp_path, role="owner", pick=BONE)
+        _drop_waypoint(own, "Owner Secret Spot")
+        assert waypoint_rows(tmp_path) == before + 1
+        again = app({"admin_pin": PIN, "access_code": FREE, "pro_code": PRO}, tmp_path, role="follower", pro=True, pick=BONE)
+        assert "Owner Secret Spot" not in text(again)
+        assert all("Owner Secret Spot" not in str(df.value.to_dict()) for df in again.dataframe)
+    finally:
+        apis.get_weather = apis_weather
+
+
+def test_no_secret_values_in_the_repo():
+    """The public repo carries no code values: every gate reads Streamlit Secrets with no default."""
+    src = (ROOT / "app.py").read_text()
+    for name in ("access_code", "admin_pin", "pro_code", "youtube_url"):
+        assert re.search(rf'_secret\("{name}"\)', src), name
+        assert not re.search(rf'_secret\("{name}",', src), f"{name} has a default"
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# 3. KDWP sampling table
+# ---------------------------------------------------------------------------------------------------------------------
+def test_kdwp_csv_loads():
+    df = KD.load()
+    assert list(df.columns) == list(KD.LABELS)
+    assert len(df) >= 20 and KD.has_data(df)
+    assert set(df["species"]) <= {"Largemouth bass", "Black bass (combined)"}
+    for c in KD.RATINGS:
+        assert pd.api.types.is_numeric_dtype(df[c])
+    assert (df[KD.RATINGS].dropna(how="all") >= 0).all().all()
+    urls = df["source_url"][df["source_url"] != ""]
+    assert urls.str.startswith("https://").all()
+
+
+def test_kdwp_missing_file_is_empty_not_an_error(tmp_path):
+    df = KD.load(tmp_path / "nope.csv")
+    assert df.empty and not KD.has_data(df)
+
+
+@pytest.mark.parametrize("mode", KD.MODES)
+def test_kdwp_rank_puts_blanks_last(mode):
+    d = KD.rank(KD.load(), mode, species="Largemouth bass")
+    key = "density_rating" if mode == KD.MODES[0] else "lunker_rating"
+    has = d[key].notna().tolist()
+    assert has == sorted(has, reverse=True)                           # every blank sits below every number
+    vals = d.loc[d[key].notna(), key].tolist()
+    assert vals == sorted(vals, reverse=True)
+    ranks = d["rank"].tolist()
+    assert ranks[: sum(has)] == list(range(1, sum(has) + 1))
+    assert all(r is None or pd.isna(r) for r in ranks[sum(has):])
+
+
+def test_kdwp_filters():
+    df = KD.load()
+    kinds = sorted(set(df["kind"]))
+    one = KD.rank(df, KD.MODES[0], kinds=[kinds[0]])
+    assert set(one["kind"]) == {kinds[0]}
+    sp = KD.rank(df, KD.MODES[1], species="Black bass (combined)")
+    assert set(sp["species"]) == {"Black bass (combined)"}
+    shown = KD.display(KD.rank(df, KD.MODES[0]))
+    assert {"#", "Lake", "Survey"} <= set(shown.columns)
+    assert all(re.fullmatch(r"\d{4}|", y) for y in shown["Survey"])
+
+
+def test_kdwp_ranker_defaults_in_app(tmp_path):
+    at = app({"admin_pin": PIN, "access_code": FREE}, tmp_path, role="follower", pick=BONE)
+    assert not errors(at)
+    assert at.selectbox(key="kd_sp").value == "Largemouth bass"
+    assert len(at.dataframe[-1].value) > 0
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# 4. Outside data going slow or down
+# ---------------------------------------------------------------------------------------------------------------------
+def test_fetch_returns_last_good_answer_when_the_source_times_out(monkeypatch):
+    s = Script(FakeResponse(200, {"v": 1}), requests.Timeout("slow"))
+    monkeypatch.setattr(requests, "get", s)
+    assert resilience.fetch("usgs", "https://example.test/a", params={"x": 1}) == {"v": 1}
+    assert resilience.status()["usgs"]["state"] == "live"
+    assert resilience.fetch("usgs", "https://example.test/a", params={"x": 1}) == {"v": 1}
+    assert s.calls == 2                                               # the timeout was not retried
+    st_ = resilience.status()["usgs"]
+    assert st_["state"] == "stale" and st_["saved_at"]
+    note = resilience.notices(clock=lambda t: "2:14 PM")
+    assert note == ["USGS water data didn't answer in 5 s, so you're seeing its last good reading from 2:14 PM."]
+
+
+def test_fetch_falls_back_to_disk_after_a_restart(monkeypatch):
+    monkeypatch.setattr(requests, "get", Script(FakeResponse(200, {"v": 2})))
+    resilience.fetch("meteo", "https://example.test/b")
+    resilience._MEM.clear()                                           # a fresh process: memory is empty
+    monkeypatch.setattr(requests, "get", Script(requests.ConnectionError("down")))
+    assert resilience.fetch("meteo", "https://example.test/b") == {"v": 2}
+
+
+def test_fetch_raises_sourcedown_with_nothing_saved(monkeypatch):
+    s = Script(requests.ConnectionError("down"))
+    monkeypatch.setattr(requests, "get", s)
+    with pytest.raises(resilience.SourceDown):
+        resilience.fetch("usace", "https://example.test/c")
+    assert s.calls == 2                                               # a dropped connection gets one retry
+    assert resilience.status()["usace"]["state"] == "down"
+    assert "Corps of Engineers isn't answering right now" in resilience.notices()[0]
+
+
+def test_fetch_retries_one_5xx_then_succeeds(monkeypatch):
+    s = Script(FakeResponse(503), FakeResponse(200, {"ok": True}))
+    monkeypatch.setattr(requests, "get", s)
+    assert resilience.fetch("usgs", "https://example.test/d") == {"ok": True} and s.calls == 2
+
+
+def test_fetch_404_and_service_errors(monkeypatch):
+    monkeypatch.setattr(requests, "get", Script(FakeResponse(404)))
+    assert resilience.fetch("usgs", "https://example.test/e", allow_404=True) is None
+    s = Script(FakeResponse(200, {"error": {"code": 500, "message": "busy"}}))
+    monkeypatch.setattr(requests, "get", s)
+    with pytest.raises(resilience.SourceDown):
+        resilience.fetch("nhd", "https://example.test/f")
+    assert s.calls == 1                                               # a service error isn't retried
+
+
+def test_fetch_passes_the_5_second_timeout(monkeypatch):
+    seen = {}
+
+    def spy(*_a, **k):
+        seen.update(k)
+        return FakeResponse(200, {})
+    monkeypatch.setattr(requests, "get", spy)
+    resilience.fetch("usgs", "https://example.test/g")
+    assert seen["timeout"] == resilience.TIMEOUT == 5.0
+
+
+def test_notices_only_for_sources_on_screen():
+    resilience.mark("usace", "down")
+    resilience.mark("usgs", "live")
+    assert resilience.notices(sources={"usgs", "meteo"}) == []
+    assert len(resilience.notices(sources={"usace"})) == 1
+
+
+def test_usgs_down_raises_sourcedown():
+    with pytest.raises(resilience.SourceDown):
+        apis.get_iv("06857100")
+    with pytest.raises(resilience.SourceDown):
+        apis.latest_flow("06857100")
+
+
+def test_usgs_404_site_is_empty_not_down(monkeypatch):
+    monkeypatch.setattr(requests, "get", Script(FakeResponse(404)))
+    assert apis.find_sites(39.1, -96.9).empty
+
+
+def test_open_meteo_down_raises_then_uses_last_forecast(monkeypatch):
+    with pytest.raises(resilience.SourceDown):
+        apis.get_weather(39.1, -96.9)
+    hourly = {"time": ["2027-04-24T06:00", "2027-04-24T07:00"], "temperature_2m": [55, 57], "wind_speed_10m": [6, 8],
+              "wind_gusts_10m": [10, 12], "wind_direction_10m": [180, 190], "surface_pressure": [1012, 1013],
+              "cloud_cover": [20, 30]}
+    monkeypatch.setattr(requests, "get", Script(FakeResponse(200, {"hourly": hourly}), requests.Timeout("slow")))
+    first = apis.get_weather(39.1, -96.9)
+    second = apis.get_weather(39.1, -96.9)
+    pd.testing.assert_frame_equal(first, second)
+    assert list(first["wind_mph"]) == [6, 8] and resilience.status()["meteo"]["state"] == "stale"
+
+
+def test_corps_down_gives_empty_reading_and_usgs_fills_in():
+    r = U.corps_reading("Milford")
+    assert r["elev_ft"] is None and r["inflow_cfs"] is None and r["outflow_cfs"] is None
+    out = U.dam_flow("Milford", 39.08, -96.90, {"water_level_ft": 1144.2, "pool_offset_ft": -0.6, "inflow_cfs": 900.0,
+                                               "inflow_d48": -50.0, "outflow_cfs": 650.0})
+    assert out["source"] == {"elev_ft": "USGS", "pool_offset_ft": "USGS", "inflow_cfs": "USGS", "inflow_d48": "USGS",
+                             "outflow_cfs": "USGS"}
+    assert out["outflow_cfs"] == 650.0 and out["elev_d48"] is None
+
+
+def test_corps_stale_series_is_reused(monkeypatch):
+    now_ms = int(datetime.now(timezone.utc).timestamp() * 1000)
+    js = {"values": [[now_ms - h * 3_600_000, 1145.0 + h * 0.01, 0] for h in range(60, -1, -1)]}
+    monkeypatch.setattr(requests, "get", Script(FakeResponse(200, js), requests.Timeout("slow")))
+    a = U._series("Milford.Elev.Inst.1Hour.0.Best", "NWK")
+    b = U._series("Milford.Elev.Inst.1Hour.0.Best", "NWK")    # new time window, same series: falls back
+    assert a == b and len(a) == 61
+
+
+def test_shoreline_down_is_remembered_briefly():
+    lk = lakes.LAKES[MILFORD]
+    assert map_engine.fetch_lake_polygons(lk["lat"], lk["lon"], "Milford") == ([], [])
+    assert resilience.status()["nhd"]["state"] == "down"
+    resilience.reset()
+    assert map_engine.fetch_lake_polygons(lk["lat"], lk["lon"], "Milford") == ([], [])
+    assert "nhd" not in resilience.status()                    # second call didn't wait on the network again
+
+
+def test_database_down_falls_back_to_temporary_storage(tmp_path, monkeypatch):
+    monkeypatch.setattr(db, "FALLBACK_URL", f"sqlite:///{tmp_path / 'fallback.db'}")
+    eng = db.get_engine("postgresql://nobody:nothing@127.0.0.1:9/none")
+    assert not db.is_persistent(eng)
+    assert resilience.status()["db"]["state"] == "down"
+
+
+@pytest.mark.parametrize("who", ["follower", "owner"])
+def test_app_runs_with_every_source_down(tmp_path, who):
+    """No traceback for anyone when USGS, the Corps, Open-Meteo, NHD and OpenAlex are all offline."""
+    at = app({"admin_pin": PIN, "access_code": FREE}, tmp_path, role=who)
+    assert errors(at) == []
+    t = text(at)
+    assert "isn't answering right now" in t
+    assert "Traceback" not in t
+
+
+def test_app_with_live_weather_has_no_down_notice_for_it(tmp_path, lake_ring, monkeypatch):
+    monkeypatch.setattr(apis, "get_weather", fake_weather)
+    at = app({"admin_pin": PIN, "access_code": FREE}, tmp_path, role="follower", pick=BONE)
+    assert errors(at) == []
+    assert "Wind forecast isn't answering" not in text(at)
+    assert any("3-SECOND LAKE VERDICT" in m.value for m in at.markdown)
+
+
+def test_error_details_hidden_from_visitors():
+    cfg = (ROOT / ".streamlit" / "config.toml").read_text()
+    assert re.search(r'^showErrorDetails\s*=\s*"none"', cfg, re.M)
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# 5. Map and lake outline
+# ---------------------------------------------------------------------------------------------------------------------
+def test_lake_outline_png_is_transparent_rgba(lake_ring):
+    from PIL import Image
+    png = map_engine.lake_outline_png([lake_ring], color="#F5A524", size=1080)
+    img = Image.open(io.BytesIO(png))
+    assert img.format == "PNG" and img.mode == "RGBA" and img.size == (1080, 1080)
+    px = img.load()
+    for xy in ((0, 0), (1079, 0), (0, 1079), (1079, 1079), (540, 540)):   # corners and the open water are clear
+        assert px[xy][3] == 0
+    alpha = np.asarray(img)[..., 3]
+    assert alpha.max() == 255 and (alpha > 0).mean() < 0.2                 # a thin line, not a filled blob
+    solid = np.asarray(img)[alpha == 255][:, :3]
+    assert (solid == [0xF5, 0xA5, 0x24]).all()                             # every inked pixel is the exact color
+
+
+def test_lake_outline_png_needs_a_shoreline():
+    with pytest.raises(ValueError):
+        map_engine.lake_outline_png([])
+
+
+def test_map_is_touch_friendly(lake_ring):
+    lk = lakes.LAKES[BONE]
+    wps = pd.DataFrame(columns=["lake", "name", "lat", "lon", "structure", "substrate", "depth_ft", "notes", "created"])
+    m = map_engine.build_map((lk["lat"], lk["lon"]), 13, None, 1.0, 200.0, 12.0, wps, lake_name=lk["key"])
+    html = m.get_root().render()
+    assert re.search(r"scrollWheelZoom:\s*false", html)
+    assert "Use two fingers to move the map" in html
+    assert re.search(r"@media \(max-width:\s*520px\)", html) and "ff-legend" in html

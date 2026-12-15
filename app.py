@@ -22,7 +22,7 @@ def _reload_changed_modules() -> None:
     import os
     import sys
     seen = getattr(sys, "_ff_mtimes", {})
-    for name in ("config", "lakes", "apis", "engine", "db", "map_engine", "lake_intel", "science_engine", "post_pack",
+    for name in ("config", "resilience", "lakes", "apis", "engine", "db", "map_engine", "lake_intel", "science_engine", "post_pack",
                  "usace_engine", "kdwp_sampler"):
         mod = sys.modules.get(name)
         path = getattr(mod, "__file__", None) if mod else None
@@ -45,6 +45,7 @@ from lake_intel import calm_pockets, get_lake_intel, get_ramps_for_lake, rank_sh
 from lakes import LAKES, lake_key_for, next_event, preset_for_key
 import science_engine as SCI
 import post_pack as PP
+import resilience as RES
 import usace_engine as USACE
 import kdwp_sampler as KD
 from map_engine import (OUTLINE_COLORS, build_map, distance_mi, fetch_label, fetch_lake_polygons, lake_outline_png,
@@ -123,7 +124,13 @@ h1, h2, h3, h4 {{ font-family: Montserrat, sans-serif !important; font-weight: 8
   [data-testid="stButtonGroup"] button {{ flex:1 1 0 !important; min-width:0 !important; padding:6px 4px !important; font-size:13px !important; white-space:normal !important; line-height:1.15 !important; }} }}
 </style>""", unsafe_allow_html=True)
 
-eng = db.get_engine()
+@st.cache_resource(ttl=300, show_spinner=False)
+def _engine():
+    """One database connection pool per server, rebuilt every 5 minutes (so a Supabase blip heals by itself)."""
+    return db.get_engine()
+
+
+eng = _engine()
 
 
 @st.cache_data(ttl=3600, show_spinner=False)
@@ -355,7 +362,7 @@ def access_gate() -> None:
         with st.form("gate"):
             code = st.text_input(label, type="password",
                                  placeholder="Owner PIN" if prelaunch else "Code from the bio or newsletter")
-            if st.form_submit_button("Open the Scout", type="primary", use_container_width=True):
+            if st.form_submit_button("Open the Scout", type="primary", width="stretch"):
                 if _matches(code, ADMIN_PIN):
                     st.session_state["role"] = "owner"
                     st.rerun()
@@ -364,8 +371,11 @@ def access_gate() -> None:
                     st.rerun()
                 else:
                     st.session_state["gate_tries"] = tries + 1
-                    st.error("That code didn't work." if prelaunch else
-                             "That code didn't work. Check the TikTok bio or the latest newsletter.")
+                    if tries + 1 >= 6:
+                        st.error("Too many tries. Reload the page to try again.")
+                    else:
+                        st.error("That code didn't work." if prelaunch else
+                                 "That code didn't work. Check the TikTok bio or the latest newsletter.")
         if ACCESS_CODE is None and not PUBLIC:
             st.caption("Setup note: add access_code to this app's Secrets to open it to followers. "
                        "Until then only the Owner PIN works here.")
@@ -405,13 +415,14 @@ with st.sidebar:
         else:
             with st.form("pro_form"):
                 _pc = st.text_input("Pro Scout code", type="password")
-                if st.form_submit_button("Unlock", use_container_width=True):
+                if st.form_submit_button("Unlock", width="stretch"):
                     if _matches(_pc, PRO_CODE):
                         st.session_state["pro"] = True
                         st.rerun()
                     else:
                         st.session_state["pro_tries"] = st.session_state.get("pro_tries", 0) + 1
-                        st.error("That code didn't work.")
+                        st.error("Too many tries. Reload the page to try again." if st.session_state["pro_tries"] >= 6
+                                 else "That code didn't work.")
             st.caption(f"Access comes with the [2027 Season Log]({BEEHIIV_URL}).")
 
     st.divider()
@@ -422,7 +433,7 @@ with st.sidebar:
             st.warning("Owner mode · temp storage. Add `db_url` in Secrets to keep data.", icon="⚠️")
     else:
         st.caption("Public Scout: your pins and waypoints stay on this device for this visit only.")
-    if (OWNER or not PUBLIC) and st.button("Lock", use_container_width=True):
+    if (OWNER or not PUBLIC) and st.button("Lock", width="stretch"):
         for k in ("role", "page", "nav", "old_tool", "pro"):
             st.session_state.pop(k, None)
         st.rerun()
@@ -849,6 +860,13 @@ if page == SCOUT and can("simulator"):      # Pro Scout unless config.PRO_ONLY s
                         'mapped lake, so the pool slider changes the ecology read, not the map\'s edges.</div>',
                         unsafe_allow_html=True)
 
+# ---------- Source status: one calm line per slow or offline source, never a traceback ----------
+if page == SCOUT:
+    _watch = {"usgs", "meteo"} | ({"usace"} if USACE.match_reservoir(lake_key, lake["lat"], lake["lon"]) else set()) \
+        | (set() if lake.get("statewide") else {"nhd"}) | ({"db"} if OWNER else set())
+    for _n in RES.notices(sources=_watch):
+        _HERO.caption("⚠️ " + _n)
+
 # ======================= THE THREE TABS (progressive disclosure: one thing per screen) =======================
 T1 = T2 = T3 = None
 if page == SCOUT:
@@ -994,7 +1012,7 @@ if page == SCOUT:
                                       "Fetch now (mi)": f_,
                                       "Waves now": fetch_label(f_, _mph) if f_ is not None else "—",
                                       "Structure": r_.structure, "Depth (ft)": r_.depth_ft, "Notes": r_.notes})
-                    st.dataframe(pd.DataFrame(_rows), hide_index=True, use_container_width=True)
+                    st.dataframe(pd.DataFrame(_rows), hide_index=True, width="stretch")
 
                 # ---------- Transparent lake outline for CapCut ----------
                 oc1, oc2 = st.columns([1, 1.4])
@@ -1006,14 +1024,14 @@ if page == SCOUT:
                 if _png:
                     oc2.download_button("⬇️ Download Transparent Lake Outline PNG", _png,
                                         f"{re.sub(r'[^A-Za-z0-9]+', '_', lake_key).strip('_')}_outline_{o_col.split()[-1].lower()}.png",
-                                        "image/png", use_container_width=True)
+                                        "image/png", width="stretch")
                     oc2.caption("1080×1080, transparent background, north up.")
                 else:
                     oc2.caption("Lake outline isn't available right now (the shoreline map didn't load).")
 
                 # ---------- 7:00 PM tournament-eve cutoff card (Pro Scout) ----------
                 _ck = f"cutoff:{lake_key}"
-                if can("cutoff_card") and not SIM and st.button("🕖 Freeze 7:00 PM Cutoff Card", use_container_width=True,
+                if can("cutoff_card") and not SIM and st.button("🕖 Freeze 7:00 PM Cutoff Card", width="stretch",
                              help="2027 KKA pre-fishing ends at 7:00 PM the evening before the event. Freeze tonight's read."):
                     _pk = calm_pockets((lake["lat"], lake["lon"]), lake_key, cond.get("wind_from_deg"), cond.get("wind_mph"), ramp=ramp)
                     st.session_state[_ck] = dict(
@@ -1084,7 +1102,7 @@ if page == SCOUT:
                             f_ = point_fetch_mi(la, lo, frm, _po, _pi) if _po else None
                             row[nm] = f"{fetch_label(f_, mph)} · {f_:.2f} mi fetch" if f_ is not None else "—"
                         _rows.append(row)
-                    st.dataframe(pd.DataFrame(_rows), hide_index=True, use_container_width=True)
+                    st.dataframe(pd.DataFrame(_rows), hide_index=True, width="stretch")
                     st.caption("Ramp columns: how much open water the wind crosses before it reaches that ramp. "
                                "Short fetch = calmer launch and landing." if _launches else
                                "Pick a ramp or pin your launch on the map to see how exposed it is in each window.")
@@ -1139,7 +1157,7 @@ if page == SCOUT:
                     fig.add_hline(y=safe_s, line_color=GREEN, line_dash="dot")
                     fig.add_hline(y=grind_s, line_color=RED, line_dash="dot")
                     fig.add_vline(x=pd.Timestamp.now(tz="America/Chicago"), line_color=MUTED)
-                    st.plotly_chart(style_chart(fig, 220), use_container_width=True)
+                    st.plotly_chart(style_chart(fig, 220), width="stretch")
                     if _IN_SER or _OUT_SER:
                         fig3 = go.Figure()
                         for i_, ser in enumerate(_IN_SER):
@@ -1147,12 +1165,12 @@ if page == SCOUT:
                         for ser in _OUT_SER:
                             fig3.add_trace(go.Scatter(x=ser["time"], y=ser["value"], name="Outflow (dam)", line=dict(color=AMBER, width=2.5)))
                         fig3.update_layout(title=dict(text="River in vs dam out (cfs, USGS)", font=dict(size=13)))
-                        st.plotly_chart(style_chart(fig3, 220), use_container_width=True)
+                        st.plotly_chart(style_chart(fig3, 220), width="stretch")
                     if level is not None and not level.empty:
                         fig2 = go.Figure(go.Scatter(x=level["time"], y=level["value"], line=dict(color=CYAN, width=2.5), name="Lake level (ft)"))
                         if offset is not None and lake.get("pool_ft"):
                             fig2.add_hline(y=lake["pool_ft"], line_dash="dot", line_color=AMBER, annotation_text="Normal pool")
-                        st.plotly_chart(style_chart(fig2, 200), use_container_width=True)
+                        st.plotly_chart(style_chart(fig2, 200), width="stretch")
                 if not lake.get("statewide"):
                     with st.expander("Change the USGS gage"):
                         if sites is None or sites.empty:
@@ -1321,7 +1339,7 @@ if page == SCOUT:
 
                 with st.expander("💾 Log Today's Conditions to Pattern DB"):
                     src = st.text_input("Source", "USGS + Open-Meteo", key="quick_src")
-                    if st.button("Save to Environmental_Conditions", use_container_width=True):
+                    if st.button("Save to Environmental_Conditions", width="stretch"):
                         cap = lambda t: t.capitalize() if t else None
                         eid = db.add(eng, db.env_t, dict(
                             Location_Name=lake_key,
@@ -1367,7 +1385,7 @@ if page == SCOUT:
                     if OWNER:
                         st.caption("Owner: copy each lake's bass row from the KDWP Fishing Forecast into data/kdwp_bass_sampling.csv "
                                    "(survey year and source link included) and push. Blank cells stay blank; they're never ranked as zero.")
-                st.dataframe(KD.display(_ranked), hide_index=True, use_container_width=True,
+                st.dataframe(KD.display(_ranked), hide_index=True, width="stretch",
                              column_config={"Source": st.column_config.LinkColumn("Source", display_text="KDWP")})
                 st.caption("Density = how many catchable bass biologists sampled (numbers). Preferred and Lunker = how many of "
                            "those were quality and big fish. KDWP rates reservoirs and small lakes in separate groups, so "
@@ -1375,7 +1393,7 @@ if page == SCOUT:
                            "Combined table (largemouth, smallmouth and spotted together). A blank row means KDWP's table doesn't list that lake.")
                 g1, g2 = st.columns([2, 1])
                 _go = g1.selectbox("Scout one of these lakes", ["Pick a lake…"] + list(_ranked["lake"]), key="kd_go", label_visibility="collapsed")
-                if _go != "Pick a lake…" and g2.button("Open on the scout map", use_container_width=True, key="kd_open"):
+                if _go != "Pick a lake…" and g2.button("Open on the scout map", width="stretch", key="kd_open"):
                     st.session_state["_ranker_go"] = KD.scout_target(_go)
                     st.rerun()
 
@@ -1417,7 +1435,7 @@ def _tool_the_call() -> None:
         recs = E.rule_records(match, calls) if not match.empty else match
         if not recs.empty:
             st.markdown("**Your Personal Rules Matching Today**")
-            st.dataframe(recs[["id", "text", "cited", "held", "hit_rate"]], hide_index=True, use_container_width=True)
+            st.dataframe(recs[["id", "text", "cited", "held", "hit_rate"]], hide_index=True, width="stretch")
 
         with st.form("lock"):
             a, b = st.columns(2)
@@ -1468,7 +1486,7 @@ def _tool_the_call() -> None:
 
         st.markdown(f"**{len(v)} matching tournament executions**")
         if not v.empty:
-            st.dataframe(v[["Event_Name", "Location_Name", "Angler_Name", "Finish", "Primary_Structure", "Depth_Strata_Feet", "Category", "Weight_Oz", "Color_Class", "Fish_Reaction_Notes"]], hide_index=True, use_container_width=True)
+            st.dataframe(v[["Event_Name", "Location_Name", "Angler_Name", "Finish", "Primary_Structure", "Depth_Strata_Feet", "Category", "Weight_Oz", "Color_Class", "Fish_Reaction_Notes"]], hide_index=True, width="stretch")
 
     with t2:
         open_calls = calls[calls["held"].isna()] if not calls.empty else calls
@@ -1502,7 +1520,7 @@ def _tool_the_call() -> None:
                 db.add(eng, db.rules, dict(text=txt, tags=",".join(rtags), active=True, created=db.now_iso()))
                 st.rerun()
         if not rules.empty:
-            st.dataframe(E.rule_records(rules, calls)[["id", "text", "tags", "cited", "held", "hit_rate"]], hide_index=True, use_container_width=True)
+            st.dataframe(E.rule_records(rules, calls)[["id", "text", "tags", "cited", "held", "hit_rate"]], hide_index=True, width="stretch")
 
     with t4:
         g = calls[calls["held"].notna()] if not calls.empty else calls
@@ -1516,8 +1534,8 @@ def _tool_the_call() -> None:
             d.metric("Executed", int((g["quadrant"] == "Executed").sum()))
             q = g["quadrant"].value_counts().reindex(["Executed", "Robbed", "Lucked", "Missed"]).fillna(0)
             fig = go.Figure(go.Bar(x=q.values, y=q.index, orientation="h", marker_color=[GREEN, CYAN, AMBER, RED]))
-            st.plotly_chart(style_chart(fig, 210), use_container_width=True)
-            st.dataframe(g[["id", "lake", "fish_date", "area", "bait", "confidence", "quadrant", "brier"]], hide_index=True, use_container_width=True)
+            st.plotly_chart(style_chart(fig, 210), width="stretch")
+            st.dataframe(g[["id", "lake", "fish_date", "area", "bait", "confidence", "quadrant", "brier"]], hide_index=True, width="stretch")
 
 
 # ======================= 4. PATTERN DB =======================
@@ -1610,7 +1628,7 @@ def _tool_pattern_db() -> None:
                 st.rerun()
 
     st.markdown("#### Logged Pattern Matrix")
-    st.dataframe(db.patterns(eng).drop(columns=["Event_ID", "Bait_ID"]), hide_index=True, use_container_width=True)
+    st.dataframe(db.patterns(eng).drop(columns=["Event_ID", "Bait_ID"]), hide_index=True, width="stretch")
 
 
 # ======================= 5. DATA EXPLORER =======================
@@ -1618,12 +1636,12 @@ def _tool_data_explorer() -> None:
     tname = st.selectbox("Select Table", list(db.PATTERN_TABLES) + ["calls (read-only: locked)"])
     if tname.startswith("calls"):
         dfc = db.frame(eng, db.calls)
-        st.dataframe(dfc, hide_index=True, use_container_width=True)
+        st.dataframe(dfc, hide_index=True, width="stretch")
         st.download_button("Download calls.csv", dfc.to_csv(index=False), "calls.csv", "text/csv")
     else:
         table, pk = db.PATTERN_TABLES[tname]
         before = db.frame(eng, table)
-        after = st.data_editor(before, num_rows="dynamic", use_container_width=True, disabled=[pk], key=f"ed:{tname}")
+        after = st.data_editor(before, num_rows="dynamic", width="stretch", disabled=[pk], key=f"ed:{tname}")
         a, b = st.columns([1, 3])
         if a.button("Save Table Changes", type="primary"):
             try:
@@ -1670,7 +1688,7 @@ def _show_pack(row: dict) -> None:
                                    row.get("lake") or lake_key, intel)
     md = PP.build_post_pack(row, stewardship=(eco.get("stewardship_actions") or [None])[0], ecology=eco)
     fname = f"post_pack_{re.sub(r'[^A-Za-z0-9]+', '_', str(row.get('drive_folder') or row.get('lake') or 'trip')).strip('_')}.md"
-    st.download_button("⬇️ Download Post Pack (.md)", md, fname, "text/markdown", type="primary", use_container_width=True)
+    st.download_button("⬇️ Download Post Pack (.md)", md, fname, "text/markdown", type="primary", width="stretch")
     st.caption("Tap the copy icon on the box to copy it all, then paste it to Claude on your desktop.")
     st.code(md, language="markdown")
 
@@ -1709,7 +1727,7 @@ if page == TRIP and OWNER:
         t_wt = c.number_input("Water temp (°F)", 32.0, 95.0, float(live["water_temp_f"] or 58.0), 0.5)
         t_out = st.radio("Honest outcome", OUTCOMES, horizontal=True)
         t_notes = st.text_input("Anything else", "")
-        if st.form_submit_button("Save trip", type="primary", use_container_width=True):
+        if st.form_submit_button("Save trip", type="primary", width="stretch"):
             tid = db.add(eng, db.trips, dict(
                 created=db.now_iso(), lake=lake_key, fish_date=str(t_date), trip_type=t_type,
                 drive_folder=t_folder.strip(), structure=t_struct, depth_strata=t_depth, sonar_behavior=t_sonar,
@@ -1732,11 +1750,11 @@ if page == TRIP and OWNER:
     else:
         st.dataframe(trips[["id", "fish_date", "lake", "trip_type", "structure", "depth_strata", "sonar_behavior",
                             "head_oz", "plastic_color", "keepers", "total_lbs", "outcome", "drive_folder", "hypothesis"]],
-                     hide_index=True, use_container_width=True)
+                     hide_index=True, width="stretch")
         a, b = st.columns([2, 1])
         pick = a.selectbox("Trip", trips["id"].tolist(), label_visibility="collapsed",
                            format_func=lambda i: " · ".join(str(x) for x in trips.loc[trips["id"] == i, ["id", "fish_date", "lake", "trip_type"]].iloc[0]))
-        if b.button("Build Desktop Post Pack", use_container_width=True):
+        if b.button("Build Desktop Post Pack", width="stretch"):
             st.session_state["pack_trip"] = int(pick)
         if st.session_state.get("pack_trip") in trips["id"].tolist():
             _show_pack(trips[trips["id"] == st.session_state["pack_trip"]].iloc[0].to_dict())

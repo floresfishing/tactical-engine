@@ -2,10 +2,14 @@
 from __future__ import annotations
 
 import math
+import time
 import folium
+from branca.element import MacroElement
 from folium.plugins import AntPath
+from jinja2 import Template
 import pandas as pd
-import requests
+
+from resilience import SourceDown, fetch
 
 from engine import compass
 
@@ -23,6 +27,8 @@ STRUCT_COLORS = {
     "Rock-to-mud transition": "#fb7185",
 }
 
+_POLY_FAIL: dict[tuple[float, float, str], float] = {}   # when the shoreline last failed to load, per lake
+POLY_RETRY_S = 120
 _POLY_CACHE: dict[tuple[float, float, str], tuple[list[list[tuple[float, float]]], list[list[tuple[float, float]]]]] = {}
 _SHORE_CACHE: dict[tuple, list[tuple[tuple[float, float], tuple[float, float], float, float, str]]] = {}
 
@@ -145,10 +151,8 @@ _WATER_TYPES = {"water", "reservoir", "lake", "pond", "lagoon", "dam", "bay"}
 
 
 def _nominatim(q: str) -> list[dict]:
-    r = requests.get(NOMINATIM_URL, timeout=10, params={"q": q, "format": "jsonv2", "limit": 15, "countrycodes": "us"},
-                     headers={"User-Agent": "FloresFishing-LakeScout/1.0 (theattempt@floresfishing.com)"})
-    r.raise_for_status()
-    return r.json()
+    return fetch("nominatim", NOMINATIM_URL, params={"q": q, "format": "jsonv2", "limit": 15, "countrycodes": "us"},
+                 headers={"User-Agent": "FloresFishing-LakeScout/1.0 (theattempt@floresfishing.com)"}) or []
 
 
 def find_lake(query_text: str, state: str = "") -> list[dict] | None:
@@ -216,11 +220,7 @@ def search_kansas_lakes(query_text: str, state: str = "Kansas") -> list[dict]:
         "f": "geojson",
     }
     try:
-        r = requests.get(NHD_WATERBODY_URL, params=params, timeout=25, headers={"User-Agent": "FloresFishing-TacticalEngine/1.0"})
-        r.raise_for_status()
-        js = r.json()
-        if "error" in js:
-            raise RuntimeError(js["error"])
+        js = fetch("nhd", NHD_WATERBODY_URL, params=params) or {}
         feats = js.get("features", [])
     except Exception:
         return None   # the search failed (timeout or service error), not "no lake by that name"
@@ -342,6 +342,8 @@ def fetch_lake_polygons(lat: float, lon: float, lake_name: str = "") -> tuple[li
     ckey = (round(lat, 4), round(lon, 4), lake_name.strip().lower())
     if ckey in _POLY_CACHE:
         return _POLY_CACHE[ckey]
+    if time.time() - _POLY_FAIL.get(ckey, 0) < POLY_RETRY_S:   # failed a moment ago: don't make every rerun wait again
+        return [], []
 
     pad = 0.045  # ~3 mile search envelope around target coordinate
     clean_name = "".join(c for c in lake_name.strip() if c.isalnum() or c in " -'").strip()
@@ -377,9 +379,7 @@ def fetch_lake_polygons(lat: float, lon: float, lake_name: str = "") -> tuple[li
 
     for params in queries:
         try:
-            r = requests.get(NHD_WATERBODY_URL, params=params, timeout=14, headers={"User-Agent": "FloresFishing-TacticalEngine/1.0"})
-            r.raise_for_status()
-            feats = r.json().get("features", [])
+            feats = (fetch("nhd", NHD_WATERBODY_URL, params=params) or {}).get("features", [])
             if feats and params["where"] != "1=1":
                 outers, inners = _stitch_named(feats, core)
                 if outers:
@@ -390,9 +390,12 @@ def fetch_lake_polygons(lat: float, lon: float, lake_name: str = "") -> tuple[li
                 if outers:
                     _POLY_CACHE[ckey] = (outers, inners)
                     return outers, inners
+        except SourceDown:
+            break               # the service is down: don't spend another 5 s per query finding that out again
         except Exception:
             continue
 
+    _POLY_FAIL[ckey] = time.time()
     return [], []
 
 
@@ -491,6 +494,42 @@ def score_shoreline_segments(
     return scored
 
 
+class _TouchFriendly(MacroElement):
+    """On touch screens one finger scrolls the page; two fingers move and zoom the map."""
+    _template = Template("""
+        {% macro script(this, kwargs) %}
+        (function(map) {
+            if (!L.Browser.touch) { return; }
+            var box = map.getContainer();
+            var hint = document.createElement('div');
+            hint.className = 'ff-hint';
+            hint.textContent = 'Use two fingers to move the map';
+            box.appendChild(hint);
+            var timer = null;
+            map.dragging.disable();
+            box.addEventListener('touchstart', function(e) {
+                if (e.touches.length > 1) {
+                    map.dragging.enable();
+                    hint.style.display = 'none';
+                } else {
+                    map.dragging.disable();
+                }
+            }, {capture: true, passive: true});
+            box.addEventListener('touchmove', function(e) {
+                if (e.touches.length === 1 && !map.dragging.enabled()) {
+                    hint.style.display = 'flex';
+                    clearTimeout(timer);
+                    timer = setTimeout(function() { hint.style.display = 'none'; }, 1100);
+                }
+            }, {passive: true});
+            box.addEventListener('touchend', function(e) {
+                if (e.touches.length === 0) { map.dragging.disable(); }
+            }, {passive: true});
+        })({{ this._parent.get_name() }});
+        {% endmacro %}
+    """)
+
+
 def build_map(
     center: tuple[float, float],
     zoom: int,
@@ -503,7 +542,10 @@ def build_map(
     lake_name: str = "",
     watermark: str | None = "SCOUTED ON THE ATTEMPT · @FISHFLORES3",
 ) -> folium.Map:
-    m = folium.Map(location=center, zoom_start=zoom, tiles=None, control_scale=True)
+    # Phones: the mouse wheel never zooms, and one finger scrolls the page instead of getting trapped in the map.
+    # Two fingers pan and pinch-zoom the map; a hint says so on the first one-finger touch.
+    m = folium.Map(location=center, zoom_start=zoom, tiles=None, control_scale=True, scrollWheelZoom=False)
+    m.add_child(_TouchFriendly())
 
     folium.TileLayer(
         "https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}",
@@ -638,10 +680,25 @@ def build_map(
         ).add_to(m)
 
     legend_html = """
-    <div style="position: fixed; bottom: 22px; left: 14px; z-index: 9999; background: rgba(28, 26, 36, 0.92);
-                border-radius: 8px; padding: 9px 13px; color: #f3f1f5;
-                font-family: Archivo, Arial, sans-serif; font-size: 12px; line-height: 1.55;">
-        <div style="font-family: Montserrat, Arial, sans-serif; font-weight: 800; color: #e2802f; margin-bottom: 3px;">Shoreline wave exposure</div>
+    <style>
+      .ff-legend { position: fixed; bottom: 22px; left: 10px; z-index: 9999; background: rgba(14, 17, 23, 0.92);
+                   border-radius: 8px; padding: 8px 11px; color: #E6EDF3; font-family: Archivo, Arial, sans-serif;
+                   font-size: 12px; line-height: 1.5; max-width: 46%; }
+      .ff-legend b { font-family: Montserrat, Arial, sans-serif; font-weight: 800; color: #F5A524; display: block; margin-bottom: 2px; }
+      .ff-stamp { position: fixed; bottom: 22px; right: 10px; z-index: 9999; pointer-events: none; max-width: 50%;
+                  background: rgba(14, 17, 23, 0.88); border-radius: 8px; overflow: hidden; color: #E6EDF3; }
+      .ff-stamp div:first-child { padding: 6px 10px 5px; font-family: Montserrat, Arial, sans-serif; font-weight: 800;
+                  font-size: 11.5px; letter-spacing: .04em; }
+      @media (max-width: 520px) {
+        .ff-legend { top: 10px; bottom: auto; font-size: 10.5px; padding: 6px 8px; line-height: 1.35; }
+        .ff-legend b { font-size: 10.5px; }
+        .ff-stamp div:first-child { font-size: 9.5px; padding: 5px 8px 4px; }
+      }
+      .ff-hint { position: absolute; inset: 0; z-index: 9998; display: none; align-items: center; justify-content: center;
+                 background: rgba(14, 17, 23, 0.55); color: #fff; font: 700 15px Archivo, Arial, sans-serif; pointer-events: none; }
+    </style>
+    <div class="ff-legend">
+        <b>Shoreline wave exposure</b>
         <div><span style="color:#22c55e;">▬</span> Calm pocket &nbsp; <span style="color:#38bdf8;">▬</span> Light ripple</div>
         <div><span style="color:#f59e0b;">▬</span> Heavy chop &nbsp; <span style="color:#ef4444;">▬</span> Blown-out bank</div>
     </div>
@@ -650,10 +707,8 @@ def build_map(
         stripes = "".join(f'<span style="flex:1;background:{c}"></span>' for c in
                           ["#e9a43c", "#e2802f", "#e0603f", "#c8434a", "#a3466f", "#77558b", "#4c6a8f"])
         m.get_root().html.add_child(folium.Element(f"""
-    <div style="position: fixed; bottom: 22px; right: 14px; z-index: 9999; pointer-events: none;
-                background: rgba(28, 26, 36, 0.88); border-radius: 8px; overflow: hidden; color: #f3f1f5;">
-        <div style="padding: 7px 12px 6px; font-family: Montserrat, Arial, sans-serif; font-weight: 800;
-                    font-size: 12px; letter-spacing: .04em; white-space: nowrap;">🌻 {watermark}</div>
+    <div class="ff-stamp">
+        <div>🌻 {watermark}</div>
         <div style="display:flex; height:4px;">{stripes}</div>
     </div>"""))
     m.get_root().html.add_child(folium.Element(legend_html))

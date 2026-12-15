@@ -82,6 +82,9 @@ def now_iso() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
+FALLBACK_URL = "sqlite:///attempt.db"   # temporary storage when no db_url is set or the permanent database is down
+
+
 def get_engine(url: str | None = None):
     url = url or os.environ.get("DB_URL")
     if not url:
@@ -90,13 +93,36 @@ def get_engine(url: str | None = None):
             url = st.secrets.get("db_url")
         except Exception:
             url = None
-    url = url or "sqlite:///attempt.db"
+    url = url or FALLBACK_URL
     if url.startswith("postgres://"):
         url = url.replace("postgres://", "postgresql://", 1)
-    eng = create_engine(url, pool_pre_ping=True)
-    meta.create_all(eng)
-    seed(eng)
-    return eng
+    try:
+        if url.startswith("sqlite"):
+            eng = create_engine(url, pool_pre_ping=True)
+        else:   # Supabase/Postgres: never wait more than 5 s to connect
+            eng = create_engine(url, pool_pre_ping=True, connect_args={"connect_timeout": 5})
+        meta.create_all(eng)
+        seed(eng)
+        _mark("live")
+        return eng
+    except Exception:
+        if url.startswith("sqlite"):
+            raise
+        # The permanent database didn't answer. Fall back to temporary storage so the app keeps working;
+        # Owner mode shows its "temp storage" warning because is_persistent() is now False.
+        _mark("down")
+        eng = create_engine(FALLBACK_URL, pool_pre_ping=True)
+        meta.create_all(eng)
+        seed(eng)
+        return eng
+
+
+def _mark(state: str) -> None:
+    try:
+        from resilience import mark
+        mark("db", state)
+    except Exception:
+        pass
 
 
 BAIT_SEED = [
@@ -121,7 +147,6 @@ def seed(eng) -> None:
             return
         for cat, ln, wt, col, act in BAIT_SEED:
             c.execute(insert(bait_t).values(Category=cat, Profile_Length_Inches=ln, Weight_Oz=wt, Color_Class=col, Action_Type=act))
-        jig = c.execute(select(bait_t.c.Bait_ID).where(bait_t.c.Category == "Flipping Jig")).scalar()
         ned = c.execute(select(bait_t.c.Bait_ID).where(bait_t.c.Category == "Ned Rig", bait_t.c.Weight_Oz == "1/8")).scalar()
         # 001 — WBE The Champions, Old Hickory. Only sourced facts are marked verified.
         e1 = c.execute(insert(env_t).values(Location_Name="Old Hickory (TN)", Observation_Date="2026-10-31",

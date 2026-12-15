@@ -18,11 +18,11 @@ from datetime import date
 from pathlib import Path
 from typing import Any
 
-import requests
+from resilience import fetch, mark
 
 OPENALEX_URL = "https://api.openalex.org/works"
 MAILTO = "theattempt@floresfishing.com"
-TIMEOUT = 6   # seconds; the app never waits longer than this for research
+TIMEOUT = 5   # seconds; the app never waits longer than this for research
 HOT_F = 76.0  # above this, warm water holds little oxygen and handling stress climbs
 COLD_F = 50.0
 CACHE_FILE = Path(__file__).with_name(".science_cache.json")
@@ -144,10 +144,9 @@ def fetch_open_science(cond: dict, lake_key: str) -> list[dict]:
     if key:
         params["api_key"] = key
     try:
-        r = requests.get(OPENALEX_URL, params=params, timeout=TIMEOUT,
-                         headers={"User-Agent": f"FloresFishing-LakeScout/1.0 (mailto:{MAILTO})"})
-        r.raise_for_status()
-        papers = [_paper(w, label) for w in r.json().get("results", [])]
+        js = fetch("openalex", OPENALEX_URL, params=params, timeout=TIMEOUT, stale_ok=False,
+                   headers={"User-Agent": f"FloresFishing-LakeScout/1.0 (mailto:{MAILTO})"}) or {}
+        papers = [_paper(w, label) for w in js.get("results", [])]
         papers = [p for p in papers if p["title"]]
         if papers:
             _MEM_CACHE[query] = (now, papers)
@@ -155,9 +154,11 @@ def fetch_open_science(cond: dict, lake_key: str) -> list[dict]:
         return papers
     except Exception:
         if hit:
+            mark("openalex", "stale", hit[0])
             return [dict(p, cached=True) for p in hit[1]]
         saved = _disk_cache().get(query)
         if saved:
+            mark("openalex", "stale")
             return [dict(p, cached=True) for p in saved.get("papers", [])]
         return []
 

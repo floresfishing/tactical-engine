@@ -1,4 +1,5 @@
-"""Free data feeds: USGS Water Services and Open-Meteo. No keys needed."""
+"""Free data feeds: USGS Water Services and Open-Meteo. No keys needed. Every call goes through resilience.fetch
+(5 s timeout, one retry, last-good fallback)."""
 from __future__ import annotations
 
 import io
@@ -6,7 +7,8 @@ import math
 import re
 
 import pandas as pd
-import requests
+
+from resilience import fetch
 
 USGS_SITE = "https://waterservices.usgs.gov/nwis/site/"
 USGS_IV = "https://waterservices.usgs.gov/nwis/iv/"
@@ -41,14 +43,13 @@ def parse_rdb(text: str) -> pd.DataFrame:
 
 def find_sites(lat: float, lon: float, miles: float = 12) -> pd.DataFrame:
     """Active USGS sites near a lake that report level or flow."""
-    r = requests.get(USGS_SITE, headers=HEAD, timeout=20, params={
+    text = fetch("usgs", USGS_SITE, headers=HEAD, kind="text", allow_404=True, params={
         "format": "rdb", "bBox": bbox(lat, lon, miles), "siteStatus": "active",
         "hasDataTypeCd": "iv", "parameterCd": ",".join(PARAMS),
     })
-    if r.status_code == 404:
+    if text is None:
         return pd.DataFrame(columns=["site_no", "station_nm"])
-    r.raise_for_status()
-    df = parse_rdb(r.text)
+    df = parse_rdb(text)
     if df.empty:
         return pd.DataFrame(columns=["site_no", "station_nm"])
     df["dec_lat_va"] = pd.to_numeric(df["dec_lat_va"], errors="coerce")
@@ -77,12 +78,10 @@ def parse_iv(js: dict) -> dict[str, pd.DataFrame]:
 
 
 def get_iv(site: str, days: int = 7) -> dict[str, pd.DataFrame]:
-    r = requests.get(USGS_IV, headers=HEAD, timeout=25, params={
+    return parse_iv(fetch("usgs", USGS_IV, headers=HEAD, params={
         "format": "json", "sites": site, "period": f"P{days}D",
         "parameterCd": ",".join(PARAMS), "siteStatus": "all",
-    })
-    r.raise_for_status()
-    return parse_iv(r.json())
+    }) or {})
 
 
 def parse_meteo(js: dict) -> pd.DataFrame:
@@ -96,23 +95,14 @@ def parse_meteo(js: dict) -> pd.DataFrame:
 
 
 def get_weather(lat: float, lon: float) -> pd.DataFrame:
-    try:
-        return _get_weather(lat, lon)
-    except Exception:
-        import time
-        time.sleep(1.5)          # one retry: the free forecast service hiccups now and then
-        return _get_weather(lat, lon)
-
-
-def _get_weather(lat: float, lon: float) -> pd.DataFrame:
-    r = requests.get(METEO, headers=HEAD, timeout=20, params={
+    """Hourly wind, pressure, clouds and air temp: 2 days back, 7 ahead. Raises SourceDown if the forecast is out."""
+    js = fetch("meteo", METEO, headers=HEAD, params={
         "latitude": lat, "longitude": lon,
         "hourly": "temperature_2m,wind_speed_10m,wind_gusts_10m,wind_direction_10m,surface_pressure,cloud_cover",
         "wind_speed_unit": "mph", "temperature_unit": "fahrenheit",
         "timezone": "America/Chicago", "past_days": 2, "forecast_days": 7,
     })
-    r.raise_for_status()
-    return parse_meteo(r.json())
+    return parse_meteo(js)
 
 
 # ---------------- River network: which gauges feed the lake, which measure it, which sit below the dam ----------------
@@ -120,13 +110,12 @@ NLDI = "https://api.water.usgs.gov/nldi/linked-data"
 
 
 def _nldi_sites(comid: str, nav: str, km: int) -> list[dict]:
-    r = requests.get(f"{NLDI}/comid/{comid}/navigation/{nav}/nwissite", params={"f": "json", "distance": km},
-                     headers=HEAD, timeout=20)
-    if r.status_code == 404:
+    js = fetch("usgs", f"{NLDI}/comid/{comid}/navigation/{nav}/nwissite", params={"f": "json", "distance": km},
+               headers=HEAD, allow_404=True)
+    if js is None:
         return []
-    r.raise_for_status()
     out = []
-    for f in r.json().get("features", []):
+    for f in js.get("features", []):
         p = f.get("properties") or {}
         lon, lat = (f.get("geometry") or {}).get("coordinates", [None, None])[:2]
         sid = str(p.get("identifier", "")).replace("USGS-", "")
@@ -138,10 +127,9 @@ def _nldi_sites(comid: str, nav: str, km: int) -> list[dict]:
 def lake_gauges(lat: float, lon: float) -> dict:
     """Walk the USGS river network from the lake: inflow gauges upstream, the lake-level gauge, the outflow gauge
     just below the dam. Returns {'inflow': [...], 'lake': [...], 'outflow': [...]} (site dicts)."""
-    r = requests.get(f"{NLDI}/comid/position", params={"f": "json", "coords": f"POINT({lon:.5f} {lat:.5f})"},
-                     headers=HEAD, timeout=20)
-    r.raise_for_status()
-    feats = r.json().get("features", [])
+    js = fetch("usgs", f"{NLDI}/comid/position", params={"f": "json", "coords": f"POINT({lon:.5f} {lat:.5f})"},
+               headers=HEAD) or {}
+    feats = js.get("features", [])
     if not feats:
         return {"inflow": [], "lake": [], "outflow": []}
     comid = str(feats[0]["properties"]["comid"])
@@ -165,13 +153,12 @@ def _active(sites: set[str], params: str) -> set[str]:
     out: set[str] = set()
     ids = sorted(sites)
     for i in range(0, len(ids), 80):
-        r = requests.get(USGS_SITE, headers=HEAD, timeout=20, params={
+        text = fetch("usgs", USGS_SITE, headers=HEAD, kind="text", allow_404=True, params={
             "format": "rdb", "sites": ",".join(ids[i:i + 80]), "siteStatus": "active",
             "hasDataTypeCd": "iv", "parameterCd": params})
-        if r.status_code == 404:
+        if text is None:
             continue
-        r.raise_for_status()
-        df = parse_rdb(r.text)
+        df = parse_rdb(text)
         if not df.empty:
             out |= set(df["site_no"].astype(str))
     return out
@@ -179,10 +166,8 @@ def _active(sites: set[str], params: str) -> set[str]:
 
 def latest_flow(site: str) -> tuple[float | None, float | None, pd.DataFrame | None]:
     """Current discharge (cfs), its 48-hour change, and the 7-day series, or (None, None, None)."""
-    r = requests.get(USGS_IV, headers=HEAD, timeout=20, params={
-        "format": "json", "sites": site, "period": "P7D", "parameterCd": "00060", "siteStatus": "all"})
-    r.raise_for_status()
-    s = parse_iv(r.json()).get("00060")
+    s = parse_iv(fetch("usgs", USGS_IV, headers=HEAD, params={
+        "format": "json", "sites": site, "period": "P7D", "parameterCd": "00060", "siteStatus": "all"}) or {}).get("00060")
     if s is None or s.empty:
         return None, None, None
     now = float(s["value"].iloc[-1])

@@ -7,7 +7,8 @@ Version" (for example "Milford.Elev.Inst.1Hour.0.Best"), and the location spelli
 hard-code names that can't be checked from here, each lake carries a search pattern, and the module asks the Corps
 catalog which elevation, inflow and outflow series exist for it, then reads the newest values.
 
-Anything slow or missing falls back to the USGS numbers the app already has. Nothing here needs a secret.
+Calls go through resilience.fetch (5 s timeout, one retry, last-good fallback). Anything still missing falls back
+to the USGS numbers the app already has. Nothing here needs a secret.
 """
 from __future__ import annotations
 
@@ -15,12 +16,12 @@ import math
 import re
 from datetime import datetime, timedelta, timezone
 
-import requests
 import streamlit as st
+
+from resilience import TIMEOUT, fetch
 
 CWMS = "https://cwms-data.usace.army.mil/cwms-data"
 HEAD = {"User-Agent": "FloresFishing-TacticalEngine/1.0", "Accept": "application/json;version=2"}
-TIMEOUT = 6          # a slow Corps endpoint must not hold up the screen; USGS takes over
 
 # key: (office, location regex for the Corps catalog, lake center, conservation pool ft, pool checked?)
 # Pools for the KKA presets come from lakes.py; the others are approximate and flagged until checked.
@@ -105,10 +106,9 @@ def pick_series(names: list[str]) -> dict[str, str]:
 @st.cache_data(ttl=7 * 86400, show_spinner=False)
 def catalog(office: str, like: str) -> list[str]:
     """Time-series ids the Corps publishes for a location pattern. Cached a week: the list rarely changes."""
-    r = requests.get(f"{CWMS}/catalog/TIMESERIES", headers=HEAD, timeout=TIMEOUT,
-                     params={"office": office, "like": like, "page-size": 500})
-    r.raise_for_status()
-    return [e.get("name", "") for e in r.json().get("entries", []) if e.get("name")]
+    js = fetch("usace", f"{CWMS}/catalog/TIMESERIES", headers=HEAD, timeout=TIMEOUT,
+               params={"office": office, "like": like, "page-size": 500}) or {}
+    return [e.get("name", "") for e in js.get("entries", []) if e.get("name")]
 
 
 # ---------------- Corps readings ----------------
@@ -130,12 +130,11 @@ def parse_values(js: dict) -> list[tuple[datetime, float]]:
 
 def _series(name: str, office: str, hours: int = 72) -> list[tuple[datetime, float]]:
     end = datetime.now(timezone.utc)
-    r = requests.get(f"{CWMS}/timeseries", headers=HEAD, timeout=TIMEOUT, params={
+    js = fetch("usace", f"{CWMS}/timeseries", headers=HEAD, timeout=TIMEOUT, stale_key=f"cwms:{office}:{name}:{hours}", params={
         "name": name, "office": office, "unit": "EN",
         "begin": (end - timedelta(hours=hours)).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "end": end.strftime("%Y-%m-%dT%H:%M:%SZ")})
-    r.raise_for_status()
-    return parse_values(r.json())
+        "end": end.strftime("%Y-%m-%dT%H:%M:%SZ")}) or {}
+    return parse_values(js)
 
 
 def change_48h(vals: list[tuple[datetime, float]]) -> float | None:

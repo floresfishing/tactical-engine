@@ -19,6 +19,9 @@ headingFont = "Montserrat:https://fonts.googleapis.com/css2?family=Montserrat:wg
 
 [client]
 toolbarMode = "minimal"
+# Visitors never see a Python traceback: an unexpected error shows a short generic message instead.
+# (The full error still goes to the app's logs on share.streamlit.io → Manage app.)
+showErrorDetails = "none"
 
 [browser]
 gatherUsageStats = false

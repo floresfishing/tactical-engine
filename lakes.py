@@ -66,8 +66,8 @@ def _build() -> tuple[dict, dict]:
     for i, (start, end, shown, lake_id) in enumerate(config.KKA_SCHEDULE, 1):
         info = dict(LAKE_INFO[lake_id])
         info["key"] = lake_id
-        if info.get("note"):
-            info["note"] = f"{config.SEASON} KKA Event #{i} · {info['note']}"
+        tag = f"{config.SEASON} KKA Event #{i}"
+        info["note"] = f"{tag} · {info['note']}" if info.get("note") else tag
         name = f"{shown} ({_label(start, end)})"
         lakes[name] = info
         dates[name] = date.fromisoformat(start)
