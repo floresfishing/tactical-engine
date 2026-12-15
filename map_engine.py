@@ -494,37 +494,19 @@ def score_shoreline_segments(
     return scored
 
 
-class _TouchFriendly(MacroElement):
-    """On touch screens one finger scrolls the page; two fingers move and zoom the map."""
+class _ScrollThrough(MacroElement):
+    """Pan mode OFF: the map is a picture the page scrolls past. Every drag and touch-zoom handler is off and the
+    container lets the browser handle the swipe, so a thumb never gets stuck in the map on iPhone or Android.
+    The + / - buttons still zoom, and taps still reach the map (for pins)."""
     _template = Template("""
         {% macro script(this, kwargs) %}
         (function(map) {
-            if (!L.Browser.touch) { return; }
+            ['dragging', 'touchZoom', 'doubleClickZoom', 'boxZoom', 'keyboard', 'scrollWheelZoom'].forEach(function(h) {
+                if (map[h]) { map[h].disable(); }
+            });
             var box = map.getContainer();
-            var hint = document.createElement('div');
-            hint.className = 'ff-hint';
-            hint.textContent = 'Use two fingers to move the map';
-            box.appendChild(hint);
-            var timer = null;
-            map.dragging.disable();
-            box.addEventListener('touchstart', function(e) {
-                if (e.touches.length > 1) {
-                    map.dragging.enable();
-                    hint.style.display = 'none';
-                } else {
-                    map.dragging.disable();
-                }
-            }, {capture: true, passive: true});
-            box.addEventListener('touchmove', function(e) {
-                if (e.touches.length === 1 && !map.dragging.enabled()) {
-                    hint.style.display = 'flex';
-                    clearTimeout(timer);
-                    timer = setTimeout(function() { hint.style.display = 'none'; }, 1100);
-                }
-            }, {passive: true});
-            box.addEventListener('touchend', function(e) {
-                if (e.touches.length === 0) { map.dragging.disable(); }
-            }, {passive: true});
+            box.classList.add('ff-static');
+            box.style.touchAction = 'pan-x pan-y';
         })({{ this._parent.get_name() }});
         {% endmacro %}
     """)
@@ -541,11 +523,14 @@ def build_map(
     show_range: bool = False,
     lake_name: str = "",
     watermark: str | None = "SCOUTED ON THE ATTEMPT · @FISHFLORES3",
+    interactive: bool = False,
 ) -> folium.Map:
-    # Phones: the mouse wheel never zooms, and one finger scrolls the page instead of getting trapped in the map.
-    # Two fingers pan and pinch-zoom the map; a hint says so on the first one-finger touch.
-    m = folium.Map(location=center, zoom_start=zoom, tiles=None, control_scale=True, scrollWheelZoom=False)
-    m.add_child(_TouchFriendly())
+    # interactive=False (the default): a still map the page scrolls past; nothing in it can trap a thumb.
+    # interactive=True: normal Leaflet pan, pinch and wheel zoom, for when the visitor asks for it.
+    m = folium.Map(location=center, zoom_start=zoom, tiles=None, control_scale=True, scrollWheelZoom=interactive,
+                   dragging=interactive, touchZoom=interactive, doubleClickZoom=interactive)
+    if not interactive:
+        m.add_child(_ScrollThrough())
 
     folium.TileLayer(
         "https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}",
@@ -694,8 +679,6 @@ def build_map(
         .ff-legend b { font-size: 10.5px; }
         .ff-stamp div:first-child { font-size: 9.5px; padding: 5px 8px 4px; }
       }
-      .ff-hint { position: absolute; inset: 0; z-index: 9998; display: none; align-items: center; justify-content: center;
-                 background: rgba(14, 17, 23, 0.55); color: #fff; font: 700 15px Archivo, Arial, sans-serif; pointer-events: none; }
     </style>
     <div class="ff-legend">
         <b>Shoreline wave exposure</b>

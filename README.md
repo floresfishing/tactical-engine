@@ -77,7 +77,9 @@ Codes, PINs and private links never go in `config.py`: they live only in Streaml
 - When that happens the top card shows one plain line instead of an error, like "Corps of Engineers didn't answer in 5 s, so you're seeing its last good reading from 2:14 PM." If nothing was saved yet, that section hides and the line says so; everything else keeps working.
 - The database (`db_url`, Supabase) gets 5 seconds to connect. If it doesn't, the app falls back to temporary storage and Owner mode shows its "temp storage" warning.
 - `.streamlit/config.toml` sets `showErrorDetails = "none"`, so if something unexpected does break, visitors see a short notice, never a Python traceback. The full error still goes to the app's logs.
-- The map never zooms on the mouse wheel. On phones one finger scrolls the page and two fingers move the map, with a short "Use two fingers to move the map" hint. The legend moves to the top and shrinks on small screens.
+- **Phones:** the map opens still (360 px tall), so a thumb scrolls straight past it. The **Interactive Map Pan** toggle turns on drag, pinch and wheel zoom. Pro's **📍 Tap the map to pin** toggle is the only time the map talks back to Python, so moving around the map never reloads the page. The page never scrolls sideways, the legend moves to the top on small screens, and 4-across rows are 2 × 2.
+- **Each tab redraws on its own** (`@st.fragment`): a ramp tap, a filter or the pan toggle updates only that tab. The simulator still redraws the whole page, because it changes the top card too; the data is cached, so nothing is fetched again.
+- **Staying unlocked when a phone reloads a sleeping tab:** after the follower code or the Pro code works, the link gets `?access=…` or `?pro=…`. That's a signed pass (`access_pass.py`), never the code itself. It lasts 14 days, and changing `access_code` or `pro_code` in Secrets cancels every pass already out. Anyone you send a link to while you're unlocked gets in until it expires, so copy links from a locked tab if that matters. "Lock" clears it. Owner mode is never in the link: a reload always asks for the PIN.
 
 ## Tests
 ```

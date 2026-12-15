@@ -256,6 +256,8 @@ def test_pro_code_unlocks_pro_tools(tmp_path):
 
 
 def _drop_waypoint(at: AppTest, name: str) -> AppTest:
+    at.toggle(key="map_pin").set_value(True)
+    at.run()
     next(s for s in at.segmented_control if "Drop waypoint" in (s.options or [])).set_value("Drop waypoint")
     at.session_state["pending_wp"] = (37.62, -94.75)
     at.run()
@@ -519,11 +521,127 @@ def test_lake_outline_png_needs_a_shoreline():
         map_engine.lake_outline_png([])
 
 
-def test_map_is_touch_friendly(lake_ring):
+def _map_html(interactive: bool) -> str:
     lk = lakes.LAKES[BONE]
     wps = pd.DataFrame(columns=["lake", "name", "lat", "lon", "structure", "substrate", "depth_ft", "notes", "created"])
-    m = map_engine.build_map((lk["lat"], lk["lon"]), 13, None, 1.0, 200.0, 12.0, wps, lake_name=lk["key"])
-    html = m.get_root().render()
-    assert re.search(r"scrollWheelZoom:\s*false", html)
-    assert "Use two fingers to move the map" in html
+    m = map_engine.build_map((lk["lat"], lk["lon"]), 13, None, 1.0, 200.0, 12.0, wps, lake_name=lk["key"],
+                             interactive=interactive)
+    return m.get_root().render()
+
+
+def test_map_starts_still_so_the_page_scrolls_past(lake_ring):
+    html = _map_html(False)
+    for opt in ("scrollWheelZoom", "dragging", "touchZoom", "doubleClickZoom"):
+        assert re.search(rf"{opt}:\s*false", html), opt
+    assert "box.style.touchAction = 'pan-x pan-y'" in html            # the browser keeps the swipe
     assert re.search(r"@media \(max-width:\s*520px\)", html) and "ff-legend" in html
+
+
+def test_map_pan_mode_turns_on_drag_and_zoom(lake_ring):
+    html = _map_html(True)
+    for opt in ("scrollWheelZoom", "dragging", "touchZoom"):
+        assert re.search(rf"{opt}:\s*true", html), opt
+    assert "box.style.touchAction" not in html                         # no scroll-through lock in pan mode
+
+
+def test_mobile_css_and_map_settings_in_app():
+    src = (ROOT / "app.py").read_text()
+    assert 'overflow-x:hidden !important; max-width:100vw !important' in src
+    assert 'iframe[title*="streamlit_folium"] {{ width:100% !important; max-width:100% !important; }}' in src
+    assert "height=360" in src and 'returned_objects=["last_clicked"] if pinning else []' in src
+    assert "st.columns(4)" not in src and "st.columns(5)" not in src
+    assert src.count("@st.fragment") >= 3
+
+
+def test_map_controls_default_off(tmp_path, lake_ring, monkeypatch):
+    monkeypatch.setattr(apis, "get_weather", fake_weather)
+    at = app({"admin_pin": PIN, "access_code": FREE, "pro_code": PRO}, tmp_path, role="follower", pro=True, pick=BONE)
+    assert errors(at) == []
+    assert at.toggle(key="map_pan").value is False and at.toggle(key="map_pin").value is False
+    assert not any("Drop waypoint" in (s.options or []) for s in at.segmented_control)
+    at.toggle(key="map_pan").set_value(True)
+    at.run()
+    assert errors(at) == []
+
+
+def test_free_visitor_has_pan_but_no_pin_toggle(tmp_path, lake_ring, monkeypatch):
+    monkeypatch.setattr(apis, "get_weather", fake_weather)
+    at = app({"admin_pin": PIN, "access_code": FREE}, tmp_path, role="follower", pick=BONE)
+    keys = {t.key for t in at.toggle}
+    assert "map_pan" in keys and "map_pin" not in keys
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# 6. Staying unlocked when a phone reloads a sleeping tab
+# ---------------------------------------------------------------------------------------------------------------------
+import access_pass as PASS  # noqa: E402
+
+
+def test_pass_round_trip_and_tamper():
+    tok = PASS.make("free", FREE, now=0)
+    assert PASS.check(tok, "free", FREE, now=0)
+    assert PASS.check(tok, "free", f" {FREE.lower()} ", now=0)               # same code, as typed
+    assert FREE not in tok and FREE.lower() not in tok.lower()               # the code is never in the link
+    assert not PASS.check(tok, "pro", FREE, now=0)                           # can't be reused for the other tier
+    assert not PASS.check(tok, "free", "NEW-CODE", now=0)                    # a code change cancels old passes
+    assert not PASS.check(tok, "free", None, now=0)
+    exp, sig = tok.split(".")
+    longer = f"{int(exp, 16) + 400:x}.{sig}"
+    assert not PASS.check(longer, "free", FREE, now=0)                       # can't be stretched
+    assert not PASS.check(f"{exp}.{'0' * len(sig)}", "free", FREE, now=0)
+    for junk in ("", "ATTEMPT", "zz.zz", "1.2.3", None):
+        assert not PASS.check(junk, "free", FREE, now=0)
+
+
+def test_pass_expires():
+    tok = PASS.make("pro", PRO, now=0)
+    assert PASS.check(tok, "pro", PRO, now=86400 * PASS.PASS_DAYS)
+    assert not PASS.check(tok, "pro", PRO, now=86400 * (PASS.PASS_DAYS + 1))
+
+
+def test_free_unlock_survives_a_tab_reload(tmp_path):
+    sec = {"admin_pin": PIN, "access_code": FREE}
+    at = app(sec, tmp_path, pick=None)
+    sign_in(at, FREE)
+    tok = at.query_params["access"]
+    tok = tok[0] if isinstance(tok, list) else tok
+    assert role(at) == "follower" and PASS.check(tok, "free", FREE) and FREE not in tok
+    fresh = AppTest.from_file(APP, default_timeout=180)                      # the phone reloads: new session, same link
+    for k, v in sec.items():
+        fresh.secrets[k] = v
+    fresh.secrets["db_url"] = f"sqlite:///{tmp_path / 'test.db'}"
+    fresh.query_params["access"] = tok
+    fresh.run()
+    assert role(fresh) == "follower" and errors(fresh) == []
+
+
+def test_raw_code_or_bad_pass_in_link_does_not_unlock(tmp_path):
+    for bad in (FREE, "ATTEMPT", PASS.make("free", "OLD-CODE"), PASS.make("pro", FREE)):
+        at = AppTest.from_file(APP, default_timeout=180)
+        at.secrets["admin_pin"], at.secrets["access_code"] = PIN, FREE
+        at.secrets["db_url"] = f"sqlite:///{tmp_path / 'test.db'}"
+        at.query_params["access"] = bad
+        at.run()
+        assert role(at) is None, bad
+        assert "access" not in at.query_params                                  # the dead pass is cleared
+
+
+def test_pro_unlock_survives_a_tab_reload(tmp_path):
+    sec = {"admin_pin": PIN, "access_code": FREE, "pro_code": PRO}
+    at = AppTest.from_file(APP, default_timeout=180)
+    for k, v in sec.items():
+        at.secrets[k] = v
+    at.secrets["db_url"] = f"sqlite:///{tmp_path / 'test.db'}"
+    at.query_params["access"] = PASS.make("free", FREE)
+    at.query_params["pro"] = PASS.make("pro", PRO)
+    at.run()
+    assert role(at) == "follower" and at.session_state["pro"] is True and errors(at) == []
+
+
+def test_owner_pin_never_goes_in_the_link(tmp_path):
+    at = app({"admin_pin": PIN, "access_code": FREE, "pro_code": PRO}, tmp_path, pick=None)
+    sign_in(at, PIN)
+    assert role(at) == "owner"
+    qp = {k: (v[0] if isinstance(v, list) else v) for k, v in at.query_params.items()}
+    assert "access" not in qp and "pro" not in qp
+    assert all(PIN not in str(v) and PIN.lower() not in str(v).lower() for v in qp.values())
