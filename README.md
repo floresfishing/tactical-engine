@@ -19,7 +19,7 @@ Field Station stays the on-water logger. HQ stays the planner. This is the pre-t
 **1. GitHub (holds the code)**
 1. Make a free account at github.com.
 2. Click **+** (top right) → **New repository**. Name it `tactical-engine`, keep it **Public**, click **Create repository**.
-3. Click **uploading an existing file**. Unzip `tactical-engine.zip` on your computer and drag in **everything**: `app.py`, `apis.py`, `db.py`, `engine.py`, `lakes.py`, `map_engine.py`, `requirements.txt`, `README.md`, `.gitignore` and the `.streamlit` folder. Click **Commit changes**.
+3. Click **uploading an existing file**. Unzip `tactical-engine.zip` on your computer and drag in **everything** (all the `.py` files, the `data` folder, `requirements.txt`, `README.md`, `.gitignore` and the `.streamlit` folder). Click **Commit changes**.
    - If the `.streamlit` folder won't drag in, skip it. The app still works; you just lose the dark theme colors.
 
 **2. Streamlit Community Cloud (runs it for free)**
@@ -44,9 +44,28 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
+## Change dates, links and Free vs Pro: `config.py`
+Everything you'd normally want to change is in one plain-English file, `config.py`. Edit it on GitHub (pencil icon) and commit; the app picks it up on its next load.
+- **KKA schedule**: one line per event (date, name shown in the app, lake id). Change a date there and the lake list, the "next KKA Saturday" countdown and the ranker's "open on map" button all follow.
+- **FEATURED_LAKE**: the lake a new visitor opens on ("" = the next KKA stop).
+- **Links**: handle, TikTok, newsletter, Facebook, the map stamp and the footer story line.
+- **PRO_ONLY**: True = needs the Pro Scout code, False = free. Covers the simulator, the 72-hour planner, the cutoff card and pins.
+- **Wind limits**: the starting Safe / Grind thresholds.
+Codes, PINs and private links never go in `config.py`: they live only in Streamlit Secrets (list below). Map coordinates, gauges and pools stay in `lakes.py`.
+
+## How Lake Scout is laid out
+- **3-Second Lake Verdict** at the top: the lake, a kayak wind badge (Safe / Chop / Small-Craft Grind), pool vs normal (+/- ft) and the dam current (Dead Slack / Moderate Pull / Heavy Release), with an hour-by-hour wind strip under it.
+- **Pro Scout what-if simulator** right under it (Pro only).
+- Three tabs, so a phone screen shows one thing at a time:
+  1. **Shoreline Wind & Launches**: the wave-exposure map (stamped "SCOUTED ON THE ATTEMPT · @FISHFLORES3"), one-tap public ramps with the wind exposure at that ramp, the transparent outline PNG, and (Pro) pins, the 72-hour planner and the 7:00 PM cutoff card.
+  2. **Water Physics & Ecology**: live USGS + Corps pool, inflow and release, the Dam Flow & Current Index, the plain-English lake science, the Public Water Ethos card with fish-care alerts, and the open-access studies.
+  3. **KS Biologist Ranker**: the KDWP sampling table.
+- **Speed**: USGS, Corps, the wind forecast and the shoreline load at the same time, then the lake and river gauges together; the research search starts in the background while the page draws. Everything is cached 30 minutes, so switching back to a lake is instant.
+- **Theme**: `.streamlit/config.toml` (deep slate background, card surface, off-white text, sonar emerald and amber).
+
 ## Good to know
 - Free apps fall asleep after a few days with no visits. The first open after that takes about 30 seconds to wake up.
-- `lakes.py` follows the official 2027 KKA Roadrunner Series schedule. Lakes marked `verify=True` have a value I couldn't confirm (Melvern and Big Hill pools, Bone Creek pool). Event #4 (State Lake Roadrunner) can be any Kansas State Fishing Lake: search it by name in the lake box.
+- The schedule in `config.py` follows the official 2027 KKA Roadrunner Series; `lakes.py` holds each lake's map data. Lakes marked `verify=True` have a value I couldn't confirm (Melvern and Big Hill pools, Bone Creek pool). Event #4 (State Lake Roadrunner) can be any Kansas State Fishing Lake: search it by name in the lake box.
 - Bone Creek and Big Hill each have one launch ramp in `lake_intel.py`. Add more there as "Name": (lat, lon).
 - A preset's `key` keeps your logged data attached when its display name changes (Perry Championship still files under "Perry").
 - No field logger here on purpose: Field Station is the on-water logger.
@@ -86,7 +105,7 @@ Set these in Streamlit → app → Settings → **Secrets** (never in the code; 
 
 ```
 public = "false"                # LAUNCH SWITCH. "true" = anyone with the link goes straight to Lake Scout, no code
-access_code = "ATTEMPT"         # follower code (ATTEMPT if you leave this line out). Set it to "" for pre-launch: only your PIN gets in
+access_code = "pick-one"        # follower code. Secrets only, no default. If it's missing, the gate says "not open yet" and only your PIN gets in
 admin_pin   = "pick-a-long-one" # your Owner PIN. Secrets only, never in the code. If it's missing, Owner mode is off.
 pro_code    = "pick-one"        # Pro Scout code. Secrets only, no default. If it's missing, Pro Scout stays closed.
 youtube_url = "https://www.youtube.com/@yourchannel"   # optional: adds a YouTube button to the gate

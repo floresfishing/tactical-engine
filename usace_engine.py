@@ -199,6 +199,8 @@ def dam_flow(lake_key: str, lat: float | None, lon: float | None, usgs: dict) ->
     take("inflow_cfs", corps.get("inflow_cfs"), usgs.get("inflow_cfs"))
     take("inflow_d48", corps.get("inflow_d48") if corps.get("inflow_cfs") is not None else None, usgs.get("inflow_d48"))
     take("outflow_cfs", corps.get("outflow_cfs"), usgs.get("outflow_cfs"))
+    _d = corps.get("elev_d48") if out["source"].get("elev_ft") == "USACE" else None
+    out["elev_d48"] = _d if (_d is not None and abs(_d) <= 20) else None     # a 20+ ft swing in 2 days is a bad reading
     out["as_of"] = corps.get("as_of")
     if out["inflow_cfs"] is None and out["outflow_cfs"] is None and out["pool_offset_ft"] is None:
         return {}

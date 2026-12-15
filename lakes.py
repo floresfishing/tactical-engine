@@ -1,49 +1,49 @@
-"""The 2027 Kansas Kayak Anglers Roadrunner Series schedule. Coordinates are lake centers; pools are the USACE
-conservation (multipurpose) pool in feet. `verify=True` marks a value that was not confirmed from a primary
-source; check it before trusting the pool offset.
+"""Where each KKA lake is. The schedule (dates and names) lives in config.py; this file holds the map side:
+lake center, map zoom, USGS gauges and the USACE conservation (multipurpose) pool in feet. `verify=True` marks a
+value that was not confirmed from a primary source; check it before trusting the pool offset.
 
-`key` (optional) is the stable name the database files records under. Set it when the display name changes so
-logged calls, waypoints and conditions from earlier seasons stay attached to the lake. Without it, the key is
-the display name before " (". `statewide=True` marks a preset that is not one lake (pick the lake by search).
+The dictionary key is the lake id that config.KKA_SCHEDULE points to. The database files records under that id,
+so renaming an event in config.py never detaches logged calls, waypoints or conditions from the lake.
+`statewide=True` marks an event that is not one lake (pick the lake by search).
 """
+from datetime import date
 
-LAKES = {
-    "Bone Creek / Cedar Creek / Fort Scott (Mar 20)": {
-        "key": "Bone Creek",
+import config
+
+LAKE_INFO = {
+    "Bone Creek": {
         "lat": 37.6212, "lon": -94.7481, "zoom": 13,
         "pool_ft": None, "verify": True,
-        "note": "2027 KKA Event #1 · Bone Creek (540 ac, 44 ft max), Cedar Creek (220 ac, 50 ft max), Fort Scott (360 ac)",
+        "note": "Bone Creek (540 ac, 44 ft max), Cedar Creek (220 ac, 50 ft max), Fort Scott (360 ac)",
     },
-    "Milford (Apr 24)": {
+    "Milford": {
         "gauges": {"inflow": ["06856600"], "lake": ["06857050"], "outflow": ["06857100"]},
         "lat": 39.1235, "lon": -96.9355, "zoom": 11,
         "pool_ft": 1144.4, "verify": False, "note": "",
     },
-    "Wilson (May 22)": {
+    "Wilson": {
         "gauges": {"inflow": ["06867000", "06867500"], "lake": ["06868100"], "outflow": ["06868200"]},
         "lat": 38.9385, "lon": -98.4985, "zoom": 11,
         "pool_ft": 1516.0, "verify": False, "note": "",
     },
-    "State Lake Roadrunner (Jun 26)": {
-        "key": "State Lake Roadrunner",
+    "State Lake Roadrunner": {
         "statewide": True,
         "gauges": {"inflow": [], "lake": [], "outflow": []},
         "lat": 38.5000, "lon": -96.5000, "zoom": 7,
         "pool_ft": None, "verify": False,
-        "note": "2027 KKA Event #4 · Use Statewide Kansas Lake Search at the top of the page to pick any KS State Fishing Lake",
+        "note": "Use Statewide Kansas Lake Search at the top of the page to pick any KS State Fishing Lake",
     },
-    "Melvern (Jul 31)": {
+    "Melvern": {
         "gauges": {"inflow": ["06910800"], "lake": ["06910997"], "outflow": ["06911000"]},
         "lat": 38.5125, "lon": -95.7185, "zoom": 12,
         "pool_ft": 1036.0, "verify": True, "note": "",
     },
-    "Big Hill (Aug 28)": {
+    "Big Hill": {
         "lat": 37.2701, "lon": -95.4703, "zoom": 13,
         "pool_ft": 858.0, "verify": True,
-        "note": "2027 KKA Event #6 · USGS Gage 07170695 · Timber, rock points & creek channels",
+        "note": "USGS Gage 07170695 · Timber, rock points & creek channels",
     },
-    "Perry Championship (Sep 25–26)": {
-        "key": "Perry",
+    "Perry": {
         "gauges": {"inflow": [], "lake": ["06890898"], "outflow": ["06890900"]},
         "lat": 39.1525, "lon": -95.4325, "zoom": 11,
         "pool_ft": 891.5, "verify": False, "note": "",
@@ -51,6 +51,49 @@ LAKES = {
 }
 
 
+def _label(start: str, end: str) -> str:
+    """'2027-04-24' -> 'Apr 24'; with an end date in the same month -> 'Sep 25–26'."""
+    a = date.fromisoformat(start)
+    s = f"{a:%b} {a.day}"
+    if end:
+        b = date.fromisoformat(end)
+        s += f"–{b.day}" if b.month == a.month else f" – {b:%b} {b.day}"
+    return s
+
+
+def _build() -> tuple[dict, dict]:
+    lakes, dates = {}, {}
+    for i, (start, end, shown, lake_id) in enumerate(config.KKA_SCHEDULE, 1):
+        info = dict(LAKE_INFO[lake_id])
+        info["key"] = lake_id
+        if info.get("note"):
+            info["note"] = f"{config.SEASON} KKA Event #{i} · {info['note']}"
+        name = f"{shown} ({_label(start, end)})"
+        lakes[name] = info
+        dates[name] = date.fromisoformat(start)
+    return lakes, dates
+
+
+# Preset name shown in the app ("Milford (Apr 24)") -> lake info, in schedule order.
+LAKES, EVENT_DATES = _build()
+
+
 def lake_key_for(preset: str) -> str:
     """Stable database key for a preset name."""
     return LAKES[preset].get("key") or preset.split(" (")[0]
+
+
+def preset_for_key(lake_id: str) -> str | None:
+    """The preset name for a lake id, or None."""
+    return next((n for n, v in LAKES.items() if v.get("key") == lake_id), None)
+
+
+def next_event(today: date | None = None) -> tuple[str, date | None]:
+    """(preset name, date) of the next KKA event, or the last one once the season is over."""
+    today = today or date.today()
+    upcoming = [(d, n) for n, d in EVENT_DATES.items() if d >= today]
+    if upcoming:
+        d, n = min(upcoming)
+        return n, d
+    n = list(LAKES)[-1]
+    return n, None

@@ -1,7 +1,24 @@
+# Look and feel of the app. Colors: deep slate background, layered card surface, off-white text,
+# sonar-emerald buttons and accents (amber is used inside the app for "chop" and warnings).
+
 [theme]
 base = "dark"
-primaryColor = "#e2802f"
-backgroundColor = "#1c1a24"
-secondaryBackgroundColor = "#262331"
-textColor = "#f3f1f5"
-font = "sans serif"
+primaryColor = "#2BD687"
+backgroundColor = "#0E1117"
+secondaryBackgroundColor = "#161B22"
+textColor = "#E6EDF3"
+borderColor = "#30363D"
+linkColor = "#2BD687"
+greenColor = "#2BD687"
+orangeColor = "#F5A524"
+redColor = "#F85149"
+baseRadius = "10px"
+showWidgetBorder = true
+font = "Archivo:https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap"
+headingFont = "Montserrat:https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&display=swap"
+
+[client]
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false

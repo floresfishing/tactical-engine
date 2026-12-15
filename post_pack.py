@@ -12,9 +12,10 @@ from __future__ import annotations
 
 import math
 
+from config import BEEHIIV_URL as NEWSLETTER
+from config import HANDLE   # posts point here; they never mention an access code (change it in config.py)
+
 VAULT = "Fishing Footage Vault"
-NEWSLETTER = "https://theattempt.beehiiv.com"
-HANDLE = "@fishflores3"   # posts point here; they never mention an access code
 COMPASS = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"]
 
 OUTCOME_LINE = {

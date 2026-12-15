@@ -26,21 +26,12 @@ LABELS = {"lake": "Lake", "kind": "Type", "species": "Species", "survey_year": "
           "density_rating": "Density", "preferred_rating": "Preferred", "lunker_rating": "Lunker",
           "biggest_fish_lbs": "Biggest fish (lb)", "source_url": "Source"}
 
-# How to load each lake on the Scout screen: a 2027 KKA preset name, or a search for the lake lookup.
-SCOUT_TARGET = {
-    "Bone Creek": {"kka": "Bone Creek / Cedar Creek / Fort Scott (Mar 20)"},
-    "Milford": {"kka": "Milford (Apr 24)"},
-    "Wilson": {"kka": "Wilson (May 22)"},
-    "Melvern": {"kka": "Melvern (Jul 31)"},
-    "Big Hill": {"kka": "Big Hill (Aug 28)"},
-    "Perry": {"kka": "Perry Championship (Sep 25–26)"},
-}
-
-
 def scout_target(lake: str) -> dict:
-    """{'kka': preset} or {'search': text} for the Scout screen's lake picker."""
-    if lake in SCOUT_TARGET:
-        return SCOUT_TARGET[lake]
+    """{'kka': preset} for a 2027 KKA lake, or {'search': text} for the Scout screen's lake lookup."""
+    from lakes import preset_for_key
+    preset = preset_for_key(lake)
+    if preset:
+        return {"kka": preset}
     name = lake.replace(" SFL", " State Fishing Lake").replace("#", "No. ")
     return {"search": f"{name} Kansas"}
 
