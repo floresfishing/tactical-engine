@@ -77,17 +77,24 @@ def fake_weather(_lat=None, _lon=None) -> pd.DataFrame:
                          "cloud_pct": 40.0, "air_f": 60.0})
 
 
-def app(secrets: dict, tmp_path, role=None, pick=MILFORD, page=None) -> AppTest:
+def app(secrets: dict, tmp_path, role=None, pick=MILFORD, page=None, mode=None, view=None, owner_link=None) -> AppTest:
+    """Open the app the way a link does: ?lake=…&mode=…&view=… (and ?owner=1 for the owner drawer)."""
     at = AppTest.from_file(APP, default_timeout=180)
     for k, v in secrets.items():
         at.secrets[k] = v
     at.secrets["db_url"] = f"sqlite:///{tmp_path / 'test.db'}"
     if pick:
-        at.session_state["lake_pick"] = {"kka": pick}
-    if role:
-        at.session_state["role"] = role
+        at.query_params["lake"] = lakes.lake_key_for(pick) if pick in lakes.LAKES else pick
+    if mode:
+        at.query_params["mode"] = mode
+    if view:
+        at.query_params["view"] = view
+    if owner_link or (owner_link is None and role == "owner"):
+        at.query_params["owner"] = "1"
+    if role == "owner":
+        at.session_state["role"] = "owner"
     if page:
-        at.session_state["page"] = page
+        at.session_state["nav"] = page
     at.run()
     return at
 
@@ -107,8 +114,8 @@ def role(at: AppTest):
 
 
 def sign_in(at: AppTest, code: str) -> AppTest:
-    at.text_input[0].input(code)
-    at.button[0].click()
+    next(ti for ti in at.text_input if ti.label == "Owner PIN").input(code)
+    next(b for b in at.button if b.label == "Open Owner mode").click()
     at.run()
     return at
 
@@ -170,75 +177,77 @@ def test_unknown_lake_goes_to_search():
 
 
 # ---------------------------------------------------------------------------------------------------------------------
-# 2. Gates: Follower (access_code), Owner (admin_pin), and what each one can touch
+# 2. Anonymous entry, and the invisible owner drawer (?owner=1 + admin_pin)
 # ---------------------------------------------------------------------------------------------------------------------
-def test_gate_closed_when_access_code_missing(tmp_path):
-    at = app({"admin_pin": PIN}, tmp_path, pick=None)
-    assert not errors(at)
-    t = text(at)
-    assert "Not open to followers yet" in t and "add access_code" in t
-    sign_in(at, "ATTEMPT")                     # the old built-in code must not work any more
-    assert role(at) is None
-    assert "didn't work" in text(at)
-
-
-def test_gate_with_no_secrets_at_all_lets_nobody_in(tmp_path):
+def test_url_opens_straight_into_the_live_tool(tmp_path):
+    """No code, no login, no account: the bare link lands in the Scout view."""
     at = app({}, tmp_path, pick=None)
-    sign_in(at, "")
-    assert role(at) is None
-    sign_in(at, "anything")
-    assert role(at) is None
+    assert errors(at) == []
+    t = text(at)
+    assert "KS SHORELINE &amp; WIND // PUBLIC WATER SCOUT" in t or "KS SHORELINE & WIND // PUBLIC WATER SCOUT" in t
+    assert not any(ti.type == "password" for ti in at.text_input) if at.text_input else True
+    assert "Owner sign-in" not in t and "Access code" not in t
+    assert at.segmented_control(key="mode").value == "Bank Angler"
+    assert at.segmented_control(key="view").value == "Scout"
 
 
-def test_free_code_opens_follower_mode(tmp_path):
-    at = app({"admin_pin": PIN, "access_code": FREE}, tmp_path, pick=None)
-    assert "Free for followers" in text(at)
-    sign_in(at, "wrong")
-    assert role(at) is None
-    sign_in(at, f"  {FREE.lower()} ")          # case and spaces don't matter
-    assert role(at) == "follower" and not errors(at)
+def test_no_gate_code_left_in_the_app():
+    src = (ROOT / "app.py").read_text() + (ROOT / "config.py").read_text()
+    for gone in ("access_code", "ACCESS_CODE", "pro_code", "access_gate", "PRO_ONLY", "public_wps"):
+        assert gone not in src, gone
 
 
-def test_gate_locks_after_six_misses(tmp_path):
-    at = app({"admin_pin": PIN, "access_code": FREE}, tmp_path, pick=None)
+def test_owner_drawer_needs_the_owner_link(tmp_path):
+    """A session that says 'owner' still sees nothing private without ?owner=1 in the link."""
+    at = app({"admin_pin": PIN}, tmp_path, pick=BONE, owner_link=False)
+    at.session_state["role"] = "owner"
+    at.run()
+    assert errors(at) == [] and role(at) is None
+    assert not any(getattr(s, "key", None) == "nav" for s in at.segmented_control)
+    assert "Trip &amp; Sonar Log" not in text(at) and "Trip & Sonar Log" not in text(at)
+
+
+def test_owner_pin_locks_after_six_misses(tmp_path):
+    at = app({"admin_pin": PIN}, tmp_path, pick=None, owner_link=True)
     for _ in range(6):
         sign_in(at, "nope")
-    assert "Too many tries" in text(at)        # the sixth miss says so right away
+    assert "Too many tries" in text(at)
     at.run()
-    assert len(at.text_input) == 0             # and the next load has no box left to keep guessing in
+    assert not any(ti.label == "Owner PIN" for ti in at.text_input)
     assert role(at) is None
 
 
-def test_owner_pin_opens_owner_mode(tmp_path):
-    at = app({"admin_pin": PIN, "access_code": FREE}, tmp_path, pick=None)
+def test_owner_pin_opens_owner_drawer(tmp_path):
+    at = app({"admin_pin": PIN}, tmp_path, pick=None, owner_link=True)
+    assert any(ti.label == "Owner PIN" for ti in at.text_input)
     sign_in(at, PIN)
     assert role(at) == "owner" and not errors(at)
     nav = at.segmented_control(key="nav")
     assert {"Trip & Sonar Log", "Desktop Post Pack"} <= set(nav.options)
 
 
-def test_follower_never_sees_owner_tools(tmp_path):
-    at = app({"admin_pin": PIN, "access_code": FREE}, tmp_path, role="follower", page="Trip & Sonar Log")
+def test_owner_link_without_a_pin_secret_stays_closed(tmp_path):
+    at = app({}, tmp_path, pick=None, owner_link=True)
+    assert "Owner mode is off" in text(at)
+    assert not any(ti.label == "Owner PIN" for ti in at.text_input)
+
+
+def test_visitor_never_sees_owner_tools(tmp_path):
+    at = app({"admin_pin": PIN}, tmp_path, page="Trip & Sonar Log")
     assert not errors(at)
     assert not any(getattr(s, "key", None) == "nav" for s in at.segmented_control)
     t = text(at)
     assert "Log Trip & Sonar Read" not in t and "Owner mode" not in t
-    assert "your pins and waypoints stay on this device" in t
 
 
-def test_no_paywall_every_public_tool_is_free(tmp_path, lake_ring, monkeypatch):
+def test_every_public_tool_is_open_to_everyone(tmp_path, lake_ring, monkeypatch):
     monkeypatch.setattr(apis, "get_weather", fake_weather)
-    at = app({"admin_pin": PIN, "access_code": FREE, "pro_code": "LEFTOVER"}, tmp_path, role="follower", pick=BONE)
+    at = app({"admin_pin": PIN}, tmp_path, pick=BONE)
     assert errors(at) == []
     keys = {t.key for t in at.toggle}
-    assert "map_pin" in keys and "map_pan" in keys and "pro_toggle" not in keys
-    assert any("Simulate" in t.label for t in at.toggle)                # the what-if simulator is open
-    assert not any("Pro Scout" in ti.label for ti in at.text_input)
-    assert "Pro Scout" not in text(at) and "72-hour launch planner" in text(at)
-    assert role(at) == "follower"                                       # free is still not Owner
-    assert not any(getattr(s, "key", None) == "nav" for s in at.segmented_control)
-    src = (ROOT / "app.py").read_text() + (ROOT / "config.py").read_text()
-    assert "pro_code" not in src and "PRO_ONLY" not in src
+    assert "map_pan" in keys and "sim_on" in keys
+    assert "Pro Scout" not in text(at) and "Next 48 hours" in text(at)
+    assert role(at) is None
 
 
 def _drop_waypoint(at: AppTest, name: str) -> AppTest:
@@ -253,33 +262,26 @@ def _drop_waypoint(at: AppTest, name: str) -> AppTest:
     return at
 
 
-def test_visitor_waypoints_stay_in_the_session(tmp_path, lake_ring):
-    apis_weather = apis.get_weather
-    try:
-        apis.get_weather = fake_weather
-        at = app({"admin_pin": PIN, "access_code": FREE}, tmp_path, role="follower", pick=BONE)
-        before = waypoint_rows(tmp_path)
-        _drop_waypoint(at, "Visitor Spot")
-        assert not errors(at)
-        assert [w["name"] for w in at.session_state["public_wps"]] == ["Visitor Spot"]
-        assert waypoint_rows(tmp_path) == before                     # nothing written to the database
-        # The owner's saved spots never show up for a visitor
-        own = app({"admin_pin": PIN}, tmp_path, role="owner", pick=BONE)
-        _drop_waypoint(own, "Owner Secret Spot")
-        assert waypoint_rows(tmp_path) == before + 1
-        again = app({"admin_pin": PIN, "access_code": FREE}, tmp_path, role="follower", pick=BONE)
-        assert "Owner Secret Spot" not in text(again)
-        assert all("Owner Secret Spot" not in str(df.value.to_dict()) for df in again.dataframe)
-    finally:
-        apis.get_weather = apis_weather
+def test_visitors_cannot_drop_or_see_waypoints(tmp_path, lake_ring, monkeypatch):
+    """Anti-spot-burning: no pin drop for visitors, and the owner's saved spots never reach them."""
+    monkeypatch.setattr(apis, "get_weather", fake_weather)
+    own = app({"admin_pin": PIN}, tmp_path, role="owner", pick=BONE)
+    assert any(t.key == "map_pin" for t in own.toggle)
+    db.add(db.get_engine(), db.waypoints, dict(lake="Bone Creek", name="Owner Secret Spot", lat=37.62, lon=-94.75,
+                                               structure="Point", substrate="Rock", depth_ft=8, notes="", created=db.now_iso()))
+    vis = app({"admin_pin": PIN}, tmp_path, pick=BONE)
+    assert errors(vis) == []
+    assert not any(t.key == "map_pin" for t in vis.toggle)
+    assert "Owner Secret Spot" not in text(vis)
+    src = (ROOT / "app.py").read_text()
+    assert "eng = _engine() if OWNER else None" in src                  # visitors never open the database
 
 
 def test_no_secret_values_in_the_repo():
-    """The public repo carries no code values: every gate reads Streamlit Secrets with no default."""
+    """The public repo carries no PIN: Owner mode reads Streamlit Secrets with no default."""
     src = (ROOT / "app.py").read_text()
-    for name in ("access_code", "admin_pin", "youtube_url"):
-        assert re.search(rf'_secret\("{name}"\)', src), name
-        assert not re.search(rf'_secret\("{name}",', src), f"{name} has a default"
+    assert re.search(r'_secret\("admin_pin"\)', src)
+    assert not re.search(r'_secret\("admin_pin",', src)
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -328,10 +330,20 @@ def test_kdwp_filters():
 
 
 def test_kdwp_ranker_defaults_in_app(tmp_path):
-    at = app({"admin_pin": PIN, "access_code": FREE}, tmp_path, role="follower", pick=BONE)
+    at = app({}, tmp_path, pick=BONE, view="KS Ranker")
     assert not errors(at)
     assert at.selectbox(key="kd_sp").value == "Largemouth bass"
     assert len(at.dataframe[-1].value) > 0
+
+
+def test_ranker_opens_a_lake_on_the_scout_view(tmp_path):
+    at = app({}, tmp_path, pick=BONE, view="KS Ranker")
+    at.selectbox(key="kd_go").set_value("Melvern")
+    at.run()
+    at.button(key="kd_open").click()
+    at.run()
+    assert errors(at) == []
+    assert at.selectbox(key="lake").value == "Melvern" and at.segmented_control(key="view").value == "Scout"
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -462,10 +474,10 @@ def test_database_down_falls_back_to_temporary_storage(tmp_path, monkeypatch):
     assert resilience.status()["db"]["state"] == "down"
 
 
-@pytest.mark.parametrize("who", ["follower", "owner"])
+@pytest.mark.parametrize("who", ["visitor", "owner"])
 def test_app_runs_with_every_source_down(tmp_path, who):
-    """No traceback for anyone when USGS, the Corps, Open-Meteo, NHD and OpenAlex are all offline."""
-    at = app({"admin_pin": PIN, "access_code": FREE}, tmp_path, role=who)
+    """No traceback for anyone when USGS, the Corps, Open-Meteo, NHD, Overpass and OpenAlex are all offline."""
+    at = app({"admin_pin": PIN}, tmp_path, role="owner" if who == "owner" else None)
     assert errors(at) == []
     t = text(at)
     assert "isn't answering right now" in t
@@ -474,10 +486,10 @@ def test_app_runs_with_every_source_down(tmp_path, who):
 
 def test_app_with_live_weather_has_no_down_notice_for_it(tmp_path, lake_ring, monkeypatch):
     monkeypatch.setattr(apis, "get_weather", fake_weather)
-    at = app({"admin_pin": PIN, "access_code": FREE}, tmp_path, role="follower", pick=BONE)
+    at = app({}, tmp_path, pick=BONE)
     assert errors(at) == []
     assert "Wind forecast isn't answering" not in text(at)
-    assert any("3-SECOND LAKE VERDICT" in m.value for m in at.markdown)
+    assert "Bank angler ·" in text(at)
 
 
 def test_error_details_hidden_from_visitors():
@@ -532,33 +544,28 @@ def test_map_pan_mode_turns_on_drag_and_zoom(lake_ring):
 
 def test_mobile_css_and_map_settings_in_app():
     src = (ROOT / "app.py").read_text()
-    assert 'overflow-x:hidden !important; max-width:100vw !important' in src
-    assert 'iframe[title*="streamlit_folium"] {{ width:100% !important; max-width:100% !important; }}' in src
-    assert "height=360" in src and 'returned_objects=["last_clicked"] if pinning else []' in src
-    assert "st.columns(4)" not in src and "st.columns(5)" not in src
+    assert "overflow-x: hidden !important; max-width: 100vw !important" in src
+    assert 'iframe[title*="streamlit_folium"] {{ width:100% !important; max-width:100% !important;' in src
+    assert "height=380" in src and 'returned_objects=["last_clicked"] if pinning else []' in src
+    assert 'header[data-testid="stHeader"], #MainMenu, footer' in src                      # no Streamlit chrome
+    assert '-apple-system, BlinkMacSystemFont, "SF Pro Display"' in src
+    assert "1px solid {BORDER}" in src and 'BORDER, INK, MUTED = "#64D2FF", "#000000", "#1C1C1E", "#2C2C2E", "#2C2C2E"' in src
+    assert "min-height:44px" in src                                                        # thumb-size targets
     assert src.count("@st.fragment") >= 3
 
 
 def test_map_controls_default_off(tmp_path, lake_ring, monkeypatch):
     monkeypatch.setattr(apis, "get_weather", fake_weather)
-    at = app({"admin_pin": PIN, "access_code": FREE}, tmp_path, role="follower", pick=BONE)
+    at = app({}, tmp_path, pick=BONE)
     assert errors(at) == []
-    assert at.toggle(key="map_pan").value is False and at.toggle(key="map_pin").value is False
-    assert not any("Drop waypoint" in (s.options or []) for s in at.segmented_control)
+    assert at.toggle(key="map_pan").value is False
     at.toggle(key="map_pan").set_value(True)
     at.run()
     assert errors(at) == []
 
 
-def test_free_visitor_has_pan_and_pin_toggles(tmp_path, lake_ring, monkeypatch):
-    monkeypatch.setattr(apis, "get_weather", fake_weather)
-    at = app({"admin_pin": PIN, "access_code": FREE}, tmp_path, role="follower", pick=BONE)
-    keys = {t.key for t in at.toggle}
-    assert "map_pan" in keys and "map_pin" in keys
-
-
 # ---------------------------------------------------------------------------------------------------------------------
-# 6. Staying unlocked when a phone reloads a sleeping tab
+# 6. Signed passes (owner only now) and links
 # ---------------------------------------------------------------------------------------------------------------------
 import access_pass as PASS  # noqa: E402
 
@@ -585,49 +592,21 @@ def test_pass_expires():
     assert not PASS.check(tok, "pro", PRO, now=86400 * (PASS.PASS_DAYS + 1))
 
 
-def test_free_unlock_survives_a_tab_reload(tmp_path):
-    sec = {"admin_pin": PIN, "access_code": FREE}
-    at = app(sec, tmp_path, pick=None)
-    sign_in(at, FREE)
-    tok = at.query_params["access"]
-    tok = tok[0] if isinstance(tok, list) else tok
-    assert role(at) == "follower" and PASS.check(tok, "free", FREE) and FREE not in tok
-    fresh = AppTest.from_file(APP, default_timeout=180)                      # the phone reloads: new session, same link
-    for k, v in sec.items():
-        fresh.secrets[k] = v
-    fresh.secrets["db_url"] = f"sqlite:///{tmp_path / 'test.db'}"
-    fresh.query_params["access"] = tok
-    fresh.run()
-    assert role(fresh) == "follower" and errors(fresh) == []
-
-
-def test_raw_code_or_bad_pass_in_link_does_not_unlock(tmp_path):
-    for bad in (FREE, "ATTEMPT", PASS.make("free", "OLD-CODE"), PASS.make("pro", FREE)):
-        at = AppTest.from_file(APP, default_timeout=180)
-        at.secrets["admin_pin"], at.secrets["access_code"] = PIN, FREE
-        at.secrets["db_url"] = f"sqlite:///{tmp_path / 'test.db'}"
-        at.query_params["access"] = bad
-        at.run()
-        assert role(at) is None, bad
-        assert "access" not in at.query_params                                  # the dead pass is cleared
-
-
-def test_old_pro_links_are_dropped_harmlessly(tmp_path):
+def test_old_links_with_passes_still_open_the_tool(tmp_path):
     at = AppTest.from_file(APP, default_timeout=180)
-    at.secrets["access_code"] = FREE
-    at.secrets["db_url"] = f"sqlite:///{tmp_path / 'test.db'}"
     at.query_params["access"] = PASS.make("free", FREE)
     at.query_params["pro"] = PASS.make("pro", PRO)
+    at.query_params["lake"] = "Milford"
     at.run()
-    assert role(at) == "follower" and errors(at) == [] and "pro" not in at.query_params
+    assert errors(at) == [] and role(at) is None
+    assert at.selectbox(key="lake").value == "Milford"
 
 
 def test_owner_pin_never_goes_in_the_link(tmp_path):
-    at = app({"admin_pin": PIN, "access_code": FREE}, tmp_path, pick=None)
+    at = app({"admin_pin": PIN}, tmp_path, pick=None, owner_link=True)
     sign_in(at, PIN)
     assert role(at) == "owner"
     qp = {k: (v[0] if isinstance(v, list) else v) for k, v in at.query_params.items()}
-    assert "access" not in qp and "pro" not in qp
     assert all(PIN not in str(v) and PIN.lower() not in str(v).lower() for v in qp.values())
 
 
@@ -657,9 +636,9 @@ def _frozen(key):
 
 
 def test_cutoff_card_shows_the_rules(tmp_path, monkeypatch):
-    """Freeze the card at Perry in the app: the rules and the championship format are on it."""
+    """Freeze the card at Perry in Kayak mode: the rules and the championship format are on it."""
     monkeypatch.setattr(apis, "get_weather", fake_weather)
-    at = app({"admin_pin": PIN}, tmp_path, role="owner", pick="Perry Championship (Sep 25–26)")
+    at = app({}, tmp_path, pick="Perry Championship (Sep 25–26)", mode="Kayak")
     next(b for b in at.button if "Freeze 7:00 PM Cutoff Card" in b.label).click()
     at.run()
     assert errors(at) == []
@@ -683,17 +662,15 @@ def test_cutoff_card_text_for_perry_and_milford():
     assert "(before 7:00 PM)" not in milford_html                     # frozen at 7:05 PM: no early warning
 
 
-def test_ramp_tap_in_tab_fragment(tmp_path, lake_ring, monkeypatch):
-    """Tapping a public ramp reruns just the shoreline tab and shows its exposure, with the no-portaging rule."""
+def test_kayak_mode_ranks_ramps_with_directions(tmp_path, lake_ring, monkeypatch):
     monkeypatch.setattr(apis, "get_weather", fake_weather)
-    at = app({"admin_pin": PIN, "access_code": FREE}, tmp_path, role="follower", pick=BONE)
-    assert "no portaging" in text(at)
-    pills = [g for g in at.get("button_group") if str(getattr(g, "key", "")).startswith("ramp_pick:")]
-    assert pills, "no ramp pills"
-    pills[0].set_value([pills[0].options[0]] if isinstance(pills[0].value, list) else pills[0].options[0])
-    at.run()
+    at = app({}, tmp_path, pick=BONE, mode="Kayak")
     assert errors(at) == []
-    assert "of open water before it reaches this ramp" in text(at)
+    t = text(at)
+    assert "Public launch ramps, most sheltered first" in t and "no portaging" in t
+    assert "#1 wind-sheltered public launch" in t
+    assert "https://www.google.com/maps/dir/?api=1&destination=" in t
+    assert any(x in t for x in ("GLASSY · GOOD TO LAUNCH", "CHOPPY · LEEWARD COVES ONLY", "BLOWN OUT · MAIN BASIN HAZARD"))
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -736,15 +713,16 @@ def test_outline_share_card_never_leaves_the_page(lake_ring):
 
 def test_outline_has_no_page_download_button(tmp_path, lake_ring, monkeypatch):
     monkeypatch.setattr(apis, "get_weather", fake_weather)
-    at = app({"admin_pin": PIN, "access_code": FREE}, tmp_path, role="follower", pick=BONE)
+    at = app({}, tmp_path, pick=BONE)
     assert errors(at) == []
     assert not any("Outline" in getattr(b, "label", "") for b in at.get("download_button"))
+    assert "Owner: transparent lake outline" not in text(at)                 # a content tool, owner only
     src = (ROOT / "app.py").read_text()
     assert src.count("download_button(") == src.count('on_click="ignore"')  # no download reloads the page
 
 
 # ---------------------------------------------------------------------------------------------------------------------
-# 9. Home-screen app (full screen, no back button): nothing downloads in place of the app, and a relaunch stays unlocked
+# 9. Home-screen app (full screen, no back button): nothing downloads in place of the app
 # ---------------------------------------------------------------------------------------------------------------------
 @pytest.mark.parametrize("ua,phone", [(SAFARI, True), (CHROME, True), (IG_IPHONE, True),
                                       ("Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) AppleWebKit/605.1.15 Safari/605.1.15", False),
@@ -769,43 +747,37 @@ def test_cookie_snippet_is_safe():
             SHARE.cookie_html("ff_access", bad, 60)
 
 
-def _relaunch(tmp_path, monkeypatch, cookies: dict, sec=None):
+def _relaunch(tmp_path, monkeypatch, cookies: dict, sec=None, owner_link=True):
     monkeypatch.setattr(PASS, "from_cookie", lambda tier: cookies.get(tier))
     at = AppTest.from_file(APP, default_timeout=180)
-    for k, v in (sec or {"admin_pin": PIN, "access_code": FREE}).items():
+    for k, v in (sec or {"admin_pin": PIN}).items():
         at.secrets[k] = v
     at.secrets["db_url"] = f"sqlite:///{tmp_path / 'test.db'}"
+    if owner_link:
+        at.query_params["owner"] = "1"
     at.run()
     return at
 
 
-def test_home_screen_relaunch_without_the_link_stays_unlocked(tmp_path, monkeypatch):
-    at = _relaunch(tmp_path, monkeypatch, {"free": PASS.make("free", FREE)})
-    assert errors(at) == []
-    assert role(at) == "follower"
-    assert PASS.check(at.query_params["access"][0] if isinstance(at.query_params["access"], list)
-                      else at.query_params["access"], "free", FREE)
+def test_visitors_get_no_cookies(tmp_path, monkeypatch):
+    calls = []
+    monkeypatch.setattr(SHARE, "cookie_html", lambda name, value, age: calls.append((name, value)) or "")
+    at = app({"admin_pin": PIN}, tmp_path)
+    assert errors(at) == [] and calls == []
 
 
-@pytest.mark.parametrize("cookies", [{"free": "ATTEMPT"}, {"free": PASS.make("free", "OLD-CODE")},
-                                     {"free": PASS.make("pro", FREE)}, {"pro": PASS.make("pro", PRO)}])
-def test_bad_or_partial_cookie_does_not_unlock(tmp_path, monkeypatch, cookies):
-    at = _relaunch(tmp_path, monkeypatch, cookies)
-    assert role(at) is None                                                   # an old Pro pass alone doesn't open the gate
-
-
-def test_lock_ignores_the_saved_pass(tmp_path, monkeypatch):
-    at = _relaunch(tmp_path, monkeypatch, {"free": PASS.make("free", FREE)})
-    assert role(at) == "follower"
+def test_lock_closes_the_owner_drawer(tmp_path):
+    at = app({"admin_pin": PIN}, tmp_path, role="owner")
     next(b for b in at.button if b.label == "Lock").click()
     at.run()
-    assert role(at) is None and "access" not in at.query_params              # back at the gate, cookie being cleared
+    assert role(at) is None
+    assert not any(getattr(s, "key", None) == "nav" for s in at.segmented_control)
 
 
 def test_owner_gets_no_cookie_unless_they_ask(tmp_path, monkeypatch):
     calls = []
     monkeypatch.setattr(SHARE, "cookie_html", lambda name, value, age: calls.append((name, value)) or "")
-    at = app({"admin_pin": PIN, "access_code": FREE}, tmp_path, pick=None)
+    at = app({"admin_pin": PIN}, tmp_path, pick=None, owner_link=True)
     sign_in(at, PIN)
     assert role(at) == "owner" and calls == []
 
@@ -813,7 +785,7 @@ def test_owner_gets_no_cookie_unless_they_ask(tmp_path, monkeypatch):
 def test_phone_cutoff_card_shares_instead_of_downloading(tmp_path, monkeypatch):
     monkeypatch.setattr(apis, "get_weather", fake_weather)
     monkeypatch.setattr(SHARE, "is_phone", lambda ua: True)
-    at = app({"admin_pin": PIN}, tmp_path, role="owner", pick="Perry Championship (Sep 25–26)")
+    at = app({}, tmp_path, pick="Perry Championship (Sep 25–26)", mode="Kayak")
     next(b for b in at.button if "Freeze 7:00 PM Cutoff Card" in b.label).click()
     at.run()
     assert errors(at) == []
@@ -854,7 +826,7 @@ def _sign_in_remember(at, code):
 def test_remember_this_phone_sets_an_owner_cookie_but_no_link(tmp_path, monkeypatch):
     calls = []
     monkeypatch.setattr(SHARE, "cookie_html", lambda name, value, age: calls.append((name, value, age)) or "")
-    at = app(OWN_SEC, tmp_path, pick=None)
+    at = app(OWN_SEC, tmp_path, pick=None, owner_link=True)
     _sign_in_remember(at, PIN)
     assert role(at) == "owner" and errors(at) == []
     own = [c for c in calls if c[0] == "ff_owner"]
@@ -863,6 +835,12 @@ def test_remember_this_phone_sets_an_owner_cookie_but_no_link(tmp_path, monkeypa
     qp = {k: (v[0] if isinstance(v, list) else v) for k, v in at.query_params.items()}
     assert all(own[0][1] != v and PIN not in str(v) for v in qp.values())             # never in the link
     assert "remembered for Owner mode until" in text(at)
+
+
+def test_remembered_phone_still_needs_the_owner_link(tmp_path, monkeypatch):
+    tok = PASS.make("owner", PASS.owner_key(PIN, PEPPER), days=PASS.OWNER_DAYS)
+    at = _relaunch(tmp_path, monkeypatch, {"owner": tok}, sec=OWN_SEC, owner_link=False)
+    assert errors(at) == [] and role(at) is None
 
 
 def test_remembered_phone_reopens_in_owner_mode(tmp_path, monkeypatch):
@@ -880,7 +858,7 @@ def test_bad_owner_cookie_does_not_open_owner_mode(tmp_path, monkeypatch, tok):
 
 def test_no_remembering_without_a_server_secret(tmp_path, monkeypatch):
     tok = PASS.make("owner", PASS.owner_key(PIN, "anything"))
-    at = _relaunch(tmp_path, monkeypatch, {"owner": tok}, sec={"admin_pin": PIN, "access_code": FREE})
+    at = _relaunch(tmp_path, monkeypatch, {"owner": tok}, sec={"admin_pin": PIN})
     assert role(at) is None
     assert at.checkbox(key="remember_owner").disabled                              # a sqlite db_url isn't a secret
 
@@ -995,28 +973,273 @@ def test_wind_at_reads_the_5am_forecast():
     assert SP.wind_at(None, day) is None and SP.wind_at(wx, None) is None
 
 
-def test_map_is_satellite_with_tactical_labels_and_glowing_shoreline(lake_ring):
+def test_map_is_satellite_with_esri_labels_and_glowing_shoreline(lake_ring):
     html = _map_html(False)
-    assert "World_Imagery" in html and "dark_only_labels" in html
-    assert "#10B981" in html and ("#F59E0B" in html or "#EF4444" in html)
-    assert "SCOUTED ON THE ATTEMPT · @FISHFLORES3" in html
+    assert "World_Imagery" in html and "Reference/World_Boundaries_and_Places" in html
+    assert "cartocdn" not in html
+    assert "#30D158" in html and ("#FF9F0A" in html or "#FF453A" in html)
+    assert "KS Shoreline Scout · Public Data" in html and "FISHFLORES3" not in html
     assert re.search(r"dragging:\s*false", html)            # still by default: thumb scroll never trapped
 
 
-def test_5am_starting_point_card_renders_below_the_map(tmp_path, lake_ring, monkeypatch):
+@pytest.mark.parametrize("mode,headline", [("Bank", "#1 fishable public bank / pier / dam"),
+                                           ("Kayak", "#1 wind-sheltered public launch")])
+def test_scout_hero_adapts_to_the_mode(tmp_path, lake_ring, monkeypatch, mode, headline):
     monkeypatch.setattr(apis, "get_weather", fake_weather)
-    at = app({"access_code": FREE}, tmp_path, role="follower", pick=BONE)
+    at = app({}, tmp_path, pick=BONE, mode=mode)
     assert errors(at) == []
     t = text(at)
-    assert "5:00 AM Starting Point" in t
-    assert "ZONE 1" in t and "BEST SAFE LAUNCH" in t
-    ramp = next(iter(get_ramps(BONE).values()))
-    assert f"https://www.google.com/maps/dir/?api=1&destination={ramp[0]:.5f},{ramp[1]:.5f}" in t
+    assert headline in t and "Open in Maps" in t
+    assert "https://www.google.com/maps/dir/?api=1&destination=" in t
+    assert [m.label for m in at.metric] == ["Wind & gusts", "Pool vs normal", "Dam release", "Water temp"]   # 2 x 2
     src = (ROOT / "app.py").read_text()
-    body = src[src.index("def _starting_point_card"):src.index("# ----- Tab 1:")]
-    assert "wps" not in body and "waypoints" not in body and "db." not in body   # zero private waypoints
+    body = src[src.index("def _hero"):src.index("def _metric_grid")]
+    assert "waypoints" not in body and "db." not in body                       # zero private waypoints
 
 
 def get_ramps(pick):
     from lake_intel import get_ramps_for_lake
     return get_ramps_for_lake(lakes.LAKES[pick]["key"])
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# 12. Public access spots: OSM Overpass, the offline snapshot, and the fair-play rule
+# ---------------------------------------------------------------------------------------------------------------------
+import shoreline_intel as SI  # noqa: E402
+
+
+def _pt(kind, x, y, lat0=38.0, lon0=-97.0, **kw):
+    la, lo = SE.Frame(lat0, lon0).latlon(np.array([[x, y]], dtype=float))[0]
+    return {"name": f"{kind} {x:+.0f}", "kind": kind, "lat": float(la), "lon": float(lo), "verified": True, **kw}
+
+
+def test_overpass_query_asks_only_for_public_access_features():
+    q = SI.overpass_query(38.0, -97.1, 38.1, -97.0)
+    for tag in ('"leisure"="slipway"', '"man_made"="pier"', '"waterway"="dam"', '"waterway"="spillway"',
+                'breakwater|groyne', '"leisure"="fishing"', '"leisure"="park"]["name"]'):
+        assert tag in q, tag
+    assert q.startswith("[out:json]") and "out tags center" in q and "(38.00000,-97.10000,38.10000,-97.00000)" in q
+
+
+@pytest.mark.parametrize("tags,kind", [({"leisure": "slipway"}, "ramp"), ({"man_made": "pier"}, "pier"),
+                                       ({"waterway": "dam"}, "dam"), ({"waterway": "weir"}, "spillway"),
+                                       ({"man_made": "groyne"}, "jetty"), ({"leisure": "fishing"}, "fishing"),
+                                       ({"leisure": "park", "name": "Shore Park"}, "park"), ({"leisure": "park"}, None),
+                                       ({"leisure": "slipway", "access": "private"}, None),
+                                       ({"man_made": "pier", "access": "no"}, None),
+                                       ({"leisure": "fishing", "fishing": "private"}, None), ({"amenity": "bench"}, None)])
+def test_classify_keeps_public_access_and_drops_private(tags, kind):
+    assert SI.classify(tags) == kind
+
+
+def test_parse_overpass_reads_nodes_and_way_centres():
+    data = {"elements": [
+        {"type": "node", "id": 1, "lat": 38.01, "lon": -97.01, "tags": {"leisure": "slipway", "name": "North Ramp"}},
+        {"type": "way", "id": 2, "center": {"lat": 38.02, "lon": -97.02}, "tags": {"man_made": "pier", "fee": "yes"}},
+        {"type": "way", "id": 3, "center": {"lat": 38.03, "lon": -97.03}, "tags": {"man_made": "pier", "access": "private"}},
+        {"type": "node", "id": 4, "tags": {"waterway": "dam"}}]}                       # no position: skipped
+    pts = SI.parse_overpass(data)
+    assert [(p["name"], p["kind"], p["osm"]) for p in pts] == [("North Ramp", "ramp", "node/1"), ("Fishing pier", "pier", "way/2")]
+    assert pts[1]["fee"] is True and all(p["verified"] for p in pts)
+    assert SI.parse_overpass({}) == [] and SI.parse_overpass(None) == []
+
+
+def test_overpass_down_returns_none_and_the_snapshot_takes_over(monkeypatch):
+    def boom(*a, **k):
+        raise requests.Timeout("5 s")
+    monkeypatch.setattr(resilience, "fetch", boom)
+    monkeypatch.setattr(SI.RES, "fetch", boom)
+    assert SI.fetch_live((38.0, -97.1, 38.1, -97.0)) is None
+    pts, src = SI.access_points("Milford", [], [], live=None, snap_key="Milford Lake")
+    assert src == "snapshot" and len(pts) >= 5
+    assert all(p["source"].startswith("OpenStreetMap snapshot") and p["kind"] in SI.KIND_LABEL for p in pts)
+
+
+def test_live_overpass_wins_over_the_snapshot():
+    live = [{"name": "Live Ramp", "kind": "ramp", "lat": 39.1, "lon": -96.9, "source": "OpenStreetMap", "verified": True}]
+    pts, src = SI.access_points("Milford", [], [], draft={"Draft": (39.2, -96.8)}, live=live, snap_key="Milford Lake")
+    assert src == "live" and [p["name"] for p in pts] == ["Live Ramp"]                  # a real ramp: no draft fill-in
+
+
+def test_draft_ramps_fill_in_marked_unverified():
+    pts, src = SI.access_points("Nowhere", [], [], draft={"Main Ramp": (38.0, -97.0)}, live=None, snap_key="Not A Lake")
+    assert src == "draft" and pts[0]["kind"] == "ramp" and pts[0]["verified"] is False
+    assert "unverified" in pts[0]["source"]
+    assert SI.access_points("Nowhere", [], [], live=None, snap_key="Not A Lake") == ([], "none")
+
+
+def test_snapshot_is_public_infrastructure_only():
+    snap = SI.load_snapshot()
+    assert len(snap) >= 150
+    bad = re.compile(r"yacht|resort|marina|golf|honey|brush|secret|my spot", re.I)
+    for lake, rec in snap.items():
+        for p in rec["points"]:
+            assert p["kind"] in SI.KIND_LABEL and not bad.search(p["name"]), (lake, p)
+            assert 36.9 < p["lat"] < 40.1 and -102.1 < p["lon"] < -94.5
+    assert SI.load_snapshot("/no/such/file.json") == {}
+
+
+def test_near_shore_drops_a_far_off_dam_and_dedupes():
+    outers, inners = _box_lake(island=False)
+    near = _pt("dam", 2560, 0)                              # 60 m off the east bank
+    far = _pt("dam", 2500 + 1500, 0)                        # a farm-pond dam 1.5 km away
+    park = _pt("park", 0, 600 + 220)                         # park lawn 220 m back from the north bank
+    kept = SI.near_shore([near, far, park], outers, inners)
+    assert near in kept and park in kept and far not in kept
+    twin = dict(near, name="same dam, other tag")
+    assert len(SI.dedupe([near, twin])) == 1
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# 13. Bank vs Kayak logic on a made-up 5 km lake with a 15 mph west wind
+# ---------------------------------------------------------------------------------------------------------------------
+def _scored(points, mph=15.0, wind_from=270.0, **kw):
+    outers, inners = _box_lake(island=False)
+    res = SE.exposure(outers, inners, wind_from, mph)
+    return SI.evaluate(points, res, mph, **kw), res
+
+
+def test_windward_bank_gets_bait_push_and_leeward_is_calm():
+    east, west = _pt("park", 2500, 0), _pt("park", -2500, 0)            # west wind: the east bank takes the waves
+    ev, _ = _scored([west, east])
+    by = {p["name"]: p for p in ev}
+    assert by[east["name"]]["tag"] == SI.TAGS["push"] and by[west["name"]]["tag"] == SI.TAGS["calm"]
+    assert by[east["name"]]["hs_ft"] > 0.4 > by[west["name"]]["hs_ft"]
+    assert ev[0]["name"] == east["name"]                                  # summer: bait push beats a dead bank
+    assert all(p["url"].startswith("https://www.google.com/maps/dir/?api=1&destination=") for p in ev)
+    cold, _ = _scored([west, east], season="cold")
+    assert cold[0]["name"] == west["name"]                               # cold water: the calm bank wins
+
+
+def test_heavy_wind_turns_the_windward_bank_to_surge():
+    ev, _ = _scored([_pt("pier", 2500, 0)], mph=35.0)
+    assert ev[0]["tag"] == SI.TAGS["surge"] and ev[0]["hs_ft"] > 1.1
+    assert any("Heavy surge" in n for n in ev[0]["notes"])
+
+
+@pytest.mark.parametrize("cfs,bit,bonus", [(None, None, 0), (100, "slack", 0), (1500, "pulls bait", 1.5),
+                                           (8000, "stay well back", 0.8)])
+def test_dam_release_changes_the_dam_read(cfs, bit, bonus):
+    dam = _pt("dam", -2500, 0)
+    base = _scored([dam])[0][0]["score"]
+    ev = _scored([dam], outflow_cfs=cfs)[0][0] if cfs is not None else _scored([dam])[0][0]
+    assert ev["score"] == pytest.approx(base + bonus)
+    if bit:
+        assert any(bit in n for n in ev["notes"])
+
+
+def test_pool_offset_notes_for_high_and_low_water():
+    hi = _scored([_pt("park", -2500, 0), _pt("dam", -2500, 300)], pool_offset=3.2)[0]
+    assert any("underwater" in n for p in hi if p["kind"] == "park" for n in p["notes"])
+    assert any("floods new rock" in n for p in hi if p["kind"] == "dam" for n in p["notes"])
+    lo = _scored([_pt("pier", -2500, 0), _pt("jetty", -2500, 300)], pool_offset=-4.0)[0]
+    assert any("skinny water" in n for p in lo if p["kind"] == "pier" for n in p["notes"])
+    assert any("exposed and walkable" in n for p in lo if p["kind"] == "jetty" for n in p["notes"])
+
+
+def test_kayak_ramps_rank_sheltered_first_and_unverified_last():
+    outers, inners = _box_lake(island=False)
+    lee, windy = _pt("ramp", -2500, 0), _pt("ramp", 2500, 0)
+    twin = dict(lee, name="same spot, unverified", verified=False)
+    res = SE.exposure(outers, inners, 270.0, 15.0)
+    ev = SI.evaluate([windy, twin, lee], res, 15.0, fetch_fn=map_engine.point_fetch_mi, outers=outers, inners=inners,
+                     wind_from_deg=270.0)
+    names = [p["name"] for p in ev]
+    assert names[0] == lee["name"] and names.index(twin["name"]) > 0          # same spot: the verified one wins
+    by = {p["name"]: p for p in ev}
+    assert by[lee["name"]]["tag"] == "Sheltered Launch" and by[lee["name"]]["fetch_mi"] == 0
+    assert by[windy["name"]]["tag"] in ("Choppy Launch", "Exposed · Hazard") and by[windy["name"]]["fetch_mi"] > 3
+    assert any("not verified" in n for n in by[twin["name"]]["notes"])
+
+
+@pytest.mark.parametrize("mph,rating,key", [(3, None, "glassy"), (15, None, "choppy"), (35, None, "blown"),
+                                            (3, "Chop", "choppy"), (3, "Small-Craft Grind", "blown")])
+def test_basin_launch_status(mph, rating, key):
+    outers, inners = _box_lake(island=False)
+    res = SE.exposure(outers, inners, 270.0, float(mph))
+    k, label = SI.basin_status(res, mph, rating)
+    assert k == key and label in ("GLASSY · GOOD TO LAUNCH", "CHOPPY · LEEWARD COVES ONLY", "BLOWN OUT · MAIN BASIN HAZARD")
+    assert SI.basin_status({"n": 0}, 30)[0] == "glassy"                 # no shoreline: no fetch to blow up
+
+
+def test_bank_status_labels():
+    assert SI.bank_status(None)[0] == "none"
+    assert SI.bank_status({"tag": SI.TAGS["push"]})[1].startswith("BAIT PUSH")
+    assert SI.bank_status({"tag": SI.TAGS["surge"]})[0] == "surge"
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# 14. Every Kansas lake, deep links, and the OLED theme
+# ---------------------------------------------------------------------------------------------------------------------
+def test_catalog_lists_presets_first_then_every_ks_lake():
+    opts = lakes.lake_options()
+    assert opts[:7] == lakes.preset_keys() and len(lakes.preset_keys()) == 7
+    assert len(opts) >= 150 and len(set(opts)) == len(opts)
+    cat = lakes.catalog()
+    assert sum("State Fishing Lake" in c["name"] for c in cat) >= 20
+    for c in cat:
+        assert KS_BBOX[0] <= c["lat"] <= KS_BBOX[1] and KS_BBOX[2] <= c["lon"] <= KS_BBOX[3], c
+    assert "Clinton Lake" in opts and "Milford Lake" not in opts            # presets aren't listed twice
+
+
+def test_resolve_falls_back_to_the_next_kka_stop():
+    nk = lakes.lake_key_for(lakes.next_event()[0])
+    assert lakes.resolve("Totally Fake Lake")[2] == nk and lakes.resolve(None)[2] == nk
+    name, lk, key = lakes.resolve("Clinton Lake")
+    assert key == "Clinton Lake" and lk["verify"] is False and KS_BBOX[0] < lk["lat"] < KS_BBOX[1]
+    assert lakes.access_key("Milford") == "Milford Lake"
+
+
+def test_deep_link_opens_lake_mode_and_view(tmp_path):
+    at = app({}, tmp_path, pick="Perry", mode="Kayak Launch", view="Water & Biology")
+    assert errors(at) == []
+    assert at.selectbox(key="lake").value == "Perry"
+    assert at.segmented_control(key="mode").value == "Kayak Launch"
+    assert at.segmented_control(key="view").value == "Water & Biology"
+
+
+@pytest.mark.parametrize("q,want", [("Bank", "Bank Angler"), ("kayak", "Kayak Launch"), ("nonsense", "Bank Angler")])
+def test_short_mode_links_work(tmp_path, q, want):
+    at = app({}, tmp_path, pick="Perry", mode=q)
+    assert errors(at) == [] and at.segmented_control(key="mode").value == want
+
+
+def test_bad_lake_link_lands_on_the_next_kka_stop(tmp_path):
+    at = app({}, tmp_path, pick="Atlantis Reservoir")
+    assert errors(at) == []
+    assert at.selectbox(key="lake").value == lakes.lake_key_for(lakes.next_event()[0])
+
+
+def test_any_catalog_lake_opens_from_a_link(tmp_path):
+    at = app({}, tmp_path, pick="Clinton Lake")
+    assert errors(at) == [] and at.selectbox(key="lake").value == "Clinton Lake"
+    assert at.session_state["lake_pill"] is None
+
+
+def test_lake_pill_tap_switches_the_lake(tmp_path):
+    at = app({}, tmp_path, pick="Perry")
+    at.session_state["lake_pill"] = "Wilson"
+    at.session_state["lake"] = "Wilson"                    # what the pill's on_change callback does
+    at.run()
+    assert errors(at) == [] and at.selectbox(key="lake").value == "Wilson"
+
+
+def test_widgets_are_bound_to_the_url():
+    src = (ROOT / "app.py").read_text()
+    for key in ("mode", "lake", "view"):
+        assert re.search(rf'key="{key}",[^)]*bind="query-params"', src, re.S), key
+
+
+def test_oled_theme_tokens():
+    cfg = (ROOT / ".streamlit" / "config.toml").read_text()
+    for tok in ('primaryColor = "#0A84FF"', 'backgroundColor = "#000000"', 'secondaryBackgroundColor = "#1C1C1E"',
+                'textColor = "#F5F5F7"', 'baseRadius = "1rem"', "showWidgetBorder = true"):
+        assert tok in cfg, tok
+    assert "gatherUsageStats = false" in cfg
+
+
+def test_footer_and_map_pill_text(tmp_path):
+    at = app({}, tmp_path, pick="Perry")
+    t = text(at)
+    assert "Built for Kansas public-water anglers" in t and "https://theattempt.beehiiv.com" in t
+    assert map_engine.PILL == "KS Shoreline Scout · Public Data"

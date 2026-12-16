@@ -27,7 +27,7 @@ RETRY_PAUSE = 0.6              # seconds before the one retry
 MEM_MAX = 400                  # last-good answers kept in memory
 DISK_MAX_BYTES = 4_000_000     # bigger answers are kept in memory only
 CACHE_DIR = Path(__file__).with_name(".resilience_cache")
-HEAD = {"User-Agent": "FloresFishing-TacticalEngine/1.0"}
+HEAD = {"User-Agent": "KS-Shoreline-Scout/1.0 (public-water app)"}
 
 SOURCES = {
     "usgs": "USGS water data",
@@ -36,6 +36,7 @@ SOURCES = {
     "nhd": "Shoreline map",
     "nominatim": "Lake search",
     "openalex": "Research library",
+    "osm": "OpenStreetMap access points",
     "db": "Database",
 }
 

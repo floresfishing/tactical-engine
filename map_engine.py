@@ -441,7 +441,9 @@ def score_shoreline_segments(
     fr = res["frame"]
     p1, p2 = fr.latlon(res["p1"]), fr.latlon(res["p2"])
     hit = compass((wind_from_deg + 180) % 360)
-    norm = np.minimum(1.0, res["hs_m"] / 0.45)
+    hs, c, b = res["hs_m"], shore_engine.CALM_M, shore_engine.BLOWN_M   # map the bands onto 0-0.33-0.78-1
+    norm = np.where(hs < c, 0.33 * hs / c, np.where(hs < b, 0.33 + 0.45 * (hs - c) / (b - c),
+                                                    np.minimum(1.0, 0.78 + 0.22 * (hs - b) / b)))
     scored = [((float(a[0]), float(a[1])), (float(b[0]), float(b[1])), float(f) / MI_TO_M, float(n), hit)
               for a, b, f, n in zip(p1, p2, res["fetch_m"], norm)]
     if cache_key and scored:
@@ -469,6 +471,24 @@ class _ScrollThrough(MacroElement):
     """)
 
 
+PILL = "KS Shoreline Scout · Public Data"
+ACCESS_STYLE = {   # kind -> (marker color, glyph). Ramps are blue squares; bank spots are round.
+    "ramp": ("#0A84FF", "▲"), "pier": ("#64D2FF", "●"), "dam": ("#F5F5F7", "●"), "spillway": ("#5E5CE6", "●"),
+    "jetty": ("#F5F5F7", "●"), "fishing": ("#64D2FF", "●"), "park": ("#30D158", "●"),
+}
+
+
+def _access_icon(kind: str, top: bool) -> folium.DivIcon:
+    col, glyph = ACCESS_STYLE.get(kind, ("#F5F5F7", "●"))
+    size = 26 if top else 20
+    shape = "6px" if kind == "ramp" else "50%"
+    ring = "#FFD60A" if top else "#000"
+    return folium.DivIcon(icon_size=(size, size), icon_anchor=(size // 2, size // 2), html=(
+        f'<div style="width:{size}px;height:{size}px;border-radius:{shape};background:{col};border:2px solid {ring};'
+        f'box-shadow:0 0 0 1px rgba(0,0,0,.6),0 2px 6px rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;'
+        f'font:700 {11 if top else 9}px -apple-system,BlinkMacSystemFont,sans-serif;color:#000">{glyph if kind == "ramp" else ""}</div>'))
+
+
 def build_map(
     center: tuple[float, float],
     zoom: int,
@@ -476,12 +496,16 @@ def build_map(
     radius_mi: float,
     wind_from_deg: float | None,
     wind_mph: float | None,
-    waypoints: pd.DataFrame,
+    waypoints: pd.DataFrame | None = None,
     show_range: bool = False,
     lake_name: str = "",
-    watermark: str | None = "SCOUTED ON THE ATTEMPT · @FISHFLORES3",
+    watermark: str | None = PILL,
     interactive: bool = False,
+    access: list[dict] | None = None,
+    top_name: str | None = None,
 ) -> folium.Map:
+    """Satellite shoreline map. `access` = public bank spots and ramps (shoreline_intel.py); `waypoints` is the
+    owner's own table and is only passed in Owner mode."""
     # interactive=False (the default): a still map the page scrolls past; nothing in it can trap a thumb.
     # interactive=True: normal Leaflet pan, pinch and wheel zoom, for when the visitor asks for it.
     m = folium.Map(location=center, zoom_start=zoom, tiles=None, control_scale=True, scrollWheelZoom=interactive,
@@ -489,7 +513,7 @@ def build_map(
     if not interactive:
         m.add_child(_ScrollThrough())
 
-    # Satellite first (the default), a dark label layer on top so place names read over the imagery, topo as a backup.
+    # Esri World Imagery (satellite) first, Esri's reference boundaries and place labels on top, topo as a backup.
     folium.TileLayer(
         "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
         attr="Imagery &copy; Esri, Maxar, Earthstar Geographics, and the GIS User Community",
@@ -500,96 +524,78 @@ def build_map(
         attr="&copy; Esri World Topo", name="Topo / Creeks", max_zoom=19,
     ).add_to(m)
     folium.TileLayer(
-        "https://{s}.basemaps.cartocdn.com/dark_only_labels/{z}/{x}/{y}{r}.png",
-        attr="&copy; OpenStreetMap contributors &copy; CARTO", name="Labels", overlay=True, control=True, show=True,
-        subdomains="abcd", max_zoom=19, opacity=0.9,
+        "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",
+        attr="Labels &copy; Esri", name="Labels", overlay=True, control=True, show=True, max_zoom=19, max_native_zoom=18,
     ).add_to(m)
 
     outers, inners = fetch_lake_polygons(center[0], center[1], lake_name)
 
     if outers and wind_from_deg is not None and wind_mph:
         for ring in outers:
-            folium.Polygon(ring, stroke=False, fill=True, fill_color="#0b1220", fill_opacity=0.16).add_to(m)
+            folium.Polygon(ring, stroke=False, fill=True, fill_color="#000000", fill_opacity=0.12).add_to(m)
         skey = (round(center[0], 4), round(center[1], 4), lake_name.lower(), round(wind_from_deg, 0), round(wind_mph, 0))
         res = shore_exposure(outers, inners, wind_from_deg, wind_mph, cache_key=skey)
-        label = {"calm": "CALM · leeward pocket", "chop": "MODERATE CHOP", "blown": "BLOWN OUT · main-lake bank"}
+        label = {"calm": "CALM · leeward water", "chop": "WIND-BLOWN BANK · bait push", "blown": "BLOWN OUT · surge"}
         for run in shore_engine.runs(res):
             col = shore_engine.COLORS[run["cls"]]
             lo, hi = run["fetch_m"]
             tip = (f"{label[run['cls']]} · fetch {lo / MI_TO_M:.2f}–{hi / MI_TO_M:.2f} mi · "
                    f"waves up to ~{run['hs_m'] * 3.281:.1f} ft @ {wind_mph:.0f} mph")
-            folium.PolyLine(run["latlon"], color=col, weight=11, opacity=0.22, interactive=False).add_to(m)   # glow
-            folium.PolyLine(run["latlon"], color=col, weight=3.6, opacity=0.97, tooltip=tip).add_to(m)
+            folium.PolyLine(run["latlon"], color=col, weight=12, opacity=0.24, interactive=False).add_to(m)   # glow
+            folium.PolyLine(run["latlon"], color=col, weight=3.6, opacity=0.98, tooltip=tip).add_to(m)
         for shaft, head in shore_engine.wind_arrows(res):
-            folium.PolyLine(shaft, color="#E6EDF3", weight=2, opacity=0.75, interactive=False).add_to(m)
-            folium.PolyLine(head, color="#E6EDF3", weight=2, opacity=0.85, interactive=False).add_to(m)
+            folium.PolyLine(shaft, color="#F5F5F7", weight=2, opacity=0.8, interactive=False).add_to(m)
+            folium.PolyLine(head, color="#F5F5F7", weight=2, opacity=0.9, interactive=False).add_to(m)
     elif outers:
         for ring in outers:
-            folium.PolyLine(ring, color="#38bdf8", weight=2.5, opacity=0.85).add_to(m)
+            folium.PolyLine(ring, color="#64D2FF", weight=2.5, opacity=0.85).add_to(m)
+
+    for a in access or []:
+        top = top_name is not None and a.get("name") == top_name
+        lab = {"ramp": "Public ramp", "pier": "Fishing pier", "dam": "Dam riprap", "spillway": "Spillway / tailrace",
+               "jetty": "Jetty", "fishing": "Fishing access", "park": "Park shoreline"}.get(a.get("kind"), "Public access")
+        tip = f"{a.get('name')} · {lab}" + (f" · {a['tag']}" if a.get("tag") else "") + (
+            "" if a.get("verified", True) else " · coordinates unverified")
+        folium.Marker((a["lat"], a["lon"]), icon=_access_icon(a.get("kind", ""), top), tooltip=tip,
+                      z_index_offset=1000 if top else 0).add_to(m)
 
     if ramp:
         if show_range:
-            folium.Circle(
-                ramp,
-                radius=radius_mi * MI_TO_M,
-                color="#f8fafc",
-                weight=1.5,
-                dash_array="6, 6",
-                fill=False,
-                tooltip=f"{radius_mi} mi kayak range",
-            ).add_to(m)
-        folium.Marker(
-            ramp,
-            tooltip="Launch Ramp",
-            icon=folium.Icon(color="orange", icon="play"),
-        ).add_to(m)
+            folium.Circle(ramp, radius=radius_mi * MI_TO_M, color="#F5F5F7", weight=1.5, dash_array="6, 6",
+                          fill=False, tooltip=f"{radius_mi} mi kayak range").add_to(m)
 
-    for _, w in waypoints.iterrows():
+    for _, w in (waypoints if waypoints is not None else pd.DataFrame()).iterrows():
         col = STRUCT_COLORS.get(w["structure"], "#f59e0b")
         tip = f"{w['name'] or w['structure']} · {w['structure']} · {w['substrate']}" + (
-            f" · {w['depth_ft']:.0f} ft" if pd.notna(w["depth_ft"]) else ""
-        )
-        folium.CircleMarker(
-            (w["lat"], w["lon"]),
-            radius=7,
-            color="#0b0e14",
-            weight=2,
-            fill=True,
-            fill_color=col,
-            fill_opacity=0.95,
-            tooltip=tip,
-        ).add_to(m)
+            f" · {w['depth_ft']:.0f} ft" if pd.notna(w["depth_ft"]) else "")
+        folium.CircleMarker((w["lat"], w["lon"]), radius=7, color="#000", weight=2, fill=True, fill_color=col,
+                            fill_opacity=0.95, tooltip=tip).add_to(m)
 
     legend_html = """
     <style>
-      .ff-legend { position: fixed; bottom: 22px; left: 10px; z-index: 9999; background: rgba(14, 17, 23, 0.92);
-                   border-radius: 8px; padding: 8px 11px; color: #E6EDF3; font-family: Archivo, Arial, sans-serif;
-                   font-size: 12px; line-height: 1.5; max-width: 46%; }
-      .ff-legend b { font-family: Montserrat, Arial, sans-serif; font-weight: 800; color: #F5A524; display: block; margin-bottom: 2px; }
-      .ff-stamp { position: fixed; bottom: 22px; right: 10px; z-index: 9999; pointer-events: none; max-width: 50%;
-                  background: rgba(14, 17, 23, 0.88); border-radius: 8px; overflow: hidden; color: #E6EDF3; }
-      .ff-stamp div:first-child { padding: 6px 10px 5px; font-family: Montserrat, Arial, sans-serif; font-weight: 800;
-                  font-size: 11.5px; letter-spacing: .04em; }
+      .ff-legend { position: fixed; bottom: 22px; left: 10px; z-index: 9999; background: rgba(28, 28, 30, 0.92);
+                   border: 1px solid #2C2C2E; border-radius: 12px; padding: 8px 11px; color: #F5F5F7;
+                   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+                   font-size: 12px; line-height: 1.5; max-width: 50%; }
+      .ff-legend b { font-weight: 700; color: #F5F5F7; display: block; margin-bottom: 2px; }
+      .ff-stamp { position: fixed; bottom: 22px; right: 10px; z-index: 9999; pointer-events: none; max-width: 46%;
+                  background: rgba(28, 28, 30, 0.88); border: 1px solid #2C2C2E; border-radius: 999px; color: #F5F5F7;
+                  padding: 5px 11px; font: 600 11px -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+                  letter-spacing: .01em; white-space: nowrap; }
       @media (max-width: 520px) {
         .ff-legend { top: 10px; bottom: auto; font-size: 10.5px; padding: 6px 8px; line-height: 1.35; }
-        .ff-legend b { font-size: 10.5px; }
-        .ff-stamp div:first-child { font-size: 9.5px; padding: 5px 8px 4px; }
+        .ff-stamp { font-size: 9.5px; padding: 4px 9px; }
       }
     </style>
     <div class="ff-legend">
-        <b>Shoreline wave exposure</b>
-        <div><span style="color:#10B981;">▬</span> Calm (&lt;0.5 ft) &nbsp; <span style="color:#F59E0B;">▬</span> Chop (0.5–1 ft)</div>
-        <div><span style="color:#EF4444;">▬</span> Blown out (1 ft+) &nbsp; <span style="color:#E6EDF3;">➝</span> wind</div>
+        <b>Shoreline waves</b>
+        <div><span style="color:#30D158;">▬</span> Calm &lt;0.4 ft &nbsp; <span style="color:#FF9F0A;">▬</span> Bait push 0.4–1.1 ft</div>
+        <div><span style="color:#FF453A;">▬</span> Surge &gt;1.1 ft &nbsp; <span style="color:#F5F5F7;">➝</span> wind</div>
+        <div><span style="color:#0A84FF;">■</span> Ramp &nbsp; <span style="color:#64D2FF;">●</span> Bank / pier / dam</div>
     </div>
     """
     if watermark:
-        stripes = "".join(f'<span style="flex:1;background:{c}"></span>' for c in
-                          ["#e9a43c", "#e2802f", "#e0603f", "#c8434a", "#a3466f", "#77558b", "#4c6a8f"])
-        m.get_root().html.add_child(folium.Element(f"""
-    <div class="ff-stamp">
-        <div>🌻 {watermark}</div>
-        <div style="display:flex; height:4px;">{stripes}</div>
-    </div>"""))
+        m.get_root().html.add_child(folium.Element(f'<div class="ff-stamp">{watermark}</div>'))
     m.get_root().html.add_child(folium.Element(legend_html))
     folium.LayerControl(collapsed=True).add_to(m)
     return m
@@ -676,11 +682,19 @@ def point_fetch_mi(
     p = np.zeros((1, 2))
     max_m = max_mi * MI_TO_M
     if not shore_engine.points_in_water(p, A, B)[0]:
-        to_water = float(shore_engine.ray_distance(p, up, A, B, max_m)[0])
-        if to_water > shore_slack_mi * MI_TO_M:
-            return 0.0
-        p = p + up * (to_water + 0.5)
-    return round(float(shore_engine.ray_distance(p, up, A, B, max_m)[0]) / MI_TO_M, 2)
+        probe = p + up * 1.0                         # a ramp drawn right on the waterline: step 1 m upwind
+        if shore_engine.points_in_water(probe, A, B)[0]:
+            p = probe
+        else:
+            to_water = float(shore_engine.ray_distance(p, up, A, B, max_m)[0])
+            if to_water > shore_slack_mi * MI_TO_M:
+                return 0.0
+            p = p + up * (to_water + 0.5)
+    far = 1e7
+    hit = float(shore_engine.ray_distance(p, up, A, B, far)[0])
+    if hit >= far:                                   # the upwind ray never meets a shore: the wind comes over land
+        return 0.0
+    return round(min(hit, max_m) / MI_TO_M, 2)
 
 
 def fetch_label(fetch_mi: float, mph: float) -> str:

@@ -101,3 +101,55 @@ def next_event(today: date | None = None) -> tuple[str, date | None]:
         return n, d
     n = list(LAKES)[-1]
     return n, None
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Every Kansas lake in the picker: the 7 KKA presets first, then the statewide catalog (data/ks_lakes.json, built
+# from Overture Maps / OpenStreetMap: named lakes and reservoirs of 40+ acres and every named State Fishing Lake).
+# ---------------------------------------------------------------------------------------------------------------
+import json as _json
+from pathlib import Path as _Path
+
+CATALOG_FILE = _Path(__file__).with_name("data") / "ks_lakes.json"
+# The catalog's name for each preset's water (the public-access snapshot is filed under these names).
+PRESET_CATALOG = {"Bone Creek": "Bone Creek Lake", "Milford": "Milford Lake", "Wilson": "Wilson Reservoir",
+                  "Melvern": "Melvern Lake", "Big Hill": "Big Hill Lake", "Perry": "Perry Lake"}
+
+
+def catalog() -> list[dict]:
+    try:
+        return _json.loads(CATALOG_FILE.read_text())["lakes"]
+    except (OSError, ValueError, KeyError):
+        return []
+
+
+def preset_keys() -> list[str]:
+    """The 7 KKA lake ids in schedule order: what the 1-tap pills show."""
+    return [lake_key_for(n) for n in LAKES]
+
+
+def lake_options() -> list[str]:
+    taken = set(PRESET_CATALOG.values())
+    return preset_keys() + sorted(c["name"] for c in catalog() if c["name"] not in taken)
+
+
+def _zoom(acres: float) -> int:
+    return 11 if acres > 5000 else 12 if acres > 1000 else 13 if acres > 200 else 14
+
+
+def resolve(key: str | None) -> tuple[str, dict, str]:
+    """(display name, lake dict, lake id) for a picker value; falls back to the next KKA stop."""
+    pk = preset_for_key(key or "")
+    if pk:
+        return key, LAKES[pk], key
+    hit = next((c for c in catalog() if c["name"] == key), None)
+    if hit:
+        return hit["name"], {"lat": hit["lat"], "lon": hit["lon"], "zoom": _zoom(hit["acres"]), "pool_ft": None,
+                             "verify": False, "note": "", "key": hit["name"], "acres": hit["acres"]}, hit["name"]
+    nk = lake_key_for(next_event()[0])
+    return nk, LAKES[preset_for_key(nk)], nk
+
+
+def access_key(lake_id: str) -> str:
+    """The name the public-access snapshot uses for this lake."""
+    return PRESET_CATALOG.get(lake_id, lake_id)

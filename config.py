@@ -1,14 +1,13 @@
-"""THE ATTEMPT // the control file.
+"""KS SHORELINE & WIND // PUBLIC WATER SCOUT — the control file.
 
 Change dates, links and rules here. You never need to open app.py for these.
 After you edit this file, commit it on GitHub; the live app picks it up on its next load.
 
-What does NOT go here: codes, PINs and private links. Those live only in Streamlit Secrets
-(App settings → Secrets on share.streamlit.io), never in this public repo:
-    access_code = "..."   # the follower code in your bio and newsletter. Missing = only the owner can get in.
-    admin_pin   = "..."   # your Owner PIN. Missing = no Owner mode.
-    youtube_url = "..."   # optional YouTube button on the welcome screen
-    db_url      = "..."   # optional permanent database (Supabase). Missing = temporary storage.
+The public app has no codes and no login. What does NOT go here: the owner PIN and private links.
+Those live only in Streamlit Secrets (App settings → Secrets on share.streamlit.io), never in this public repo:
+    admin_pin       = "..."   # your Owner PIN, used with ?owner=1 in the link. Missing = no Owner mode.
+    db_url          = "..."   # optional permanent owner database (Supabase). Missing = temporary storage.
+    remember_secret = "..."   # optional: lets the owner's own phone stay signed in for 30 days.
 """
 
 # ---------------------------------------------------------------------------------------------

@@ -10,7 +10,7 @@ import requests
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-MODS = ("config", "resilience", "access_pass", "share_kit", "lakes", "apis", "engine", "db", "shore_engine", "map_engine", "lake_intel", "science_engine",
+MODS = ("config", "resilience", "access_pass", "share_kit", "lakes", "apis", "engine", "db", "shore_engine", "map_engine", "shoreline_intel", "lake_intel", "science_engine",
         "post_pack", "usace_engine", "kdwp_sampler", "starting_point")
 
 

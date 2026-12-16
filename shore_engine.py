@@ -11,9 +11,9 @@ For every 40 m piece of shoreline (islands included) this finds:
     sea), scaled down for banks the wind hits at an angle. It's a rule of thumb for kayak planning, not a forecast.
 
 Three bands for the map:
-  calm  (emerald) : waves under ~0.5 ft at the bank
-  chop  (amber)   : ~0.5 to ~1.1 ft
-  blown (crimson) : over ~1.1 ft
+  calm  (emerald #30D158) : waves under 0.4 ft at the bank (light-line bank fishing, safe launch)
+  chop  (amber #FF9F0A)   : 0.4 to 1.1 ft (bait pushed onto windward rock and points)
+  blown (crimson #FF453A) : over 1.1 ft (surge, muddy washout, kayak hazard)
 Everything is numpy-vectorized so a big reservoir (6,000+ shoreline pieces) scores in about a second, then caches.
 """
 from __future__ import annotations
@@ -24,10 +24,10 @@ import numpy as np
 
 SPACING_M = 40.0
 G = 9.81
-CALM_M, BLOWN_M = 0.15, 0.35          # wave-height band edges (m): ~0.5 ft and ~1.1 ft
+CALM_M, BLOWN_M = 0.4 / 3.281, 1.1 / 3.281   # wave-height band edges: 0.4 ft and 1.1 ft
 MAX_FETCH_M = 16000.0
 CLASS_NAMES = ("calm", "chop", "blown")
-COLORS = {"calm": "#10B981", "chop": "#F59E0B", "blown": "#EF4444"}
+COLORS = {"calm": "#30D158", "chop": "#FF9F0A", "blown": "#FF453A"}   # Apple system green / orange / red
 _PTS16 = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"]
 _PTS8 = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"]
 

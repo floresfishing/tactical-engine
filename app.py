@@ -1,4 +1,13 @@
-"""THE ATTEMPT // Kansas Reservoir Tactical Engine — Flores Fishing."""
+"""KS SHORELINE & WIND // PUBLIC WATER SCOUT
+
+A free, anonymous Kansas public-water tool for bank anglers and kayak anglers. No accounts, no codes, no tracking:
+the URL opens straight into the live read. Everything shown is public: USGS and Corps water data, the Open-Meteo
+forecast, the USGS shoreline, OpenStreetMap public access (ramps, piers, dams, jetties, park shorelines) and KDWP's
+lake-wide sampling. Nobody's waypoints are in it.
+
+Owner tools (Trip & Sonar Log, the database, the Desktop Post Pack) exist only behind `?owner=1` plus the admin_pin
+from Streamlit Secrets.
+"""
 from __future__ import annotations
 
 import hmac
@@ -22,7 +31,7 @@ def _reload_changed_modules() -> None:
     import os
     import sys
     seen = getattr(sys, "_ff_mtimes", {})
-    for name in ("config", "resilience", "access_pass", "share_kit", "lakes", "apis", "engine", "db", "shore_engine", "map_engine", "lake_intel", "science_engine", "post_pack",
+    for name in ("config", "resilience", "access_pass", "share_kit", "lakes", "apis", "engine", "db", "shore_engine", "map_engine", "shoreline_intel", "lake_intel", "science_engine", "post_pack",
                  "usace_engine", "kdwp_sampler", "starting_point"):
         mod = sys.modules.get(name)
         path = getattr(mod, "__file__", None) if mod else None
@@ -37,6 +46,8 @@ def _reload_changed_modules() -> None:
 
 _reload_changed_modules()
 
+_reload_changed_modules()
+
 import access_pass as PASS
 import share_kit as SHARE
 import streamlit.components.v1 as components
@@ -44,93 +55,63 @@ import apis
 import config as C
 import db
 import engine as E
+import lakes as LK
 from lake_intel import calm_pockets, get_lake_intel, get_ramps_for_lake
-from lakes import LAKES, lake_key_for, next_event, preset_for_key
+from lakes import LAKES, lake_key_for, next_event
 import science_engine as SCI
+import shoreline_intel as SI
 import post_pack as PP
 import resilience as RES
 import usace_engine as USACE
 import kdwp_sampler as KD
 import starting_point as SP
 from html import escape as _esc
-from map_engine import (shore_exposure, OUTLINE_COLORS, build_map, distance_mi, fetch_label, fetch_lake_polygons, lake_outline_png,
-                        point_fetch_mi, search_kansas_lakes, wind_note)
+from map_engine import (shore_exposure, OUTLINE_COLORS, build_map, fetch_lake_polygons, lake_outline_png,
+                        point_fetch_mi, search_kansas_lakes)
 
-st.set_page_config(page_title="The Attempt // Kansas Lake Intel & Wind Scout", page_icon="🌻", layout="wide")
+APP_TITLE = "KS SHORELINE & WIND // PUBLIC WATER SCOUT"
+st.set_page_config(page_title="KS Shoreline & Wind // Public Water Scout", page_icon="🌊", layout="wide",
+                   initial_sidebar_state="collapsed")
 
-# Dark tactical palette (matches .streamlit/config.toml): deep slate, layered card surface, off-white text,
-# sonar emerald for calm/safe and amber for chop. The sunflower mark and sunset band keep the Flores Fishing colors.
-AMBER, CYAN, GREEN, RED, BG, CARD, BORDER, INK, MUTED = (
-    "#F5A524", "#58A6FF", "#2BD687", "#F85149", "#0E1117", "#161B22", "#30363D", "#E6EDF3", "#8B949E"
-)
-PETAL, PETAL_L, PETAL_D, INKDARK = "#e8b04b", "#f4d99c", "#c38a2f", "#2e2a38"
-STRIPES = ["#e9a43c", "#e2802f", "#e0603f", "#c8434a", "#a3466f", "#77558b", "#4c6a8f"]
-
-
-def _mark_svg(size=44):
-    """Sunflower mark from the Flores Fishing logo, drawn inline."""
-    import math as _m
-    def petal(r0, r1, w, a):
-        a = _m.radians(a); c, s_ = _m.cos(a), _m.sin(a)
-        P = lambda r, t: (256 + r * c - t * s_, 256 + r * s_ + t * c)
-        p0, tip, l, rr = P(r0, 0), P(r1, 0), P((r0 + r1) / 2, -w), P((r0 + r1) / 2, w)
-        return f"M{p0[0]:.0f},{p0[1]:.0f}Q{l[0]:.0f},{l[1]:.0f} {tip[0]:.0f},{tip[1]:.0f}Q{rr[0]:.0f},{rr[1]:.0f} {p0[0]:.0f},{p0[1]:.0f}Z"
-    back = "".join(petal(150, 252, 30, i * 15 + 7.5) for i in range(24))
-    front = "".join(petal(150, 226, 24, i * 15) for i in range(24))
-    return (f'<svg width="{size}" height="{size}" viewBox="0 0 512 512" aria-hidden="true">'
-            f'<path d="{back}" fill="{PETAL}" stroke="{PETAL_D}" stroke-width="6"/>'
-            f'<path d="{front}" fill="{PETAL_L}" stroke="{PETAL_D}" stroke-width="6"/>'
-            f'<circle cx="256" cy="256" r="168" fill="#fff" stroke="{INKDARK}" stroke-width="12"/>'
-            f'<text x="256" y="300" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="800" font-size="140" fill="{INKDARK}">FF</text></svg>')
-
-
-BAND = '<div class="ff-band">' + "".join(f'<span style="background:{c}"></span>' for c in STRIPES) + "</div>"
+# Apple iOS dark (OLED) palette, matching .streamlit/config.toml
+BLUE, GREEN, AMBER, RED = "#0A84FF", "#30D158", "#FF9F0A", "#FF453A"
+CYAN, BG, CARD, CARD2, BORDER, INK, MUTED = "#64D2FF", "#000000", "#1C1C1E", "#2C2C2E", "#2C2C2E", "#F5F5F7", "#8E8E93"
+SYS = '-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", sans-serif'
 
 st.markdown(f"""<style>
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Archivo:wght@400;500;600&display=swap');
-html, body, [class*="css"], .stMarkdown, p, label, input, textarea, button {{ font-family: Archivo, "Helvetica Neue", Arial, sans-serif; }}
-h1, h2, h3, h4 {{ font-family: Montserrat, sans-serif !important; font-weight: 800 !important; letter-spacing: -0.015em; }}
-.block-container {{ padding-top: 2.4rem !important; padding-bottom: 2rem !important; max-width: 1280px; }}
-.ff-band {{ display:grid; grid-template-columns:repeat(7,1fr); height:8px; border-radius:2px; overflow:hidden; margin:0 0 14px; }}
-.hud-header {{ display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap;
-    background:{CARD}; border-radius:10px 10px 0 0; padding:14px 18px; margin-bottom:0; }}
-.hud-brand {{ display:flex; align-items:center; gap:12px; }}
-.hud-title {{ font-family:Montserrat,sans-serif; font-size:22px; font-weight:800; color:{INK}; margin:0; line-height:1.1; }}
-.hud-sub {{ font-family:Montserrat,sans-serif; font-size:12px; font-weight:700; color:{AMBER}; letter-spacing:.06em; }}
-.hud-right {{ text-align:right; font-size:13px; color:{MUTED}; line-height:1.4; }}
-.hud-card {{ background:{CARD}; border-radius:10px; padding:14px 16px; margin-bottom:10px; }}
-.hud-label {{ font-family:Montserrat,sans-serif; font-size:12px; font-weight:700; color:{MUTED}; margin-bottom:4px; }}
-.hud-val {{ font-family:Montserrat,sans-serif; font-size:26px; font-weight:800; color:{INK}; line-height:1.1; font-variant-numeric:tabular-nums; }}
-.hud-delta {{ font-size:13px; color:{CYAN}; margin-top:4px; }}
-.tactical-box {{ background:{CARD}; border-radius:10px; padding:16px 18px; margin:10px 0 14px 0; }}
-.tactical-grid {{ display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:12px; margin-top:10px; }}
-.tactical-cell {{ background:{BG}; border-radius:8px; padding:10px 12px; }}
-.tag-pill {{ display:inline-block; font-size:12px; font-weight:600; background:{BG}; border:1px solid {BORDER};
-    color:{CYAN}; padding:2px 9px; border-radius:999px; margin:2px 4px 2px 0; }}
-.unproven {{ display:inline-block; font-family:Montserrat,sans-serif; font-size:11px; font-weight:700; color:{INKDARK};
-    background:{PETAL}; padding:2px 8px; border-radius:999px; margin-left:6px; vertical-align:middle; }}
-[data-testid="stMetric"] {{ background:{CARD}; border-radius:10px; padding:12px 14px; }}
-[data-testid="stMetricValue"] {{ font-family:Montserrat,sans-serif; font-weight:800; font-size:clamp(20px, 1.9vw, 30px) !important; }}
+html, body, [class*="css"], .stMarkdown, p, label, input, textarea, button, h1, h2, h3, h4, [data-testid="stMetricValue"] {{
+    font-family: {SYS} !important; -webkit-font-smoothing: antialiased; }}
+h1, h2, h3, h4 {{ font-weight: 700 !important; letter-spacing: -0.02em; }}
+html, body, [data-testid="stAppViewContainer"], [data-testid="stMain"] {{ overflow-x: hidden !important; max-width: 100vw !important; background:{BG}; }}
+/* No Streamlit chrome: no header bar, hamburger, toolbar, sidebar toggle or footer. */
+header[data-testid="stHeader"], #MainMenu, footer, [data-testid="stToolbar"], [data-testid="stDecoration"],
+[data-testid="stStatusWidget"], [data-testid="stSidebarCollapsedControl"], [data-testid="collapsedControl"] {{ display: none !important; }}
+.block-container {{ padding-top: 1.1rem !important; padding-bottom: 2rem !important; max-width: 1100px; }}
+@media (max-width: 640px) {{ .block-container {{ padding-left: .75rem !important; padding-right: .75rem !important; }} }}
+.ios-card {{ background:{CARD}; border:1px solid {BORDER}; border-radius:16px; padding:14px 16px; margin-bottom:10px; }}
+.ios-label {{ font-size:12px; font-weight:600; color:{MUTED}; text-transform:uppercase; letter-spacing:.04em; margin-bottom:4px; }}
+.ios-title {{ font-size:clamp(24px,6vw,32px); font-weight:700; color:{INK}; line-height:1.1; letter-spacing:-.02em; }}
+.ios-pill {{ display:inline-block; padding:7px 14px; border-radius:999px; font-weight:700; font-size:clamp(13px,3.6vw,16px);
+    letter-spacing:.01em; color:#000; }}
+.ios-link {{ display:inline-flex; align-items:center; gap:6px; min-height:44px; padding:0 16px; border-radius:12px;
+    background:{BLUE}; color:#fff !important; font-weight:600; text-decoration:none !important; }}
+.ios-row {{ display:flex; justify-content:space-between; align-items:center; gap:10px; padding:12px 0; border-top:1px solid {BORDER}; }}
+.ios-row:first-child {{ border-top:0; }}
+.ios-tag {{ display:inline-block; font-size:12px; font-weight:600; padding:3px 9px; border-radius:999px; border:1px solid {BORDER}; }}
+.hud-card {{ background:{CARD}; border:1px solid {BORDER}; border-radius:16px; padding:14px 16px; margin-bottom:10px; }}
+.hud-label {{ font-size:12px; font-weight:600; color:{MUTED}; margin-bottom:4px; }}
+.hud-sub {{ font-size:12px; font-weight:600; color:{MUTED}; letter-spacing:.04em; }}
+[data-testid="stMetric"] {{ background:{CARD}; border:1px solid {BORDER}; border-radius:16px; padding:12px 14px; }}
+[data-testid="stMetricValue"] {{ font-weight:700; font-size:clamp(20px, 5.4vw, 30px) !important; }}
 [data-testid="stMetricValue"] > div {{ overflow:visible !important; text-overflow:clip !important; }}
-.vs table {{ width:100%; border-collapse:collapse; font-size:14px; }}
-.vs th, .vs td {{ text-align:left; padding:9px 8px; border-top:1px solid {BORDER}; vertical-align:top; }}
-.vs th {{ color:{MUTED}; font-weight:600; border-top:0; }}
-.vs td.us {{ background:rgba(226,128,47,.10); font-weight:600; }}
-.vs .yes {{ color:{PETAL}; font-weight:700; }} .vs .no {{ color:{MUTED}; }}
-.vs-wrap {{ overflow-x:auto; }}
-[data-testid="stButtonGroup"] button {{ font-family:Montserrat,sans-serif !important; font-weight:700 !important; min-height:44px; }}
-.st-key-ramp_box [data-testid="stElementContainer"], .st-key-ramp_box [data-testid="stButtonGroup"], .st-key-ramp_box [data-testid="stButtonGroup"] div:has(button) {{ display:flex !important; flex-wrap:wrap !important; }}
-.st-key-ramp_box [data-testid="stElementContainer"] {{ display:block !important; }}
-.st-key-ramp_box [data-testid="stButtonGroup"] button {{ flex:0 0 auto !important; white-space:nowrap !important; }}
-html, body, [data-testid="stAppViewContainer"] {{ overflow-x:hidden !important; max-width:100vw !important; }}
-iframe[title*="streamlit_folium"] {{ width:100% !important; max-width:100% !important; }}
+[data-testid="stButtonGroup"] button, .stButton button, [data-testid="stPills"] button {{ min-height:44px; font-weight:600 !important; }}
+[data-testid="stExpander"] details {{ border:1px solid {BORDER} !important; border-radius:16px !important; background:{CARD}; }}
+iframe[title*="streamlit_folium"] {{ width:100% !important; max-width:100% !important; border-radius:16px; }}
 /* Touch screens: no table download/fullscreen toolbar (a download in a home-screen app has no way back). */
 @media (pointer: coarse) {{ [data-testid="stElementToolbar"] {{ display:none !important; }} }}
 .ff-tiles {{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; }}
-@media (max-width: 640px) {{ .ff-tiles {{ grid-template-columns:repeat(2,minmax(0,1fr)); }} }}
-@media (max-width: 640px) {{ .hud-right {{ display:none; }} .hud-title {{ font-size:22px; }} .block-container {{ padding-top:3.6rem !important; padding-left:.8rem !important; padding-right:.8rem !important; }}
-  [data-testid="stElementContainer"]:has([data-testid="stButtonGroup"]), [data-testid="stButtonGroup"], [data-testid="stButtonGroup"] div:has(button) {{ display:flex !important; flex-wrap:nowrap !important; width:100% !important; max-width:100% !important; }}
-  [data-testid="stButtonGroup"] button {{ flex:1 1 0 !important; min-width:0 !important; padding:6px 4px !important; font-size:13px !important; white-space:normal !important; line-height:1.15 !important; }} }}
+@media (max-width: 640px) {{ .ff-tiles {{ grid-template-columns:repeat(2,minmax(0,1fr)); }}
+  [data-testid="stElementContainer"]:has([data-testid="stButtonGroup"]) [data-testid="stButtonGroup"] button {{ padding:6px 4px !important; font-size:14px !important; }} }}
 </style>""", unsafe_allow_html=True)
 
 @st.cache_resource(ttl=300, show_spinner=False)
@@ -138,8 +119,6 @@ def _engine():
     """One database connection pool per server, rebuilt every 5 minutes (so a Supabase blip heals by itself)."""
     return db.get_engine()
 
-
-eng = _engine()
 
 
 @st.cache_data(ttl=3600, show_spinner=False)
@@ -169,7 +148,6 @@ def c_wx(lat, lon):
     return apis.get_weather(lat, lon)
 
 
-@st.cache_data(ttl=86400, show_spinner=False)
 @st.cache_data(ttl=86400, show_spinner=False)
 def c_outline(lat, lon, key, color):
     outers, inners = fetch_lake_polygons(lat, lon, key)
@@ -233,21 +211,20 @@ def cutoff_card_html(name: str, c: dict) -> str:
     late = c["frozen"].hour >= C.PREFISH_CUTOFF_HOUR
     stamp = c["frozen"].strftime("%a %b %d · %I:%M %p").replace(" 0", " ")
     facts = "<br>".join(_cutoff_lines(c))
-    early = "" if late else f'<span style="color:{MUTED};font:600 12px Montserrat,sans-serif"> (before 7:00 PM)</span>'
+    early = "" if late else f'<span style="color:{MUTED};font:600 12px -apple-system,BlinkMacSystemFont,sans-serif"> (before 7:00 PM)</span>'
     pk = "".join(f'<li style="margin:0 0 4px"><b>{p["sector"]} shoreline</b> · {p["dist_mi"]:.1f} mi @ {p["heading"]}'
                  f' <span style="color:{MUTED}">· max fetch {p["max_fetch"]:.2f} mi</span></li>' for p in c["pockets"])
     pk = pk or f'<li style="color:{MUTED}">Shoreline map didn\'t load, so no pockets ranked.</li>'
     rules = "".join(f'<li style="margin:0 0 3px"><b>{h}:</b> {t}</li>' for h, t in _rules_for(c))
     return f"""
-    <div class="hud-card" style="border-top:4px solid {AMBER};padding:16px 18px">
+    <div class="hud-card" style="border-top:4px solid {AMBER};padding:16px 18px;border-radius:16px">
       <div class="hud-label">7:00 PM CUTOFF CARD · {name.upper()}</div>
-      <div style="font:800 18px Montserrat,sans-serif;color:{INK};margin:2px 0 8px">Frozen {stamp}{early}</div>
+      <div style="font:700 18px -apple-system,BlinkMacSystemFont,sans-serif;color:{INK};margin:2px 0 8px">Frozen {stamp}{early}</div>
       <div style="font-size:15px;color:{INK};line-height:1.6">{facts}</div>
       <div class="hud-label" style="margin-top:10px">Top calm leeward pockets</div>
       <ol style="margin:4px 0 0;padding-left:20px;color:{INK};font-size:14.5px">{pk}</ol>
       <div class="hud-label" style="margin-top:10px">{C.SEASON} KKA rules</div>
       <ul style="margin:4px 0 0;padding-left:20px;color:{INK};font-size:14px">{rules}</ul>
-      <div style="margin-top:12px">{BAND}</div>
     </div>"""
 
 
@@ -270,16 +247,12 @@ def style_chart(fig, h=250):
         margin=dict(l=8, r=8, t=26, b=8),
         paper_bgcolor=CARD,
         plot_bgcolor=CARD,
-        font=dict(color=INK, family="Archivo", size=12),
+        font=dict(color=INK, family=SYS, size=12),
         legend=dict(orientation="h", y=1.14, bgcolor="rgba(0,0,0,0)"),
         xaxis=dict(gridcolor=BORDER, showline=False),
         yaxis=dict(gridcolor=BORDER, showline=False),
     )
     return fig
-
-
-TIKTOK_URL, BEEHIIV_URL = C.TIKTOK_URL, C.BEEHIIV_URL       # links live in config.py
-OWNER_PAGES = ["The Call", "Pattern DB", "Data Explorer"]
 
 
 def _secret(name: str, default: str | None = None) -> str | None:
@@ -290,11 +263,8 @@ def _secret(name: str, default: str | None = None) -> str | None:
     return str(v).strip() if v not in (None, "") else None
 
 
-ACCESS_CODE = _secret("access_code")      # follower code: Streamlit Secrets ONLY, no default. Missing = only the owner gets in.
 ADMIN_PIN = _secret("admin_pin")          # Streamlit Secrets ONLY. Never give it a default here: this repo is public and
                                           # anyone who reads the code could open Owner mode and edit your logs.
-YOUTUBE_URL = _secret("youtube_url")
-PUBLIC = (_secret("public") or "").lower() in ("true", "yes", "1", "on")   # launch switch: open to everyone, no code
 # "Remember this phone" for Owner mode: signed with the PIN plus a server-only secret, never the PIN alone (access_pass.py).
 _DBU = _secret("db_url") or ""
 OWNER_KEY = PASS.owner_key(ADMIN_PIN, _secret("remember_secret")
@@ -302,143 +272,7 @@ OWNER_KEY = PASS.owner_key(ADMIN_PIN, _secret("remember_secret")
 
 
 def _matches(entered: str, real: str | None) -> bool:
-    return bool(real) and hmac.compare_digest(entered.strip().upper().encode(), real.strip().upper().encode())
-
-
-def _next_kka() -> tuple[str, str, date | None]:
-    """Next KKA event from the schedule in config.py: (preset name, short name, date)."""
-    name, d = next_event()
-    return name, name.split(" (")[0], d
-
-
-def can(feature: str) -> bool:
-    """Every public tool is free for every visitor (no paid tier). Owner-only tools check OWNER directly."""
-    return True
-
-
-def _teaser() -> str:
-    """One live line so the first screen shows the tool working, not a password box."""
-    name, short, d = _next_kka()
-    lk = LAKES[name]
-    when = f"{(d - date.today()).days} days out" if d else ""
-    try:
-        wx = c_wx(lk["lat"], lk["lon"])
-        now = pd.Timestamp.now(tz="America/Chicago")
-        w = wx[(wx["time"] >= now.floor("h")) & (wx["time"] <= now + pd.Timedelta(hours=6))]
-        sus, gst, frm = float(w["wind_mph"].max()), float(w["gust_mph"].max()), float(w["wind_from_deg"].median())
-        rating = E.wind_rating(sus, gst, C.WIND_SAFE, C.WIND_GRIND)
-        col = {"Safe": GREEN, "Chop": AMBER, "Small-Craft Grind": RED}[rating]
-        live = (f'<span style="color:{col};font-weight:800">{rating}</span> for kayaks right now: '
-                f'{sus:.0f} mph from the {E.compass(frm)}, gusts {gst:.0f}.')
-    except Exception:
-        live = "Live wind and lake level load as soon as you're in."
-    return (f'<div style="font:700 12px Montserrat,sans-serif;color:{MUTED}">NEXT KKA SATURDAY · {short.upper()} · {when}</div>'
-            f'<div style="font-size:16px;color:{INK};margin-top:4px">{live}</div>')
-
-
-def _drop_param(name: str) -> None:
-    try:
-        if name in st.query_params:
-            del st.query_params[name]
-    except Exception:
-        pass
-
-
-def access_gate() -> None:
-    if st.session_state.get("role") in ("follower", "owner"):
-        return
-    # A phone the owner chose to remember: its cookie holds a signed Owner pass (never the PIN, never in the link).
-    _own = None if FORGET else PASS.from_cookie("owner")
-    if _own and OWNER_KEY and PASS.check(_own, "owner", OWNER_KEY):
-        st.session_state["role"] = "owner"
-        st.session_state["_owner_pass"] = _own
-        return
-    if PUBLIC and not st.query_params.get("owner"):
-        st.session_state["role"] = "follower"     # launched: straight to the lake, nothing to unlock
-        return
-    # A phone that froze and reloaded this tab comes back with ?access=<signed pass>: let the follower straight back in.
-    # The link holds a pass, never the code (see access_pass.py). The Owner PIN is never kept in the link.
-    _pass = st.query_params.get("access")
-    if _pass:
-        if PASS.check(_pass, "free", ACCESS_CODE):
-            st.session_state["role"] = "follower"
-            return
-        _drop_param("access")                     # expired, or the code has changed since
-    # A home-screen app can reopen at the address it was saved with (no ?access=): the cookie saved at unlock covers it.
-    _ck = None if FORGET else PASS.from_cookie("free")
-    if _ck and PASS.check(_ck, "free", ACCESS_CODE):
-        st.session_state["role"] = "follower"
-        st.query_params["access"] = _ck
-        return
-    prelaunch = ACCESS_CODE is None or PUBLIC
-    links = [(f"TikTok {C.HANDLE}", TIKTOK_URL), (C.NEWSLETTER_NAME, BEEHIIV_URL)]
-    if YOUTUBE_URL:
-        links.insert(1, ("YouTube", YOUTUBE_URL))
-    link_html = "".join(f'<a href="{u}" target="_blank" style="display:inline-block;margin:4px 8px 4px 0;padding:9px 15px;'
-                        f'border-radius:999px;background:{BG};color:{INK};text-decoration:none;font-weight:600;font-size:14px">{t} ↗</a>'
-                        for t, u in links)
-    tiles = "".join(
-        f'<div style="background:{BG};border-radius:10px;padding:12px 14px"><div style="font:800 15px/1.25 Montserrat,sans-serif;color:{c}">{h}</div>'
-        f'<div style="color:{MUTED};font-size:14px;margin-top:4px">{b}</div></div>'
-        for h, b, c in (
-            ("Is the lake up or down?", "Live USGS level vs normal pool, the 48-hour trend and dam release.", CYAN),
-            ("Can I paddle it today?", "A kayak wind rating and a map of which banks are getting hammered.", AMBER),
-            ("What are the fish doing?", "Plain-English lake science, plus what you can do to protect the fishery.", GREEN),
-        ))
-    ask = ("Not open to followers yet: the follower code isn't set up. Get on the newsletter and you'll have it the day it opens."
-           if prelaunch else "Free for followers of @fishflores3 and subscribers at theattempt.beehiiv.com. The code is in my TikTok bio and every newsletter.")
-    st.markdown(f"""
-    <div style="max-width:720px;margin:4vh auto 0;background:{CARD};border-radius:12px;overflow:hidden">
-      {BAND}
-      <div style="padding:26px 26px 20px">
-        <div style="display:flex;align-items:center;gap:12px">{_mark_svg(48)}
-          <div class="hud-sub">THE ATTEMPT // KANSAS LAKE INTEL &amp; WIND SCOUT</div></div>
-        <div style="font:800 clamp(30px,6vw,44px)/1.05 Montserrat,sans-serif;color:{INK};letter-spacing:-.02em;margin:14px 0 8px">
-          Know the lake before you launch.</div>
-        <p style="color:{MUTED};font-size:16px;margin:0 0 16px">Built in Kansas by a fisheries biologist who fishes the KKA out of a kayak.</p>
-        <div style="background:{BG};border-radius:10px;padding:14px 16px;margin-bottom:12px">{_teaser()}</div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-bottom:16px">{tiles}</div>
-        <p style="color:{INK};font-size:15px;margin:0 0 8px">{ask}</p>
-        {link_html}
-      </div>
-    </div>""", unsafe_allow_html=True)
-    _, mid, _ = st.columns([1, 2, 1])
-    with mid:
-        tries = st.session_state.get("gate_tries", 0)
-        if tries >= 6:
-            st.error("Too many tries. Reload the page to try again.")
-            st.stop()
-        label = "Owner sign-in" if prelaunch else "Access code"
-        with st.form("gate"):
-            code = st.text_input(label, type="password",
-                                 placeholder="Owner PIN" if prelaunch else "Code from the bio or newsletter")
-            remember = st.checkbox(f"Remember this phone for Owner mode ({PASS.OWNER_DAYS} days)", value=False,
-                                   key="remember_owner", disabled=OWNER_KEY is None,
-                                   help="Owner PIN only. Keeps Owner mode open on this phone with a signed pass in a cookie "
-                                        "(never the PIN). Lock or 'Forget this phone' clears it."
-                                        + (" Needs remember_secret in Secrets first." if OWNER_KEY is None and ADMIN_PIN else ""))
-            if st.form_submit_button("Open the Scout", type="primary", width="stretch"):
-                if _matches(code, ADMIN_PIN):
-                    st.session_state["role"] = "owner"
-                    if remember and OWNER_KEY:
-                        st.session_state["_owner_pass_new"] = PASS.make("owner", OWNER_KEY, days=PASS.OWNER_DAYS)
-                    st.rerun()
-                elif not prelaunch and _matches(code, ACCESS_CODE):
-                    st.session_state["role"] = "follower"
-                    st.query_params["access"] = PASS.make("free", ACCESS_CODE)   # survives a tab reload, for 14 days
-                    st.rerun()
-                else:
-                    st.session_state["gate_tries"] = tries + 1
-                    if tries + 1 >= 6:
-                        st.error("Too many tries. Reload the page to try again.")
-                    else:
-                        st.error("That code didn't work." if prelaunch else
-                                 "That code didn't work. Check the TikTok bio or the latest newsletter.")
-        if ACCESS_CODE is None and not PUBLIC:
-            st.caption("Setup note: add access_code to this app's Secrets to open it to followers. "
-                       "Until then only the Owner PIN works here.")
-    st.caption("Wind ratings and lake data are information, not a safety guarantee. Check conditions yourself and wear your PFD.")
-    st.stop()
+    return bool(real) and hmac.compare_digest((entered or "").strip().upper().encode(), real.strip().upper().encode())
 
 
 def _ua() -> str:
@@ -451,60 +285,124 @@ def _ua() -> str:
 PHONE = SHARE.is_phone(_ua())
 
 
-def _in_app_note() -> None:
-    """Instagram / TikTok / Facebook open links in their own browser, where saving pictures fails and leaving the app
-    reloads the page. Say so once, at the top, with the one-tap way out."""
-    app_name = SHARE.in_app_browser(_ua())
-    if app_name:
-        st.info(SHARE.in_app_note(app_name), icon="📱")
-
-
 def _cookie(tier: str, value: str | None) -> None:
-    """Save (or with None, remove) this browser's signed pass, so a home-screen app that reopens without the link's
-    ?access= still comes back unlocked. Never used for the Owner PIN."""
-    days = PASS.OWNER_DAYS if tier == "owner" else PASS.PASS_DAYS
-    components.html(SHARE.cookie_html(PASS.COOKIES[tier], value, days * 86400), height=0)
+    """Owner "remember this phone" cookie only. Visitors get no cookies."""
+    components.html(SHARE.cookie_html(PASS.COOKIES[tier], value, PASS.OWNER_DAYS * 86400), height=0)
 
 
-FORGET = bool(st.session_state.pop("_forget", False))    # just pressed Lock: ignore and clear saved passes
+def _ampm(h: int) -> str:
+    return f"{h % 12 or 12}{'am' if h < 12 else 'pm'}"
+
+
+def _section(title: str, sub: str) -> None:
+    st.markdown(f'<div style="margin:18px 0 6px"><div class="ios-label">{sub}</div>'
+                f'<div style="font-size:21px;font-weight:700;color:{INK};letter-spacing:-.01em">{title}</div></div>',
+                unsafe_allow_html=True)
+
+
+# ======================= INVISIBLE OWNER DRAWER: only with ?owner=1 in the link AND the PIN =======================
+OWNER_LINK = st.query_params.get("owner") == "1"
+FORGET = bool(st.session_state.pop("_forget", False))    # just pressed Lock: clear the remembered phone
 if FORGET:
-    _cookie("free", None)
     _cookie("owner", None)
-if st.session_state.pop("_forget_phone", False):         # "Forget this phone": Owner stays open for this visit only
+if st.session_state.pop("_forget_phone", False):          # "Forget this phone": Owner stays open for this visit only
     _cookie("owner", None)
-_in_app_note()
-access_gate()
-OWNER = st.session_state.get("role") == "owner"
-if OWNER and st.session_state.get("_owner_pass_new"):    # just signed in with "Remember this phone" ticked
+if not OWNER_LINK:
+    st.session_state.pop("role", None)                    # no ?owner=1, no owner tools, whatever the session held
+elif st.session_state.get("role") != "owner":
+    _own = None if FORGET else PASS.from_cookie("owner")
+    if _own and OWNER_KEY and PASS.check(_own, "owner", OWNER_KEY):
+        st.session_state["role"] = "owner"
+        st.session_state["_owner_pass"] = _own
+OWNER = OWNER_LINK and st.session_state.get("role") == "owner"
+if OWNER and st.session_state.get("_owner_pass_new"):     # just signed in with "Remember this phone" ticked
     st.session_state["_owner_pass"] = st.session_state.pop("_owner_pass_new")
     _cookie("owner", st.session_state["_owner_pass"])
-_drop_param("pro")                    # old Pro links from before everything went free
-# Keep the current passes in a cookie too (once per session each), for home-screen apps.
-if not OWNER:
-    for _tier, _param in (("free", "access"),):
-        _tok = st.query_params.get(_param)
-        if _tok and st.session_state.get(f"_ck_{_tier}") != _tok:
-            _cookie(_tier, _tok)
-            st.session_state[f"_ck_{_tier}"] = _tok
 
-
-# ---------- Sidebar (KKA Presets + Statewide Kansas Lake Search) ----------
-with st.sidebar:
-    st.markdown(f'<div style="display:flex;align-items:center;gap:10px">{_mark_svg(40)}<div><div style="font:800 17px/1.1 Montserrat,sans-serif;color:{INK}">FLORES FISHING</div><div style="font-size:12px;color:{MUTED}">Lake Scout · Kansas</div></div></div>', unsafe_allow_html=True)
-    st.markdown(BAND, unsafe_allow_html=True)
-
-    with st.expander("Kayak Wind Thresholds"):
-        safe_s = st.number_input("Safe sustained max (mph)", value=C.WIND_SAFE[0], step=1)
-        safe_g = st.number_input("Safe gusts max (mph)", value=C.WIND_SAFE[1], step=1)
-        grind_s = st.number_input("Grind sustained min (mph)", value=C.WIND_GRIND[0], step=1)
-        grind_g = st.number_input("Grind gusts min (mph)", value=C.WIND_GRIND[1], step=1)
-
-    st.divider()
-    if OWNER:
-        if db.is_persistent(eng):
-            st.success("Owner mode · database connected (permanent)", icon="🟢")
+if OWNER_LINK and not OWNER:
+    with st.expander("Owner sign-in", expanded=True):
+        tries = st.session_state.get("gate_tries", 0)
+        if not ADMIN_PIN:
+            st.caption("Owner mode is off: add admin_pin to this app's Secrets.")
+        elif tries >= 6:
+            st.error("Too many tries. Reload the page to try again.")
         else:
-            st.warning("Owner mode · temp storage. Add `db_url` in Secrets to keep data.", icon="⚠️")
+            with st.form("gate"):
+                code = st.text_input("Owner PIN", type="password")
+                remember = st.checkbox(f"Remember this phone for Owner mode ({PASS.OWNER_DAYS} days)", value=False,
+                                       key="remember_owner", disabled=OWNER_KEY is None,
+                                       help="Keeps Owner mode open on this phone with a signed pass in a cookie (never the "
+                                            "PIN). Lock or 'Forget this phone' clears it."
+                                            + (" Needs remember_secret in Secrets first." if OWNER_KEY is None else ""))
+                if st.form_submit_button("Open Owner mode", type="primary", width="stretch"):
+                    if _matches(code, ADMIN_PIN):
+                        st.session_state["role"] = "owner"
+                        if remember and OWNER_KEY:
+                            st.session_state["_owner_pass_new"] = PASS.make("owner", OWNER_KEY, days=PASS.OWNER_DAYS)
+                        st.rerun()
+                    else:
+                        st.session_state["gate_tries"] = tries + 1
+                        st.error("Too many tries. Reload the page to try again." if tries + 1 >= 6 else "That PIN didn't work.")
+
+eng = _engine() if OWNER else None        # visitors never open the database
+
+# ======================= TOP CONTROL STRIP: mode · lake · view, all in the link =======================
+MODES = ["Bank Angler", "Kayak Launch"]
+VIEWS = ["Scout", "Water & Biology", "KS Ranker"]
+_ALIAS = {"bank": "Bank Angler", "kayak": "Kayak Launch"}
+_qm = (st.query_params.get("mode") or "").strip().lower()
+if "mode" not in st.session_state and _qm in _ALIAS:        # ?mode=Bank / ?mode=Kayak short links
+    st.session_state["mode"] = _ALIAS[_qm]
+LAKE_OPTS = LK.lake_options()
+PRESETS = LK.preset_keys()
+_DEFAULT_LAKE = C.FEATURED_LAKE if C.FEATURED_LAKE in PRESETS else lake_key_for(next_event()[0])
+_go = st.session_state.pop("_go_lake", None)                 # "Open on the scout map" from the ranker
+if _go in LAKE_OPTS:
+    st.session_state["lake"] = _go
+_cur = st.session_state.get("lake") or st.query_params.get("lake") or _DEFAULT_LAKE
+st.session_state["lake_pill"] = _cur if _cur in PRESETS else None
+
+
+def _pill_pick() -> None:
+    if st.session_state.get("lake_pill"):
+        st.session_state["lake"] = st.session_state["lake_pill"]
+
+
+st.markdown(f'<div class="ios-label" style="margin:0 0 6px;color:{MUTED}">{APP_TITLE}</div>', unsafe_allow_html=True)
+_iab = SHARE.in_app_browser(_ua())       # Instagram / TikTok / Facebook browsers: one line with the way out
+if _iab:
+    st.info(SHARE.in_app_note(_iab), icon="📱")
+MODE = st.segmented_control("Angler mode", MODES, default=None if "mode" in st.session_state else MODES[0],
+                            required=True, selection_mode="single", key="mode", bind="query-params",
+                            label_visibility="collapsed", width="stretch") or MODES[0]
+st.pills("KKA lakes", PRESETS, selection_mode="single", key="lake_pill", on_change=_pill_pick, label_visibility="collapsed")
+LAKE_PICK = st.selectbox("Any Kansas lake", LAKE_OPTS, index=LAKE_OPTS.index(_DEFAULT_LAKE), key="lake",
+                         bind="query-params", label_visibility="collapsed",
+                         placeholder="Search any Kansas reservoir or State Fishing Lake")
+VIEW = st.segmented_control("View", VIEWS, default=None if "view" in st.session_state else VIEWS[0], required=True,
+                            selection_mode="single", key="view", bind="query-params", label_visibility="collapsed",
+                            width="stretch") or VIEWS[0]
+KAYAK = MODE == "Kayak Launch"
+lake_name, lake, lake_key = LK.resolve(LAKE_PICK)
+
+# Owner drawer: its own pages, never shown to visitors
+TRIP, PACK, PUBLIC_PAGE = "Trip & Sonar Log", "Desktop Post Pack", "Public Scout"
+OWNER_PAGES = ["The Call", "Pattern DB", "Data Explorer"]
+page = PUBLIC_PAGE
+if OWNER:
+    with st.container(border=True):
+        o1, o2 = st.columns([3, 1])
+        page = o1.segmented_control("Owner drawer", [PUBLIC_PAGE, TRIP, PACK], default=PUBLIC_PAGE, required=True,
+                                    selection_mode="single", key="nav", label_visibility="collapsed") or PUBLIC_PAGE
+        if o2.button("Lock", width="stretch"):
+            for k in ("role", "nav", "old_tool", "_owner_pass", "_owner_pass_new"):
+                st.session_state.pop(k, None)
+            st.session_state["_forget"] = True
+            st.rerun()
+        if db.is_persistent(eng):
+            st.caption("🟢 Owner mode · database connected (permanent)")
+        else:
+            st.caption("⚠️ Owner mode · temp storage. Add `db_url` in Secrets to keep data.")
         _op = st.session_state.get("_owner_pass")
         if _op and PASS.expires_day(_op):
             _until = date.fromordinal(date(1970, 1, 1).toordinal() + PASS.expires_day(_op))
@@ -513,175 +411,17 @@ with st.sidebar:
                 st.session_state.pop("_owner_pass", None)
                 st.session_state["_forget_phone"] = True
                 st.rerun()
-    else:
-        st.caption("Public Scout: your pins and waypoints stay on this device for this visit only.")
-    if (OWNER or not PUBLIC) and st.button("Lock", width="stretch"):
-        for k in ("role", "page", "nav", "old_tool", "_ck_free", "_owner_pass", "_owner_pass_new"):
-            st.session_state.pop(k, None)
-        _drop_param("access")
-        st.session_state["_forget"] = True
-        st.rerun()
+PUBLIC = page == PUBLIC_PAGE
 
-
-# ---------- Lake picker: one box, right on the screen ----------
-def _resolve_lake() -> tuple[str, dict, str]:
-    """Returns (display name, lake dict, short key). Priority: what was just picked, the link's ?lake=, the last
-    lake, then the next KKA lake."""
-    qp = st.query_params
-    pick = st.session_state.get("lake_pick")
-    if not pick and qp.get("lat") and qp.get("lon"):
-        try:
-            pick = {"name": qp.get("lake", "Shared lake"), "lat": float(qp["lat"]), "lon": float(qp["lon"]), "zoom": 12}
-        except ValueError:
-            pick = None
-    if not pick and qp.get("lake"):
-        from map_engine import core_name as _c
-        want = _c(qp["lake"])
-        k = next((k for k in LAKES if want in (_c(k.split(" (")[0]), _c(lake_key_for(k)))), None)
-        if k:
-            pick = {"kka": k}
-        else:
-            try:
-                h = c_ks_search(qp["lake"], "")
-                pick = h[0] if h else None
-            except Exception:
-                pick = None
-        if pick:
-            st.session_state["lake_pick"] = pick
-    if not pick:
-        nm = preset_for_key(C.FEATURED_LAKE) or _next_kka()[0]     # config.FEATURED_LAKE, else the next KKA stop
-        pick = {"kka": nm}
-    if pick.get("kka"):
-        k = pick["kka"]
-        return k.split(" (")[0], LAKES[k], lake_key_for(k)
-    from map_engine import core_name as _core
-    known = next((k for k in LAKES if _core(pick["name"]) in (_core(k.split(" (")[0]), _core(lake_key_for(k)))
-                  and abs(LAKES[k]["lat"] - pick["lat"]) < 0.3 and abs(LAKES[k]["lon"] - pick["lon"]) < 0.3), None)
-    if known:
-        return known.split(" (")[0], LAKES[known], lake_key_for(known)
-    return pick["name"], {"lat": pick["lat"], "lon": pick["lon"], "zoom": pick.get("zoom", 12), "pool_ft": None,
-                          "verify": False, "note": ""}, pick["name"]
-
-
-def _ampm(h: int) -> str:
-    return f"{h % 12 or 12}{'am' if h < 12 else 'pm'}"
-
-
-_HDR = st.container()          # header sits above the search box; filled in once the lake is known
-_COORD = re.compile(r"^\s*(-?\d{1,2}\.\d+)\s*[, ]\s*(-?\d{1,3}\.\d+)\s*$")
-pc1, pc2 = st.columns([3, 2])
-_rg = st.session_state.pop("_ranker_go", None)   # "Open on the scout map" from the KDWP ranker
-if _rg and _rg.get("kka"):
-    st.session_state["lake_pick"], st.session_state["lake_hits"] = {"kka": _rg["kka"]}, []
-elif _rg:
-    st.session_state["lake_q"] = _rg["search"]
-q = pc1.text_input("Lake", placeholder="Search a lake (Melvern, Lake Murray SC) or paste GPS",
-                   label_visibility="collapsed", key="lake_q")
-kka_names = list(LAKES)
-kka_pick = pc2.selectbox("KKA lakes", ["2027 KKA lakes…"] + kka_names, label_visibility="collapsed", key="kka_q")
-if kka_pick != "2027 KKA lakes…" and st.session_state.get("_kka_last") != kka_pick:
-    st.session_state["_kka_last"] = kka_pick
-    st.session_state["lake_pick"] = {"kka": kka_pick}
-if q and st.session_state.get("_q_last") != q:
-    st.session_state["_q_last"] = q
-    m_ = _COORD.match(q)
-    if m_:
-        st.session_state["lake_pick"] = {"name": f"{float(m_.group(1)):.4f}, {float(m_.group(2)):.4f}",
-                                         "lat": float(m_.group(1)), "lon": float(m_.group(2)), "zoom": 12}
-    else:
-        # "Lake Russell SC" / "Murray, South Carolina": let the lookup read the state from the text
-        try:
-            hits = c_ks_search(q, "")
-        except RuntimeError:
-            hits = None
-        if hits:
-            st.session_state["lake_hits"] = hits
-            st.session_state["lake_pick"] = hits[0]
-        else:
-            st.session_state["lake_hits"] = []
-            st.warning("Couldn't reach the lake lookup. Try again in a moment." if hits is None else
-                       f"No lake called '{q}'. Add the state, like '{q} Kansas', or paste coordinates.")
-hits = st.session_state.get("lake_hits") or []
-if len(hits) > 1 and st.session_state.get("lake_pick") in hits:
-    labels = [h["label"] for h in hits]
-    cur = labels.index(st.session_state["lake_pick"]["label"])
-    sel = st.selectbox("Not the right one?", labels, index=cur, key="hit_sel")
-    if sel != labels[cur]:
-        st.session_state["lake_pick"] = hits[labels.index(sel)]
-        st.rerun()
-lake_name, lake, lake_key = _resolve_lake()
-try:   # the link always carries the lake, so a shared link opens on it
-    st.query_params.update({"lake": lake_name, "lat": f"{lake['lat']:.5f}", "lon": f"{lake['lon']:.5f}"})
-except Exception:
-    pass
-
-# ---------- Header: sunflower mark, lake, sunset band ----------
-_HDR.markdown(f"""
-<div class="hud-header">
-    <div class="hud-brand">{_mark_svg(46)}
-        <div><div class="hud-sub">THE ATTEMPT // KANSAS LAKE INTEL &amp; WIND SCOUT</div><div class="hud-title">{lake_name}</div></div>
-    </div>
-    <div class="hud-right">Kansas reservoirs, built for kayaks<br><span style="color:{CYAN};">Live water · wind · {"your graded calls" if OWNER else "what the fish are doing"}</span></div>
-</div>{BAND}
-""", unsafe_allow_html=True)
-
-def render_about() -> None:
-    st.markdown("#### Built for Kansas kayaks, not borrowed from tour coverage")
-    st.markdown(
-        "The big bass apps are built on pro tournament coverage and work best on famous lakes. "
-        "Kansas reservoirs and kayak anglers sit at the edge of that data. Lake Scout starts from Kansas water and your launch.")
-    Y, N = '<span class="yes">Yes</span>', '<span class="no">No</span>'
-    rows = [
-        ("Price", '<b>Free</b> · every tool, no paywall', "Plus $4.99/mo or $39.99/yr; Pro $9.99–19.99/mo or $79.99/yr", "Tiers from $6.99 to $12.99/mo; $12.99–69.99/yr"),
-        ("Where its picks come from", "Live government water and weather data, scored for kayaks on the real shoreline",
-         "Pro tournament results and satellite clarity; strongest on well-known tournament lakes", "Pro anglers' picks plus AI"),
-        ("Live lake level vs conservation pool (USGS)", Y, "Lake hydro and flow", "Not listed"),
-        ("Kayak wind rating with your own limits", Y, "Wind effects, not kayak-specific", "Wind overlay on saved spots"),
-        ("Wind exposure scored on the real Kansas shoreline", Y, "Wave impacts", N),
-        ("Save your own pins, with distance and fetch", "Free (stays on your device)", "Reviewers say no pins or notes", "Saved locations"),
-        ("Plain-English lake science and how to protect the fishery", Y, N, N),
-        ("Says where every number came from", Y, "Pro intel, not community reports", "Not explained"),
-    ]
-    html = '<div class="vs-wrap vs"><table><thead><tr><th></th><th>Lake Scout</th><th>Deep Dive</th><th>BassForce</th></tr></thead><tbody>'
-    html += "".join(f'<tr><td>{a}</td><td class="us">{b}</td><td>{c}</td><td>{d}</td></tr>' for a, b, c, d in rows)
-    html += "</tbody></table></div>"
-    st.markdown(html, unsafe_allow_html=True)
-    st.caption("Competitor details from their App Store and Google Play listings and Wired2Fish's June 2025 Deep Dive review, checked December 2026. "
-               "Prices vary by store and change; check the listing before you quote them.")
-    c1, c2, c3 = st.columns(3)
-    c1.markdown(f'<div class="hud-card"><div class="hud-label">Made by</div><div style="color:{INK}">A former fisheries biologist who fishes the KKA in a kayak.</div></div>', unsafe_allow_html=True)
-    c2.markdown(f'<div class="hud-card"><div class="hud-label">The promise</div><div style="color:{INK}">No pick without its source. No call without a grade.</div></div>', unsafe_allow_html=True)
-    c3.markdown(f'<div class="hud-card"><div class="hud-label">Coming</div><div style="color:{INK}">KDWP survey data for every 2027 KKA lake.</div></div>', unsafe_allow_html=True)
-
-
-SCOUT = "Lake Scout & Ecology"
-CARDS = [SCOUT]          # one mobile screen: water + wind, shoreline map, lake science
-TRIP, PACK = "Trip & Sonar Log", "Desktop Post Pack"
-PAGES = CARDS + ([TRIP, PACK] if OWNER else [])   # owner tabs; the older tools live under Trip & Sonar Log
-cur_page = st.session_state.get("page", CARDS[0])
-if cur_page not in PAGES:
-    cur_page = CARDS[0]
-if "_goto" in st.session_state:          # a button asked to jump pages on this run
-    _g = st.session_state.pop("_goto")
-    st.session_state["nav"], st.session_state["old_tool"] = _g
-if st.session_state.get("nav") not in PAGES:
-    st.session_state["nav"] = cur_page
-nav = (st.segmented_control("Navigation", PAGES, selection_mode="single", label_visibility="collapsed", key="nav")
-       if OWNER else SCOUT)   # visitors have one page, so no tab bar
-if nav:
-    st.session_state["page"] = nav
-page = st.session_state.get("page", CARDS[0])
-if page not in PAGES:          # owner tabs never render for visitors, even with a stale session value
-    page = CARDS[0]
-
-if lake.get("note"):
-    st.caption(f"ℹ️ {lake['note']}")
+# Kayak wind limits: the inputs sit at the bottom of the page; their values are read here (kept all session)
+safe_s = st.session_state.get("lim_safe_s", C.WIND_SAFE[0])
+safe_g = st.session_state.get("lim_safe_g", C.WIND_SAFE[1])
+grind_s = st.session_state.get("lim_grind_s", C.WIND_GRIND[0])
+grind_g = st.session_state.get("lim_grind_g", C.WIND_GRIND[1])
 
 cond = st.session_state.setdefault("cond", {})
 intel = get_lake_intel(lake_key)
-
-_HERO = st.container()          # the 3-second verdict sits on top; it's filled once the data is in
-
+_DAYBOX = st.expander("🕓 Fishing day & hours", expanded=False)
 
 def _bg(jobs: dict) -> dict:
     """Run independent fetches at the same time (USGS, Corps, wind, shoreline). Each comes back as its result, or
@@ -730,8 +470,19 @@ def c_sci(query_key: tuple, lk: str, _cond: dict):
     return SCI.fetch_open_science(_cond, lk)
 
 
-# ---------- Shared data stage: every card reads the same conditions, fetched in parallel and cached 30 min ----------
+@st.cache_data(ttl=86400, show_spinner=False)
+def c_access_live(bbox: tuple) -> list | None:
+    """Public ramps, piers, dams and park shorelines from OpenStreetMap (Overpass), cached a day."""
+    pts = SI.fetch_live(bbox)
+    if pts is None:
+        raise RuntimeError("overpass down")       # raising keeps a failure out of the cache
+    return pts
+
+
+# ---------- Shared data stage: every view reads the same conditions, fetched in parallel and cached 30 min ----------
+NEED_DATA = (PUBLIC and VIEW != "KS Ranker") or (OWNER and page in (TRIP, PACK))
 level = flow = None
+sites = None
 _IN_SER, _OUT_SER = [], []
 lvl_code = site = None
 offset = None
@@ -739,7 +490,7 @@ wx = None
 w = None
 _DAM: dict = {}
 _SCI_FUT = None
-if page in CARDS or (OWNER and page in (TRIP, PACK)):   # the trip log auto-fills from the same live read
+if NEED_DATA:   # Scout, Water & Biology and the owner's trip log all read the same live conditions
     for _k in ("water_level_ft", "water_change_48h", "water_trend", "pool_offset_ft", "gage", "flow_cfs",
                "inflow_cfs", "inflow_d48", "outflow_cfs"):
         cond.pop(_k, None)          # never let the last lake's water numbers show on this one
@@ -805,9 +556,9 @@ if page in CARDS or (OWNER and page in (TRIP, PACK)):   # the trip log auto-fill
     if wx is not None and not wx.empty:
         now = pd.Timestamp.now(tz="America/Chicago")
         days = sorted({d for d in wx["time"].dt.date if d >= now.date()})
-        c_day, c_hr = st.columns([1, 1.4])
+        c_day, c_hr = _DAYBOX.columns([1, 1.4])
         day = c_day.selectbox("Fishing day", days, format_func=lambda d: d.strftime("%a %b %d"), key="day", label_visibility="collapsed")
-        h1, h2 = c_hr.select_slider("On the water", options=list(range(4, 21)), value=(6, 14), key="hours",
+        h1, h2 = c_hr.select_slider("On the water", options=list(range(4, 21)), value=(5, 11), key="hours",
                                      format_func=_ampm)
         w = E.wind_window(wx, day, h1, h2)
         sus, gst = float(w["wind_mph"].max()), float(w["gust_mph"].max())
@@ -838,87 +589,17 @@ if page in CARDS or (OWNER and page in (TRIP, PACK)):   # the trip log auto-fill
         cond["water_change_48h"] = _DAM["elev_d48"]
         cond["water_trend"] = E.water_trend(_DAM["elev_d48"])
     # Start the open-research search now, in the background, so the Water Physics tab has it ready
-    if page in CARDS:
+    if PUBLIC and VIEW == "Water & Biology":
         _SCI_KEY, _sci_cond = SCI.science_query(cond, lake_key), dict(cond)
         _SCI_FUT = (_SCI_KEY, _bg_start(lambda: c_sci(_SCI_KEY, lake_key, _sci_cond)))
-
-def _section(title: str, sub: str) -> None:
-    st.markdown(f'<div style="margin:18px 0 6px"><div class="hud-sub">{sub}</div>'
-                f'<div style="font:800 20px/1.2 Montserrat,sans-serif;color:{INK}">{title}</div></div>', unsafe_allow_html=True)
-
-
-# ======================= 3-SECOND LAKE VERDICT (top of Lake Scout) =======================
-_RCOL = {"Safe": GREEN, "Chop": AMBER, "Small-Craft Grind": RED}
-if page == SCOUT:
-    with _HERO.container(border=True):
-        if w is not None:
-            _rt = cond["wind_rating"]
-            _wc = _RCOL[_rt]
-            _hh = st.session_state.get("hours", (6, 14))
-            _wline = f'{cond["wind_mph"]:.0f} mph from the {E.compass(cond["wind_from_deg"])}, gusts {cond["gust_mph"]:.0f}'
-            _when = f'{st.session_state["day"].strftime("%a %b %d")} · {_ampm(_hh[0])}–{_ampm(_hh[1])}'
-            _verdict = {"Safe": "Good kayak day.", "Chop": "Fishable. Pick protected water.",
-                        "Small-Craft Grind": "Rough for a kayak. Think hard before you launch."}[_rt]
-        else:
-            _rt, _wc, _wline, _when, _verdict = "—", MUTED, "Forecast not loading. Try again in a minute.", "", ""
-        if offset is not None:
-            _pool = f"{offset:+.1f} ft"
-            _psub = "vs normal pool"
-            if cond.get("water_change_48h") is not None and cond.get("water_trend"):
-                _psub += f" · {cond['water_trend']} {abs(cond['water_change_48h']):.1f} ft in 48 h"
-        elif level is not None and not level.empty:
-            _pool, _psub = f"{cond['water_level_ft']:,.1f} ft", "gauge reading (no normal-pool value)"
-        elif lake.get("statewide"):
-            _pool, _psub = "—", "search a State Fishing Lake above"
-        else:
-            _pool, _psub = "—", "no lake-level gauge here"
-        if _DAM.get("outflow_cfs") is not None:
-            _hci = USACE.current_index(_DAM.get("outflow_cfs"), _DAM.get("inflow_cfs"), _DAM.get("inflow_d48"))
-            _dam, _dsub = _hci["label"], f"{_DAM['outflow_cfs']:,.0f} cfs leaving the dam"
-            _dc = {"Dead Slack": CYAN, "Moderate Pull": AMBER, "Heavy Release": RED}.get(_dam, MUTED)
-        else:
-            _dam, _dsub, _dc = "—", "no dam release reading", MUTED
-        _tile = lambda lab, big, sub, col: (
-            f'<div style="background:{BG};border-radius:10px;padding:9px 10px;min-width:0">'
-            f'<div class="hud-label">{lab}</div><div style="font:800 clamp(15px,4.4vw,26px)/1.1 Montserrat,sans-serif;color:{col};overflow-wrap:normal;hyphens:none">{big}</div>'
-            f'<div style="font-size:13px;color:{MUTED};margin-top:3px">{sub}</div></div>')
-        _extra = ""
-        if w is not None:
-            _cc = cond.get("cloud_pct") or 0
-            _sky = "☀️ Sunny" if _cc < 25 else "🌤️ Mostly sunny" if _cc < 50 else "⛅ Partly cloudy" if _cc < 75 else "☁️ Overcast"
-            _press = {"falling": "pressure falling (weather coming)", "rising": "pressure rising (after a front)",
-                      "steady": "pressure steady"}.get(cond.get("pressure_trend") or "", "")
-            _extra = f"{_sky} · air {w['air_f'].min():.0f}–{w['air_f'].max():.0f}°F" + (f" · {_press}" if _press else "")
-        st.markdown(f"""
-        <div class="hud-label">3-SECOND LAKE VERDICT{(" · " + _when) if _when else ""}</div>
-        <div style="font:800 clamp(22px,5.5vw,30px)/1.1 Montserrat,sans-serif;color:{INK};margin:2px 0 10px">{lake_name}</div>
-        <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px">
-          <div style="background:{_wc};border-radius:10px;padding:9px 10px;color:#0E1117;min-width:0">
-            <div style="font:700 12px Montserrat,sans-serif;opacity:.8">KAYAK WIND</div>
-            <div style="font:800 clamp(15px,4.4vw,26px)/1.1 Montserrat,sans-serif;overflow-wrap:normal;hyphens:none">{_rt.upper()}</div>
-            <div style="font-size:13px;font-weight:600;margin-top:3px">{_wline}</div></div>
-          {_tile("POOL", _pool, _psub, INK if offset is None else (CYAN if offset >= 0 else AMBER))}
-          {_tile("DAM CURRENT", _dam, _dsub, _dc)}
-        </div>
-        <div style="font-size:15px;color:{INK};margin-top:10px">{_verdict} <span style="color:{MUTED};font-size:13px">{_extra}</span></div>
-        """, unsafe_allow_html=True)
-        if w is not None:
-            _hrs = "".join(
-                f'<div style="flex:1;min-width:0;text-align:center"><div style="height:34px;border-radius:6px;background:'
-                f'{_RCOL[E.wind_rating(float(r.wind_mph), float(r.gust_mph), (safe_s, safe_g), (grind_s, grind_g))]};'
-                f'display:flex;align-items:center;justify-content:center;font:800 12px Montserrat,sans-serif;color:#0E1117">{r.wind_mph:.0f}</div>'
-                f'<div style="font-size:10.5px;color:{MUTED};margin-top:2px">{r.time.strftime("%-I%p").lower()}</div></div>'
-                for r in w.itertuples())
-            st.markdown(f'<div class="hud-label" style="margin-top:10px">Hour by hour: wind (mph)</div>'
-                        f'<div style="display:flex;gap:3px">{_hrs}</div>', unsafe_allow_html=True)
 
 
 # ======================= SIMULATOR: what-if lake physics =======================
 SIM = False
 view = cond           # what the map and the science read: today's conditions, or the simulated ones
 _PTS = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"]
-if page == SCOUT:      # free for everyone
-    with st.container(border=True):
+if PUBLIC and VIEW in ("Scout", "Water & Biology") and not lake.get("statewide"):
+    with st.expander("🧪 What-if simulator", expanded=bool(st.session_state.get("sim_on"))):
         SIM = st.toggle("🧪 Simulate conditions (what-if)", key="sim_on",
                         help="Move the water level, wind and temperature and watch the wave map and the lake science change. "
                              "Nothing you simulate is saved or logged.")
@@ -937,356 +618,360 @@ if page == SCOUT:      # free for everyone
             view = {**cond, "pool_offset_ft": sim_off, "water_temp_f": float(sim_wt), "wind_mph": float(sim_mph),
                     "gust_mph": float(sim_mph) * 1.4, "wind_from_deg": sim_deg, "water_trend": None,
                     "water_change_48h": None, "temp_band": E.temp_tag(float(sim_wt))}
-            st.markdown(f'<div class="hud-card" style="padding:10px 14px;border-left:4px solid {PETAL};font-size:14.5px;color:{INK}">'
+            st.markdown(f'<div class="hud-card" style="padding:10px 14px;border-left:4px solid {CYAN};font-size:14.5px;color:{INK}">'
                         f'🧪 <b>Simulation on:</b> {sim_mph} mph from the {sim_dir}, pool {sim_off:+.1f} ft, water {sim_wt}°F. '
                         'The wave map and the lake science below show this, not today. The shoreline outline is the '
                         'mapped lake, so the pool slider changes the ecology read, not the map\'s edges.</div>',
                         unsafe_allow_html=True)
 
-# ---------- Source status: one calm line per slow or offline source, never a traceback ----------
-if page == SCOUT:
-    _watch = {"usgs", "meteo"} | ({"usace"} if USACE.match_reservoir(lake_key, lake["lat"], lake["lon"]) else set()) \
-        | (set() if lake.get("statewide") else {"nhd"}) | ({"db"} if OWNER else set())
-    for _n in RES.notices(sources=_watch):
-        _HERO.caption("⚠️ " + _n)
 
-# ======================= THE THREE TABS (progressive disclosure: one thing per screen) =======================
-T1 = T2 = T3 = None
-if page == SCOUT:
-    T1, T2, T3 = st.tabs(["🌊 Shoreline Wind & Launches", "🔬 Water Physics & Ecology", "📊 KS Biologist Ranker"])
-
-# ----- The 5:00 AM Starting Point: public wind, shoreline, ramps, pool and water temp only. No waypoints. -----
-def _starting_point_card(lake: dict, lake_key: str, view: dict, ramps_dict: dict) -> None:
-    _section("5:00 AM Starting Point", "PUBLIC DATA ONLY · WIND · POOL · WATER TEMP")
-    w = None
-    if not SIM:
-        w = SP.wind_at(wx, st.session_state.get("day"), 5)
-    if w is None and view.get("wind_from_deg") is not None and view.get("wind_mph") is not None:
-        w = {"mph": float(view["wind_mph"]), "gust": float(view.get("gust_mph") or view["wind_mph"]),
-             "from_deg": float(view["wind_from_deg"])}
-    if w is None:
-        st.caption("No wind forecast right now, so there is no starting point to call. Check back when the forecast loads.")
-        return
+# ---------- Public access + shoreline physics for today's wind (shared by the hero, the map and the lists) ----------
+def _polys() -> tuple[list, list]:
+    if lake.get("statewide"):
+        return [], []
     try:
-        outers, inners = fetch_lake_polygons(lake["lat"], lake["lon"], lake_key)
+        return fetch_lake_polygons(lake["lat"], lake["lon"], lake_key)
     except Exception:
-        outers, inners = [], []
-    temp = view.get("water_temp_f")
-    pool = view.get("pool_offset_ft") if SIM else offset
-    rating = E.wind_rating(w["mph"], w["gust"], (safe_s, safe_g), (grind_s, grind_g))
-    when = "What-if wind" if SIM else (st.session_state["day"].strftime("%a %b %d") + " · 5:00 AM"
-                                       if st.session_state.get("day") else "5:00 AM")
-    rcol = {"Safe": GREEN, "Chop": AMBER}.get(rating, RED)
-    _mon = (st.session_state.get("day") or date.today()).month
-    temp_txt = f"~{SP.TYPICAL_TEMP_F[_mon]}°F (seasonal typical)" if temp is None else f"{float(temp):.0f}°F"
-    lo_ft, hi_ft, why = SP.depth_zone(temp, pool, st.session_state.get("day") or date.today())
-    st.markdown(f'<div class="hud-card" style="border-left:4px solid {rcol};font-size:14.5px;color:{INK}">'
-                f'<b>{when}</b>: {w["mph"]:.0f} mph from the {E.compass(w["from_deg"])} (gusts {w["gust"]:.0f}) · '
-                f'<b style="color:{rcol}">{rating}</b> · pool {"n/a" if pool is None else f"{float(pool):+.1f} ft"} · '
-                f'water {temp_txt} · start <b>{lo_ft}–{hi_ft} ft</b></div>',
-                unsafe_allow_html=True)
-    if rating == "Small-Craft Grind":
-        st.warning("Small-craft wind at 5 AM. Only calm (emerald) banks are listed. Staying home is a legitimate call.")
-    if not outers:
-        st.caption("The lake's mapped shoreline isn't loaded (statewide view, or the USGS map service is down), "
-                   "so ramps and zones can't be ranked yet.")
+        return [], []
+
+
+def _access(outers: list, inners: list) -> tuple[list, str]:
+    live = None
+    bb = SI.bbox_of(outers)
+    if bb:
+        try:
+            live = c_access_live(tuple(round(v, 4) for v in bb))
+        except Exception:
+            live = None
+    _ik = re.sub(r"\s+(Lake|Reservoir)$", "", lake_key)
+    return SI.access_points(lake_key, outers, inners, draft=get_ramps_for_lake(lake_key) or get_ramps_for_lake(_ik),
+                            live=live, snap_key=LK.access_key(lake_key))
+
+
+def _scout_read() -> dict:
+    """Everything the Scout view needs for today's (or the simulated) wind."""
+    out = {"outers": [], "inners": [], "res": {"n": 0}, "spots": [], "src": "none", "ramps": [], "banks": []}
+    if not PUBLIC or VIEW != "Scout":
+        return out
+    outers, inners = _polys()
+    out.update(outers=outers, inners=inners)
+    spots, src = _access(outers, inners)
+    out.update(spots=spots, src=src)
+    wf, mph = view.get("wind_from_deg"), view.get("wind_mph")
+    if outers and wf is not None and mph is not None:
+        try:
+            out["res"] = shore_exposure(outers, inners, float(wf), float(mph),
+                                        (round(lake["lat"], 4), round(lake["lon"], 4), lake_key.lower(), round(float(wf)), round(float(mph))))
+        except Exception:
+            out["res"] = {"n": 0}
+    season = SI.today_season(view.get("water_temp_f"), st.session_state.get("day") or date.today())
+    ev = SI.evaluate(spots, out["res"], float(mph or 0), pool_offset=view.get("pool_offset_ft"),
+                     outflow_cfs=(_DAM or {}).get("outflow_cfs"), season=season, fetch_fn=point_fetch_mi,
+                     outers=outers, inners=inners, wind_from_deg=float(wf) if wf is not None else None)
+    out["ramps"] = [s for s in ev if s["kind"] == "ramp"]
+    out["banks"] = [s for s in ev if s["kind"] in SI.BANK_KINDS]
+    out["season"] = season
+    return out
+
+
+SR = _scout_read()
+_PILL = {"glassy": GREEN, "choppy": AMBER, "blown": RED, "push": AMBER, "calm": GREEN, "surge": RED, "none": MUTED}
+
+
+def _maps_btn(url: str, text: str = "Open in Maps") -> str:
+    return f'<a class="ios-link" href="{url}" target="_blank" rel="noopener">📍 {text}</a>'
+
+
+def _hero() -> None:
+    """The 3-second verdict: one status pill and the #1 public spot for this mode, with 1-tap directions."""
+    wf, mph = view.get("wind_from_deg"), view.get("wind_mph")
+    when = ("What-if" if SIM else (f'{st.session_state["day"].strftime("%a %b %d")} · '
+                                    f'{_ampm(st.session_state.get("hours", (5, 11))[0])}–{_ampm(st.session_state.get("hours", (5, 11))[1])}'
+                                    if st.session_state.get("day") else "Today"))
+    if lake.get("statewide"):
+        st.markdown(f'<div class="ios-card"><div class="ios-label">{when}</div><div class="ios-title">{_esc(lake_name)}</div>'
+                    f'<div style="color:{INK};margin-top:8px">This stop can be any Kansas State Fishing Lake. Pick one in '
+                    f'the lake search above to load its shoreline, access and wind.</div></div>', unsafe_allow_html=True)
         return
-    ramps = SP.best_ramps(ramps_dict, w["from_deg"], w["mph"], outers, inners, point_fetch_mi) if ramps_dict else []
-    best = ramps[0] if ramps else None
-    if best:
-        _bl = fetch_label(best["fetch_mi"], w["mph"])
-        _bc = {"Sheltered": GREEN, "Light ripple": GREEN, "Chop": AMBER}.get(_bl, RED)
-        st.markdown(f'<div class="hud-card" style="border-left:4px solid {_bc};color:{INK}">'
-                    f'<div class="hud-label" style="color:{_bc}">BEST SAFE LAUNCH</div>'
-                    f'<div style="font-weight:700;font-size:16px">🚩 {_esc(best["name"])} · <span style="color:{_bc}">{_bl}</span></div>'
-                    f'<div style="font-size:13.5px;color:{MUTED}">{w["mph"]:.0f} mph {E.compass(w["from_deg"])} wind crosses '
-                    f'{best["fetch_mi"]:.2f} mi of water to reach the ramp · est. waves {best["wave_ft"]:.1f} ft at the ramp. '
-                    f'Public ramp; KKA allows no portaging.</div>'
-                    f'<a href="{best["url"]}" target="_blank" rel="noopener" style="color:{CYAN};font-weight:700">📍 Directions in Google Maps</a></div>',
-                    unsafe_allow_html=True)
-        if len(ramps) > 1:
-            st.caption("Next most sheltered: " + " · ".join(f"{_esc(r['name'])} ({r['fetch_mi']:.2f} mi fetch)" for r in ramps[1:3]))
+    if KAYAK:
+        key, label = SI.basin_status(SR["res"], float(mph or 0), view.get("wind_rating") or cond.get("wind_rating"))
+        best = SR["ramps"][0] if SR["ramps"] else None
+        what = "#1 wind-sheltered public launch"
     else:
-        st.caption("No public ramps saved for this lake yet, so no launch to rank.")
-    try:
-        res = shore_exposure(outers, inners, w["from_deg"], w["mph"], ("sp", lake_key, round(w["from_deg"]), round(w["mph"], 1)))
-    except Exception:
-        res = {"n": 0}
-    zs = SP.zones(res, temp, pool, safe_only=(rating == "Small-Craft Grind"),
-                  today=st.session_state.get("day") or date.today(), ref=(best["lat"], best["lon"]) if best else None)
-    if not zs:
-        st.caption("No shoreline zone is safe enough to call at this wind.")
+        best = SR["banks"][0] if SR["banks"] else None
+        key, label = SI.bank_status(best)
+        what = "#1 fishable public bank / pier / dam"
+    if wf is None or mph is None:
+        key, label = "none", "FORECAST NOT LOADING"
+    col = _PILL.get(key, MUTED)
+    if best:
+        unver = "" if best.get("verified", True) else f' <span style="color:{AMBER}">· coordinates unverified</span>'
+        why = best["notes"][0] if best.get("notes") else ""
+        spot = (f'<div class="ios-label" style="margin-top:14px">{what}</div>'
+                f'<div style="font-size:19px;font-weight:700;color:{INK}">{SI.KIND_ICON.get(best["kind"], "📍")} {_esc(best["name"])}</div>'
+                f'<div style="color:{MUTED};font-size:14px;margin:2px 0 10px">{SI.KIND_LABEL[best["kind"]]} · {best["tag"]} · '
+                f'waves ~{best["hs_ft"]:.1f} ft{unver}<br>{_esc(why)}</div>{_maps_btn(best["url"])}')
+    else:
+        spot = (f'<div style="color:{MUTED};margin-top:12px">No public {"launch ramps" if KAYAK else "bank access"} are mapped '
+                f'on this lake yet. The shoreline colors on the map still show where the calm and wind-blown banks are.</div>')
+    wline = (f'{float(mph):.0f} mph from the {E.compass(float(wf))}, gusts {float(view.get("gust_mph") or mph):.0f}'
+             if wf is not None and mph is not None else "")
+    st.markdown(f'<div class="ios-card" style="padding:16px 18px"><div class="ios-label">{"Kayak launch" if KAYAK else "Bank angler"} · {when}</div>'
+                f'<div class="ios-title">{_esc(lake_name)}</div>'
+                f'<div style="margin:10px 0 2px"><span class="ios-pill" style="background:{col}">{label}</span></div>'
+                f'<div style="color:{MUTED};font-size:14px">{wline}</div>{spot}</div>', unsafe_allow_html=True)
+
+
+def _metric_grid() -> None:
+    """2 x 2 on every screen: wind & gusts, pool offset, dam release, water temp."""
+    wf, mph = view.get("wind_from_deg"), view.get("wind_mph")
+    pool = view.get("pool_offset_ft") if SIM else offset
+    out_cfs = (_DAM or {}).get("outflow_cfs")
+    if out_cfs is None:
+        out_cfs = cond.get("outflow_cfs")
+    hci = USACE.current_index(out_cfs, (_DAM or {}).get("inflow_cfs"), (_DAM or {}).get("inflow_d48")) if out_cfs is not None else None
+    t = view.get("water_temp_f") if (SIM or "water_temp_f" in cond) else None
+    _mon = (st.session_state.get("day") or date.today()).month
+    a, b = st.columns(2)
+    a.metric("Wind & gusts", f"{float(mph):.0f} mph {E.compass(float(wf))}" if mph is not None and wf is not None else "—",
+             f"gusts {float(view.get('gust_mph') or 0):.0f} mph" if mph is not None else None, delta_color="off", border=True)
+    b.metric("Pool vs normal", f"{float(pool):+.1f} ft" if pool is not None else "—",
+             (f"{cond['water_change_48h']:+.1f} ft / 48 h" if cond.get("water_change_48h") is not None and not SIM else None),
+             delta_color="off", border=True)
+    c, d = st.columns(2)
+    c.metric("Dam release", f"{out_cfs:,.0f} cfs" if out_cfs is not None else "—", hci["label"] if hci else None,
+             delta_color="off", border=True)
+    d.metric("Water temp", f"{float(t):.0f}°F" if t is not None else f"~{SP.TYPICAL_TEMP_F[_mon]}°F",
+             None if t is not None else "seasonal typical", delta_color="off", border=True)
+
+
+def _access_rows(items: list[dict], limit: int = 12) -> str:
+    tagcol = {SI.TAGS["push"]: AMBER, SI.TAGS["cross"]: AMBER, SI.TAGS["calm"]: GREEN, SI.TAGS["surge"]: RED,
+              SI.RAMP_TAGS["calm"]: GREEN, SI.RAMP_TAGS["chop"]: AMBER, SI.RAMP_TAGS["blown"]: RED}
+    rows = []
+    for i, s in enumerate(items[:limit], 1):
+        c = tagcol.get(s["tag"], MUTED)
+        unv = "" if s.get("verified", True) else " · unverified"
+        rows.append(f'<div class="ios-row"><div style="min-width:0"><div style="font-weight:600;color:{INK}">{i}. '
+                    f'{SI.KIND_ICON.get(s["kind"], "📍")} {_esc(s["name"])}</div>'
+                    f'<div style="font-size:13px;color:{MUTED}">{SI.KIND_LABEL[s["kind"]]} · ~{s["hs_ft"]:.1f} ft waves'
+                    f'{unv}</div><span class="ios-tag" style="color:{c};border-color:{c};margin-top:4px">{s["tag"]}</span></div>'
+                    f'<a href="{s["url"]}" target="_blank" rel="noopener" style="color:{BLUE};font-weight:600;white-space:nowrap;'
+                    f'min-height:44px;display:flex;align-items:center">Maps ›</a></div>')
+    return '<div class="ios-card" style="padding:4px 16px">' + "".join(rows) + "</div>"
+
+
+def _chart48() -> None:
+    if wx is None or wx.empty:
         return
-    cols = st.columns(len(zs))
-    for i, (col, z) in enumerate(zip(cols, zs), 1):
-        zc = GREEN if z["cls"] == "calm" else AMBER
-        far = (f' · {z["from_ramp_mi"]:.1f} mi {z["from_ramp_dir"]} of the ramp' if z.get("from_ramp_mi") is not None else "")
-        col.markdown(f'<div class="hud-card" style="border-left:4px solid {zc};padding:10px 12px;color:{INK}">'
-                     f'<div class="hud-label" style="color:{zc}">ZONE {i}</div>'
-                     f'<div style="font-weight:700;font-size:14px">{z["title"]}</div>'
-                     f'<div style="font-size:12px;color:{CYAN};margin:2px 0">Waves {z["waves"]} · {z["depth"][0]}–{z["depth"][1]} ft'
-                     f' · {z["length_mi"]:.1f} mi of bank{far}</div>'
-                     f'<a href="{z["url"]}" target="_blank" rel="noopener" style="color:{CYAN};font-size:12px">📍 Map it</a></div>',
-                     unsafe_allow_html=True)
-    st.caption(why + " Built from the public forecast, the USGS shoreline, USGS/Corps pool level and general seasonal bass "
-               "behaviour: a starting hypothesis, not a guarantee. Wind at the ramp is the lake forecast plus that ramp's fetch.")
+    now = pd.Timestamp.now(tz="America/Chicago").floor("h")
+    h = wx[(wx["time"] >= now) & (wx["time"] < now + pd.Timedelta(hours=48))].copy()
+    if h.empty:
+        return
+    lim = ((safe_s, safe_g), (grind_s, grind_g))
+    rc = {"Safe": GREEN, "Chop": AMBER, "Small-Craft Grind": RED}
+    cols = [rc[E.wind_rating(float(a_), float(b_), *lim)] for a_, b_ in zip(h["wind_mph"], h["gust_mph"])]
+    fig = go.Figure()
+    fig.add_trace(go.Bar(x=h["time"], y=h["wind_mph"], marker_color=cols, name="Wind", hovertemplate="%{x|%a %-I%p}: %{y:.0f} mph"))
+    fig.add_trace(go.Scatter(x=h["time"], y=h["gust_mph"], name="Gusts", mode="lines",
+                             line=dict(color=INK, width=1.5, dash="dot"), hovertemplate="gusts %{y:.0f} mph"))
+    fig.add_hline(y=safe_s, line_color=GREEN, line_dash="dot")
+    fig.add_hline(y=grind_s, line_color=RED, line_dash="dot")
+    st.plotly_chart(style_chart(fig, 230), width="stretch", config={"displayModeBar": False})
+    # Launch windows: 2+ daylight hours in a row inside the safe limits
+    wins, run = [], []
+    for r in h.itertuples():
+        ok = E.wind_rating(float(r.wind_mph), float(r.gust_mph), *lim) == "Safe" and 5 <= r.time.hour <= 20
+        if ok and run and (r.time - run[-1].time) == pd.Timedelta(hours=1):
+            run.append(r)
+        else:
+            if len(run) >= 2:
+                wins.append(run)
+            run = [r] if ok else []
+    if len(run) >= 2:
+        wins.append(run)
+    st.caption(("Calm launch windows: " + " · ".join(f"{w_[0].time.strftime('%a')} {_ampm(w_[0].time.hour)}–{_ampm(w_[-1].time.hour + 1)}"
+                                                     for w_ in wins[:4])) if wins else
+               "No 2-hour-plus calm daylight windows in the next 48 hours at your wind limits.")
 
 
-# ----- Tab 1: Shoreline Wind & Launches -----
+# ======================= VIEW 1: SCOUT =======================
 @st.fragment
-def _tab_shoreline() -> None:
-    """Map, ramps, pins, outline and the 72-hour planner. A ramp tap, pin or slider here reruns only this tab."""
-    # ======================= B: SHORELINE WAVE EXPOSURE MAP =======================
-    if page == SCOUT and lake.get("statewide"):
-        with st.container(border=True):
-            _section("Where do I go?", "SHORELINE WAVE EXPOSURE")
-            st.info("This event can be on any Kansas State Fishing Lake. Search the lake by name in the box at the top "
-                    "(for example, 'Butler State Fishing Lake') to load its wind map, ramps and water.")
-    elif page == SCOUT:
-        with st.container(border=True):
-            _section("Where do I go?", "SHORELINE WAVE EXPOSURE · GREEN = CALM · RED = BLOWN OUT")
-            if OWNER:
-                wps = db.frame(eng, db.waypoints)
-                wps = wps[wps["lake"] == lake_key] if not wps.empty else wps
-            else:
-                _mine = [w for w in st.session_state.get("public_wps", []) if w["lake"] == lake_key]
-                wps = pd.DataFrame(_mine, columns=["lake", "name", "lat", "lon", "structure", "substrate", "depth_ft", "notes", "created"])
+def _view_scout() -> None:
+    _hero()
+    for _n in RES.notices(sources={"usgs", "meteo", "nhd", "osm"} | ({"usace"} if USACE.match_reservoir(lake_key, lake["lat"], lake["lon"]) else set())):
+        st.caption("⚠️ " + _n)
+    _metric_grid()
+    if lake.get("statewide"):
+        return
+    wf, mph = view.get("wind_from_deg"), view.get("wind_mph")
+    pan = st.toggle("Interactive Map Pan", value=False, key="map_pan",
+                    help="Off: the map stays put and the page scrolls smoothly past it. On: drag and pinch to move and zoom.")
+    wps, pinning, mode_ = None, False, None
+    if OWNER:      # the owner's own waypoints and pin drop: never shown to anyone else
+        wps = db.frame(eng, db.waypoints)
+        wps = wps[wps["lake"] == lake_key] if not wps.empty else wps
+        pinning = st.toggle("📍 Owner: tap the map to drop a waypoint", value=False, key="map_pin")
+        mode_ = "Drop waypoint" if pinning else None
+    focus = SR["ramps"] if KAYAK else SR["banks"]
+    others = SR["banks"] if KAYAK else SR["ramps"]
+    top = focus[0]["name"] if focus else None
+    m = build_map((lake["lat"], lake["lon"]), lake["zoom"], None, 3.0, wf, mph, wps, lake_name=lake_key,
+                  interactive=pan, access=focus + others, top_name=top)
+    out = st_folium(m, height=380, use_container_width=True, returned_objects=["last_clicked"] if pinning else [],
+                    key=f"map:{lake_key}:{'pan' if pan else 'still'}")
+    click = (out or {}).get("last_clicked") if pinning else None
+    if pinning and click and st.session_state.get("last_click") != click:
+        st.session_state["last_click"] = click
+        st.session_state["pending_wp"] = (click["lat"], click["lng"])
+    _src = {"live": "OpenStreetMap (live)", "snapshot": "OpenStreetMap snapshot in this app",
+            "draft": "a draft ramp list (unverified)", "none": "no mapped public access yet"}[SR["src"]]
+    st.caption(f"Public access from {_src}. Only public ramps, piers, dams, jetties and park shorelines; nobody's spots.")
+    if OWNER and mode_ and st.session_state.get("pending_wp"):
+        _owner_waypoint_form()
 
-            ramps_dict = get_ramps_for_lake(lake_key)
-
-            if view.get("wind_from_deg") is not None and view.get("wind_mph"):
-                st.markdown(f'<div class="hud-card" style="padding:12px 16px;font-size:15px;color:{INK}">{wind_note(view["wind_from_deg"], view["wind_mph"]).split(" Green bank")[0]}</div>', unsafe_allow_html=True)
-            elif SIM:
-                st.caption("Flat calm: no wind, no wave exposure to map.")
-            c1, c2 = st.columns([1, 1.3])
-            # Phones: the map starts still, so a thumb scrolls straight past it. Pan mode turns on drag and pinch zoom.
-            pan = c2.toggle("Interactive Map Pan", value=False, key="map_pan",
-                            help="Off: the map stays put and the page scrolls smoothly past it. On: drag and pinch to move and zoom.")
-            # Pins are free: visitors' pins live in this browser session only; the owner's go to the database
-            pinning = c1.toggle("📍 Tap the map to pin", value=False, key="map_pin",
-                                help="On: a tap on the map drops your launch pin or a waypoint. Off: taps do nothing, "
-                                     "so moving around the map never reloads the page.")
-            mode = (c1.segmented_control("Tap the map to", ["Pin launch", "Drop waypoint"], default="Pin launch",
-                                         selection_mode="single", label_visibility="collapsed") or "Pin launch") if pinning else None
-            # 1-click public ramps: tap one and see how exposed it is to today's wind
-            if ramps_dict:
-                with st.container(key="ramp_box"):     # the CSS lets these wrap onto lines on a phone
-                    picked_ramp = st.pills("Public launch ramps: tap one to check its wind", list(ramps_dict), selection_mode="single",
-                                           key=f"ramp_pick:{lake_key}")
-                if picked_ramp and st.session_state.get(f"_ramp_last:{lake_key}") != picked_ramp:
-                    st.session_state[f"_ramp_last:{lake_key}"] = picked_ramp
-                    st.session_state[f"ramp:{lake_key}"] = ramps_dict[picked_ramp]
-                st.caption("KKA rule: no portaging. Launch from a legal public ramp like these.")
-            else:
-                st.caption("No public ramps saved for this lake yet." + (" Tap the map to pin your launch." if can("pins") else ""))
-
-            show_ring = c2.checkbox("Show range ring", value=False)
-            radius = c2.select_slider("Range (mi)", [1.0, 1.5, 2.0, 3.0, 4.0, 5.0], value=3.0, label_visibility="collapsed") if show_ring else 3.0
-            ramp = st.session_state.get(f"ramp:{lake_key}")
-            if ramp and view.get("wind_from_deg") is not None:
-                _rname = next((k for k, v in ramps_dict.items() if tuple(v) == tuple(ramp)), "Your launch pin")
-                try:
-                    _ro, _ri = fetch_lake_polygons(lake["lat"], lake["lon"], lake_key)
-                except Exception:
-                    _ro, _ri = [], []
-                if _ro:
-                    _rmph = float(view.get("wind_mph") or 0)
-                    _rf = point_fetch_mi(ramp[0], ramp[1], view["wind_from_deg"], _ro, _ri)
-                    _rl = fetch_label(_rf, _rmph)
-                    _rcol = {"Sheltered": GREEN, "Light ripple": GREEN, "Chop": AMBER}.get(_rl, RED)
-                    st.markdown(f'<div class="hud-card" style="border-left:4px solid {_rcol};font-size:15px;color:{INK}">'
-                                f'🚩 <b>{_rname}</b>: <b style="color:{_rcol}">{_rl}</b> · a {view["wind_mph"]:.0f} mph '
-                                f'{E.compass(view["wind_from_deg"])} wind crosses {_rf:.2f} mi of open water before it reaches this ramp.'
-                                + (" <span style=\"color:" + MUTED + "\">On tournament day it has to be a legal public ramp: KKA allows no portaging.</span>"
-                                   if _rname == "Your launch pin" else "") + '</div>',
-                                unsafe_allow_html=True)
-
-
-            m = build_map(
-                (lake["lat"], lake["lon"]),
-                lake["zoom"],
-                ramp,
-                radius,
-                view.get("wind_from_deg"),
-                view.get("wind_mph"),
-                wps,
-                show_range=show_ring,
-                lake_name=lake_key,
-                interactive=pan,
-            )
-            # The map only talks back to Python while pinning is on: otherwise a tap, pan or zoom never reruns the page.
-            out = st_folium(m, height=360, use_container_width=True, returned_objects=["last_clicked"] if pinning else [],
-                            key=f"map:{lake_key}:{'pan' if pan else 'still'}")
-            click = (out or {}).get("last_clicked") if pinning else None
-
-            if pinning and click and st.session_state.get("last_click") != click:
-                st.session_state["last_click"] = click
-                if mode == "Pin launch":
-                    st.session_state[f"ramp:{lake_key}"] = (click["lat"], click["lng"])
-                    st.rerun()
-                else:
-                    st.session_state["pending_wp"] = (click["lat"], click["lng"])
-
-            _starting_point_card(lake, lake_key, view, ramps_dict)
-
-            pend = st.session_state.get("pending_wp")
-            if mode == "Drop waypoint" and pend:
-                with st.form("wp", clear_on_submit=True):
-                    st.markdown(f"**New Waypoint** · `{pend[0]:.5f}, {pend[1]:.5f}`")
-                    (a, b), (c, d) = st.columns(2), st.columns(2)   # 2 x 2: nothing truncates on a phone
-                    nm = a.text_input("Spot Name", placeholder="North Point Ledge")
-                    stc = b.selectbox("Structure", E.STRUCTURES)
-                    sub = c.selectbox("Bottom", E.SUBSTRATES)
-                    dep = d.number_input("Depth (ft)", 0.0, 120.0, 8.0, 0.5)
-                    nt = st.text_input("Notes")
-                    if st.form_submit_button("Save Waypoint", type="primary"):
-                        row = dict(lake=lake_key, name=nm, lat=pend[0], lon=pend[1], structure=stc,
-                                   substrate=sub, depth_ft=dep or None, notes=nt, created=db.now_iso())
-                        if OWNER:
-                            db.add(eng, db.waypoints, row)
-                        else:  # visitors never write to the database
-                            st.session_state.setdefault("public_wps", []).append(row)
-                        st.session_state.pop("pending_wp", None)
-                        st.rerun()
-
-            if can("pins") and not wps.empty:
-                st.markdown("#### Your pins: distance and fetch")
-                st.caption("Fetch = open water the wind crosses before it reaches the pin. Longer fetch, bigger waves. "
-                           + ("" if OWNER else "These pins stay in this browser tab only; nothing is saved on the server."))
-                try:
-                    _po, _pi = fetch_lake_polygons(lake["lat"], lake["lon"], lake_key)
-                except Exception:
-                    _po, _pi = [], []
-                _frm, _mph = view.get("wind_from_deg"), float(view.get("wind_mph") or 0)
-                _ref = ramp or (lake["lat"], lake["lon"])
-                _rows = []
-                for r_ in wps.itertuples():
-                    d_, b_ = distance_mi(_ref, (r_.lat, r_.lon))
-                    f_ = point_fetch_mi(r_.lat, r_.lon, _frm, _po, _pi) if (_frm is not None and _po) else None
-                    _rows.append({"Pin": r_.name or "(unnamed)",
-                                  f"From {'launch' if ramp else 'lake center'} (mi)": round(d_, 2),
-                                  "Heading": f"{b_:.0f}° {E.compass(b_)}",
-                                  "Fetch now (mi)": f_,
-                                  "Waves now": fetch_label(f_, _mph) if f_ is not None else "—",
-                                  "Structure": r_.structure, "Depth (ft)": r_.depth_ft, "Notes": r_.notes})
-                st.dataframe(pd.DataFrame(_rows), hide_index=True, width="stretch")
-
-            # ---------- Transparent lake outline for CapCut / Instagram ----------
-            # Shown right here with a Share / Save button (the phone's share sheet) instead of a download that, inside
-            # Instagram's or TikTok's browser, opens the picture in place of the app and loses the page.
-            st.markdown('<div class="hud-label" style="margin-top:6px">Transparent lake outline</div>', unsafe_allow_html=True)
-            o_col = st.radio("Outline color", list(OUTLINE_COLORS), horizontal=True, key="outline_col")
-            try:
-                _png = c_outline(lake["lat"], lake["lon"], lake_key, OUTLINE_COLORS[o_col])
-            except Exception:
-                _png = None
-            if _png:
-                _fn = f"{re.sub(r'[^A-Za-z0-9]+', '_', lake_key).strip('_')}_outline_{o_col.split()[-1].lower()}.png"
-                components.html(SHARE.outline_share_html(_png, _fn, f"{lake_key} outline"), height=170)
-            else:
-                st.caption("Lake outline isn't available right now (the shoreline map didn't load).")
-
-            # ---------- 7:00 PM tournament-eve cutoff card ----------
-            _ck = f"cutoff:{lake_key}"
-            if can("cutoff_card") and not SIM and st.button("🕖 Freeze 7:00 PM Cutoff Card", width="stretch",
-                         help="2027 KKA pre-fishing ends at 7:00 PM the evening before the event. Freeze tonight's read."):
-                _pk = calm_pockets((lake["lat"], lake["lon"]), lake_key, cond.get("wind_from_deg"), cond.get("wind_mph"), ramp=ramp)
-                st.session_state[_ck] = dict(
-                    frozen=pd.Timestamp.now(tz="America/Chicago"), key=lake_key, offset=cond.get("pool_offset_ft"),
-                    level=cond.get("water_level_ft"), trend=cond.get("water_trend"), d48=cond.get("water_change_48h"),
-                    day=st.session_state.get("day"), hours=st.session_state.get("hours"), wind=cond.get("wind_mph"),
-                    gust=cond.get("gust_mph"), frm=cond.get("wind_from_deg"), rating=cond.get("wind_rating"),
-                    pockets=[dict(p_) for p_ in _pk], shift=_wind_shift(w))
-            _cut = st.session_state.get(_ck) if can("cutoff_card") else None
-            if _cut:
-                st.markdown(cutoff_card_html(lake_name, _cut), unsafe_allow_html=True)
-                if PHONE:   # a download in a home-screen app replaces the app with no way back
-                    components.html(SHARE.text_share_html(cutoff_card_md(lake_name, _cut),
-                                                          f"cutoff_{re.sub(r'[^A-Za-z0-9]+', '_', lake_key).strip('_')}.md",
-                                                          f"7:00 PM cutoff card · {lake_name}"), height=86)
-                else:
-                    st.download_button("⬇️ Save cutoff card (.md)", cutoff_card_md(lake_name, _cut),
-                                       f"cutoff_{re.sub(r'[^A-Za-z0-9]+', '_', lake_key).strip('_')}.md", "text/markdown",
-                                       on_click="ignore")
+    if KAYAK:
+        _section("Public launch ramps, most sheltered first", "KAYAK LAUNCH · RANKED FOR TODAY'S WIND")
+        st.markdown(_access_rows(SR["ramps"]) if SR["ramps"] else
+                    f'<div class="ios-card" style="color:{MUTED}">No public ramps mapped on this lake yet.</div>', unsafe_allow_html=True)
+        st.caption("KKA rule: no portaging. Launch from a legal public ramp.")
+        zs = SP.zones(SR["res"], view.get("water_temp_f"), view.get("pool_offset_ft") if SIM else offset,
+                      safe_only=(view.get("wind_rating") or cond.get("wind_rating")) == "Small-Craft Grind",
+                      today=st.session_state.get("day") or date.today(),
+                      ref=(SR["ramps"][0]["lat"], SR["ramps"][0]["lon"]) if SR["ramps"] else None)
+        if zs:
+            _section("Where to paddle first", "TOP SHORELINE ZONES · PUBLIC DATA ONLY")
+            st.markdown('<div class="ios-card" style="padding:4px 16px">' + "".join(
+                f'<div class="ios-row"><div style="min-width:0"><div style="font-weight:600;color:{INK}">{i}. {z["title"]}</div>'
+                f'<div style="font-size:13px;color:{MUTED}">Waves {z["waves"]} · start {z["depth"][0]}–{z["depth"][1]} ft · '
+                f'{z["length_mi"]:.1f} mi of bank' + (f' · {z["from_ramp_mi"]:.1f} mi {z["from_ramp_dir"]} of the ramp' if z.get("from_ramp_mi") is not None else "")
+                + f'</div></div><a href="{z["url"]}" target="_blank" rel="noopener" style="color:{BLUE};font-weight:600;'
+                f'white-space:nowrap;min-height:44px;display:flex;align-items:center">Maps ›</a></div>'
+                for i, z in enumerate(zs, 1)) + "</div>", unsafe_allow_html=True)
+            st.caption(zs[0]["why"])
+    else:
+        _section("Public bank access, best first", "BANK ANGLER · PIERS · DAM RIPRAP · JETTIES · PARK SHORELINES")
+        st.markdown(_access_rows(SR["banks"]) if SR["banks"] else
+                    f'<div class="ios-card" style="color:{MUTED}">No public bank access mapped on this lake yet. '
+                    f'The emerald and amber shoreline on the map still shows the calm and bait-push banks.</div>', unsafe_allow_html=True)
+        if (view.get("pool_offset_ft") if SIM else offset) is not None:
+            _p = float(view.get("pool_offset_ft") if SIM else offset)
+            st.caption(f"Pool {_p:+.1f} ft: " + ("low bank and trails may be flooded; riprap and piers stay fishable." if _p >= 2 else
+                       "rock shelves on riprap and points are exposed and walkable." if _p <= -2 else "bank access is near normal."))
+    _section("Next 48 hours", "WIND & LAUNCH WINDOWS")
+    _chart48()
+    if KAYAK and not SIM:
+        with st.expander("🕖 Tournament eve: freeze the 7:00 PM cutoff card"):
+            _cutoff_card()
 
 
-
-    # ======================= A2: 72-HOUR LAUNCH PLANNER =======================
-    if page == SCOUT and can("launch_planner") and wx is not None and not wx.empty:
-        with st.container(border=True):
-            _section("72-hour launch planner", "WIND WINDOWS · RAMP EXPOSURE")
-            _now = pd.Timestamp.now(tz="America/Chicago").floor("h")
-            h72 = wx[(wx["time"] >= _now) & (wx["time"] < _now + pd.Timedelta(hours=72))].copy()
-            _lim = ((safe_s, safe_g), (grind_s, grind_g))
-            h72["rating"] = [E.wind_rating(float(a_), float(b_), *_lim) for a_, b_ in zip(h72["wind_mph"], h72["gust_mph"])]
-            _RC = {"Safe": GREEN, "Chop": AMBER, "Small-Craft Grind": RED}
-            _day_rows = []
-            for d_, g_ in h72[(h72["time"].dt.hour >= 5) & (h72["time"].dt.hour <= 20)].groupby(h72["time"].dt.date):
-                cells = "".join(f'<div title="{r.time.strftime("%-I%p").lower()} · {r.wind_mph:.0f} mph, gusts {r.gust_mph:.0f}" '
-                                f'style="flex:1;min-width:0;height:26px;border-radius:4px;background:{_RC[r.rating]};font:700 10px Montserrat,sans-serif;'
-                                f'color:#2e2a38;display:flex;align-items:center;justify-content:center">{r.wind_mph:.0f}</div>'
-                                for r in g_.itertuples())
-                _day_rows.append(f'<div style="display:flex;gap:6px;align-items:center;margin:4px 0"><div style="width:64px;font-size:12px;color:{MUTED}">'
-                                 f'{pd.Timestamp(d_).strftime("%a %d")}</div><div style="display:flex;gap:3px;flex:1">{cells}</div></div>')
-            st.markdown(f'<div class="hud-card" style="padding:12px 14px"><div class="hud-label">Daylight wind by hour (mph) · '
-                        f'green safe · amber chop · red grind (your limits)</div>{"".join(_day_rows)}</div>', unsafe_allow_html=True)
-            # Safe launch windows: 2+ daylight hours in a row inside your limits
-            _wins, _run = [], []
-            for r in h72.itertuples():
-                ok = r.rating == "Safe" and 5 <= r.time.hour <= 20
-                if ok and _run and (r.time - _run[-1].time) == pd.Timedelta(hours=1):
-                    _run.append(r)
-                else:
-                    if len(_run) >= 2:
-                        _wins.append(_run)
-                    _run = [r] if ok else []
-            if len(_run) >= 2:
-                _wins.append(_run)
-            _launches = dict(get_ramps_for_lake(lake_key))
-            _pin = st.session_state.get(f"ramp:{lake_key}")
-            if _pin and tuple(_pin) not in [tuple(v) for v in _launches.values()]:
-                _launches["Your launch pin"] = tuple(_pin)
-            try:
-                _po, _pi = fetch_lake_polygons(lake["lat"], lake["lon"], lake_key) if not lake.get("statewide") else ([], [])
-            except Exception:
-                _po, _pi = [], []
-            if not _wins:
-                st.caption("No 2-hour-plus safe daylight windows in the next 72 hours with your wind limits.")
-            else:
-                _rows = []
-                for run in _wins[:8]:
-                    mph = sum(r.wind_mph for r in run) / len(run)
-                    frm = run[len(run) // 2].wind_from_deg
-                    row = {"Window": f"{run[0].time.strftime('%a %b %d')} · {_ampm(run[0].time.hour)}–{_ampm(run[-1].time.hour + 1)}",
-                           "Wind": f"{mph:.0f} mph {E.compass(frm)}, gusts {max(r.gust_mph for r in run):.0f}"}
-                    for nm, (la, lo) in list(_launches.items())[:4]:
-                        f_ = point_fetch_mi(la, lo, frm, _po, _pi) if _po else None
-                        row[nm] = f"{fetch_label(f_, mph)} · {f_:.2f} mi fetch" if f_ is not None else "—"
-                    _rows.append(row)
-                st.dataframe(pd.DataFrame(_rows), hide_index=True, width="stretch")
-                st.caption("Ramp columns: how much open water the wind crosses before it reaches that ramp. "
-                           "Short fetch = calmer launch and landing." if _launches else
-                           "Pick a ramp or pin your launch on the map to see how exposed it is in each window.")
+def _owner_waypoint_form() -> None:
+    pend = st.session_state.get("pending_wp")
+    with st.form("wp", clear_on_submit=True):
+        st.markdown(f"**New Waypoint (owner only)** · `{pend[0]:.5f}, {pend[1]:.5f}`")
+        (a, b), (c, d) = st.columns(2), st.columns(2)
+        nm = a.text_input("Spot Name", placeholder="North Point Ledge")
+        stc = b.selectbox("Structure", E.STRUCTURES)
+        sub = c.selectbox("Bottom", E.SUBSTRATES)
+        dep = d.number_input("Depth (ft)", 0.0, 120.0, 8.0, 0.5)
+        nt = st.text_input("Notes")
+        if st.form_submit_button("Save Waypoint", type="primary"):
+            db.add(eng, db.waypoints, dict(lake=lake_key, name=nm, lat=pend[0], lon=pend[1], structure=stc,
+                                           substrate=sub, depth_ft=dep or None, notes=nt, created=db.now_iso()))
+            st.session_state.pop("pending_wp", None)
+            st.rerun()
 
 
-if page == SCOUT:
-    with T1:
-        _tab_shoreline()
+def _cutoff_card() -> None:
+    _ck = f"cutoff:{lake_key}"
+    if st.button("🕖 Freeze 7:00 PM Cutoff Card", width="stretch",
+                 help="2027 KKA pre-fishing ends at 7:00 PM the evening before the event. Freeze tonight's read."):
+        _pk = calm_pockets((lake["lat"], lake["lon"]), lake_key, cond.get("wind_from_deg"), cond.get("wind_mph"))
+        st.session_state[_ck] = dict(
+            frozen=pd.Timestamp.now(tz="America/Chicago"), key=lake_key, offset=cond.get("pool_offset_ft"),
+            level=cond.get("water_level_ft"), trend=cond.get("water_trend"), d48=cond.get("water_change_48h"),
+            day=st.session_state.get("day"), hours=st.session_state.get("hours"), wind=cond.get("wind_mph"),
+            gust=cond.get("gust_mph"), frm=cond.get("wind_from_deg"), rating=cond.get("wind_rating"),
+            pockets=[dict(p_) for p_ in _pk], shift=_wind_shift(w))
+    _cut = st.session_state.get(_ck)
+    if _cut:
+        st.markdown(cutoff_card_html(lake_name, _cut), unsafe_allow_html=True)
+        _fn = f"cutoff_{re.sub(r'[^A-Za-z0-9]+', '_', lake_key).strip('_')}.md"
+        if PHONE:   # a download in a home-screen app replaces the app with no way back
+            components.html(SHARE.text_share_html(cutoff_card_md(lake_name, _cut), _fn, f"7:00 PM cutoff card · {lake_name}"), height=86)
+        else:
+            st.download_button("⬇️ Save cutoff card (.md)", cutoff_card_md(lake_name, _cut), _fn, "text/markdown", on_click="ignore")
 
 
-# ----- Tab 2: Water Physics & Ecology -----
+# ======================= VIEW 2: WATER & BIOLOGY =======================
+def _two_sentences(t: str) -> str:
+    parts = re.split(r"(?<=[.!?])\s+", (t or "").strip())
+    return " ".join(parts[:2])
+
+
+def _food_web() -> None:
+    """Plain-English trophic cascade for today's wind, temperature and clarity, plus tailrace notes for the bank."""
+    wf, mph = view.get("wind_from_deg"), float(view.get("wind_mph") or 0)
+    t = view.get("water_temp_f")
+    t = float(t) if t is not None else float(SP.TYPICAL_TEMP_F[(st.session_state.get("day") or date.today()).month])
+    sec = float(cond.get("secchi_in") or 24)
+    side = E.compass((float(wf) + 180) % 360) if wf is not None else None
+    lines = []
+    if side and mph >= 8:
+        lines.append(f"<b>Plankton and bugs:</b> a {mph:.0f} mph wind drifts plankton onto the <b>{side}</b>-side banks and points, "
+                     "where aquatic insects and crayfish already live in the rock and wood.")
+        lines.append(f"<b>Shad:</b> gizzard and threadfin shad follow that food onto the windward ({side}) banks. "
+                     "That's the bait push the amber shoreline on the Scout map shows.")
+    else:
+        lines.append("<b>Plankton and bugs:</b> light wind, so plankton and baitfish spread out instead of piling up on one bank. "
+                     "Insects and crayfish stay tight to rock, wood and weed edges.")
+        lines.append("<b>Shad:</b> schools roam open water and creek mouths; bass pick them off along breaks and cover.")
+    if t < 45:
+        lines.append("<b>Cold shock:</b> below about 45°F threadfin shad slow down and can die off. Weak bait drifts near the dam and "
+                     "deep channel, an easy meal for bass.")
+    if sec < 12:
+        lines.append("<b>How bass hunt today:</b> muddy water, so bass feel prey with their lateral line (vibration) more than they see it. "
+                     "Thumping, rattling baits get found.")
+    elif sec > 36:
+        lines.append("<b>How bass hunt today:</b> clear water, so bass hunt by sight. Natural colors, lighter line and longer casts.")
+    else:
+        lines.append("<b>How bass hunt today:</b> stained water: bass use sight up close and their lateral line farther out. "
+                     "A bait with some flash and some thump covers both.")
+    lines.append("<b>Metabolism:</b> " + ("cold water slows digestion; bass feed rarely and briefly. Go slow." if t < 50 else
+                 "prime temperatures: bass are active and feed through the day." if t < 78 else
+                 "warm water: bass burn energy fast but feed hardest at dawn, dusk and in the wind."))
+    st.markdown('<div class="ios-card"><div class="ios-label">Food web today · plain English</div>'
+                + "".join(f'<p style="margin:6px 0;color:{INK};font-size:15px;line-height:1.5">{x}</p>' for x in lines)
+                + "</div>", unsafe_allow_html=True)
+    out_cfs = (_DAM or {}).get("outflow_cfs")
+    if out_cfs is None:
+        out_cfs = cond.get("outflow_cfs")
+    if out_cfs is not None:
+        if out_cfs >= USACE.HEAVY_CFS:
+            tr = (f"Heavy release ({out_cfs:,.0f} cfs). Current is strong and the water can rise with no warning. "
+                  "Fish the slack edges well back from the outlet, stay out of marked restricted zones and off wet riprap.")
+        elif out_cfs >= USACE.SLACK_CFS:
+            tr = (f"Dam releasing {out_cfs:,.0f} cfs. Current washes shad through the outlet; white bass, wipers, catfish and "
+                  "bass hold in the eddies at the edge of the flow. Cast up-current and let the bait swing.")
+        else:
+            tr = (f"Little release ({out_cfs:,.0f} cfs). The tailrace is slack, so bank fish relate to the riprap and the "
+                  "deepest outlet pool instead of the current.")
+        st.markdown(f'<div class="ios-card"><div class="ios-label">Spillway & tailrace · for bank anglers</div>'
+                    f'<div style="color:{INK};font-size:15px;line-height:1.5">{tr}</div></div>', unsafe_allow_html=True)
+
+
 @st.fragment
-def _tab_water() -> None:
+def _view_water() -> None:
     """Live water, dam flow, lake science and studies. Its widgets rerun only this tab."""
     # ======================= LIVE WATER: USGS + CORPS =======================
-    if page == SCOUT:
+    if True:
         with st.container(border=True):
             _section("Live water", "USGS + CORPS OF ENGINEERS · POOL · INFLOW · DAM RELEASE")
             _src = (_DAM or {}).get("source", {})
             _tag = lambda k: f" ({_src[k]})" if _src.get(k) else ""
             _out = cond.get("outflow_cfs") if cond.get("outflow_cfs") is not None else cond.get("flow_cfs")
-            _t = lambda lab, big, sub: (f'<div style="background:{BG};border:1px solid {BORDER};border-radius:10px;padding:9px 11px;min-width:0">'
-                            f'<div class="hud-label">{lab}</div><div style="font:800 22px/1.15 Montserrat,sans-serif;color:{INK}">{big}</div>'
+            _t = lambda lab, big, sub: (f'<div style="background:{BG};border:1px solid {BORDER};border-radius:14px;padding:9px 11px;min-width:0">'
+                            f'<div class="hud-label">{lab}</div><div style="font:700 22px/1.15 -apple-system,BlinkMacSystemFont,sans-serif;color:{INK}">{big}</div>'
                             f'<div style="font-size:12.5px;color:{MUTED};margin-top:2px">{sub}</div></div>')
             st.markdown('<div class="ff-tiles">' + "".join([
                 _t("POOL VS NORMAL" + _tag("pool_offset_ft"), f"{offset:+.1f} ft" if offset is not None else "—",
@@ -1352,7 +1037,7 @@ def _tab_water() -> None:
 
 
     # ======================= A1: DAM FLOW & CURRENT INDEX =======================
-    if page == SCOUT and _DAM:
+    if _DAM:
         with st.container(border=True):
             _ci = USACE.current_index(_DAM.get("outflow_cfs"), _DAM.get("inflow_cfs"), _DAM.get("inflow_d48"))
             _cc = {"Dead Slack": CYAN, "Moderate Pull": AMBER, "Heavy Release": RED}.get(_ci["label"], MUTED)
@@ -1371,7 +1056,7 @@ def _tab_water() -> None:
             _body = "".join(f'<li style="margin:0 0 6px">{t}</li>' for t in _ci["lines"])
             st.markdown(f"""<div class="hud-card" style="border-left:4px solid {_cc}">
               <div class="hud-label">Dam Flow &amp; Current Index</div>
-              <div style="font:800 26px/1.1 Montserrat,sans-serif;color:{_cc};margin:4px 0 6px">{_ci['label'].upper()}</div>
+              <div style="font:700 26px/1.1 -apple-system,BlinkMacSystemFont,sans-serif;color:{_cc};margin:4px 0 6px">{_ci['label'].upper()}</div>
               <div style="font-size:15px;color:{INK};margin-bottom:8px">{_nums}</div>
               <ul style="margin:0;padding-left:18px;color:{INK};font-size:14.5px;line-height:1.5">{_body}</ul>
               <div style="font-size:12px;color:{MUTED};margin-top:8px">Source: {_cred}{_asof}. Bands are rules of thumb
@@ -1380,15 +1065,17 @@ def _tab_water() -> None:
 
 
 
+    _food_web()
+
     # ======================= C: LAKE SCIENCE & STEWARDSHIP =======================
-    if page == SCOUT:
+    if True:
         with st.container(border=True):
             _section("What's going on?", "PLAIN-ENGLISH LAKE SCIENCE & STEWARDSHIP")
             i1, i2 = st.columns(2)
             if SIM:
                 wtf = float(view["water_temp_f"])
                 i1.markdown(f'<div class="hud-card" style="padding:10px 14px"><div class="hud-label">Water temp (simulated)</div>'
-                            f'<div style="font:800 22px Montserrat,sans-serif;color:{INK}">{wtf:.0f}°F</div></div>', unsafe_allow_html=True)
+                            f'<div style="font:700 22px -apple-system,BlinkMacSystemFont,sans-serif;color:{INK}">{wtf:.0f}°F</div></div>', unsafe_allow_html=True)
             else:
                 wtf = i1.number_input("Water temp (°F)", 32.0, 95.0, float(cond.get("water_temp_f", 58.0)), 0.5, format="%.1f",
                                       help="Filled from USGS when the gage reports it. Change it to what your graph says.")
@@ -1405,7 +1092,7 @@ def _tab_water() -> None:
             st.markdown(f"""
             <div class="hud-card" style="margin-top:14px">
               <div class="hud-sub">PLAIN-ENGLISH LAKE SCIENCE &amp; STEWARDSHIP</div>
-              <div style="font:800 20px/1.25 Montserrat,sans-serif;color:{INK};margin:4px 0 2px">{eco['headline']}</div>
+              <div style="font:700 20px/1.25 -apple-system,BlinkMacSystemFont,sans-serif;color:{INK};margin:4px 0 2px">{eco['headline']}</div>
             </div>""", unsafe_allow_html=True)
             k1, k2, k3 = st.columns(3)
             for col, title, items, accent in (
@@ -1414,7 +1101,7 @@ def _tab_water() -> None:
                 (k3, "How to help your fishery today", eco["stewardship_actions"], GREEN),
             ):
                 body = "".join(f'<li style="margin:0 0 8px">{t}</li>' for t in items)
-                col.markdown(f"""<div class="hud-card" style="height:100%"><div style="font:800 15px/1.3 Montserrat,sans-serif;color:{accent};margin-bottom:8px">{title}</div>
+                col.markdown(f"""<div class="hud-card" style="height:100%"><div style="font:700 15px/1.3 -apple-system,BlinkMacSystemFont,sans-serif;color:{accent};margin-bottom:8px">{title}</div>
                 <ol style="margin:0;padding-left:18px;color:{INK};font-size:14.5px;line-height:1.5">{body}</ol></div>""", unsafe_allow_html=True)
 
             # ---------- Public Water Ethos (always on) ----------
@@ -1424,11 +1111,11 @@ def _tab_water() -> None:
                                              f'{icon} {"<b>Active now:</b> " if on else ""}{text}</div>')
             st.markdown(f"""<div class="hud-card" style="border-top:4px solid {GREEN}">
               <div class="hud-sub">PUBLIC WATER ETHOS</div>
-              <div style="font:800 18px/1.3 Montserrat,sans-serif;color:{INK};margin:4px 0 8px">Public water, public data, no burned spots</div>
+              <div style="font:700 18px/1.3 -apple-system,BlinkMacSystemFont,sans-serif;color:{INK};margin:4px 0 8px">Public water, public data, no burned spots</div>
               <div style="font-size:14.5px;line-height:1.55;color:{INK}">
-                <p style="margin:0 0 8px"><b>Why this app never burns spots.</b> Everything here is whole-lake public data: Corps and
-                USGS water readings, wind physics, and KDWP's lake-wide sampling. No one's waypoints are in it, mine included.
-                Pins you drop stay in your browser and leave when you close the tab.</p>
+                <p style="margin:0 0 8px"><b>Why this app never burns spots.</b> Everything here is public data: Corps and USGS water
+                readings, wind physics, OpenStreetMap's public ramps, piers and dams, and KDWP's lake-wide sampling. No one's
+                waypoints are in it. No accounts and no tracking: nothing about you is saved.</p>
                 <p style="margin:0 0 8px"><b>Who pays for your lake.</b> Kansas fisheries run mostly on anglers' money, not general
                 taxes. Your license goes to KDWP. On top of that, the federal Sport Fish Restoration program (Dingell-Johnson,
                 1950, expanded by Wallop-Breaux in 1984) puts an excise tax on rods, reels, lures and line, plus part of the
@@ -1438,6 +1125,7 @@ def _tab_water() -> None:
               </div>
               {_alert(_hot, "🌡️", f"Warm water ({wtf:.0f}°F). Above {SCI.HOT_F}°F, keep a bass out of the water under 15 seconds. Unhook it in the water when you can and skip the long photo session.")}
               {_alert(_deep, "⬇️", "Barotrauma care. A bass pulled up from deeper than about 18 ft can come up with a swollen swim bladder and can't swim back down. Send it back down with a descending device, or vent it the way KDWP shows, and release it right away.")}
+              {_alert(False, "🧽", "Clean, Drain, Dry, every trip: zebra mussels and other invaders ride in live wells, bilges, bait buckets and on mud and weeds. Clean off plants and mud, drain all water before you leave the ramp, let gear dry, and never move live fish or bait between lakes.")}
             </div>""", unsafe_allow_html=True)
 
             _qk = SCI.science_query(view, lake_key)
@@ -1460,7 +1148,7 @@ def _tab_water() -> None:
                 for p_ in papers:
                     meta = " · ".join(x for x in [str(p_.get("year") or ""), p_.get("journal") or "", f"cited {p_.get('cited_by', 0)} times"] if x)
                     st.markdown(f"**{p_['title']}**  \n<span style='color:{MUTED};font-size:13px'>{meta}</span>", unsafe_allow_html=True)
-                    st.markdown(f"> {p_['takeaway']}")
+                    st.markdown(f"> {_two_sentences(p_['takeaway'])}")
                     if p_.get("url"):
                         st.markdown(f"[Read the full paper (free)]({p_['url']})")
                 if papers:
@@ -1473,7 +1161,7 @@ def _tab_water() -> None:
 
 
 
-    if page == SCOUT and OWNER and w is not None:
+    if OWNER and w is not None:
         with st.container(border=True):
             wtf, sec = st.session_state["_wtf"], st.session_state["_sec"]
             # ---------- Hypothesis check (owner only): your own rules that fit today, and how they've graded ----------
@@ -1517,17 +1205,28 @@ def _tab_water() -> None:
                     st.success(f"Saved as Environment #{eid}.")
 
 
-if page == SCOUT:
-    with T2:
-        _tab_water()
+# ======================= VIEW 3: KS RANKER =======================
+def _ranker_target(kd_lake: str) -> str | None:
+    """The picker value for a KDWP table lake (presets by id, the rest by catalog name)."""
+    if kd_lake in PRESETS:
+        return kd_lake
+    core = lambda n: re.sub(r"\b(lake|reservoir|state fishing|sfl|city|the)\b", "", n.lower()).strip(" ()-#")
+    hits = [o for o in LAKE_OPTS if core(o) == core(kd_lake)]
+    return hits[0] if len(hits) == 1 else None
 
 
-# ----- Tab 3: KS Biologist Ranker -----
+def _open_lake(name: str | None) -> None:
+    if not name:
+        return
+    st.session_state["_go_lake"] = name
+    st.session_state["view"] = "Scout"
+
+
 @st.fragment
-def _tab_ranker() -> None:
+def _view_ranker() -> None:
     """KDWP ranker. Filters rerun only this tab; opening a lake reloads the page for that lake."""
     # ======================= D: WHERE TO GO: KS BIOLOGIST DATA RANKER =======================
-    if page == SCOUT:
+    if True:
         with st.container(border=True):
             _section("Where to go", "KS BIOLOGIST DATA RANKER · KDWP SAMPLING · WHOLE-LAKE, NO SPOTS")
             _kd = KD.load()
@@ -1548,6 +1247,17 @@ def _tab_ranker() -> None:
                 if OWNER:
                     st.caption("Owner: copy each lake's bass row from the KDWP Fishing Forecast into data/kdwp_bass_sampling.csv "
                                "(survey year and source link included) and push. Blank cells stay blank; they're never ranked as zero.")
+            _top = _ranked.head(3)
+            if KD.has_data(_kd) and not _top.empty:
+                _cols = st.columns(len(_top))
+                for _c, (_i, _r) in zip(_cols, enumerate(_top.itertuples(), 1)):
+                    _big = (f"{_r.density_rating:.1f}" if _kmode == KD.MODES[0] else f"{_r.lunker_rating:.2f}") \
+                        if pd.notna(_r.density_rating if _kmode == KD.MODES[0] else _r.lunker_rating) else "—"
+                    _c.markdown(f'<div class="ios-card"><div class="ios-label">#{_i} · {_esc(str(_r.kind))}</div>'
+                                f'<div style="font-size:17px;font-weight:700;color:{INK}">{_esc(str(_r.lake))}</div>'
+                                f'<div style="font-size:24px;font-weight:700;color:{GREEN}">{_big}</div>'
+                                f'<div style="font-size:12px;color:{MUTED}">{"density rating" if _kmode == KD.MODES[0] else "lunker rating"}</div></div>',
+                                unsafe_allow_html=True)
             st.dataframe(KD.display(_ranked), hide_index=True, width="stretch",
                          column_config={"Source": st.column_config.LinkColumn("Source", display_text="KDWP")})
             st.caption("Density = how many catchable bass biologists sampled (numbers). Preferred and Lunker = how many of "
@@ -1556,27 +1266,45 @@ def _tab_ranker() -> None:
                        "Combined table (largemouth, smallmouth and spotted together). A blank row means KDWP's table doesn't list that lake.")
             g1, g2 = st.columns([2, 1])
             _go = g1.selectbox("Scout one of these lakes", ["Pick a lake…"] + list(_ranked["lake"]), key="kd_go", label_visibility="collapsed")
-            if _go != "Pick a lake…" and g2.button("Open on the scout map", width="stretch", key="kd_open"):
-                st.session_state["_ranker_go"] = KD.scout_target(_go)
-                st.rerun()
+            _tgt = _ranker_target(_go) if _go != "Pick a lake…" else None
+            if _go != "Pick a lake…":
+                if g2.button("Open on the scout map", width="stretch", key="kd_open", on_click=_open_lake, args=(_tgt,),
+                             disabled=_tgt is None, help=None if _tgt else "This lake isn't on the map list yet."):
+                    st.rerun()                                   # a fragment button: redraw the whole app on the new lake
 
 
-if page == SCOUT:
-    with T3:
-        _tab_ranker()
-
-
-if page in CARDS:
-    # ---------- Quiet credit line: no wall, no pitch ----------
-    st.markdown(f"""
-    <div style="margin:22px 0 6px;padding-top:14px;border-top:1px solid {BORDER};color:{MUTED};font-size:14px;line-height:1.6">
-      {C.STORY_LINE}<br>
-      <a href="{BEEHIIV_URL}" target="_blank" style="color:{INK}">Follow the 2027 Season Log &amp; Pro Wind Scout Access</a><br>
-      Wind ratings and lake data are information, not a safety guarantee. Check conditions yourself and wear your PFD.
+if PUBLIC:
+    if VIEW == "Scout":
+        _view_scout()
+    elif VIEW == "Water & Biology":
+        _view_water()
+    else:
+        _view_ranker()
+    with st.expander("⚙️ Your kayak wind limits"):
+        l1, l2 = st.columns(2)
+        l1.number_input("Safe sustained max (mph)", value=C.WIND_SAFE[0], step=1, key="lim_safe_s", persist_state="session")
+        l2.number_input("Safe gusts max (mph)", value=C.WIND_SAFE[1], step=1, key="lim_safe_g", persist_state="session")
+        l1.number_input("Rough sustained from (mph)", value=C.WIND_GRIND[0], step=1, key="lim_grind_s", persist_state="session")
+        l2.number_input("Rough gusts from (mph)", value=C.WIND_GRIND[1], step=1, key="lim_grind_g", persist_state="session")
+    if OWNER:
+        with st.expander("Owner: transparent lake outline (CapCut / Instagram)"):
+            o_col = st.radio("Outline color", list(OUTLINE_COLORS), horizontal=True, key="outline_col")
+            try:
+                _png = c_outline(lake["lat"], lake["lon"], lake_key, OUTLINE_COLORS[o_col])
+            except Exception:
+                _png = None
+            if _png:
+                _fn = f"{re.sub(r'[^A-Za-z0-9]+', '_', lake_key).strip('_')}_outline_{o_col.split()[-1].lower()}.png"
+                components.html(SHARE.outline_share_html(_png, _fn, f"{lake_key} outline"), height=170)
+            else:
+                st.caption("Lake outline isn't available right now (the shoreline map didn't load).")
+    # ---------- One quiet footer card ----------
+    st.markdown(f"""<div class="ios-card" style="margin-top:22px;color:{MUTED};font-size:14px;line-height:1.6">
+      Built for Kansas public-water anglers · Field notes at
+      <a href="{C.BEEHIIV_URL}" target="_blank" rel="noopener" style="color:{INK}">The Attempt</a><br>
+      <span style="font-size:12.5px">Public data only: USGS, U.S. Army Corps of Engineers, Open-Meteo, OpenStreetMap, KDWP.
+      Wind and wave ratings are information, not a safety guarantee. Check conditions yourself and wear your PFD.</span>
     </div>""", unsafe_allow_html=True)
-    with st.expander("About Lake Scout"):
-        render_about()
-
 
 # ======================= OLDER OWNER TOOLS (rendered from Trip & Sonar Log) =======================
 def _tool_the_call() -> None:
@@ -1955,3 +1683,4 @@ elif page == PACK and OWNER:
         p_hyp = st.text_area("Hypothesis", height=70, placeholder="What you expect the bass to do, and why")
         _show_pack({**_live_read(), "lake": lake_key, "fish_date": str(cond.get("fish_date") or date.today()),
                     "trip_type": p_type, "drive_folder": p_folder, "hypothesis": p_hyp})
+

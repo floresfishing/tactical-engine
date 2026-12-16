@@ -157,7 +157,7 @@ def zones(res: dict, water_temp_f: float | None, pool_offset_ft: float | None, s
     out = []
     for z in picked:
         title = f"{CLS_WORDS[z['cls']]} {TYPE_WORDS[z['type']]} on the {z['side']} shore (banks facing {z['facing']})"
-        wave = "under 0.5 ft" if z["cls"] == "calm" else f"up to ~{z['hs_ft']:.1f} ft"
+        wave = "under 0.4 ft" if z["cls"] == "calm" else f"up to ~{z['hs_ft']:.1f} ft"
         extra = {}
         if ref:
             d_mi, brg = _dist_brg(ref, (z["lat"], z["lon"]))

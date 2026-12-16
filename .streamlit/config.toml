@@ -1,24 +1,24 @@
-# Look and feel of the app. Colors: deep slate background, layered card surface, off-white text,
-# sonar-emerald buttons and accents (amber is used inside the app for "chop" and warnings).
+# Apple iOS dark mode (true OLED black). Status colors are Apple's system green / orange / red; links and buttons
+# are system blue. The app's CSS (app.py) adds the system font stack and hides Streamlit's header and footer chrome.
 
 [theme]
 base = "dark"
-primaryColor = "#2BD687"
-backgroundColor = "#0E1117"
-secondaryBackgroundColor = "#161B22"
-textColor = "#E6EDF3"
-borderColor = "#30363D"
-linkColor = "#2BD687"
-greenColor = "#2BD687"
-orangeColor = "#F5A524"
-redColor = "#F85149"
-baseRadius = "10px"
+primaryColor = "#0A84FF"
+backgroundColor = "#000000"
+secondaryBackgroundColor = "#1C1C1E"
+textColor = "#F5F5F7"
+borderColor = "#2C2C2E"
+linkColor = "#0A84FF"
+greenColor = "#30D158"
+orangeColor = "#FF9F0A"
+redColor = "#FF453A"
+baseRadius = "1rem"
 showWidgetBorder = true
-font = "Archivo:https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap"
-headingFont = "Montserrat:https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&display=swap"
+font = "sans-serif"
 
 [client]
 toolbarMode = "minimal"
+showSidebarNavigation = false
 # Visitors never see a Python traceback: an unexpected error shows a short generic message instead.
 # (The full error still goes to the app's logs on share.streamlit.io → Manage app.)
 showErrorDetails = "none"
