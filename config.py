@@ -45,10 +45,10 @@ STORY_LINE = ("Built in Kansas by Flores Fishing · The Attempt, Year 3: rebuild
               "hypotheses on Kansas water in real time.")
 
 # ---------------------------------------------------------------------------------------------
-# 3. NO PAYWALL
-#    Every public tool is free for every visitor: water levels, the satellite shoreline map,
-#    the 72-hour wind window, the 5:00 AM Starting Point, pins, the simulator and the cutoff card.
-#    Trip & Sonar Log, the database and the Post Pack are Owner-only (admin_pin in Secrets).
+# 3. FREE FOR EVERYONE, NO LOGIN
+#    Every public tool is open to every visitor with no code or account: water levels, the satellite
+#    shoreline map, public bank spots and ramps, the 48-hour wind chart, the simulator and the cutoff card.
+#    Pins, Trip & Sonar Log, the database and the Post Pack are Owner-only (?owner=1 + admin_pin in Secrets).
 # ---------------------------------------------------------------------------------------------
 
 # ---------------------------------------------------------------------------------------------
