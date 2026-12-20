@@ -1,4 +1,4 @@
-"""Plain-English lake science and stewardship for THE ATTEMPT // Kansas Lake Intel & Wind Scout.
+"""Plain-English lake science and stewardship for FLORES FISHING // Kansas Lake Intel & Wind Scout.
 
 Two jobs:
   1. fetch_open_science: find real, open-access papers that fit today's conditions (OpenAlex, no key needed).

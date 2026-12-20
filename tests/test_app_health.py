@@ -1,4 +1,4 @@
-"""Smoke tests for THE ATTEMPT // Kansas Lake Intel & Wind Scout.
+"""Smoke tests for FLORES FISHING // Kansas Lake Intel & Wind Scout.
 
 Run from the repo root:   pip install -r requirements-dev.txt && pytest
 Everything runs offline: conftest.py unplugs the network, and tests that need an answer hand one in.
