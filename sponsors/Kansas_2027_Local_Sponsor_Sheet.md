@@ -10,7 +10,7 @@ I'm Ernesto. I fish the Kansas Kayak Anglers series out of a kayak and film ever
 - **15.6% engagement** on my long-form YouTube tournament episodes (*Flores Fishing*).
 - **4.7% engagement** on TikTok (@fishflores3).
 - **Nearly 10,000 views** on my El Dorado episode. Kansas lake coverage is what people share.
-- **My own email list** at theattempt.beehiiv.com, so I reach readers directly instead of waiting on an algorithm.
+- **My own email list** at floresfishing.beehiiv.com, so I reach readers directly instead of waiting on an algorithm.
 - **A live web app I built and run**: KS Shoreline & Wind // Public Water Scout. Free for everyone, no login: live lake levels, wind and the best public bank spots and kayak ramps on 160 Kansas lakes.
 
 ## 2027 Kansas Kayak Anglers schedule
@@ -39,4 +39,4 @@ Your money goes straight to entry fees and gas to get to the lakes.
 
 ## Get in touch
 
-Message @fishflores3 on TikTok or Instagram, or reply to any issue of the newsletter at theattempt.beehiiv.com.
+Message @fishflores3 on TikTok or Instagram, or reply to any issue of the newsletter at floresfishing.beehiiv.com.

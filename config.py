@@ -37,7 +37,7 @@ FEATURED_LAKE = ""
 # ---------------------------------------------------------------------------------------------
 HANDLE = "@fishflores3"
 TIKTOK_URL = "https://www.tiktok.com/@fishflores3"
-BEEHIIV_URL = "https://theattempt.beehiiv.com"
+BEEHIIV_URL = "https://floresfishing.beehiiv.com"
 FACEBOOK_URL = "https://www.facebook.com/profile.php?id=61589792454767"
 NEWSLETTER_NAME = "Flores Fishing newsletter"
 MAP_STAMP = "SCOUTED BY FLORES FISHING · @FISHFLORES3"

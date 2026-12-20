@@ -1241,5 +1241,5 @@ def test_oled_theme_tokens():
 def test_footer_and_map_pill_text(tmp_path):
     at = app({}, tmp_path, pick="Perry")
     t = text(at)
-    assert "Built for Kansas public-water anglers" in t and "https://theattempt.beehiiv.com" in t
+    assert "Built for Kansas public-water anglers" in t and "https://floresfishing.beehiiv.com" in t
     assert map_engine.PILL == "KS Shoreline Scout · Public Data"
