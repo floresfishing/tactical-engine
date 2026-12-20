@@ -1301,7 +1301,7 @@ if PUBLIC:
     # ---------- One quiet footer card ----------
     st.markdown(f"""<div class="ios-card" style="margin-top:22px;color:{MUTED};font-size:14px;line-height:1.6">
       Built for Kansas public-water anglers · Field notes at
-      <a href="{C.BEEHIIV_URL}" target="_blank" rel="noopener" style="color:{INK}">The Attempt</a><br>
+      <a href="{C.BEEHIIV_URL}" target="_blank" rel="noopener" style="color:{INK}">Flores Fishing newsletter</a><br>
       <span style="font-size:12.5px">Public data only: USGS, U.S. Army Corps of Engineers, Open-Meteo, OpenStreetMap, KDWP.
       Wind and wave ratings are information, not a safety guarantee. Check conditions yourself and wear your PFD.</span>
     </div>""", unsafe_allow_html=True)

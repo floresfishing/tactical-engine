@@ -147,12 +147,12 @@ def build_post_pack(t: dict, stewardship: str | None = None, ecology: dict | Non
         f"- **0–3 s (on screen):** {water_hook}. Here's what that does to a lake.",
         f"- **3–10 s:** {wind}",
         f"- **10–15 s:** [Rebuild clip: PDL 120 circuit / dual batteries / GoPro + DJI Mic Mini power.] "
-        f"Year 3 of The Attempt: rebuilding my Old Town PDL 120 and testing it on Kansas water. Follow {HANDLE}.",
+        f"Year 3 of Flores Fishing: rebuilding my Old Town PDL 120 and testing it on Kansas water. Follow {HANDLE}.",
         f"- **Pinned comment:** Follow {HANDLE} for the live water and wind read before every trip. The full "
         f"breakdown is in this week's newsletter: {NEWSLETTER} · What does your lake look like today?",
         "",
         "### b) YouTube description",
-        f"The Attempt, Year 3: rebuilding my Old Town PDL 120 and testing hypotheses on Kansas water in real time. "
+        f"Flores Fishing, Year 3: rebuilding my Old Town PDL 120 and testing hypotheses on Kansas water in real time. "
         f"Today: {lake}, {date}.",
         "",
         "The public read:",

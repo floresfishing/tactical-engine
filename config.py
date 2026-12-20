@@ -39,9 +39,9 @@ HANDLE = "@fishflores3"
 TIKTOK_URL = "https://www.tiktok.com/@fishflores3"
 BEEHIIV_URL = "https://theattempt.beehiiv.com"
 FACEBOOK_URL = "https://www.facebook.com/profile.php?id=61589792454767"
-NEWSLETTER_NAME = "The Attempt newsletter"
-MAP_STAMP = "SCOUTED ON THE ATTEMPT · @FISHFLORES3"
-STORY_LINE = ("Built in Kansas by Flores Fishing · The Attempt, Year 3: rebuilding an Old Town PDL 120 and testing "
+NEWSLETTER_NAME = "Flores Fishing newsletter"
+MAP_STAMP = "SCOUTED BY FLORES FISHING · @FISHFLORES3"
+STORY_LINE = ("Built in Kansas by Flores Fishing, Year 3: rebuilding an Old Town PDL 120 and testing "
               "hypotheses on Kansas water in real time.")
 
 # ---------------------------------------------------------------------------------------------

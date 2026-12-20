@@ -2,12 +2,12 @@
 
 **For Kansas marine electronics dealers, kayak shops and tackle stores**
 
-I'm Ernesto. I fish the Kansas Kayak Anglers series out of a kayak and film every event for my YouTube series, *The Attempt*. 2027 is my third season. I'm looking for a few Kansas shops to help cover entry fees and gas. In return, your shop gets in front of people who fish the same lakes your customers fish.
+I'm Ernesto. I fish the Kansas Kayak Anglers series out of a kayak and film every event for my YouTube channel, *Flores Fishing*. 2027 is my third season. I'm looking for a few Kansas shops to help cover entry fees and gas. In return, your shop gets in front of people who fish the same lakes your customers fish.
 
 ## Who's watching
 
 - **Kansas viewers.** Most of my audience is in Wichita, Kansas City, Topeka and Hays.
-- **15.6% engagement** on my long-form YouTube tournament episodes (*The Attempt*).
+- **15.6% engagement** on my long-form YouTube tournament episodes (*Flores Fishing*).
 - **4.7% engagement** on TikTok (@fishflores3).
 - **Nearly 10,000 views** on my El Dorado episode. Kansas lake coverage is what people share.
 - **My own email list** at theattempt.beehiiv.com, so I reach readers directly instead of waiting on an algorithm.
