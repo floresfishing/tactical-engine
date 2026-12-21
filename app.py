@@ -713,7 +713,9 @@ def _hero() -> None:
                 f'waves ~{best["hs_ft"]:.1f} ft{unver}<br>{_esc(why)}</div>{_maps_btn(best["url"])}')
     else:
         spot = (f'<div style="color:{MUTED};margin-top:12px">No public {"launch ramps" if KAYAK else "bank access"} are mapped '
-                f'on this lake yet. The shoreline colors on the map still show where the calm and wind-blown banks are.</div>')
+                f'on this lake yet.</div>' if SR["res"].get("n") else
+                f'<div style="color:{AMBER};margin-top:12px">The shoreline data is not loading, so launches and banks cannot be rated '
+                f'right now. Check the wind yourself before you go.</div>')
     wline = (f'{float(mph):.0f} mph from the {E.compass(float(wf))}, gusts {float(view.get("gust_mph") or mph):.0f}'
              if wf is not None and mph is not None else "")
     st.markdown(f'<div class="ios-card" style="padding:16px 18px"><div class="ios-label">{"Kayak launch" if KAYAK else "Bank angler"} · {when}</div>'

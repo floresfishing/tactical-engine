@@ -214,6 +214,8 @@ def evaluate(points: list[dict], res: dict, wind_mph: float, pool_offset: float 
     itself (what you paddle out into); bank spots use the nearest scored shoreline piece (what hits your feet)."""
     out = []
     have = bool(res.get("n"))
+    if not have:
+        return []          # no shoreline means no wave reading. Never call a launch sheltered on missing data.
     for p in points:
         q = dict(p)
         notes: list[str] = []

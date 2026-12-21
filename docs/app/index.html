@@ -1,0 +1,84 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Flores Fishing</title><meta name="robots" content="noindex"><meta name="theme-color" content="#05080f">
+<link rel="icon" href="../favicon.png"><link rel="apple-touch-icon" href="../icon-180.png"><link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-title" content="Flores Fishing">
+<link rel="preload" href="bc.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:BC;src:url(bc.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--ink:#12231f;--mid:#4d5f5a;--line:#d5dedb;--soft:#eef3f1;--go:#2c7a4b;--mind:#e0a020;--no:#c03a16;--deep:#05080f;--sun:#f2b33d;--water:#cfe2e8}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.45 -apple-system,system-ui,"Segoe UI",Roboto,sans-serif;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer}a{color:#17657f}
+:focus-visible{outline:3px solid var(--no);outline-offset:2px}
+header{background:var(--deep);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 16px 12px;position:sticky;top:0;z-index:5}
+header>div{max-width:560px;margin:auto}
+#lake{width:100%;background:none;border:0;color:#fff;font:700 32px/1.15 BC,sans-serif;padding:2px 28px 2px 0;appearance:none;-webkit-appearance:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10'%3E%3Cpath d='M1 1l7 7 7-7' fill='none' stroke='%23f2b33d' stroke-width='2.5'/%3E%3C/svg%3E") no-repeat right 8px center}
+#lake option{color:#000;font:17px sans-serif}#lev{color:#b9c6d0;font-size:15px;min-height:1.45em}
+main{max-width:560px;margin:auto;padding:0 16px}
+h1{font:700 34px/1.05 BC,sans-serif;margin:18px 0 4px;text-wrap:balance}h2{font:700 24px/1.1 BC,sans-serif;margin:26px 0 8px;text-wrap:balance}
+p{margin:0 0 10px}.q{color:var(--mid);font-size:15px}
+nav{position:fixed;inset:auto 0 0;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav div{max-width:560px;margin:auto;display:flex}nav button{flex:1;border:0;background:none;min-height:60px;font-weight:600;color:var(--mid);border-top:4px solid transparent}
+nav button[aria-selected=true]{color:var(--ink);border-color:var(--sun)}
+.seg{display:flex;gap:6px}.seg button{flex:1;min-height:44px;border:0;border-radius:6px;background:var(--soft);line-height:1.15;font-size:15px;padding:4px}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff;font-weight:600}
+.hrs{display:flex;gap:3px;height:96px;align-items:flex-end;margin-top:12px;touch-action:pan-y}
+.hrs button{flex:1;min-width:0;height:100%;border:0;background:none;padding:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;font-size:12px;color:var(--mid)}
+.hrs i{display:block;border-radius:3px 3px 0 0;background:var(--c)}.hrs b{font-weight:600;color:var(--ink);font-size:13px}.hrs span{padding-top:3px;border-top:3px solid transparent}
+.hrs [aria-pressed=true] span{border-color:var(--ink);color:var(--ink);font-weight:700}.hrs .past{opacity:.35}
+.key{display:flex;gap:14px;font-size:14px;color:var(--mid);margin:8px 0 0;flex-wrap:wrap}.key i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.now{display:grid;grid-template-columns:58px 1fr;gap:12px;align-items:center;margin:18px 0 6px;padding-top:14px;border-top:3px solid var(--ink)}
+.now svg{width:58px;height:58px}.now b{display:block;font:700 25px/1.05 BC,sans-serif}
+#map{display:block;width:100%;max-height:400px}#map text{font:700 12px -apple-system,system-ui,sans-serif}
+.lst{list-style:none;margin:0;padding:0}.lst li{display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
+.lst .n{width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;font-size:14px;display:grid;place-items:center}
+.lst b{display:block}.lst small{color:var(--mid);font-size:15px;display:block;line-height:1.3}.lst a{font-weight:600;text-decoration:none;padding:12px 0 12px 8px}
+.warn{background:#fbe9e3;padding:10px 12px;border-radius:6px;font-weight:600;margin:14px 0 0}
+.txt{background:none;border:0;padding:12px 0;color:#17657f;font-weight:600;text-align:left}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:14px -16px 0;padding:0 16px 6px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;border:0;border-radius:8px;background:var(--soft);padding:9px 12px;text-align:left;line-height:1.2;font-weight:600}.chips small{display:block;font-weight:400;font-size:14px;color:var(--mid)}
+.chips [aria-pressed=true]{background:var(--ink);color:#fff}.chips [aria-pressed=true] small{color:var(--sun)}
+#clues{display:flex;justify-content:space-between;gap:12px;align-items:center;width:100%;text-align:left;border:0;background:none;border-bottom:1px solid var(--line);padding:12px 0;margin-top:4px}#clues em{font-style:normal;color:#17657f;font-weight:600}
+#ed{padding:6px 0 14px;border-bottom:1px solid var(--line)}#ed label,#ed .l{display:block;font-weight:600;margin:12px 0 6px}#ed input{width:100%;height:36px;accent-color:var(--ink)}
+.w{display:block;width:calc(100% + 32px);margin:10px -16px 0}
+.spots .n{background:var(--soft);color:var(--ink)}.spots li{grid-template-columns:30px 1fr}.spots .now1 .n{background:var(--sun)}.spots .out{opacity:.45}.spots .out b{text-decoration:line-through}.spots .hit .n{background:var(--go);color:#fff}
+.do{background:var(--soft);margin:18px -16px 0;padding:16px}.do h2{margin-top:0}.do .seg button{background:#fff;box-shadow:inset 0 0 0 2px var(--ink);font-weight:600;min-height:50px}.do p{margin:12px 0 0}
+details{border-top:1px solid var(--line);margin-top:18px}details+details{margin-top:0}summary{font-weight:600;padding:14px 0;cursor:pointer}details p b{font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}td,th{text-align:right;padding:8px 0 8px 6px;border-top:1px solid var(--line)}th{font-weight:400;color:var(--mid);border:0;font-size:14px}td:first-child,th:first-child{text-align:left;padding-left:0}tr.me td{font-weight:700}
+.rules{list-style:none;margin:0;padding:0}.rules li{padding:11px 0;border-top:1px solid var(--line)}.rules small{display:block;color:var(--mid);font-size:15px}
+[hidden]{display:none!important}
+</style></head><body>
+<header><div><select id="lake" aria-label="Lake"></select><div id="lev" aria-live="polite"></div></div></header>
+<main>
+<section id="t-wind">
+ <h1 id="v">Checking the wind</h1><p id="v2" class="q"></p><p id="alert" class="warn" hidden></p>
+ <div id="wx" hidden>
+ <div class="seg" id="days" style="margin-top:12px"></div>
+ <div class="hrs" id="hrs" role="group" aria-label="Wind by hour"></div>
+ <div class="key"><span><i style="background:var(--go)"></i>Good</span><span><i style="background:var(--mind)"></i>Hug the bank</span><span><i style="background:var(--no)"></i>Stay off</span></div>
+ <div class="now"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="29" fill="#12231f"/><path id="arr" d="M30 8L43 28H35V52H25V28H17Z" fill="#f2b33d"/></svg><div><b id="nw"></b><span id="nb" class="q"></span></div></div>
+ <svg id="map" role="img" aria-label="Lake map. Banks are colored by wave size."></svg>
+ <div class="key" style="justify-content:center"><span><i style="background:var(--go)"></i>Under 5 in. waves</span><span><i style="background:var(--mind)"></i>5 to 13</span><span><i style="background:var(--no)"></i>Bigger</span></div>
+ <h2 id="lh"></h2><ol class="lst" id="ramps"></ol><button class="txt" id="more"></button>
+ <p class="q" id="cap"></p></div>
+</section>
+<section id="t-fish" hidden>
+ <div class="chips" id="fish" role="group" aria-label="Fish, easiest bite first"></div>
+ <button id="clues" aria-expanded="false"><span></span><em>Change</em></button>
+ <div id="ed" hidden>
+  <label for="temp">Water temperature: <span id="tv"></span></label><input type="range" id="temp" min="34" max="90">
+  <div class="l">How far down can you see your bait?</div><div class="seg" data-k="clear"><button data-v="mud">Under a foot</button><button data-v="ok">1 to 3 feet</button><button data-v="clear">More</button></div>
+  <div class="l">Wind</div><div class="seg" data-k="wind"><button data-v="calm">Calm</button><button data-v="breeze">Breezy</button><button data-v="hard">Hard</button></div>
+  <div class="l">Sky</div><div class="seg" data-k="sky"><button data-v="sun">Sunny</button><button data-v="cloud">Low light</button><button data-v="front">After a front</button></div>
+  <div class="l">Lake level</div><div class="seg" data-k="lev"><button data-v="up">Coming up</button><button data-v="same">Steady</button><button data-v="down">Dropping</button></div>
+ </div>
+ <h1 id="start"></h1><svg class="w" id="w" viewBox="0 0 390 170" role="img" aria-labelledby="start"></svg>
+ <ol class="lst spots" id="spots" style="margin-top:6px"></ol><p id="bait" style="padding-top:6px"></p>
+ <div class="do"><h2 id="q"></h2><div class="seg"><button id="none">No bites</button><button id="bump">Bites, no fish</button><button id="got">Caught one</button></div><p id="say" aria-live="polite"></p><button class="txt" id="again" style="padding-bottom:0" hidden>Start over</button></div>
+ <details><summary>Why there?</summary><div id="why"></div></details>
+ <details><summary id="sh"></summary><div id="st"></div></details>
+</section>
+<section id="t-rules" hidden><h1>What can I keep?</h1><p id="bass"></p><ul class="rules" id="lim"></ul><h2>Before you go</h2><ul class="rules" id="know"></ul><p class="q" style="margin-top:12px">Checked December 21, 2026. The sign at the ramp and <a href="https://ksoutdoors.gov/Fishing/Fishing-Regulations">KDWP's rules</a> win.</p></section>
+</main>
+<nav><div role="tablist"><button role="tab" data-t="wind">Wind</button><button role="tab" data-t="fish">Fish</button><button role="tab" data-t="rules">Rules</button></div></nav>
+<script src="lakes.js"></script><script src="fish.js"></script><script src="app.js"></script>
+</body></html>

@@ -663,6 +663,7 @@ def test_cutoff_card_text_for_perry_and_milford():
 
 
 def test_kayak_mode_ranks_ramps_with_directions(tmp_path, lake_ring, monkeypatch):
+    monkeypatch.setattr("lake_intel.get_ramps_for_lake", lambda k: {"Test ramp": (37.6226, -94.7442)})   # Bone Creek has no trusted pin
     monkeypatch.setattr(apis, "get_weather", fake_weather)
     at = app({}, tmp_path, pick=BONE, mode="Kayak")
     assert errors(at) == []
@@ -985,6 +986,7 @@ def test_map_is_satellite_with_esri_labels_and_glowing_shoreline(lake_ring):
 @pytest.mark.parametrize("mode,headline", [("Bank", "#1 fishable public bank / pier / dam"),
                                            ("Kayak", "#1 wind-sheltered public launch")])
 def test_scout_hero_adapts_to_the_mode(tmp_path, lake_ring, monkeypatch, mode, headline):
+    monkeypatch.setattr("lake_intel.get_ramps_for_lake", lambda k: {"Test ramp": (37.6226, -94.7442)})   # Bone Creek has no trusted pin
     monkeypatch.setattr(apis, "get_weather", fake_weather)
     at = app({}, tmp_path, pick=BONE, mode=mode)
     assert errors(at) == []
@@ -1243,3 +1245,30 @@ def test_footer_and_map_pill_text(tmp_path):
     t = text(at)
     assert "Built for Kansas public-water anglers" in t and "https://floresfishing.beehiiv.com" in t
     assert map_engine.PILL == "KS Shoreline Scout · Public Data"
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Safety: missing data is never "calm", and ramp pins sit on a real shoreline
+# ---------------------------------------------------------------------------------------------------------------------
+def test_no_shoreline_means_no_sheltered_launch():
+    ramp = {"name": "Any", "kind": "ramp", "lat": 39.1, "lon": -95.4, "verified": True}
+    assert SI.evaluate([ramp], {"n": 0}, 25.0) == []
+
+
+def test_ramp_pins_are_near_the_water():
+    import json as _j
+    import math as _m
+    lakes_js = (ROOT / "docs/app/lakes.js").read_text().split("const LAKES=")[1].rstrip().rstrip(";")
+    for lk in _j.loads(lakes_js):
+        pts = []
+        for e in lk["r"]:
+            x, y = e[0], e[1]
+            ring = [(x, y)]
+            for i in range(2, len(e), 2):
+                x, y = x + e[i], y + e[i + 1]
+                ring.append((x, y))
+            for (ax, ay), (bx, by) in zip(ring, ring[1:]):
+                pts += [((ax + (bx - ax) * t / 20) / 1e5, (ay + (by - ay) * t / 20) / 1e5) for t in range(21)]
+        for name, la, lo in lk["p"]:
+            k = 111320 * _m.cos(_m.radians(la))
+            assert min(_m.hypot((px - lo) * k, (py - la) * 110540) for px, py in pts) < 220, (lk["k"], name)

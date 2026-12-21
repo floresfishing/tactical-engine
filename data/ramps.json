@@ -1,0 +1,177 @@
+{
+ "source": "OpenStreetMap contributors (ODbL), pulled 2026-12-21; Big Hill from the owner",
+ "ramps": {
+  "Cedar Creek": {
+   "East ramp": [
+    37.82194,
+    -94.79073
+   ],
+   "West ramp": [
+    37.82055,
+    -94.80182
+   ]
+  },
+  "Milford": {
+   "Alida": [
+    39.21312,
+    -97.00513
+   ],
+   "State Park Marina": [
+    39.11536,
+    -96.89915
+   ],
+   "South bank, 0.7 miles from the dam": [
+    39.07754,
+    -96.90646
+   ],
+   "Curtis Creek, south side": [
+    39.08576,
+    -96.94004
+   ],
+   "Milford State Park": [
+    39.12043,
+    -96.88993
+   ],
+   "Thunderbird Marina": [
+    39.07125,
+    -96.91811
+   ],
+   "East bank, 2.0 miles from the dam": [
+    39.07492,
+    -96.9316
+   ],
+   "Curtis Creek, west end": [
+    39.08974,
+    -96.95832
+   ],
+   "State Park, Prairie View": [
+    39.09378,
+    -96.9022
+   ],
+   "Milford Marina": [
+    39.20982,
+    -96.96094
+   ]
+  },
+  "Wilson": {
+   "West bank, 2.8 miles from the dam": [
+    38.93616,
+    -98.5288
+   ],
+   "East bank, 5.7 miles from the dam": [
+    38.93645,
+    -98.59456
+   ],
+   "State Park, Big Bluestem": [
+    38.92473,
+    -98.50815
+   ],
+   "West bank, 7.6 miles from the dam": [
+    38.93696,
+    -98.63004
+   ],
+   "Southwest bank, 4.0 miles from the dam": [
+    38.9364,
+    -98.55915
+   ],
+   "Southeast bank, 4.7 miles from the dam": [
+    38.9394,
+    -98.57436
+   ],
+   "East bank, 0.8 miles from the dam": [
+    38.95488,
+    -98.49136
+   ],
+   "State Park boat launch": [
+    38.92539,
+    -98.49282
+   ]
+  },
+  "Melvern": {
+   "West bank, 2.2 miles from the dam": [
+    38.49745,
+    -95.7471
+   ],
+   "Coeur d'Alene": [
+    38.50109,
+    -95.71294
+   ],
+   "Southwest bank, 8.4 miles from the dam": [
+    38.48364,
+    -95.86184
+   ],
+   "Turkey Point": [
+    38.49611,
+    -95.79185
+   ],
+   "Eisenhower State Park": [
+    38.52173,
+    -95.75438
+   ],
+   "Southwest bank, 1.2 miles from the dam": [
+    38.51763,
+    -95.73282
+   ]
+  },
+  "Big Hill": {
+   "Mound Valley (check the pin)": [
+    37.2694,
+    -95.4583
+   ]
+  },
+  "Perry": {
+   "Southwest bank, 3.2 miles from the dam": [
+    39.1382,
+    -95.47606
+   ],
+   "North bank, 2.3 miles from the dam": [
+    39.14462,
+    -95.40892
+   ],
+   "Southwest bank, 4.4 miles from the dam": [
+    39.15189,
+    -95.49222
+   ],
+   "Perry Public Use Area": [
+    39.12385,
+    -95.41217
+   ],
+   "Slough Creek, west ramp": [
+    39.13786,
+    -95.43876
+   ],
+   "Slough Creek, east ramp": [
+    39.13695,
+    -95.42372
+   ],
+   "West bank, 1.7 miles from the dam": [
+    39.12542,
+    -95.45261
+   ],
+   "Rock Creek Marina, north ramp": [
+    39.15395,
+    -95.47845
+   ],
+   "Rock Creek Marina, south ramp": [
+    39.15097,
+    -95.47605
+   ],
+   "West bank, 7.7 miles from the dam": [
+    39.21971,
+    -95.47134
+   ],
+   "Old Town": [
+    39.22599,
+    -95.44603
+   ],
+   "North bank, 4.6 miles from the dam": [
+    39.1797,
+    -95.44333
+   ],
+   "Northeast bank, 4.2 miles from the dam": [
+    39.17358,
+    -95.4413
+   ]
+  }
+ }
+}
