@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kansas Lake Fishing Reports: Level, Wind, Limits</title><meta name="description" content="Today&#x27;s lake level and wind, what you can keep, and one thing to learn at eight Kansas lakes."><link rel="canonical" href="https://floresfishing.github.io/tactical-engine/lakes/">
+<meta property="og:title" content="Kansas Lake Fishing Reports: Level, Wind, Limits"><meta property="og:description" content="Today&#x27;s lake level and wind, what you can keep, and one thing to learn at eight Kansas lakes."><link rel="icon" href="../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow:wght@400;600&display=swap" rel="stylesheet"><style>
+:root{--ink:#12231f;--mid:#4d5f5a;--line:#cfd9d5;--soft:#eef3f1;--water:#17657f;--keep:#2c7a4b;--back:#c94f1b;--deep:#05080f}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:400 18px/1.55 Barlow,system-ui,sans-serif}
+a{color:var(--water);text-underline-offset:3px}a:focus-visible{outline:3px solid var(--back);outline-offset:3px}
+.bar{background:var(--deep);color:#fff}.bar div{max-width:760px;margin:auto;padding:12px 20px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.bar a{color:#fff;text-decoration:none;font-weight:600}.bar .b{display:flex;gap:10px;align-items:center}.bar img{width:32px;height:32px;border-radius:50%}
+main{max-width:760px;margin:auto;padding:0 20px 60px}
+h1{font:700 clamp(38px,8.6vw,60px)/1 "Barlow Condensed",sans-serif;margin:34px 0 8px;text-wrap:balance}
+h2{font:700 30px/1.1 "Barlow Condensed",sans-serif;margin:0 0 14px}
+.where{color:var(--mid);margin:0}section{padding:34px 0 0}
+p{margin:0 0 14px;max-width:64ch}
+.today{display:grid;grid-template-columns:104px 1fr;gap:22px;align-items:start;margin-top:26px;padding-top:26px;border-top:4px solid var(--ink)}
+.today.nolevel{grid-template-columns:1fr}
+.today svg{width:104px;height:auto;display:block}
+.big{font:700 34px/1.1 "Barlow Condensed",sans-serif;margin:0 0 6px}.note{color:var(--mid);font-size:16px}
+.wind{display:flex;align-items:flex-end;gap:4px;height:112px;margin:12px 0 0;position:relative;border-bottom:2px solid var(--ink)}
+.wind i{flex:1;background:var(--water);position:relative;min-width:0}.wind i.hi{background:var(--back)}
+.wind i b{position:absolute;top:-21px;left:0;right:0;text-align:center;font:600 14px/1 Barlow;color:var(--ink)}
+.hrs{display:flex;gap:4px;font-size:13px;color:var(--mid)}.hrs span{flex:1;text-align:center;min-width:0}
+.board{margin:18px 0 8px}.board svg{width:100%;height:auto;display:block}
+.key{display:flex;gap:18px;font-size:15px;color:var(--mid);margin:0 0 18px;flex-wrap:wrap}.key i{display:inline-block;width:16px;height:12px;margin-right:6px;vertical-align:-1px}
+table{border-collapse:collapse;width:100%}td{padding:10px 12px 10px 0;border-top:1px solid var(--line);vertical-align:top}td:first-child{font-weight:600}
+td small{display:block;color:var(--mid);font-size:15px}
+ul.know{margin:0;padding:0;list-style:none}ul.know li{padding:10px 0;border-top:1px solid var(--line);max-width:66ch}
+.btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;padding:12px 18px;border-radius:6px;margin:14px 10px 0 0}
+.btn.alt{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.rank{margin:6px 0 14px}.rank div{display:grid;grid-template-columns:104px 1fr 44px;gap:10px;align-items:center;padding:4px 0;font-size:16px;color:var(--mid)}
+.rank i{height:14px;background:var(--line);display:block}.rank .me{color:var(--ink);font-weight:600}.rank .me i{background:var(--keep)}
+.lesson{background:var(--soft);margin:40px -20px 0;padding:30px 20px}.lesson p{font-size:19px}
+.src{font-size:15px;color:var(--mid)}
+.pick a{display:grid;grid-template-columns:1fr auto;gap:4px 14px;padding:16px 0;border-top:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.pick b{font:700 27px/1.1 "Barlow Condensed",sans-serif}.pick span{color:var(--mid);font-size:16px}.pick em{font-style:normal;font-weight:600;text-align:right;color:var(--water)}
+@media(min-width:800px){.lesson{margin:40px 0 0;padding:34px;border-radius:8px}}
+@media(max-width:480px){.today{grid-template-columns:84px 1fr;gap:16px}.today svg{width:84px}.wind i b{font-size:12px}.hrs{font-size:11px}}
+</style></head><body>
+<div class="bar"><div><a class="b" href="../"><img src="../logo.png" alt="">Flores Fishing</a><a href="./">All lakes</a></div></div><main><h1>Pick a lake</h1><p class="where">Today's water, what you can keep, and one thing worth knowing at each.</p><section class="pick"><a href="bone-creek.html"><b>Bone Creek Lake</b><em id="l-bone-creek"></em><span>Near Arma</span><span></span></a><a href="cedar-creek.html"><b>Cedar Creek Lake</b><em id="l-cedar-creek"></em><span>Near Fort Scott</span><span></span></a><a href="lake-fort-scott.html"><b>Lake Fort Scott</b><em id="l-lake-fort-scott"></em><span>Near Fort Scott</span><span></span></a><a href="milford.html"><b>Milford Lake</b><em id="l-milford"></em><span>Near Junction City</span><span></span></a><a href="wilson.html"><b>Wilson Lake</b><em id="l-wilson"></em><span>Near Russell</span><span></span></a><a href="melvern.html"><b>Melvern Lake</b><em id="l-melvern"></em><span>Near Melvern</span><span></span></a><a href="big-hill.html"><b>Big Hill Lake</b><em id="l-big-hill"></em><span>Near Cherryvale</span><span></span></a><a href="perry.html"><b>Perry Lake</b><em id="l-perry"></em><span>Near Perry</span><span></span></a></section></main><script type="application/json" id="cfg">{"milford": {"src": "usgs", "id": "06857050", "normal": 1144.4}, "wilson": {"src": "usgs", "id": "06868100", "normal": 1516.0}, "melvern": {"src": "usgs", "id": "06910997", "normal": 1036.0}, "big-hill": {"src": "cwms", "id": "BIGH.Elev.Inst.1Hour.0.Ccp-Rev", "office": "SWT", "normal": 858.0}, "perry": {"src": "usgs", "id": "06890898", "normal": 891.5}}</script><script>
+async function level(l){
+  const now=Date.now(),wk=now-7*864e5;let pts;
+  if(l.src==='usgs'){
+    const r=await fetch('https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?f=json&monitoring_location_id=USGS-'+l.id+'&parameter_code=62614&time=P7D&limit=1000&skipGeometry=true&properties=time,value');
+    if(!r.ok)throw 0;pts=(await r.json()).features.map(f=>[Date.parse(f.properties.time),+f.properties.value]);
+  }else{
+    const q=new URLSearchParams({name:l.id,office:l.office,unit:'ft',begin:new Date(wk).toISOString(),end:new Date(now).toISOString(),'page-size':400});
+    const r=await fetch('https://cwms-data.usace.army.mil/cwms-data/timeseries?'+q,{headers:{Accept:'application/json;version=2'}});
+    if(!r.ok)throw 0;pts=(await r.json()).values.filter(v=>v[1]!=null).map(v=>[v[0],v[1]]);
+  }
+  pts=pts.filter(p=>p[1]>100).sort((a,b)=>a[0]-b[0]);
+  const last=pts[pts.length-1];if(!last||now-last[0]>2*864e5)throw 0;
+  return{ft:last[1],at:last[0],off:last[1]-l.normal,week:last[1]-pts[0][1]};
+}
+const IN=x=>{const a=Math.abs(x);return a<1?Math.round(a*12)+(Math.round(a*12)===1?' inch':' inches'):a.toFixed(1)+' feet'};
+const offText=o=>Math.abs(o)<.13?'Right at normal':IN(o)+(o>0?' high':' low');
+const moveText=w=>Math.abs(w)<.13?'Holding steady this week.':(w>0?'Up ':'Down ')+IN(w)+' in 7 days.';
+for(const[k,l]of Object.entries(JSON.parse(document.getElementById("cfg").textContent)))level(l).then(d=>document.getElementById("l-"+k).textContent=offText(d.off)).catch(()=>{})</script></body></html>
