@@ -1,0 +1,167 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Where are they, and how do I catch them? · Flores Fishing</title><meta name="robots" content="noindex">
+<meta name="description" content="Pick a fish, say what the water looks like, and work out where to start and what to try next. Nine kinds of Kansas fish.">
+<link rel="icon" href="favicon.png"><link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#05080f">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#12231f;--mid:#4d5f5a;--line:#cfd9d5;--soft:#eef3f1;--water:#17657f;--keep:#2c7a4b;--back:#c94f1b;--sun:#f2b33d;--deep:#05080f}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font:400 18px/1.5 Barlow,system-ui,sans-serif}
+button,select,input{font:inherit;color:inherit}a{color:var(--water);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--back);outline-offset:2px}
+.bar{background:var(--deep);color:#fff}.bar div{max-width:760px;margin:auto;padding:12px 20px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.bar a{color:#fff;text-decoration:none;font-weight:600}.bar .b{display:flex;gap:10px;align-items:center}.bar img{width:32px;height:32px;border-radius:50%}
+main{max-width:760px;margin:auto;padding:0 20px 60px}
+h1{font:700 clamp(38px,9.4vw,62px)/.98 "Barlow Condensed",sans-serif;margin:30px 0 10px;text-wrap:balance}
+h2{font:700 30px/1.08 "Barlow Condensed",sans-serif;margin:0 0 12px;text-wrap:balance}
+p{margin:0 0 12px;max-width:62ch}.note{color:var(--mid);font-size:16px}
+section{padding:30px 0 0}
+.ask{border-top:4px solid var(--ink);margin-top:22px;padding-top:18px}
+.row{padding:12px 0;border-bottom:1px solid var(--line)}.row>label,.row>b{display:block;font-weight:600;margin-bottom:8px}
+.seg{display:flex;gap:6px}.seg button{flex:1;min-height:46px;padding:6px 4px;border:0;border-radius:6px;background:var(--soft);line-height:1.15;font-size:16px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff;font-weight:600}
+select{width:100%;min-height:46px;border:2px solid var(--ink);border-radius:6px;background:#fff;padding:0 10px}
+.t{display:flex;align-items:baseline;justify-content:space-between}.t output{font:700 34px/1 "Barlow Condensed",sans-serif}
+input[type=range]{width:100%;height:40px;margin:0;accent-color:var(--ink)}
+.bite button{display:grid;grid-template-columns:1fr 96px;gap:12px;align-items:center;width:100%;min-height:46px;padding:7px 10px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;cursor:pointer}
+.bite .m{height:12px;background:var(--soft);position:relative}.bite .m i{position:absolute;inset:0 auto 0 0;background:var(--water)}
+.bite small{display:block;color:var(--mid);font-size:15px;line-height:1.2}.bite button[aria-pressed=true]{background:var(--ink);color:#fff}
+.bite button[aria-pressed=true] small{color:#c8d4d0}.bite button[aria-pressed=true] .m{background:#3a4d47}.bite button[aria-pressed=true] .m i{background:var(--sun)}
+.water{margin:0 -20px;display:block;width:calc(100% + 40px)}.water .band{transition:y .5s,height .5s}.water .fish{transition:transform .5s}
+@media(min-width:800px){.water{margin:0;width:100%;border-radius:8px}}@media(prefers-reduced-motion:reduce){.water *{transition:none!important}}
+.start{font:700 clamp(29px,7.2vw,40px)/1.05 "Barlow Condensed",sans-serif;margin:0 0 14px;text-wrap:balance}
+dl{margin:0}dl div{padding:12px 0;border-top:1px solid var(--line)}dt{color:var(--mid);font-size:16px}dd{margin:2px 0 0;font-weight:600;max-width:60ch}
+.spots{list-style:none;margin:0 0 16px;padding:0}.spots li{padding:12px 0 12px 44px;position:relative;border-top:1px solid var(--line)}
+.spots li b{display:block}.spots li span{color:var(--mid);font-size:17px}
+.spots li::before{content:attr(data-n);position:absolute;left:0;top:12px;width:30px;height:30px;border-radius:50%;background:var(--soft);font-weight:600;text-align:center;line-height:30px}
+.spots .now::before{background:var(--sun)}.spots .out{opacity:.5}.spots .out b{text-decoration:line-through}.spots .hit::before{background:var(--keep);color:#fff}
+.do{background:var(--soft);margin:0 -20px;padding:22px 20px}@media(min-width:800px){.do{margin:0;border-radius:8px}}
+.do .seg button{background:#fff;box-shadow:inset 0 0 0 2px var(--ink);font-weight:600;min-height:52px}
+.do .say{min-height:3em;margin:14px 0 0}.again{background:none;border:0;text-decoration:underline;padding:10px 0;cursor:pointer;color:var(--water)}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th{font-weight:400;color:var(--mid);font-size:15px;line-height:1.15;text-align:right;padding:0 0 8px 8px;vertical-align:bottom}
+th:first-child,td:first-child{text-align:left;padding-left:0}td{border-top:1px solid var(--line);padding:9px 0 9px 8px;text-align:right}td:first-child{font-weight:600}tr.me td{background:var(--soft)}td.top{font-weight:600;color:var(--keep)}
+</style></head><body>
+<div class="bar"><div><a class="b" href="./"><img src="logo.png" alt="">Flores Fishing</a><a href="lakes/">Lakes</a></div></div>
+<main>
+<h1>They're biting somewhere. Work out where.</h1>
+<p>Tell it what you can see. It'll give you a place to start, say why, and help you rule things out until you find them.</p>
+
+<div class="ask">
+ <div class="row"><label for="lake">Which lake?</label><select id="lake"></select><p class="note" id="live" style="margin:8px 0 0" aria-live="polite"></p></div>
+ <div class="row"><div class="t"><label for="temp">Water temperature</label><output id="tv" for="temp"></output></div><input type="range" id="temp" min="34" max="90"><p class="note" id="tn" style="margin:0"></p></div>
+</div>
+
+<section><h2 id="bh"></h2><div class="bite" id="bite"></div><p class="note" style="margin-top:10px">Longer bar, easier bite at this temperature. Tap the one you want, or leave it on the easy one.</p></section>
+
+<section id="see"><h2>What do you see?</h2>
+ <div class="row"><b>How far down can you see your bait?</b><div class="seg" data-k="clear"><button data-v="mud">Under a foot</button><button data-v="ok">1 to 3 feet</button><button data-v="clear">More</button></div></div>
+ <div class="row"><b>Wind</b><div class="seg" data-k="wind"><button data-v="calm">Calm</button><button data-v="breeze">Breezy</button><button data-v="hard">Blowing hard</button></div></div>
+ <div class="row"><b>Sky</b><div class="seg" data-k="sky"><button data-v="sun">Sunny</button><button data-v="cloud">Cloudy, or early or late</button><button data-v="front">Cold front just passed</button></div></div>
+ <div class="row"><b>Lake level this week</b><div class="seg" data-k="lev"><button data-v="up">Coming up</button><button data-v="same">Steady</button><button data-v="down">Dropping</button></div></div>
+</section>
+
+<section id="answer"><p class="start" id="start"></p></section>
+<svg class="water" id="w" viewBox="0 0 390 230" role="img" aria-labelledby="start"></svg>
+
+<section><h2>How we got there</h2><dl id="why"></dl></section>
+
+<section><h2>Try these in order</h2><ol class="spots" id="spots"></ol><p id="bait"></p><p id="cold"><b>Wear the life jacket.</b> Water under 60 degrees can take your breath and your grip in minutes.</p></section>
+
+<div class="do"><h2 id="q"></h2><p class="note" style="margin-bottom:12px">Give it 30 honest minutes first.</p>
+ <div class="seg"><button id="none">No bites</button><button id="bump">Bites, no fish</button><button id="got">Caught one</button></div>
+ <p class="say" id="say" aria-live="polite">Tap one. "No bites" counts. It tells you where they aren't.</p><button class="again" id="again">Start over</button></div>
+
+<section id="lakes"><h2 id="lh"></h2><div id="lt"></div></section>
+<section class="note"><p>This is general fish behavior turned into a first guess. Your lake gets the last word. For what you can keep, check <a href="lakes/">your lake's page</a> and the sign at the ramp. Numbers: <a href="https://ksoutdoors.gov/content/download/906/4568/version/29/file/Fishing+Forecast+26+WEB.pdf">KDWP 2026 Fishing Forecast</a>. Lake levels: U.S. Geological Survey and Army Corps of Engineers. Wind: National Weather Service.</p></section>
+</main>
+<script src="fish_logic.js"></script>
+<script>
+const LAKES=[["", "Another lake"], ["pond", "A pond"], ["Bone Creek", "Bone Creek", "SGF/15,53"], ["Cedar Creek", "Cedar Creek (Bourbon County)", "SGF/14,61"], ["Lake Fort Scott", "Lake Fort Scott", "SGF/15,60"], ["Milford", "Milford", "TOP/39,51", {"src": "usgs", "id": "06857050", "normal": 1144.4}], ["Wilson", "Wilson", "ICT/22,91", {"src": "usgs", "id": "06868100", "normal": 1516.0}], ["Melvern", "Melvern", "TOP/80,24", {"src": "usgs", "id": "06910997", "normal": 1036.0}], ["Big Hill", "Big Hill", "ICT/128,14", {"src": "cwms", "id": "BIGH.Elev.Inst.1Hour.0.Ccp-Rev", "office": "SWT", "normal": 858.0}], ["Perry", "Perry", "TOP/90,53", {"src": "usgs", "id": "06890898", "normal": 891.5}]];
+const $=i=>document.getElementById(i),TYP=[39,41,49,58,68,78,84,84,77,65,53,43],now=new Date(),mon=now.getMonth(),NAMES=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const S={fish:null,temp:TYP[mon],clear:"ok",wind:"breeze",sky:"sun",lev:"same",lake:"",out:0,shift:0,hit:false},MIN={wal:2,wht:2,lmb:3,smb:3,crp:3,blg:4,chn:4,blu:4,flt:4};
+const eager=(k,t)=>{const a=FISH[k].act;if(t<=a[0][0])return a[0][1];for(let i=1;i<a.length;i++)if(t<=a[i][0]){const[p,x]=a[i-1],[q,y]=a[i];return x+(y-x)*(t-p)/(q-p)}return a[a.length-1][1]};
+const word=v=>v>=.8?"Eating well":v>=.55?"Willing":v>=.3?"Slow, but catchable":v>=.12?"A grind":"Nearly shut down";
+function stage(k){const f=FISH[k],up=mon<6;let s=f[up?"up":"down"].find(x=>S.temp<x[0])[1];if(s==="spawn"&&mon<MIN[k])s=k==="wal"?"cold":"pre";return s}
+const HEAD={cold:"cold water, winter mode",pre:"warming up, on the move",spawn:"spawning time",warm:"summer pattern",fall:"fall feeding"};
+function solve(){
+  const k=S.fish,f=FISH[k],st=stage(k),b=f[st];let[a,z]=b.d;const why=[],cat=f.cat;
+  why.push([`It's ${S.temp} degrees and ${up()?"warming":"cooling"} for the year. For ${f.n.toLowerCase()} that means ${k==="wal"&&st==="pre"?"the spawn is over":HEAD[st]}.`,b.s]);
+  const mul=m=>{a*=m;z*=m};
+  if(S.clear==="mud"){mul(.7);why.push(["You can't see your bait a foot down.",cat?"Mud doesn't bother a catfish. It eats by smell and taste, and it'll come shallower in dirty water.":"Fish come shallower and sit tight to cover in dirty water. Use something bright or loud, and put it right on their nose."])}
+  if(S.clear==="clear"){mul(1.3);why.push(["The water's clear.",cat?"Clear water pushes catfish deeper in daylight. Evening and night are better.":"If you can see them, they can see you. Go a little deeper, stay farther back, and use thinner line and natural colors."])}
+  if(S.wind==="calm")why.push(["There's no wind.",st==="spawn"?"Calm is good now. It's easy to see, and nests don't get beat up.":"Nothing is pushing food around, so fish hold tight to cover. Be quiet and slow down."]);
+  if(S.wind==="breeze")why.push(["There's a breeze.",st==="spawn"&&k!=="wal"&&k!=="wht"?"Skip the windy bank for now. Nesting fish want the calm side.":st==="cold"?"In water this cold, fish the calm, sunny side first.":"Start on the bank the wind is blowing into. It stacks up food and makes the light dimmer, so fish feel safe."]);
+  if(S.wind==="hard")why.push(["It's blowing hard.","The windy bank may hold fish, but it's no place for a kayak or small boat. Fish the side the land blocks, or fish from shore."]);
+  if(S.sky==="cloud"){a*=.8;why.push(["The light is low.",cat?"Catfish roam in low light. Fish the shallow end of your range.":"They'll leave cover and roam. Fish the shallow end of your range and keep moving."])}
+  if(S.sky==="sun")why.push(["The sun's out.",st==="cold"||st==="pre"?"Sun is your friend in cold water. Mid-afternoon, on a bank that's had sun all day, is your best shot.":"Bright sun puts them in the shade or deeper. Fish the shady side of everything."]);
+  if(S.sky==="front"){mul(1.15);why.push(["A cold front just went through.","They're still there. They just quit chasing. Go to the thickest cover, use something smaller, and slow way down."])}
+  const deep=b.d[0]>=14;if(S.lev!=="same"&&deep)why.push([S.lev==="up"?"The lake's coming up.":"The lake's dropping.","That matters less this deep. These fish are already off the bank, so don't let it change your plan."]);
+  if(S.lev==="up"&&!deep){a*=.7;why.push(["The lake's coming up.","Fresh water over dry ground is new food. Check the grass and brush that just got wet before you go deep."])}
+  if(S.lev==="down"&&!deep)why.push(["The lake's dropping.","Fish don't like getting stranded, so they pull off the bank. Start at the first drop, not the shoreline."]);
+    if(S.lake==="pond"){z=Math.min(z,12);a=Math.min(a,z-4);why.push(["You're on a pond.","When this says channel or main lake, read it as the deepest end. That's usually by the dam."])}
+  a=Math.max(1,Math.round(a));z=Math.max(a+3,Math.round(z));const cap=S.lake==="pond"?12:45;z=Math.min(z,cap);a=Math.min(a,z-3);
+  if(S.shift){const w=Math.max(4,Math.min(10,z-a)),deeper=z+4<=cap;if(deeper){a=z;z=Math.min(cap,z+w)}else{z=a;a=Math.max(1,a-w);if(z-a<3)z=a+3}
+    S.dir=deeper?"deeper":"shallower";why.push(["You tried three good places and got nothing.",`So the places probably weren't wrong. The depth was. Same places, ${S.dir}.`])}
+  return{a,z,b,why,st,f}
+}
+const up=()=>mon<6;
+const low=s=>s[0].toLowerCase()+s.slice(1);
+function water(a,z){
+  const top=34,max=Math.max(24,Math.ceil((z+6)/10)*10),y=d=>top+d/max*180,m=(y(a)+y(z))/2;
+  let t='';for(let d=0;d<=max;d+=max>30?10:5)t+=`<text x="12" y="${y(d)+(d?5:16)}" font-size="14" fill="#dbe8ec">${d}${d?"":" ft"}</text><path d="M44 ${y(d)}H390" stroke="#fff" stroke-opacity=".13"/>`;
+  $("w").innerHTML=`<defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#2b86a3"/><stop offset="1" stop-color="#072634"/></linearGradient></defs><rect width="390" height="230" fill="#dfeaec"/><rect y="${top}" width="390" height="196" fill="url(#g)"/>
+  <rect class="band" x="44" width="346" y="${y(a)}" height="${y(z)-y(a)}" fill="#f2b33d" fill-opacity=".34"/><path d="M44 ${y(a)}H390M44 ${y(z)}H390" stroke="#f2b33d" stroke-width="2"/>${t}
+  <path d="M390 22V230H150C200 214 224 196 246 160S300 74 328 46 366 28 390 22Z" fill="#6d5a43"/><path d="M390 14V28C372 31 356 38 342 34C356 24 372 17 390 14Z" fill="#7f8f57"/>
+  <g class="fish" transform="translate(118 ${m})"><path d="M-34 0C-20-17 12-17 32 0 12 15-20 15-34 0ZM-30 0L-52-14-46 0-52 14Z" fill="#05080f"/><circle cx="20" cy="-3" r="2.4" fill="#f2b33d"/></g>`;
+}
+function draw(){
+  $("tv").textContent=S.temp+"°F";$("temp").value=S.temp;
+  document.querySelectorAll(".seg[data-k] button").forEach(x=>x.setAttribute("aria-pressed",S[x.parentNode.dataset.k]===x.dataset.v));
+  const R=Object.keys(FISH).map(k=>[k,eager(k,S.temp)]).sort((x,y)=>y[1]-x[1]);
+  if(!S.fish)S.fish=R[0][0];
+  $("bh").textContent=`At ${S.temp} degrees, ${low(FISH[R[0][0]].n)} is the easiest bite`;
+  $("bite").innerHTML=R.map(([k,v])=>`<button data-f="${k}" aria-pressed="${k===S.fish}"><span>${FISH[k].n}<small>${word(v)}</small></span><span class="m"><i style="width:${Math.max(3,v*100)}%"></i></span></button>`).join("");
+  const r=solve(),n=r.f.n.toLowerCase();
+  $("start").textContent=`For ${n}, start ${r.a} to ${r.z} feet deep at ${r.b.p[0][0]}.`;water(r.a,r.z);
+  $("why").innerHTML=r.why.map(([x,y])=>`<div><dt>${x}</dt><dd>${y}</dd></div>`).join("");
+  $("spots").innerHTML=r.b.p.map(([x,y],i)=>`<li data-n="${i+1}" class="${i<S.out?"out":i===S.out?(S.hit?"hit":"now"):""}"><b>${x[0].toUpperCase()+x.slice(1)}</b><span>${y[0].toUpperCase()+y.slice(1)}.</span></li>`).join("");
+  $("bait").innerHTML=`<b>What to throw:</b> ${r.b.b}.`;$("cold").hidden=S.temp>=60;
+  $("q").textContent=`How'd ${["the first place","the second place","the third place"][S.out]} go?`;
+  const T=SAMPLE[S.fish],c=CUT[S.fish];
+  if(!T){$("lh").textContent="Which lake has the most?";$("lt").innerHTML=`<p>I don't have checked ${n} numbers for these lakes yet.</p>`;return}
+  const big=[1,2,3].map(j=>Math.max(...T.map(x=>x[j]))),b2=T.slice().sort((x,y)=>y[3]-x[3])[0];
+  $("lh").textContent=T[0][0]===b2[0]?`${T[0][0]} has the most, and the most big ones`:`${T[0][0]} for numbers, ${b2[0]} for big ones`;
+  $("lt").innerHTML=`<table><tr><th>Lake</th>${c.map(x=>`<th>Over ${x} in</th>`).join("")}<th>Heaviest</th></tr>${T.map(x=>`<tr class="${x[0]===S.lake?"me":""}"><td>${x[0]}</td>${[1,2,3].map(j=>`<td class="${x[j]===big[j-1]&&x[j]?"top":""}">${x[j].toFixed(1)}</td>`).join("")}<td>${x[4].toFixed(1)} lb</td></tr>`).join("")}</table><p class="note" style="margin-top:12px">Fish per round of sampling by state biologists${S.fish==="wal"?", walleye only":S.fish==="crp"?", white crappie only":S.fish==="wht"?", white bass only":""}. Twice the number means about twice the fish. A zero means they didn't catch one that size, not that there aren't any. A lake that isn't listed has no number I could check.</p>`;
+}
+const set=(o,keep)=>{Object.assign(S,o);if(!keep)Object.assign(S,{out:0,shift:0,hit:false}),$("say").textContent='Tap one. "No bites" counts. It tells you where they aren\'t.';draw()};
+document.querySelectorAll(".seg[data-k]").forEach(g=>g.onclick=e=>{const b=e.target.closest("button");if(b)set({[g.dataset.k]:b.dataset.v})});
+$("temp").oninput=e=>{$("tn").textContent="";set({temp:+e.target.value})};
+$("bite").onclick=e=>{const b=e.target.closest("button");if(b){set({fish:b.dataset.f});$("see").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}};
+$("none").onclick=()=>{let t;const h=S.hit;
+  if(h)t="They moved, or you caught the active one. Slide a little deeper on the same place before you leave it.";
+  else if(S.out<2){set({out:S.out+1},1);t=`Good. That's one answer crossed off. Now change only the place. Keep the same bait and depth, so you know what made the difference.`}
+  else if(!S.shift){set({out:0,shift:1},1);t="Three places, same depth, nothing. That tells you the depth is off. Go back to the first place and fish it "+S.dir+"."}
+  else{const best=Object.keys(FISH).sort((x,y)=>eager(y,S.temp)-eager(x,S.temp)).find(k=>k!==S.fish);t=`You've ruled out three places at two depths. That's real work. Now either wait for the last hour of light, or switch to ${FISH[best].n.toLowerCase()}, which should be easier at this temperature.`}
+  $("say").textContent=t};
+$("bump").onclick=()=>{$("say").textContent="You found them. The place and depth are right, so don't move. Change one thing about the bait: go smaller first, then slower."};
+$("got").onclick=()=>{set({hit:true},1);$("say").textContent="Before you cast again, look around. How deep was it? What was it next to? Which way is the wind hitting? Now find another place just like that one. That's a pattern, and it beats any fishing report."};
+$("again").onclick=()=>{set({});$("answer").scrollIntoView()};
+async function level(l){const n=Date.now(),wk=n-7*864e5;let p;
+  if(l.src==="usgs"){const r=await fetch("https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?f=json&monitoring_location_id=USGS-"+l.id+"&parameter_code=62614&time=P7D&limit=1000&skipGeometry=true&properties=time,value");if(!r.ok)throw 0;p=(await r.json()).features.map(f=>[Date.parse(f.properties.time),+f.properties.value])}
+  else{const r=await fetch("https://cwms-data.usace.army.mil/cwms-data/timeseries?"+new URLSearchParams({name:l.id,office:l.office,unit:"ft",begin:new Date(wk).toISOString(),end:new Date(n).toISOString(),"page-size":400}),{headers:{Accept:"application/json;version=2"}});if(!r.ok)throw 0;p=(await r.json()).values.filter(v=>v[1]!=null)}
+  p=p.filter(x=>x[1]>100).sort((x,y)=>x[0]-y[0]);const e=p[p.length-1];if(!e||n-e[0]>2*864e5)throw 0;return{off:e[1]-l.normal,week:e[1]-p[0][1]}}
+const ft=x=>{x=Math.abs(x);const i=Math.round(x*12);return x<1?i+(i===1?" inch":" inches"):x.toFixed(1)+" feet"};
+async function pick(){
+  const L=LAKES.find(x=>x[0]===$("lake").value);set({lake:L[0]});$("live").textContent=L[2]?"Checking the water and wind…":"";if(!L[2])return;
+  const g=[];
+  const[a,w]=await Promise.allSettled([L[3]?level(L[3]):Promise.reject(),fetch("https://api.weather.gov/gridpoints/"+L[2]+"/forecast/hourly").then(r=>{if(!r.ok)throw 0;return r.json()})]);
+  if(S.lake!==L[0])return;const o={};
+  if(a.status==="fulfilled"){const d=a.value;o.lev=d.week>.13?"up":d.week<-.13?"down":"same";g.push(`${Math.abs(d.off)<.13?"At normal level":ft(d.off)+(d.off>0?" high":" low")}, ${o.lev==="same"?"steady this week":(o.lev==="up"?"up ":"down ")+ft(d.week)+" this week"}.`)}
+  else g.push(L[3]?"The level gauge isn't answering, so set that one yourself.":"No level gauge here, so set that one yourself.");
+  if(w.status==="fulfilled"){const p=w.value.properties.periods.find(x=>Date.parse(x.endTime)>Date.now()),m=Math.max(...p.windSpeed.match(/\d+/g).map(Number));o.wind=m<6?"calm":m<15?"breeze":"hard";g.push(`Wind ${m} mph right now.`)}
+  set(o);$("live").textContent=g.join(" ")+" Change anything that looks different where you are.";
+}
+$("lake").innerHTML=LAKES.map(x=>`<option value="${x[0]}">${x[1]}</option>`).join("");$("lake").onchange=pick;
+$("tn").textContent=`Typical for ${NAMES[mon]} in Kansas. Move it if you have a thermometer or a fish finder.`;
+draw();
+</script></body></html>
