@@ -1,3 +1,13 @@
+# Flores Fishing: Kansas lakes, down to the bottom
+**[Open the site](https://floresfishing.github.io/tactical-engine/)** | [3D lakes](https://floresfishing.github.io/tactical-engine/app/) | [Lake pages](https://floresfishing.github.io/tactical-engine/lakes/) | [Fish science](https://floresfishing.github.io/tactical-engine/science/)
+
+Depth maps for 58 Kansas lakes, live wind and water levels, limits, state fish counts, and what tagged fish really did. Free, no sign up, no spots. Built by a former fisheries biologist who fishes out of a kayak.
+
+The site lives in `docs/`. Rebuild the pages with `tools/build_site.py`.
+
+---
+
+# The older scout app
 # KS SHORELINE & WIND // PUBLIC WATER SCOUT
 A free, anonymous scout for Kansas public water. Open the link and you're in: no code, no login, no account, no tracking.
 It reads public USGS / Corps water data, Open-Meteo wind and the lake's real shoreline, and tells a bank angler or a
