@@ -1,6 +1,6 @@
 """The two boxes at the bottom of a page.
 SIGN: Beehiiv's own signup form, so a new email lands on the newsletter list. If their script doesn't load, the plain link shows up instead.
-TELL: "Still dialing this in." One message box that goes straight to Ernesto's inbox. docs/tell.js sends it. No login, and nothing is stored on this site."""
+TELL: "Still dialing this in." One message box. docs/tell.js sends it to a Google Form in Ernesto's own account, and Google emails him that it's there. No login, and nothing is stored on this site."""
 FORM='e8c8204e-b969-4e64-a59d-91cb78966f60';BEE='https://floresfishing.beehiiv.com/'
 EMBED=f'<script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="{FORM}"></script>'
 def SIGN(id=''):

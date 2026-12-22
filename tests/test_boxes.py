@@ -15,3 +15,6 @@ def test_his_address_is_not_sitting_in_the_open():
     for p in pages('*.html','*.js','*/*.html','app/*.js'):assert not re.search(r'[\w.]+@gmail\.com',rd(p)),p
 def test_a_draining_lake_tells_its_page_which_lake():
     a=rd('app/app.js');assert 'parent.postMessage({ff:' in a and 'target:"_top"' in a and 'e.origin!==location.origin' in rd('drain/perry.html')
+def test_a_note_goes_to_his_form_with_the_right_field_numbers():
+    t=rd('tell.js');assert 'docs.google.com/forms/d/e/1FAIpQLSdDJ8_zerZGUayUtvRAv4qAaNv_2I5Va8frgKxMoI3hVfnl6w/formResponse' in t and 'formsubmit' not in t
+    for n in ('entry.1737491918":t','entry.1480165440":f.elements.who','entry.920478583":document.title'):assert n in t,n
