@@ -1,0 +1,830 @@
+[
+{
+"s": "chestnut-lamprey",
+"fish": "Chestnut lamprey",
+"q": "How would you tell a lamprey scar from a hook scar?",
+"my_read": ""
+},
+{
+"s": "lake-sturgeon",
+"fish": "Lake sturgeon",
+"q": "What would a river need to feed a fish that size?",
+"my_read": ""
+},
+{
+"s": "pallid-sturgeon",
+"fish": "Pallid sturgeon",
+"q": "Dams hold mud back. What does that do to a fish that grew up in muddy water?",
+"my_read": ""
+},
+{
+"s": "shovelnose-sturgeon",
+"fish": "Shovelnose sturgeon",
+"q": "Its mouth is underneath and its whiskers hang in front of it. What does that tell you about dinner?",
+"my_read": ""
+},
+{
+"s": "paddlefish",
+"fish": "Paddlefish",
+"q": "Silver and bighead carp strain the same water. What happens when there isn't enough to go around?",
+"my_read": ""
+},
+{
+"s": "longnose-gar",
+"fish": "Longnose gar",
+"q": "If the eggs don't stop a catfish, what are they poison for?",
+"my_read": ""
+},
+{
+"s": "shortnose-gar",
+"fish": "Shortnose gar",
+"q": "A gar can gulp air. What kind of summer day would that save a fish?",
+"my_read": ""
+},
+{
+"s": "spotted-gar",
+"fish": "Spotted gar",
+"q": "It has spots, so what kind of cover do you think it hides in?",
+"my_read": ""
+},
+{
+"s": "american-eel",
+"fish": "American eel",
+"q": "It swam here from the ocean and stopped at a dam. What else stops there?",
+"my_read": ""
+},
+{
+"s": "goldeye",
+"fish": "Goldeye",
+"q": "That's more than a hundred years of the same fish. What had to stay the same in the river?",
+"my_read": ""
+},
+{
+"s": "skipjack-herring",
+"fish": "Skipjack herring",
+"q": "It has the shape of a fish that's always moving. What does that tell you about where it lives?",
+"my_read": ""
+},
+{
+"s": "gizzard-shad",
+"fish": "Gizzard shad",
+"q": "A shad that lives through its first summer gets too big for most mouths. What does a bass eat in October?",
+"my_read": ""
+},
+{
+"s": "threadfin-shad",
+"fish": "Threadfin shad",
+"q": "If you bring in a new bait fish, who else at the table does it eat with?",
+"my_read": ""
+},
+{
+"s": "central-stoneroller",
+"fish": "Central stoneroller",
+"q": "Find a riffle and look for clean rocks next to fuzzy ones. Who's been eating?",
+"my_read": ""
+},
+{
+"s": "bluntface-shiner",
+"fish": "Bluntface shiner",
+"q": "What does a gravel riffle look like the week after a big rain?",
+"my_read": ""
+},
+{
+"s": "red-shiner",
+"fish": "Red shiner",
+"q": "It lives almost everywhere here. What can it put up with that other minnows can't?",
+"my_read": ""
+},
+{
+"s": "spotfin-shiner",
+"fish": "Spotfin shiner",
+"q": "Why would a fish live in two river basins and skip the ones in between?",
+"my_read": ""
+},
+{
+"s": "gravel-chub",
+"fish": "Gravel chub",
+"q": "What happens to a gravel fish when silt fills in the gravel?",
+"my_read": ""
+},
+{
+"s": "western-silvery-minnow",
+"fish": "Western silvery minnow",
+"q": "The Missouri used to spread out over its bottoms every spring. What did a minnow lose when that stopped?",
+"my_read": ""
+},
+{
+"s": "brassy-minnow",
+"fish": "Brassy minnow",
+"q": "How small can a stream get and still hold fish through August?",
+"my_read": ""
+},
+{
+"s": "plains-minnow",
+"fish": "Plains minnow",
+"q": "How many miles of river does a drifting egg need?",
+"my_read": ""
+},
+{
+"s": "bigmouth-shiner",
+"fish": "Bigmouth shiner",
+"q": "What do you think it eats with a mouth that size?",
+"my_read": ""
+},
+{
+"s": "cardinal-shiner",
+"fish": "Cardinal shiner",
+"q": "Three streams in one corner. What do they share?",
+"my_read": ""
+},
+{
+"s": "striped-shiner",
+"fish": "Striped shiner",
+"q": "How would you find out if it's still there?",
+"my_read": ""
+},
+{
+"s": "common-shiner",
+"fish": "Common shiner",
+"q": "What would have to happen for a common fish to stop being common?",
+"my_read": ""
+},
+{
+"s": "redfin-shiner",
+"fish": "Redfin shiner",
+"q": "Who's getting the better deal, the shiner or the sunfish?",
+"my_read": ""
+},
+{
+"s": "shoal-chub",
+"fish": "Shoal chub",
+"q": "How many fish have we missed because nobody looked in the right place?",
+"my_read": ""
+},
+{
+"s": "peppered-chub",
+"fish": "Peppered chub",
+"q": "It dropped out after two dry years in a row, 2011 and 2012. Why would two years be enough?",
+"my_read": ""
+},
+{
+"s": "sturgeon-chub",
+"fish": "Sturgeon chub",
+"q": "A small fish in a big muddy river. How does it find anything to eat?",
+"my_read": ""
+},
+{
+"s": "sicklefin-chub",
+"fish": "Sicklefin chub",
+"q": "What would you need to go look for it?",
+"my_read": ""
+},
+{
+"s": "silver-chub",
+"fish": "Silver chub",
+"q": "It likes deep water in summer and sandy shallows in spring. What happens if a river only has one of those?",
+"my_read": ""
+},
+{
+"s": "hornyhead-chub",
+"fish": "Hornyhead chub",
+"q": "He needs clean stones. What does he do when they're buried in silt?",
+"my_read": ""
+},
+{
+"s": "redspot-chub",
+"fish": "Redspot chub",
+"q": "If you moved every stone in a riffle, how long before you'd know what you broke?",
+"my_read": ""
+},
+{
+"s": "golden-shiner",
+"fish": "Golden shiner",
+"q": "Where does your bait go when you're done fishing?",
+"my_read": ""
+},
+{
+"s": "emerald-shiner",
+"fish": "Emerald shiner",
+"q": "What does a school of small fish do that one small fish can't?",
+"my_read": ""
+},
+{
+"s": "red-river-shiner",
+"fish": "Red River shiner",
+"q": "When one fish takes another one's place, how long before anybody notices?",
+"my_read": ""
+},
+{
+"s": "river-shiner",
+"fish": "River shiner",
+"q": "There are more than a dozen shiners in Kansas. How would you tell two of them apart?",
+"my_read": ""
+},
+{
+"s": "bigeye-shiner",
+"fish": "Bigeye shiner",
+"q": "What good are big eyes if the water turns brown?",
+"my_read": ""
+},
+{
+"s": "ghost-shiner",
+"fish": "Ghost shiner",
+"q": "What eats a fish that small, and what does a fish that small eat?",
+"my_read": ""
+},
+{
+"s": "arkansas-river-shiner",
+"fish": "Arkansas River shiner",
+"q": "If you could put one fish back in one river, would you pick this one?",
+"my_read": ""
+},
+{
+"s": "ozark-minnow",
+"fish": "Ozark minnow",
+"q": "A few streams in one corner of Kansas are really Ozark streams. What else crossed over with them?",
+"my_read": ""
+},
+{
+"s": "carmine-shiner",
+"fish": "Carmine shiner",
+"q": "Where in Kansas does the water start to look different to you?",
+"my_read": ""
+},
+{
+"s": "silverband-shiner",
+"fish": "Silverband shiner",
+"q": "One fish, one time. Was it lost, or did we stop looking?",
+"my_read": ""
+},
+{
+"s": "sand-shiner",
+"fish": "Sand shiner",
+"q": "A sandy river moves its own bottom. What's it like to live on ground that won't sit still?",
+"my_read": ""
+},
+{
+"s": "topeka-shiner",
+"fish": "Topeka shiner",
+"q": "A pond upstream is full of bass. What happens to the minnows below it when that pond floods?",
+"my_read": ""
+},
+{
+"s": "mimic-shiner",
+"fish": "Mimic shiner",
+"q": "It got its name for looking like other shiners. How sure are you about the last minnow you called a minnow?",
+"my_read": ""
+},
+{
+"s": "suckermouth-minnow",
+"fish": "Suckermouth minnow",
+"q": "Which creeks near you ran all last summer?",
+"my_read": ""
+},
+{
+"s": "southern-redbelly-dace",
+"fish": "Southern redbelly dace",
+"q": "When did you last see a spring running?",
+"my_read": ""
+},
+{
+"s": "bluntnose-minnow",
+"fish": "Bluntnose minnow",
+"q": "Lift a flat rock in a creek in June, look, and set it back the way it was. What was under it?",
+"my_read": ""
+},
+{
+"s": "fathead-minnow",
+"fish": "Fathead minnow",
+"q": "A creek dries down to one pool. Who makes it to October?",
+"my_read": ""
+},
+{
+"s": "slim-minnow",
+"fish": "Slim minnow",
+"q": "What's living in the creek you drive over every day?",
+"my_read": ""
+},
+{
+"s": "bullhead-minnow",
+"fish": "Bullhead minnow",
+"q": "If you had to name five fish in your closest river without looking, could you?",
+"my_read": ""
+},
+{
+"s": "flathead-chub",
+"fish": "Flathead chub",
+"q": "It was built for big, wild plains rivers. Which ones are still like that?",
+"my_read": ""
+},
+{
+"s": "western-blacknose-dace",
+"fish": "Western blacknose dace",
+"q": "How do you look after a fish that only has a few creeks left here?",
+"my_read": ""
+},
+{
+"s": "creek-chub",
+"fish": "Creek chub",
+"q": "In a creek too small for bass, who's the bass?",
+"my_read": ""
+},
+{
+"s": "common-carp",
+"fish": "Common carp",
+"q": "In 1880 people were glad to get this fish. What changed?",
+"my_read": ""
+},
+{
+"s": "goldfish",
+"fish": "Goldfish",
+"q": "Where did yours end up?",
+"my_read": ""
+},
+{
+"s": "grass-carp",
+"fish": "Grass carp",
+"q": "If the weeds go away, who just lost their hiding place?",
+"my_read": ""
+},
+{
+"s": "silver-carp",
+"fish": "Silver carp",
+"q": "A baby bass eats the same tiny animals. Who gets there first?",
+"my_read": ""
+},
+{
+"s": "bighead-carp",
+"fish": "Bighead carp",
+"q": "What does the river look like in 30 years if nobody takes any out?",
+"my_read": ""
+},
+{
+"s": "rudd",
+"fish": "Rudd",
+"q": "How does a fish get here from Europe?",
+"my_read": ""
+},
+{
+"s": "river-carpsucker",
+"fish": "River carpsucker",
+"q": "How many native fish have been thrown up on the bank for looking like a carp?",
+"my_read": ""
+},
+{
+"s": "quillback",
+"fish": "Quillback",
+"q": "What could a fin like that be for?",
+"my_read": ""
+},
+{
+"s": "highfin-carpsucker",
+"fish": "Highfin carpsucker",
+"q": "Silt settles where water slows down. Where did the clean bottoms go?",
+"my_read": ""
+},
+{
+"s": "white-sucker",
+"fish": "White sucker",
+"q": "When did you last look at a sucker instead of past it?",
+"my_read": ""
+},
+{
+"s": "blue-sucker",
+"fish": "Blue sucker",
+"q": "Tuttle Creek Dam opened in 1962. Could there be a blue sucker down there that's older?",
+"my_read": ""
+},
+{
+"s": "northern-hog-sucker",
+"fish": "Northern hog sucker",
+"q": "It roots around under rocks with its nose. What does it stir up for everybody else?",
+"my_read": ""
+},
+{
+"s": "smallmouth-buffalo",
+"fish": "Smallmouth buffalo",
+"q": "Your lake was built when? Could that buffalo be older?",
+"my_read": ""
+},
+{
+"s": "bigmouth-buffalo",
+"fish": "Bigmouth buffalo",
+"q": "It has watched a hundred springs. How many of them were good ones?",
+"my_read": ""
+},
+{
+"s": "black-buffalo",
+"fish": "Black buffalo",
+"q": "What would you do differently if you knew the fish in your net was older than you?",
+"my_read": ""
+},
+{
+"s": "spotted-sucker",
+"fish": "Spotted sucker",
+"q": "What would make a sucker disappear while the bass did fine?",
+"my_read": ""
+},
+{
+"s": "river-redhorse",
+"fish": "River redhorse",
+"q": "It eats snails and mussels. What does it do when the mussels go?",
+"my_read": ""
+},
+{
+"s": "black-redhorse",
+"fish": "Black redhorse",
+"q": "Why does one river in the corner hold so many fish the rest of the state doesn't?",
+"my_read": ""
+},
+{
+"s": "golden-redhorse",
+"fish": "Golden redhorse",
+"q": "Redhorses run up creeks to spawn in spring. What's in the way?",
+"my_read": ""
+},
+{
+"s": "shorthead-redhorse",
+"fish": "Shorthead redhorse",
+"q": "One divide, two fish. How long do you think they've been apart?",
+"my_read": ""
+},
+{
+"s": "pealip-redhorse",
+"fish": "Pealip redhorse",
+"q": "What's changed on the river closest to you since 1960?",
+"my_read": ""
+},
+{
+"s": "black-bullhead",
+"fish": "Black bullhead",
+"q": "If bullheads are the only thing biting, what is the pond telling you?",
+"my_read": ""
+},
+{
+"s": "yellow-bullhead",
+"fish": "Yellow bullhead",
+"q": "Check the chin. Yellow or white whiskers. When did you last look that close at a bullhead?",
+"my_read": ""
+},
+{
+"s": "brown-bullhead",
+"fish": "Brown bullhead",
+"q": "How would you prove one was really a brown and not a black?",
+"my_read": ""
+},
+{
+"s": "blue-catfish",
+"fish": "Blue catfish",
+"q": "If the menu changes every few weeks, why would you use the same bait all year?",
+"my_read": ""
+},
+{
+"s": "channel-catfish",
+"fish": "Channel catfish",
+"q": "Grasshoppers don't live in a lake. How did they get there?",
+"my_read": ""
+},
+{
+"s": "flathead-catfish",
+"fish": "Flathead catfish",
+"q": "What else in a lake changes its whole diet as it grows up?",
+"my_read": ""
+},
+{
+"s": "slender-madtom",
+"fish": "Slender madtom",
+"q": "Why would a fish that small need a weapon?",
+"my_read": ""
+},
+{
+"s": "stonecat",
+"fish": "Stonecat",
+"q": "What's under the rocks at noon that comes out at midnight?",
+"my_read": ""
+},
+{
+"s": "tadpole-madtom",
+"fish": "Tadpole madtom",
+"q": "It likes still, weedy water. Where's that left?",
+"my_read": ""
+},
+{
+"s": "brindled-madtom",
+"fish": "Brindled madtom",
+"q": "How far can you see down in the creek closest to you?",
+"my_read": ""
+},
+{
+"s": "freckled-madtom",
+"fish": "Freckled madtom",
+"q": "How many kinds of catfish did you think Kansas had?",
+"my_read": ""
+},
+{
+"s": "neosho-madtom",
+"fish": "Neosho madtom",
+"q": "Its whole world is one river system. What would you want to know before you changed that river?",
+"my_read": ""
+},
+{
+"s": "northern-pike",
+"fish": "Northern pike",
+"q": "What does a pond look like to a fish built to sit still and strike?",
+"my_read": ""
+},
+{
+"s": "rainbow-trout",
+"fish": "Rainbow trout",
+"q": "What's the water temperature in July, and what would a trout do about it?",
+"my_read": ""
+},
+{
+"s": "burbot",
+"fish": "Burbot",
+"q": "A cod in Kansas. What kind of river was the Missouri when that made sense?",
+"my_read": ""
+},
+{
+"s": "blackstripe-topminnow",
+"fish": "Blackstripe topminnow",
+"q": "Watch the edge of a creek pool for five minutes. Who's working the ceiling?",
+"my_read": ""
+},
+{
+"s": "plains-killifish",
+"fish": "Northern plains killifish",
+"q": "How shallow can water get and still be a fish's home?",
+"my_read": ""
+},
+{
+"s": "plains-topminnow",
+"fish": "Plains topminnow",
+"q": "Where would you look first?",
+"my_read": ""
+},
+{
+"s": "western-mosquitofish",
+"fish": "Western mosquitofish",
+"q": "It eats mosquitoes. It eats other things too. Which ones?",
+"my_read": ""
+},
+{
+"s": "red-river-pupfish",
+"fish": "Red River pupfish",
+"q": "How does a 2 inch fish cross from one river to another?",
+"my_read": ""
+},
+{
+"s": "brook-silverside",
+"fish": "Brook silverside",
+"q": "What does a fish with two summers do with the first one?",
+"my_read": ""
+},
+{
+"s": "inland-silverside",
+"fish": "Inland silverside",
+"q": "New bait fish in the lake. Who wins and who loses?",
+"my_read": ""
+},
+{
+"s": "banded-sculpin",
+"fish": "Banded sculpin",
+"q": "How many fish have looked at you that you never saw?",
+"my_read": ""
+},
+{
+"s": "white-bass",
+"fish": "White bass",
+"q": "They run up rivers in spring. What are they looking for up there?",
+"my_read": ""
+},
+{
+"s": "striped-bass",
+"fish": "Striped bass",
+"q": "What does a lake need to feed a fish that grew up chasing herring?",
+"my_read": ""
+},
+{
+"s": "wiper",
+"fish": "Wiper",
+"q": "If a lake needs a truck to keep a fish in it, is it still part of the lake?",
+"my_read": ""
+},
+{
+"s": "white-perch",
+"fish": "White perch",
+"q": "It came in small. How would you know if one was in your bait bucket?",
+"my_read": ""
+},
+{
+"s": "yellow-bass",
+"fish": "Yellow bass",
+"q": "How would you tell it from a white bass in five seconds?",
+"my_read": ""
+},
+{
+"s": "rock-bass",
+"fish": "Rock bass",
+"q": "Red eyes and a big mouth. What's it built to do?",
+"my_read": ""
+},
+{
+"s": "green-sunfish",
+"fish": "Green sunfish",
+"q": "A dry creek bed gets its water back. Why is this fish always first?",
+"my_read": ""
+},
+{
+"s": "warmouth",
+"fish": "Warmouth",
+"q": "Look at the mouth on it. What does that say about its supper?",
+"my_read": ""
+},
+{
+"s": "orangespotted-sunfish",
+"fish": "Orangespotted sunfish",
+"q": "Would you walk past it, or stop and look at the colors?",
+"my_read": ""
+},
+{
+"s": "bluegill",
+"fish": "Bluegill",
+"q": "If one rule doesn't grow bigger bluegill, what would you try next?",
+"my_read": ""
+},
+{
+"s": "longear-sunfish",
+"fish": "Longear sunfish",
+"q": "Why would a fish want to be that easy to see?",
+"my_read": ""
+},
+{
+"s": "redear-sunfish",
+"fish": "Redear sunfish",
+"q": "Who else in the pond eats snails?",
+"my_read": ""
+},
+{
+"s": "smallmouth-bass",
+"fish": "Smallmouth bass",
+"q": "It likes rock and clear water. Which Kansas lakes have both?",
+"my_read": ""
+},
+{
+"s": "spotted-bass",
+"fish": "Spotted bass",
+"q": "How many of these have you called a largemouth?",
+"my_read": ""
+},
+{
+"s": "largemouth-bass",
+"fish": "Largemouth bass",
+"q": "Everybody knows this fish. What do you know about it that you figured out yourself?",
+"my_read": ""
+},
+{
+"s": "white-crappie",
+"fish": "White crappie",
+"q": "What makes a good crappie year, and could you see it coming?",
+"my_read": ""
+},
+{
+"s": "black-crappie",
+"fish": "Black crappie",
+"q": "How do you tell a black from a white without looking at the color?",
+"my_read": ""
+},
+{
+"s": "greenside-darter",
+"fish": "Greenside darter",
+"q": "What's it like to live in fast water and never float?",
+"my_read": ""
+},
+{
+"s": "bluntnose-darter",
+"fish": "Bluntnose darter",
+"q": "Who else lives in the kind of creek nobody stops to look at?",
+"my_read": ""
+},
+{
+"s": "arkansas-darter",
+"fish": "Arkansas darter",
+"q": "A lot of its streams start at springs. What starts the springs?",
+"my_read": ""
+},
+{
+"s": "fantail-darter",
+"fish": "Fantail darter",
+"q": "What would you see if you put your face in the water and held still?",
+"my_read": ""
+},
+{
+"s": "slough-darter",
+"fish": "Slough darter",
+"q": "Sloughs get drained and filled. Who moves out?",
+"my_read": ""
+},
+{
+"s": "least-darter",
+"fish": "Least darter",
+"q": "How would you even find it?",
+"my_read": ""
+},
+{
+"s": "sunburst-darter",
+"fish": "Sunburst darter",
+"q": "Kansas has fish as bright as a reef. Did anybody ever tell you that?",
+"my_read": ""
+},
+{
+"s": "johnny-darter",
+"fish": "Johnny darter",
+"q": "What would you check first in a creek that lost its darters?",
+"my_read": ""
+},
+{
+"s": "orangethroat-darter",
+"fish": "Orangethroat darter",
+"q": "In April, look in the riffles. Orange and blue, 2 inches long. Did you know that was down there?",
+"my_read": ""
+},
+{
+"s": "highland-darter",
+"fish": "Highland darter",
+"q": "How many fish are we still calling by the wrong name?",
+"my_read": ""
+},
+{
+"s": "redfin-darter",
+"fish": "Redfin darter",
+"q": "If a fish is only in a handful of streams, who's watching them?",
+"my_read": ""
+},
+{
+"s": "banded-darter",
+"fish": "Banded darter",
+"q": "What does steady water have that a flashy creek doesn't?",
+"my_read": ""
+},
+{
+"s": "logperch",
+"fish": "Logperch",
+"q": "Watch a stony run and look for one that moves. Who's turning rocks?",
+"my_read": ""
+},
+{
+"s": "channel-darter",
+"fish": "Channel darter",
+"q": "Most people will never see this fish. Is that a reason to know about it, or not to?",
+"my_read": ""
+},
+{
+"s": "blackside-darter",
+"fish": "Blackside darter",
+"q": "If one creek holds nearly all of a fish, what's the plan for that creek?",
+"my_read": ""
+},
+{
+"s": "slenderhead-darter",
+"fish": "Slenderhead darter",
+"q": "Built like a pencil, living in a current. Coincidence?",
+"my_read": ""
+},
+{
+"s": "river-darter",
+"fish": "River darter",
+"q": "A darter that likes big water. What does a dam do to it?",
+"my_read": ""
+},
+{
+"s": "yellow-perch",
+"fish": "Yellow perch",
+"q": "It does great up north. What's different about a Kansas lake?",
+"my_read": ""
+},
+{
+"s": "sauger",
+"fish": "Sauger",
+"q": "It sees in dirty water. Who does that give an edge over?",
+"my_read": ""
+},
+{
+"s": "walleye",
+"fish": "Walleye",
+"q": "If your best lake turned muddy tomorrow, would this fish mind?",
+"my_read": ""
+},
+{
+"s": "saugeye",
+"fish": "Saugeye",
+"q": "If you catch one, how do you know which you've got?",
+"my_read": ""
+},
+{
+"s": "freshwater-drum",
+"fish": "Freshwater drum",
+"q": "Everybody throws it back. What if we've got that backwards?",
+"my_read": ""
+}
+]

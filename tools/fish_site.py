@@ -44,6 +44,7 @@ def credit(p,e):
     lic={'cc-by':('CC BY 4.0','https://creativecommons.org/licenses/by/4.0/'),'cc-by-sa':('CC BY-SA 4.0','https://creativecommons.org/licenses/by-sa/4.0/'),'cc0':('CC0','https://creativecommons.org/publicdomain/zero/1.0/'),'pd':('public domain',None)}[p['lic']]
     return f'<a href="{e(p["page"])}">Photo: {e(by)}</a>, '+(f'<a href="{lic[1]}">{lic[0]}</a>' if lic[1] else lic[0])+'. Sized to fit.'
 def build(G):
+    MR={x['s']:x['my_read'] for x in json.load(open(G['R']+'/data/my_reads.json'))} if os.path.exists(G['R']+'/data/my_reads.json') else {}   # Ernesto's own words only. Empty until he writes them.
     page,e,A,D,R,U,DAY,NEWS=(G[k] for k in('page','e','A','D','R','U','DAY','NEWS'))
     import fish_notes as N
     X=json.load(open(R+'/data/fish_atlas.json'));SH=json.load(open(R+'/data/basin_shapes.json'));F=X['fish'];B=X['basins'];by={f['s']:f for f in F};O=D+'fish/';os.makedirs(O,exist_ok=True)
@@ -82,7 +83,7 @@ def build(G):
         jar=f'KU has {f["n"]} jar{"s" if f["n"]!=1 else ""} of them from Kansas'+(f', the oldest from {f["y0"]} and the newest from {f["y1"]}' if f['n']>1 and f['y0']!=f['y1'] else f', from {f["y0"]}' if f['y0'] else '')+'.'
         ph=f['ph'];fig=f'<figure class="ph"><img src="img/{s}.webp" alt="{e(f["c"])}, {e(f["sci"])}" width="{ph["pw"]}" height="{ph["ph"]}"><figcaption>{credit(ph,e)}</figcaption></figure>' if ph else '<p class="np big">Nobody has shared a free photo of this one that I could find. If you\'ve got one you took, I\'d like to use it.</p>'
         body=f'''<h1 class="t">{e(f["c"])}</h1><p class="sci">{e(f["sci"])}</p><p class="tags">{tags(f)}</p>{fig}<p class="lead">{h}</p>{'<p class="s">KU is the University of Kansas. It keeps a fish collection in jars, and each number here is a jar.</p>' if 'KU' in h else ''}
-<div class="ask"><b>Take this one outside</b><p>{q}</p></div>
+<div class="ask"><b>Take this one outside</b><p>{q}</p></div>{f'<div class="ask"><b>My read</b><p>{e(MR[s])}</p></div>' if MR.get(s) else ''}
 <h2>Where has it been found?</h2>{mp}<p class="s">Each shape is a river basin, not a lake or a creek. That\'s on purpose. {jar} A blank basin can mean it isn\'t there, or it can mean nobody looked.</p>
 {f"<h2>When did people find it?</h2><div class=w>{bars}</div><p class=s>Jars by decade. The tall ones are mostly when crews went out looking, so read them as effort, not as a count of fish.</p>" if bars else ""}
 {f"<h2>The facts</h2>{facts}" if facts else ""}{f"<h2>Keep going</h2><div class=nx>{upb}</div>" if upb else ""}
@@ -115,5 +116,5 @@ def build(G):
 <h2>Where this comes from</h2><div class="col"><p>The {A(KU,"University of Kansas")} has been putting Kansas fish in jars since the 1880s. I matched {jars:,} of those jars to the river basin they came from, then added federal records and the state's own lists. The photos are real fish, shared by the people who took them.</p><p>A jar tells you a fish was there on that day. An empty basin doesn't tell you it's gone. Sometimes it only means nobody looked. So if you see something that isn't on here, that's worth telling somebody.</p><p>You'll only ever see river basins here, never the creek. Some of these fish don't have many places left.</p>
 <p>A {A("https://doi.org/10.1660/0022-8443(2005)108[0032:CSONFS]2.0.CO;2","2005 review")} counted 116 native fish in Kansas and said 54 of them needed help. Today {sum(1 for f in F if f["st"])} are on the state's lists: 5 endangered, 9 threatened and 34 in need of conservation. {A("../water/dams-and-dry-rivers.html","Here's why")}.</p></div></div>
 <p class="s src">Sources: {A(KU,"University of Kansas fish collection")}, CC BY 4.0. {A(FT,"FishTraits")}. {A(RNG,"USGS fish ranges")}. {A("https://nas.er.usgs.gov/","USGS Nonindigenous Aquatic Species")}. {A(R1,"K.A.R. 115-15-1")}. {A(R2,"K.A.R. 115-15-2")}. {A(R14,"K.A.R. 115-25-14")}. {A(N.SRC["GPN"][1],N.SRC["GPN"][0])}. Checked December 21, 2026.</p>''','fish/card.jpg',None,[('Fish of Kansas','fish/')],'<script src="data.js"></script><script src="fish.js"></script>')
-    json.dump([[c,q] for c,q in qs],open(R+'/data/fish_questions.json','w'),ensure_ascii=False,indent=0)
+    json.dump([dict(s=f['s'],fish=f['c'],q=N.NOTE[f['s']]['q'],my_read=MR.get(f['s'],'')) for f in F],open(R+'/data/my_reads.json','w'),ensure_ascii=False,indent=0)
     return dict(F=F,B=B,cnt=cnt,corner=corner,jars=jars,allb=allb)
