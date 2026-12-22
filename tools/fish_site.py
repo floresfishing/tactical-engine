@@ -47,6 +47,7 @@ def credit(p,e):
 PAIR=dict(tail='Which catfish is it?',rays='Blue catfish or channel catfish?',lip='Flathead or bullhead?',jaw='Largemouth or smallmouth?',side='Smallmouth or spotted bass?',flat='Crappie or sunfish?',spines='White crappie or black crappie?',mouth='Bluegill or green sunfish?',flap='Bluegill, redear or longear?',fins='White bass or white perch?',stripes='White bass or wiper?',build='Wiper or striped bass?',blotch='Walleye, sauger or saugeye?')
 NOTE2=dict(side=('smallmouth-bass','spotted-bass'),mouth=('green-sunfish',),fins=('white-perch',))
 def idpage(page,A,e):
+    import boxes
     """The whole key on one page, for people who search "what fish did I catch" and for anybody with no signal."""
     def card(a):
         to=a[4];fish=to[0]=='=';n=CK.FISH[to[1:]]['n'].lower() if fish else '';an='an ' if n[:1] in 'aeiou' and n else 'a '
@@ -64,7 +65,7 @@ def idpage(page,A,e):
     page('fish/what-did-i-catch.html','What Fish Did I Catch? Kansas Fish Identification','Kansas fish identification with pictures. Blue or channel cat, white or black crappie, walleye, sauger or saugeye. One thing to look at for each one.',f'''<h1 class="t">What fish did I catch?</h1><p class="lead">Start with the closest one. From there it comes down to one thing you can see, count or feel.</p><p><a class="btn" href="../app/?catch">Do it one tap at a time</a></p><p class="s">That one also tells you if you can keep it at your lake.</p>
 <div class="g sm lf">{fam}</div>{body}
 <h2>Still stumped?</h2><p>Take a picture of its whole side and one of the fin under the tail before you let it go. Then look through {A("./","all 138 Kansas fish")}.</p>
-<p class="s src">Sources: {", ".join(A(u,e(t)) for t,u in CK.SRC)}, West Virginia and Minnesota's field guides. Checked December 22, 2026. Drawings made with AI, then corrected against field guides. Photos, cropped: {cr}.</p>''','fish/what-did-i-catch.jpg',None,[('Fish of Kansas','fish/'),('What fish did I catch?','fish/what-did-i-catch.html')])
+<p class="s src">Sources: {", ".join(A(u,e(t)) for t,u in CK.SRC)}, West Virginia and Minnesota's field guides. Checked December 22, 2026. Drawings made with AI, then corrected against field guides. Photos, cropped: {cr}.</p>{boxes.SIGN()}{boxes.TELL('../')}''','fish/what-did-i-catch.jpg',None,[('Fish of Kansas','fish/'),('What fish did I catch?','fish/what-did-i-catch.html')])
 def build(G):
     MR={x['s']:x['my_read'] for x in json.load(open(G['R']+'/data/my_reads.json'))} if os.path.exists(G['R']+'/data/my_reads.json') else {}   # Ernesto's own words only. Empty until he writes them.
     page,e,A,D,R,U,DAY,NEWS=(G[k] for k in('page','e','A','D','R','U','DAY','NEWS'))
@@ -138,7 +139,7 @@ def build(G):
             dd=(dd+' '+z).strip()
         dd=(dd or ds[:150])
         if len(dd)<70:dd+=f' See where {f["c"].lower()} has been found in Kansas, basin by basin.'
-        page(f'fish/{s}.html',T,dd,body,f'fish/img/{s}.webp' if ph else None,[{"@type":"Taxon","name":f['c'],"alternateName":f['sci'],"taxonRank":"species","url":U+f'fish/{s}.html'}|({"image":U+f'fish/img/{s}.webp'} if ph else {})],[('Fish of Kansas','fish/'),(f['c'],f'fish/{s}.html')],TAP if s in PL else '')
+        page(f'fish/{s}.html',T,dd,body+NEWS,f'fish/img/{s}.webp' if ph else None,[{"@type":"Taxon","name":f['c'],"alternateName":f['sci'],"taxonRank":"species","url":U+f'fish/{s}.html'}|({"image":U+f'fish/img/{s}.webp'} if ph else {})],[('Fish of Kansas','fish/'),(f['c'],f'fish/{s}.html')],TAP if s in PL else '')
     # index
     data=dict(f=[[f['s'],f['c'],f['sci'],tagt[f['tag']][1] if not f['st'] else stt[f['st']],f['tag'],f['st'],1 if f['s'] in CATCH else 0,allb(f),1 if f['ph'] else 0] for f in F],b=[[b[1],b[2]] for b in B],p=[SH['p'][b[0]] for b in B],pl=list(PL),t=X['towns'],w=SH['w'],h=SH['h'],ks=SH['ks'])
     data['kp']=sorted({'../'+a[2] for s in CK.STEPS.values() for a in s['a'] if a[2].startswith('app/')})

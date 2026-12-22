@@ -133,9 +133,11 @@ $("snd").onclick=async()=>{const s=L.s,u=new URL("../drain/"+s+".html",location.
   open("cards/"+s+".jpg","_blank")};
 
 /* ---------- shell ---------- */
+/* /drain/<lake>.html shows the app in a frame on its page */
+const FRAMED=self!==top;if(FRAMED)document.head.append(Object.assign(document.createElement("base"),{target:"_top"}));
 function lay(){const p=$("panel").getBoundingClientRect(),t=$("top").getBoundingClientRect(),w=$("alert");w.style.top=t.bottom+10+"px";if(!gl3)return;Lake3D.free.top=(w.hidden?t.bottom:w.getBoundingClientRect().bottom)+4;Lake3D.free.bottom=innerWidth>=900?40:innerHeight-p.top+6}
 async function pick(k){
-  stop();L=LAKES.find(x=>x.s===k)||LAKES.find(x=>x.s==="milford");$("nm").textContent=L.k;$("nm").style.setProperty("--n",L.k.length);document.title=L.k+" · Flores Fishing";$("derby").hidden=!L.e;if(L.e){L.ed=dayOf(L.e);$("derby").textContent="Derby day, "+md(L.e)}try{history.replaceState(null,"","?lake="+L.s)}catch(e){}store.set("ff-lake2",L.s);WX=null;LV=null;doy=null;$("alert").hidden=true;S.pick=null;lastT="";if(gl3)Lake3D.follow(null);if(L.s==="milford"&&!S.seen){S.seen=1;S.fish="blu"}
+  stop();L=LAKES.find(x=>x.s===k)||LAKES.find(x=>x.s==="milford");$("nm").textContent=L.k;$("nm").style.setProperty("--n",L.k.length);document.title=L.k+" · Flores Fishing";$("derby").hidden=!L.e;if(L.e){L.ed=dayOf(L.e);$("derby").textContent="Derby day, "+md(L.e)}try{history.replaceState(null,"","?lake="+L.s)}catch(e){}store.set("ff-lake2",L.s);if(FRAMED)parent.postMessage({ff:{s:L.s,k:L.k,d:L.d,pg:L.pg}},location.origin);WX=null;LV=null;doy=null;$("alert").hidden=true;S.pick=null;lastT="";if(gl3)Lake3D.follow(null);if(L.s==="milford"&&!S.seen){S.seen=1;S.fish="blu"}
   const me=L,c=store.get("ff2-"+L.s)||{},save=o=>store.set("ff2-"+me.s,Object.assign(store.get("ff2-"+me.s)||{},o));
   const lev=d=>{LV=d;if(gl3)Lake3D.set({L:d.off});status();ribbon()};
   const useWx=(p,at)=>{WX={d:days(p),at};const mph=x=>x*.621371,t=Math.floor(Date.now()/36e5)*36e5,g=(q,f)=>expand(p[q],f)[t],w=g("windSpeed",mph),d=g("windDirection",x=>x);WX.now=w==null||d==null?null:{w:Math.round(w),g:Math.round(Math.max(g("windGust",mph)||w,w)),d,c:g("skyCover",x=>x)};
