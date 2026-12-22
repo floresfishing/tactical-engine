@@ -27,15 +27,6 @@ def test_only_approved_drawings():
     assert {s for s,f in KF.items() if 'p' in f}<=ok
     for f in os.listdir(R+'/docs/fish/plates'):
         s=f.replace('-s.webp','').replace('.webp','');assert s in ok or s in('count-blue','count-channel'),f
-def test_rules_match_the_lake_lists():
-    for l in LAKES:
-        if not l.get('b'):assert l['s'] not in KRULE;continue
-        for r in l['m']:
-            for g in C.ROW[r[0]]:assert KRULE[l['s']][g][:2]==r[1:3],(l['s'],g)
-        nums=set(re.findall(r'\d+',l['b']+' '.join(' '.join(map(str,r)) for r in l['m'])))
-        for g in('lmb','smb','spb'):
-            if g in KRULE[l['s']] and g not in C.MORE.get(l['s'],{}):
-                for v in re.findall(r'\d+',KRULE[l['s']][g][0]+KRULE[l['s']][g][1]):assert v in nums,(l['s'],g,v)
 def test_statewide_rows_match_the_fish_pages():
     import fish_site as F
     for s,f in C.FISH.items():

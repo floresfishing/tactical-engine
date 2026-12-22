@@ -1,0 +1,555 @@
+{
+"bone-creek": [
+"Largemouth: keep 5 a day, 18 inches or longer. The state's two lists don't match here, and that keeps you legal on both.",
+[
+[
+"Crappie",
+"20 a day",
+"no length limit"
+],
+[
+"Walleye",
+"2 a day",
+"18 inches"
+],
+[
+"Saugeye",
+"2 a day",
+"18 inches",
+"The state's limits table says 2 and its rule book says 5. Keep 2 and you're legal on both."
+],
+[
+"Channel catfish",
+"5 a day",
+"15 inches"
+]
+]
+],
+"cedar-creek": [
+"Keep 2 a day, 21 inches or longer. That is one of the toughest bass limits you'll meet in Kansas, so plan on letting them go.",
+[
+[
+"Crappie",
+"50 a day",
+"no length limit"
+],
+[
+"Walleye",
+"2 a day",
+"18 inches"
+],
+[
+"Channel catfish",
+"2 a day",
+"15 inches"
+],
+[
+"Smallmouth",
+"2 a day",
+"18 inches"
+]
+]
+],
+"lake-fort-scott": [
+"Largemouth and smallmouth: keep 2 a day, 18 inches or longer. Spotted bass: 2 a day, 15 inches.",
+[
+[
+"Walleye",
+"2 a day",
+"18 inches"
+],
+[
+"Channel catfish",
+"2 a day",
+"15 inches"
+],
+[
+"Smallmouth",
+"2 a day",
+"18 inches"
+]
+]
+],
+"milford": [
+"Keep 5 a day, 15 inches or longer.",
+[
+[
+"Blue catfish",
+"10 a day",
+"release 28 to 40 inches, only 1 over 40"
+],
+[
+"Walleye",
+"2 a day",
+"21 inches"
+],
+[
+"Crappie",
+"50 a day",
+"no length limit"
+],
+[
+"Channel catfish",
+"10 a day",
+"no length limit"
+],
+[
+"Wiper",
+"5 a day",
+"no length limit"
+]
+]
+],
+"wilson": [
+"Keep 5 a day, 15 inches or longer.",
+[
+[
+"Walleye",
+"5 a day",
+"15 inches"
+],
+[
+"Crappie",
+"50 a day",
+"no length limit"
+],
+[
+"Channel catfish",
+"10 a day",
+"no length limit"
+],
+[
+"Striped bass",
+"2 a day",
+"no length limit"
+]
+]
+],
+"melvern": [
+"Keep 5 a day, 18 inches or longer. That covers largemouth, smallmouth and spotted bass.",
+[
+[
+"Crappie",
+"20 a day",
+"10 inches"
+],
+[
+"Walleye",
+"5 a day",
+"18 inches through December 31, 2026",
+"The 18 inch rule comes off January 1, 2027. After that it's the statewide rule, 15 inches. Walleye, sauger and saugeye count together."
+],
+[
+"Saugeye",
+"5 a day",
+"18 inches through December 31, 2026"
+],
+[
+"Sauger",
+"5 a day",
+"18 inches through December 31, 2026"
+],
+[
+"Wiper",
+"2 a day",
+"no length limit"
+],
+[
+"Blue catfish",
+"10 a day",
+"only 1 at 30 inches or longer"
+],
+[
+"Channel catfish",
+"10 a day",
+"no length limit"
+]
+]
+],
+"big-hill": [
+"Largemouth from 15 to 21 inches go back. You can keep 5 a day that are shorter or longer than that. Smallmouth have to be 18 inches, spotted bass 15.",
+[
+[
+"Crappie",
+"50 a day",
+"no length limit"
+],
+[
+"Walleye",
+"5 a day",
+"18 inches"
+],
+[
+"Channel catfish",
+"10 a day",
+"no length limit"
+],
+[
+"Flathead",
+"5 a day",
+"no length limit"
+]
+]
+],
+"perry": [
+"Largemouth and smallmouth: keep 5 a day, 18 inches or longer.",
+[
+[
+"Crappie",
+"20 a day",
+"10 inches"
+],
+[
+"Walleye, sauger, saugeye",
+"5 a day",
+"18 inches"
+],
+[
+"Blue catfish",
+"10 a day",
+"only 1 at 30 inches or longer"
+],
+[
+"Channel catfish",
+"10 a day",
+"no length limit"
+],
+[
+"Flathead",
+"5 a day",
+"no length limit"
+]
+]
+],
+"clinton": [
+"Largemouth and smallmouth: keep 5 a day, 18 inches or longer.",
+[
+[
+"Crappie",
+"20 a day",
+"10 inches"
+],
+[
+"Walleye",
+"5 a day",
+"15 inches"
+],
+[
+"Blue catfish",
+"10 a day",
+"only 1 at 30 inches or longer"
+],
+[
+"Wiper",
+"2 a day",
+"18 inches"
+],
+[
+"Channel catfish",
+"10 a day",
+"no length limit"
+]
+]
+],
+"el-dorado": [
+"Keep 5 a day, 15 inches or longer.",
+[
+[
+"Crappie",
+"20 a day",
+"no length limit"
+],
+[
+"Walleye",
+"2 a day",
+"21 inches"
+],
+[
+"Wiper",
+"2 a day",
+"21 inches"
+],
+[
+"Blue catfish",
+"10 a day",
+"only 1 at 30 inches or longer"
+],
+[
+"Channel catfish",
+"10 a day",
+"no length limit"
+]
+]
+],
+"cheney": [
+"Keep 5 a day, 15 inches or longer.",
+[
+[
+"Crappie",
+"20 a day",
+"10 inches"
+],
+[
+"Walleye and saugeye",
+"2 a day",
+"21 inches"
+],
+[
+"Wiper and striped bass",
+"2 a day",
+"21 inches"
+],
+[
+"Blue catfish",
+"10 a day",
+"only 1 at 30 inches or longer"
+],
+[
+"Channel catfish",
+"10 a day",
+"no length limit"
+]
+]
+],
+"hillsdale": [
+"Largemouth: keep 5 a day, 18 inches or longer.",
+[
+[
+"Crappie",
+"20 a day",
+"10 inches"
+],
+[
+"Walleye",
+"5 a day",
+"18 inches"
+],
+[
+"Channel catfish",
+"10 a day",
+"no length limit"
+],
+[
+"Flathead",
+"5 a day",
+"no length limit"
+]
+]
+],
+"lake-shawnee": [
+"Largemouth and smallmouth: keep 2 a day, 18 inches or longer.",
+[
+[
+"Crappie",
+"50 a day",
+"no length limit"
+],
+[
+"Walleye",
+"2 a day",
+"18 inches"
+],
+[
+"Wiper",
+"5 a day",
+"18 inches"
+],
+[
+"Channel catfish",
+"10 a day",
+"no length limit"
+],
+[
+"Trout",
+"5 a day",
+"trout permit needed in season"
+]
+]
+],
+"marion": [
+"Largemouth: keep 5 a day, 18 inches or longer.",
+[
+[
+"Walleye",
+"3 a day",
+"18 inches",
+"Only 1 can be 21 inches or longer."
+],
+[
+"Crappie",
+"20 a day",
+"no length limit"
+],
+[
+"Channel catfish",
+"10 a day",
+"no length limit"
+]
+]
+],
+"toronto": [
+"Keep 5 a day, 15 inches or longer.",
+[
+[
+"Crappie",
+"50 a day",
+"no length limit"
+],
+[
+"Channel catfish",
+"10 a day",
+"no length limit"
+],
+[
+"Flathead",
+"5 a day",
+"no length limit"
+]
+]
+],
+"pomona": [
+"Keep 5 a day, 15 inches or longer.",
+[
+[
+"Walleye and saugeye",
+"5 a day",
+"18 inches"
+],
+[
+"Wiper",
+"2 a day",
+"18 inches"
+],
+[
+"Blue catfish",
+"5 a day",
+"no length limit"
+],
+[
+"Crappie",
+"50 a day",
+"no length limit"
+],
+[
+"Channel catfish",
+"10 a day",
+"no length limit"
+]
+]
+],
+"wyandotte-county": [
+"Largemouth: keep 5 a day, 15 inches or longer. Smallmouth: 5 a day, 18 inches.",
+[
+[
+"Walleye",
+"2 a day",
+"18 inches"
+],
+[
+"Wiper",
+"2 a day",
+"18 inches"
+],
+[
+"Crappie",
+"50 a day",
+"no length limit"
+],
+[
+"Channel catfish",
+"5 a day",
+"no length limit"
+]
+]
+],
+"elk-city": [
+"Keep 5 a day, 15 inches or longer.",
+[
+[
+"Blue catfish",
+"10 a day",
+"only 1 at 30 inches or longer"
+],
+[
+"Crappie",
+"50 a day",
+"no length limit"
+],
+[
+"Saugeye",
+"5 a day",
+"15 inches"
+],
+[
+"Channel catfish",
+"10 a day",
+"no length limit"
+]
+]
+],
+"lone-star": [
+"Largemouth from 13 to 18 inches go back. You can keep 5 a day that are shorter or longer than that. Smallmouth: 2 a day, 18 inches.",
+[
+[
+"Crappie",
+"50 a day",
+"no length limit"
+],
+[
+"Channel catfish",
+"10 a day",
+"15 inches"
+],
+[
+"Wiper",
+"5 a day",
+"18 inches"
+]
+]
+],
+"fall-river": [
+"Keep 5 a day, 15 inches or longer.",
+[
+[
+"Crappie",
+"50 a day",
+"no length limit"
+],
+[
+"Channel catfish",
+"10 a day",
+"no length limit"
+],
+[
+"Flathead",
+"5 a day",
+"no length limit"
+]
+]
+],
+"tuttle-creek": [
+"Largemouth: keep 5 a day, 18 inches or longer.",
+[
+[
+"Blue catfish",
+"10 a day",
+"only 1 at 30 inches or longer"
+],
+[
+"Crappie",
+"50 a day",
+"no length limit"
+],
+[
+"Saugeye",
+"5 a day",
+"15 inches"
+],
+[
+"Channel catfish",
+"10 a day",
+"no length limit"
+]
+]
+]
+}

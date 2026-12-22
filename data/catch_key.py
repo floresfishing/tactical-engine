@@ -2,7 +2,7 @@
 Every split comes from a published guide (SRC). Drawings are the ones Ernesto approved (data/plates.json). Photos have free licenses (CRED).
 Used by tools/build_key.py, which writes docs/app/key.js, and by tools/fish_site.py for the one-page version."""
 M='https://mdc.mo.gov/discover-nature/field-guide/'
-SRC=[("Missouri's field guides",M+'black-bullhead'),("Texas Parks and Wildlife's bass guide",'https://tpwd.texas.gov/regulations/outdoor-annual/fishing/freshwater-fishing/bass-identification'),("KDWP on white perch",'https://ksoutdoors.com/Fishing/Aquatic-Nuisance-Species/Aquatic-Nuisance-Species-List/White-Perch'),("KDWP's walleye, sauger and saugeye poster",'https://kgi.contentdm.oclc.org/digital/api/collection/p16884coll14/id/646/download'),("K.A.R. 115-25-14, the statewide limits",'https://sos.ks.gov/publications/Register/Volume-44/Issues/Issue-28/07-10-25-53302.html')]
+SRC=[("Missouri's field guides",M+'black-bullhead'),("Texas Parks and Wildlife's bass guide",'https://tpwd.texas.gov/regulations/outdoor-annual/fishing/freshwater-fishing/bass-identification'),("KDWP on white perch",'https://www.ksoutdoors.gov/discover-learn/aquatic-invasive-species'),("KDWP's walleye, sauger and saugeye poster",'https://kgi.contentdm.oclc.org/digital/api/collection/p16884coll14/id/646/download'),("K.A.R. 115-25-14, the statewide limits",'https://sos.ks.gov/publications/Register/Volume-44/Issues/Issue-28/07-10-25-53302.html')]
 I='https://www.inaturalist.org/photos/'
 # picture -> who took it. No entry means it's one of the drawings.
 CRED={'jaw-top':('Evan','cc-by',758211313),'jaw-under':('Quinn','cc-by',422626940),'side-bars':('Quinn','cc-by',422626940),'side-rows':('Nick Tobler (Cowturtle)','cc-by',446441723),'spines-7':('Patrick Hanly','cc-by',150907611),'mouth-big':('Quinn','cc-by',433367962),'flap-red':('Fishes of Texas team','cc-by-sa',4720238),'flap-long':('Quinn','cc-by',396173256),'fins-joined':('moxostoma','cc-by',115197137),'stripe-many':('shared on iNaturalist','cc0',502008402),'body-deep':('Rev. Lee A. Payne, Jr.','cc-by',693278626),'body-slim':('Christian Back','cc-by',170972334),'walleye':('Quinn','cc-by',488924946),'carp':('Quinn','cc-by',443517060),'fin-walleye':('Quinn','cc-by',488924946),'fin-sauger':('Nick Tobler (Cowturtle)','cc-by',444950547),'fin-saugeye':('Jensyn Scott','cc-by',376881973)}
@@ -87,14 +87,5 @@ FISH={
 STATE={'lmb':['5 a day','15 inches','Largemouth, smallmouth and spotted bass count together.'],'chn':['10 a day','no length limit',''],'blu':['10 a day','only 1 at 30 inches or longer',''],'flt':['5 a day','no length limit',''],'wal':['5 a day','15 inches','Walleye, sauger and saugeye count together.'],'crp':['50 a day','no length limit','Black and white crappie count together.'],'wip':['5 a day','no length limit',''],'str':['5 a day','no length limit','']}
 for a,b in(('smb','lmb'),('spb','lmb'),('sgr','wal'),('sge','wal')):STATE[a]=STATE[b]
 # names on the lake lists -> rule groups
-ROW={'Crappie':['crp'],'Walleye':['wal'],'Saugeye':['sge'],'Walleye and saugeye':['wal','sge'],'Walleye, sauger, saugeye':['wal','sgr','sge'],'Channel catfish':['chn'],'Blue catfish':['blu'],'Flathead':['flt'],'Smallmouth':['smb'],'Wiper':['wip'],'Wiper and striped bass':['wip','str'],'Striped bass':['str'],'Trout':[]}
-# bass, lake by lake, from the same bass lines the app already shows. A kind that isn't named there is left out on purpose.
-S5=['5 a day','15 inches',''];S18=['5 a day','18 inches',''];ALL=lambda r:dict(lmb=r,smb=r,spb=r)
-BASS={'milford':ALL(S5),'el-dorado':ALL(S5),'cheney':ALL(S5),'pomona':ALL(S5),'toronto':ALL(S5),'elk-city':ALL(S5),'fall-river':ALL(S5),
-'wilson':dict(lmb=S5,spb=S5,smb=['2 a day','18 inches',"The state's lists disagree on smallmouth here. This keeps you legal on both."]),
-'melvern':ALL(S18),'clinton':dict(lmb=S18,smb=S18),'perry':dict(lmb=S18,smb=S18),'hillsdale':dict(lmb=S18),'marion':dict(lmb=S18),'tuttle-creek':dict(lmb=S18),'bone-creek':dict(lmb=S18),
-'lake-shawnee':dict(lmb=['2 a day','18 inches',''],smb=['2 a day','18 inches','']),'wyandotte-county':dict(lmb=S5,smb=S18),
-'lone-star':dict(lmb=['5 a day','slot 13 18',''],smb=['2 a day','18 inches','']),'big-hill':dict(lmb=['5 a day','slot 15 21',''],smb=S18,spb=S5),
-'cedar-creek':dict(lmb=['2 a day','21 inches','']),'lake-fort-scott':dict(lmb=['2 a day','18 inches',''])}
-# more rows from the state's special table dated June 21, 2024 (in force through December 31, 2026), for fish the lake lists above left out
-MORE={'bone-creek':dict(wal=['2 a day','18 inches','']),'melvern':dict(sgr=['5 a day','18 inches through December 31, 2026',''],wip=['2 a day','no length limit','']),'lake-fort-scott':dict(spb=['2 a day','15 inches',''])}
+ROW={'Crappie':['crp'],'Walleye':['wal'],'Saugeye':['sge'],'Walleye and saugeye':['wal','sge'],'Walleye, sauger, saugeye':['wal','sgr','sge'],'Walleye and sauger':['wal','sgr'],'Sauger':['sgr'],'Channel catfish':['chn'],'Blue catfish':['blu'],'Flathead':['flt'],'Smallmouth':['smb'],'Wiper':['wip'],'Wiper and striped bass':['wip','str'],'Striped bass':['str'],'Trout':[]}
+# what each lake allows is in data/state_limits.py

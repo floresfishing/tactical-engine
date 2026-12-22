@@ -1,26 +1,23 @@
-"""The public lakes: the 8 derby lakes plus the 13 most searched. Limits checked December 21, 2026 against KDWP's special limits table, its lake pages and its digital rule book."""
+"""The public lakes: the 8 derby lakes plus the 13 most searched. What you can keep is in public_limits.json and state_limits.py."""
 PUBLIC=['clinton','milford','el-dorado','perry','cheney','hillsdale','wilson','tuttle-creek','melvern','lake-shawnee','marion','pomona','toronto','wyandotte-county','elk-city','lone-star','fall-river','big-hill','bone-creek','lake-fort-scott','cedar-creek']
 CORPS='https://www.nwk.usace.army.mil/Locations/District-Lakes/'
 TUL='https://www.swt.usace.army.mil/Locations/Tulsa-District-Lakes/Kansas/'
-K='https://kdwpt.ks.gov/Fishing/Where-to-Fish-in-Kansas/Fishing-Locations-Public-Waters/'
 ZEB="Zebra mussels are here. Don't move water, live fish or bait to another lake. Clean, drain, dry."
-BLUE=["Blue catfish","10 a day","only 1 at 30 inches or longer"]
-CAT=["Channel catfish","10 a day","no length limit"];C50=["Crappie","50 a day","no length limit"]
-# b: bass line, m: other limits, t: who to call, w: good to know, sw: swimming
+# t: who to call, w: good to know, sw: swimming
 NEW={
-'clinton':dict(b="Largemouth and smallmouth: keep 5 a day, 18 inches or longer.",m=[["Crappie","20 a day","10 inches"],["Walleye","5 a day","15 inches"],BLUE,["Wiper","2 a day","18 inches"],CAT],t=["Corps office at Clinton","785-843-7665"],w=[ZEB],near='Lawrence'),
-'el-dorado':dict(b="Keep 5 a day, 15 inches or longer.",m=[["Crappie","20 a day","no length limit"],["Walleye","2 a day","21 inches"],["Wiper","2 a day","21 inches"],BLUE,CAT],t=["Corps office for El Dorado","620-382-2101"],w=["Zebra mussels and white perch are both here. Don't move water, live fish or bait. Clean, drain, dry."],near='El Dorado'),
-'cheney':dict(b="Keep 5 a day, 15 inches or longer.",m=[["Crappie","20 a day","10 inches"],["Walleye and saugeye","2 a day","21 inches"],["Wiper and striped bass","2 a day","21 inches"],BLUE,CAT],w=["Zebra mussels and white perch are both here. Don't move water, live fish or bait. Clean, drain, dry."],near='Cheney'),
-'hillsdale':dict(b="Largemouth: keep 5 a day, 18 inches or longer.",m=[["Crappie","20 a day","10 inches"],["Walleye","5 a day","18 inches"],CAT,["Flathead","5 a day","no length limit"]],t=["Corps office at Hillsdale","913-783-4366"],w=[ZEB],near='Paola'),
-'lake-shawnee':dict(b="Largemouth and smallmouth: keep 2 a day, 18 inches or longer.",m=[C50,["Walleye","2 a day","18 inches"],["Wiper","5 a day","18 inches"],CAT,["Trout","5 a day","trout permit needed in season"]],t=["Shawnee County","785-267-1156"],w=["Zebra mussels and Eurasian watermilfoil are both here. Clean, drain, dry before the next lake."],near='Topeka'),
-'marion':dict(b="Largemouth: keep 5 a day, 18 inches or longer.",m=[["Walleye","3 a day","18 inches","Only 1 can be 21 inches or longer."],["Crappie","20 a day","no length limit"],CAT],t=["Corps office at Marion","620-382-2101"],w=[],near='Marion'),
-'tuttle-creek':dict(b="Largemouth: keep 5 a day, 18 inches or longer.",m=[BLUE,C50,["Saugeye","5 a day","15 inches"],CAT],t=["Corps office at Tuttle Creek","785-539-8511"],w=[ZEB+" That goes for the River Pond and Rocky Ford too."],near='Manhattan'),
-'pomona':dict(b="Keep 5 a day, 15 inches or longer.",m=[["Walleye and saugeye","5 a day","18 inches"],["Wiper","2 a day","18 inches"],["Blue catfish","5 a day","no length limit"],C50,CAT],t=["Corps office at Pomona","785-453-2201"],w=[ZEB],near='Vassar'),
-'toronto':dict(b="Keep 5 a day, 15 inches or longer.",m=[C50,CAT,["Flathead","5 a day","no length limit"]],t=["Corps office for Toronto","620-658-4445"],w=[],near='Toronto'),
-'wyandotte-county':dict(b="Largemouth: keep 5 a day, 15 inches or longer. Smallmouth: 5 a day, 18 inches.",m=[["Walleye","2 a day","18 inches"],["Wiper","2 a day","18 inches"],C50,["Channel catfish","5 a day","no length limit"]],t=["Unified Government parks office","913-573-8327"],w=["You need a local permit to fish here, on top of your state license. Call the parks office before you go.",ZEB],near='Kansas City, Kansas'),
-'elk-city':dict(b="Keep 5 a day, 15 inches or longer.",m=[BLUE,C50,["Saugeye","5 a day","15 inches"],CAT],t=["Corps office at Elk City Lake","620-336-2741"],w=["The Corps says tournaments are welcome, but call the office first to schedule one."],sw="Yes. The Corps says its parks here have swimming areas.",near='Independence'),
-'lone-star':dict(b="Largemouth from 13 to 18 inches go back. You can keep 5 a day that are shorter or longer than that. Smallmouth: 2 a day, 18 inches.",m=[C50,["Channel catfish","10 a day","15 inches"],["Wiper","5 a day","18 inches"]],w=[],near='Lawrence'),
-'fall-river':dict(b="Keep 5 a day, 15 inches or longer.",m=[C50,CAT,["Flathead","5 a day","no length limit"]],t=["Corps office at Fall River","620-658-4445"],w=[],sw="Yes. The Corps lists swimming in its parks here.",near='Fall River'),
+'clinton':dict(t=["Corps office at Clinton","785-843-7665"],w=[ZEB],near='Lawrence'),
+'el-dorado':dict(t=["Corps office for El Dorado","620-382-2101"],w=["Zebra mussels and white perch are both here. Don't move water, live fish or bait. Clean, drain, dry."],near='El Dorado'),
+'cheney':dict(w=["Zebra mussels and white perch are both here. Don't move water, live fish or bait. Clean, drain, dry."],near='Cheney'),
+'hillsdale':dict(t=["Corps office at Hillsdale","913-783-4366"],w=[ZEB],near='Paola'),
+'lake-shawnee':dict(t=["Shawnee County","785-267-1156"],w=["Zebra mussels and Eurasian watermilfoil are both here. Clean, drain, dry before the next lake."],near='Topeka'),
+'marion':dict(t=["Corps office at Marion","620-382-2101"],w=[],near='Marion'),
+'tuttle-creek':dict(t=["Corps office at Tuttle Creek","785-539-8511"],w=[ZEB+" That goes for the River Pond and Rocky Ford too."],near='Manhattan'),
+'pomona':dict(t=["Corps office at Pomona","785-453-2201"],w=[ZEB],near='Vassar'),
+'toronto':dict(t=["Corps office for Toronto","620-658-4445"],w=[],near='Toronto'),
+'wyandotte-county':dict(t=["Unified Government parks office","913-573-8327"],w=["You need a local permit to fish here, on top of your state license. Call the parks office before you go.",ZEB],near='Kansas City, Kansas'),
+'elk-city':dict(t=["Corps office at Elk City Lake","620-336-2741"],w=["The Corps says tournaments are welcome, but call the office first to schedule one."],sw="Yes. The Corps says its parks here have swimming areas.",near='Independence'),
+'lone-star':dict(w=[],near='Lawrence'),
+'fall-river':dict(t=["Corps office at Fall River","620-658-4445"],w=[],sw="Yes. The Corps lists swimming in its parks here.",near='Fall River'),
 }
 NEAR={'milford':'Junction City','perry':'Perry','wilson':'Russell','melvern':'Melvern','big-hill':'Cherryvale','bone-creek':'Arma','lake-fort-scott':'Fort Scott','cedar-creek':'Fort Scott'}
 # one thing the numbers say about this lake
@@ -43,8 +40,7 @@ LESSON={
 'lone-star':["How a slot limit works",["At Lone Star, largemouth from 13 to 18 inches go back. You can keep the small ones and you can keep a big one. That's called a slot.","Too many small bass fighting over the same food all stay small. Taking a few under 13 leaves more for the rest, and the middle fish get to grow up."]],
 'fall-river':["Half of it is 10 feet or less, and it grew the heaviest crappie",["The heaviest white crappie in the state's sampling came from Fall River, at 2.5 pounds. It's also a shallow lake. About half of it is 10 feet deep or less.","Shallow doesn't mean small fish. It does mean that when the level drops a few feet, a lot of this lake changes. Check the level before you drive."]],
 'big-hill':["Here, keeping a small bass can help the lake",["Most lakes make you throw the little ones back. Big Hill flips it. The 15 to 21 inch bass are protected, and the ones under 15 are fair to keep. Too many small bass fighting over the same food all stay small.","So if you want a fish fry, keep a few 12 to 14 inch bass and feel good about it. Let the 17 incher go."]],
-'bone-creek':["What an 18 inch limit is for",["KDWP used to protect bass from 13 to 18 inches here. In 2022 they changed it to an 18 inch minimum. A minimum works like a waiting room. Every bass under 18 goes back and gets another season to eat and grow.","Measure the way it counts: flat board, mouth closed against the end, tail pinched. A bass held up by the lip always looks longer than it is."]],
+'bone-creek':["The state's two lists don't match for bass here",["The state's limits table says largemouth from 13 to 18 inches go back, so you could keep a short one. Its 2026 rule book says 18 inches or longer. Keep only the ones that make 18 and you're legal on both.","Measure the way it counts: flat board, mouth closed against the end, tail pinched. A bass held up by the lip always looks longer than it is."]],
 'lake-fort-scott':["Most of your fish are going back, so do it right",["Lake Fort Scott had the second best largemouth count of the 13 lakes I could check. With a 2 fish limit, how you let them go matters more than what you keep.","Wet your hands first. Hold a big bass with one hand on the lip and one under the belly. Have the board and phone ready before you lift it."]],
 'cedar-creek':["One tree tells you nothing",["About 180 of the 220 acres here are standing trees. So a tree by itself isn't a clue. There are thousands.","Use one tree as a test. Start shallow, count your lure down, and write down how deep you got bit. Then see if the next tree agrees. If it doesn't, you just learned something about this lake."]],
 }
-KDWP={'clinton':K+'Fishing-in-Northeast-Kansas/Clinton-Reservoir','el-dorado':K+'Fishing-in-South-Central-Kansas/El-Dorado-Reservoir','cheney':K+'Fishing-in-South-Central-Kansas/Cheney-Reservoir','tuttle-creek':K+'Fishing-in-Northeast-Kansas/Tuttle-Creek-Reservoir','pomona':K+'Fishing-in-Southeast-Kansas/Pomona-Reservoir','toronto':K+'Fishing-in-Southeast-Kansas/Toronto-Reservoir','fall-river':K+'Fishing-in-Southeast-Kansas/Fall-River-Reservoir','lake-shawnee':'https://ksoutdoors.gov/Fishing/Where-to-Fish-in-Kansas/Fishing-Locations-Public-Waters/Fishing-in-Northeast-Kansas/Shawnee-Co.-Lake-Shawnee','wyandotte-county':'https://ksoutdoors.gov/Fishing/Where-to-Fish-in-Kansas/Fishing-Locations-Public-Waters/Fishing-in-Northeast-Kansas/Wyandotte-County-Lake'}
