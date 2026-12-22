@@ -1,77 +1,64 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Flores Fishing</title><meta name="robots" content="noindex"><meta name="theme-color" content="#05080f">
-<link rel="icon" href="../favicon.png"><link rel="apple-touch-icon" href="../icon-180.png"><link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-title" content="Flores Fishing">
-<meta name="description" content="Kansas derby lakes: what's biting, how deep, lake level, water temperature, limits and wind.">
+<title>Flores Fishing</title><meta name="robots" content="noindex"><meta name="theme-color" content="#0a1820">
+<meta name="description" content="See the bottom of Kansas lakes in 3D, and where the fish sit any week of the year.">
+<link rel="icon" href="../favicon.png"><link rel="apple-touch-icon" href="../icon-180.png"><link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-title" content="Flores Fishing"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preload" href="bc.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:BC;src:url(bc.woff2) format("woff2");font-weight:700;font-display:swap}
-:root{--ink:#12231f;--mid:#4d5f5a;--line:#d5dedb;--soft:#eef3f1;--go:#2c7a4b;--mind:#e0a020;--no:#c03a16;--deep:#05080f;--sun:#f2b33d;--link:#17657f}
+:root{--bg:#0a1820;--ink:#f4f7f5;--mid:#a9bac0;--sun:#f2b33d;--dark:#141007;--line:rgba(255,255,255,.14);--soft:rgba(255,255,255,.1)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.45 -apple-system,system-ui,"Segoe UI",Roboto,sans-serif;padding-bottom:calc(28px + env(safe-area-inset-bottom))}
-button,select,input{font:inherit;color:inherit}button,summary{cursor:pointer}a{color:var(--link)}
-:focus-visible{outline:3px solid var(--no);outline-offset:-3px}
-header{background:var(--deep);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 18px 12px;position:sticky;top:0;z-index:5}
-header div{max-width:560px;margin:auto}
-#lake{width:100%;border:0;color:#fff;font:700 34px/1.15 BC,sans-serif;padding:2px 30px 2px 0;appearance:none;-webkit-appearance:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10'%3E%3Cpath d='M1 1l7 7 7-7' fill='none' stroke='%23f2b33d' stroke-width='2.5'/%3E%3C/svg%3E") no-repeat right 6px center}
-#lake option{color:#000;font:17px sans-serif}
-main{max-width:560px;margin:auto}
-.qa{border-bottom:1px solid var(--line);scroll-margin-top:66px}
-.qa>summary{list-style:none;padding:13px 44px 13px 18px;position:relative}.qa>summary::-webkit-details-marker{display:none}
-.qa>summary::after{content:"";position:absolute;right:20px;top:23px;width:9px;height:9px;border:solid var(--mid);border-width:0 2px 2px 0;transform:rotate(45deg)}
-.qa[open]>summary::after{transform:rotate(225deg);top:28px}
-.qa>summary span{display:block;color:var(--mid);font-size:16px;line-height:1.3}
-.qa>summary b{display:block;font:700 23px/1.14 BC,sans-serif;margin-top:2px;text-wrap:balance}
-.in{padding:0 18px 20px}.in p{margin:0 0 10px}.s{color:var(--mid);font-size:15px}
-.warn{background:#fbe9e3;padding:10px 18px;font-weight:600;margin:0}
-.seg{display:flex;gap:6px}.seg button{flex:1;min-height:44px;border:0;border-radius:6px;background:var(--soft);line-height:1.15;font-size:15px;padding:4px}
-.seg button[aria-pressed=true]{background:var(--ink);color:#fff;font-weight:600}
-.fishrow{display:grid;grid-template-columns:1fr 88px 14px;gap:12px;align-items:center;width:100%;border:0;border-top:1px solid var(--line);background:none;text-align:left;padding:9px 0;min-height:52px}
-.fishrow b{display:block;font-weight:600}.fishrow small{color:var(--mid);font-size:15px;line-height:1.25;display:block}.fishrow i{height:12px;background:var(--soft);display:block}.fishrow i i{background:var(--link)}
-.fishrow::after{content:"";width:8px;height:8px;border:solid var(--mid);border-width:2px 2px 0 0;transform:rotate(45deg)}
-.chips{display:flex;gap:8px;overflow-x:auto;margin:0 -18px 12px;padding:0 18px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
-.chips button{flex:none;border:0;border-radius:8px;background:var(--soft);padding:0 13px;min-height:44px;font-weight:600}.chips [aria-pressed=true]{background:var(--ink);color:#fff}
-canvas{display:block;margin:4px auto 6px;max-width:100%;touch-action:manipulation}
-.tap{min-height:1.45em;text-align:center;margin:0 0 12px!important}
-.scale{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;font-size:14px;color:var(--mid);margin:0 0 12px}.scale i{height:10px;background:linear-gradient(90deg,#cde6ee,#0a3250)}
-.lst{list-style:none;margin:0 0 12px;padding:0}.lst li{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
-.lst .n{width:28px;height:28px;border-radius:50%;background:var(--soft);font-weight:700;font-size:14px;display:grid;place-items:center}
-.lst b{display:block;font-weight:600}.lst small{color:var(--mid);font-size:15px;display:block;line-height:1.3}.lst .now .n{background:var(--sun)}.lst .out{opacity:.45}.lst .out b{text-decoration:line-through}.lst .hit .n{background:var(--go);color:#fff}
-.do{background:var(--soft);margin:14px -18px;padding:14px 18px}.do>b{display:block;margin-bottom:10px}.do .seg button{background:#fff;box-shadow:inset 0 0 0 2px var(--ink);font-weight:600;min-height:48px}.do p{margin:12px 0 0}
-.txt{background:none;border:0;padding:10px 0 0;color:var(--link);font-weight:600}
-.sub{border-top:1px solid var(--line)}.sub summary{font-weight:600;padding:12px 0}
-.l{display:block;font-weight:600;margin:12px 0 6px}input[type=range]{width:100%;height:40px;margin:0;accent-color:var(--ink)}
-.hrs{display:flex;gap:3px;align-items:flex-end;margin:12px 0 0}.hrs div{flex:1;min-width:0;text-align:center;font-size:12px;color:var(--mid)}.hrs i{display:block;border-radius:3px 3px 0 0}.hrs b{color:var(--ink);font-size:13px}.hrs .past{opacity:.35}
-.key{display:flex;gap:14px;font-size:14px;color:var(--mid);margin:8px 0 12px;flex-wrap:wrap}.key i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:5px;vertical-align:-1px}
-ul.r{list-style:none;margin:0 0 10px;padding:0}ul.r li{padding:10px 0;border-top:1px solid var(--line)}ul.r small{display:block;color:var(--mid);font-size:15px}
-.tel{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;padding:12px 18px;border-radius:6px;margin:2px 0 12px}
-table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}td,th{text-align:right;padding:8px 0 8px 6px;border-top:1px solid var(--line)}th{font-weight:400;color:var(--mid);border:0;font-size:14px}td:first-child,th:first-child{text-align:left;padding-left:0}tr.me td{font-weight:700}
-footer{padding:18px;color:var(--mid);font-size:14px}[hidden]{display:none!important}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--bg);color:var(--ink);font:400 16px/1.4 -apple-system,system-ui,"Segoe UI",Roboto,sans-serif;overscroll-behavior:none}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}a{color:#8fd0dd}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+#c{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+#top{position:fixed;inset:0 0 auto;padding:calc(14px + env(safe-area-inset-top)) 18px 0;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
+#top>*{pointer-events:auto}.nm{position:relative}
+h1{margin:0}#pickb{padding:0;text-align:left}#nm{font:700 min(48px,calc(150vw/var(--n,8)))/.95 BC,sans-serif;display:inline-block;margin:0;padding-right:27px;text-shadow:0 1px 18px rgba(0,0,0,.5);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10'%3E%3Cpath d='M1 1l7 7 7-7' fill='none' stroke='%23f2b33d' stroke-width='2.5'/%3E%3C/svg%3E") no-repeat right 58%}
+#lv{margin:4px 0 0;color:#e3ebeb;text-shadow:0 1px 10px rgba(0,0,0,.7);min-height:1.4em}
+#wd{width:58px;height:58px;margin:6px 6px 0 0;border-radius:50%;position:relative;border:3px solid var(--c,#888);background:rgba(6,16,22,.6);display:grid;place-items:center;padding:0}
+#mph{font:700 25px/1 BC,sans-serif}#ar{position:absolute;inset:-14px;pointer-events:none}#ar::before{content:"";position:absolute;left:50%;top:0;margin-left:-8px;border:8px solid transparent;border-top:0;border-bottom:12px solid var(--c,#888)}
+#alert{position:fixed;left:18px;right:18px;top:calc(100px + env(safe-area-inset-top));background:#b83a18;padding:8px 12px;border-radius:6px;font-weight:600;margin:0;font-size:15px}
+#pin{position:fixed;left:0;top:0;pointer-events:none;filter:drop-shadow(0 2px 6px rgba(0,0,0,.5))}#pin b{display:block;background:#fff;color:#0a1820;font:700 22px/1 BC,sans-serif;padding:7px 10px 6px;border-radius:5px;margin-bottom:9px;white-space:nowrap}#pin::after{content:"";position:absolute;left:50%;bottom:0;margin-left:-7px;border:7px solid transparent;border-bottom:0;border-top:10px solid #fff}
+#panel{position:fixed;inset:auto 0 0;padding:26px 18px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(8,20,27,.82) 30px,rgba(8,20,27,.97) 42%)}
+.tools{position:absolute;right:18px;bottom:100%;display:flex;gap:12px;align-items:center;margin-bottom:-14px}
+.pill{min-height:42px;padding:0 16px;border-radius:21px;background:rgba(6,16,22,.72);border:1px solid rgba(255,255,255,.32);font-weight:600;font-size:15px}
+#cn{width:30px;height:30px;position:relative;font:700 14px/30px BC,sans-serif;text-align:center;pointer-events:none;text-shadow:0 0 6px #000}#cn::before{content:"";position:absolute;left:50%;top:-4px;margin-left:-4px;border:4px solid transparent;border-top:0;border-bottom:6px solid #fff}
+#fish{display:flex;gap:7px;overflow-x:auto;margin:0 -18px 12px;padding:3px 18px;scrollbar-width:none}#fish::-webkit-scrollbar{display:none}
+#fish button{flex:none;border-radius:8px;background:rgba(40,60,70,.92);padding:7px 12px;min-height:46px;text-align:left;font-weight:600;line-height:1.15}#fish small{display:block;font-weight:400;font-size:13px;color:#b9c8cd}#fish [aria-pressed=true]{background:var(--sun);color:var(--dark)}#fish [aria-pressed=true] small{color:#4b3503}
+.wh{display:flex;align-items:center;gap:10px;min-height:26px}#when{font-weight:600;color:var(--sun)}#derby{margin-left:auto}#today,#derby{color:#fff;text-decoration:underline;text-underline-offset:3px;padding:3px 6px;font-size:15px}
+#depth{font:700 38px/1 BC,sans-serif;margin:1px 0 5px}#why1{margin:0;font-weight:600;font-size:15px}#why2{margin:2px 0 10px;color:#cbd8da;font-size:15px;line-height:1.35;min-height:2.7em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.yr{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center}#rail{touch-action:none;cursor:ew-resize;padding:4px 0}#rb{display:block;width:100%;overflow:visible}#rb text{font-family:-apple-system,system-ui,sans-serif}
+#play{width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;padding:0}#play::before{content:"";border:9px solid transparent;border-left:14px solid #0a1820;border-right:0;margin-left:4px}#play.on::before{border:0;width:15px;height:16px;margin:0;border-left:5px solid #0a1820;border-right:5px solid #0a1820}
+.go{display:flex;gap:8px;margin-top:10px}.go button{flex:1;min-height:48px;border-radius:8px;font-weight:600;background:#fff;color:#0a1820}.go button+button{background:var(--soft);color:#fff;flex:.7}
+dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:600px;max-height:86vh;background:#0d1e27;color:var(--ink);border-radius:16px 16px 0 0;overflow:hidden}dialog::backdrop{background:rgba(3,9,13,.45)}
+dialog[open]{animation:up .28s cubic-bezier(.2,.8,.2,1)}@keyframes up{from{transform:translateY(40%)}}@media(prefers-reduced-motion:reduce){dialog[open]{animation:none}}
+.x{position:absolute;right:10px;top:10px;width:44px;height:44px;z-index:2;font-size:28px;line-height:1;background:#0d1e27;border-radius:50%}.in{overflow-y:auto;max-height:86vh;padding:20px 18px calc(28px + env(safe-area-inset-bottom));overscroll-behavior:contain}
+.in:focus{outline:0}.in h2{font:700 32px/1.05 BC,sans-serif;margin:0 44px 14px 0;text-wrap:balance}.in h3{font:700 23px/1.1 BC,sans-serif;margin:26px 0 8px}.in p{margin:0 0 10px;max-width:62ch}.s{color:var(--mid);font-size:14.5px}
+.lst{list-style:none;margin:0 0 12px;padding:0}.lst li{display:grid;grid-template-columns:32px 1fr;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.lst .n{width:30px;height:30px;border-radius:50%;background:var(--soft);font-weight:700;display:grid;place-items:center}.lst b{display:block}.lst small{color:var(--mid);font-size:15px;display:block}.lst .now .n{background:var(--sun);color:var(--dark)}.lst .out{opacity:.45}.lst .out b{text-decoration:line-through}.lst .hit .n{background:#4fb477;color:#06150c}
+.do{background:var(--soft);margin:14px -18px 0;padding:16px 18px}.do>b{display:block;margin-bottom:10px}.do p{margin:12px 0 0}.do p:empty{display:none}
+.seg{display:flex;gap:6px}.seg button{flex:1;min-height:46px;border-radius:7px;background:var(--soft);line-height:1.15;font-size:15px;padding:4px}.do .seg button{background:#fff;color:#0a1820;font-weight:600}.seg [aria-pressed=true]{background:var(--sun);color:var(--dark);font-weight:600}
+.l{display:block;font-weight:600;margin:14px 0 6px}input[type=range]{width:100%;height:40px;margin:0;accent-color:var(--sun)}
+.day{display:grid;grid-template-columns:86px 1fr;gap:8px;align-items:end;padding:8px 0;border-top:1px solid var(--line)}.day>span{font-weight:600;padding-bottom:16px}.hrs{display:flex;gap:2px;align-items:flex-end}.hrs div{flex:1;min-width:0;text-align:center;font-size:11px;color:var(--mid);white-space:nowrap}.hrs i{display:block;border-radius:2px 2px 0 0}.hrs b{color:var(--ink);font-size:12px;font-weight:600}
+.k{display:inline-block;width:11px;height:11px;border-radius:2px;margin:0 5px 0 8px;vertical-align:-1px}.k:first-child{margin-left:0}
+ul.r{list-style:none;margin:0 0 10px;padding:0}ul.r li{padding:9px 0;border-top:1px solid var(--line)}ul.r small{display:block;color:var(--mid);font-size:15px}.btn{display:inline-block;background:#fff;color:#0a1820;text-decoration:none;font-weight:600;padding:13px 18px;border-radius:8px;margin:0 0 12px}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}td,th{text-align:right;padding:8px 0 8px 6px;border-top:1px solid var(--line)}th{font-weight:400;color:var(--mid);border:0;font-size:14px}td:first-child,th:first-child{text-align:left;padding-left:0}tr.me td{font-weight:700;color:var(--sun)}
+@media(min-width:900px){#panel{left:28px;right:auto;bottom:28px;width:400px;border-radius:14px;background:rgba(8,20,27,.9);padding:18px}#top{padding:28px 40px 0}.tools{right:0;margin-bottom:12px}dialog{margin:auto;border-radius:16px}}
+@media(max-height:720px){#why2{display:none}#depth{font-size:32px}#nm{font-size:40px}}
+.q{width:calc(100% - 52px);min-height:50px;border:0;border-radius:10px;background:var(--soft);padding:0 16px;font-size:17px;margin:0 0 12px}.q::placeholder{color:var(--mid)}#sug{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}#sug button{background:var(--soft);border-radius:22px;min-height:44px;padding:0 15px;font-weight:600}#ans{border-bottom:1px solid var(--line);padding:6px 0 10px;margin-bottom:22px}#ans h2{margin-right:0}
+#lks button{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:center;width:100%;text-align:left;padding:7px 0;border-top:1px solid var(--line)}#lks i{width:64px;height:64px;background:url(thumbs.png) 0 0/512px auto no-repeat}#lks b{display:block;font:700 25px/1.05 BC,sans-serif}#lks small{color:var(--mid);font-size:15px}#lks [aria-current] b{color:var(--sun)}
+.fr{display:grid;grid-template-columns:1fr 96px;gap:14px;align-items:center;width:100%;text-align:left;padding:9px 0;min-height:54px;border-top:1px solid var(--line)}.fr b{display:block}.fr small{color:var(--mid);font-size:15px}.fr>i{height:12px;border-radius:6px;background:var(--soft);overflow:hidden}.fr i i{display:block;height:100%;background:var(--sun)}.fr+.s{margin-top:12px!important}
+[hidden]{display:none!important}
 </style></head><body>
-<header><div><select id="lake" aria-label="Lake"></select></div></header>
-<main>
-<p id="alert" class="warn" hidden></p>
-<details class="qa" name="q" id="biting"><summary><span>What's biting right now?</span><b></b></summary><div class="in"></div></details>
-<details class="qa" name="q" id="where"><summary><span>Where are they?</span><b></b></summary><div class="in">
- <div class="chips" id="fish" role="group" aria-label="Fish"></div>
- <canvas id="cw"></canvas><p class="tap s" id="tw"></p>
- <ol class="lst" id="spots"></ol><p id="bait"></p>
- <div class="do"><b id="q"></b><div class="seg"><button id="none">No bites</button><button id="bump">Bites, no fish</button><button id="got">Caught one</button></div><p id="say" aria-live="polite"></p><button class="txt" id="again" hidden>Start over</button></div>
- <details class="sub"><summary>Why there?</summary><div id="why"></div></details>
- <details class="sub"><summary>Does this match what you see?</summary><div id="ed">
-  <span class="l">How far down can you see your bait?</span><div class="seg" data-k="clear"><button data-v="mud">Under a foot</button><button data-v="ok">1 to 3 feet</button><button data-v="clear">More</button></div>
-  <span class="l">Wind</span><div class="seg" data-k="wind"><button data-v="calm">Calm</button><button data-v="breeze">Breezy</button><button data-v="hard">Hard</button></div>
-  <span class="l">Sky</span><div class="seg" data-k="sky"><button data-v="sun">Sunny</button><button data-v="cloud">Low light</button><button data-v="front">After a front</button></div>
-  <span class="l">Lake level</span><div class="seg" data-k="lev" style="margin-bottom:14px"><button data-v="up">Coming up</button><button data-v="same">Steady</button><button data-v="down">Dropping</button></div></div></details>
- <details class="sub"><summary id="sh"></summary><div id="st"></div></details></div></details>
-<details class="qa" name="q" id="level"><summary><span>What's the lake level?</span><b></b></summary><div class="in"></div></details>
-<details class="qa" name="q" id="wtemp"><summary><span>What's the water temperature?</span><b></b></summary><div class="in"><p>I couldn't find a live water thermometer on this lake that's open to the public. That's the usual for the month, so trust yours over mine.</p><label class="l" for="temp">Got a reading? Set it: <span id="tv"></span></label><input type="range" id="temp" min="34" max="90"><p class="s">What's biting and where will change to match.</p></div></details>
-<details class="qa" name="q" id="keep"><summary><span>What can I keep?</span><b></b></summary><div class="in"></div></details>
-<details class="qa" name="q" id="deep"><summary><span>How deep is it?</span><b></b></summary><div class="in"></div></details>
-<details class="qa" name="q" id="windy"><summary><span>Is it too windy for a kayak?</span><b></b></summary><div class="in"></div></details>
-<details class="qa" name="q" id="ramps"><summary><span>Are the boat ramps open?</span><b></b></summary><div class="in"></div></details>
-<details class="qa" name="q" id="swim"><summary><span>Can I swim? Is there algae?</span><b></b></summary><div class="in"></div></details>
-<details class="qa" name="q" id="camp"><summary><span>Can I camp there?</span><b></b></summary><div class="in"></div></details>
-<footer>Questions come from what people type into Google and YouTube about these lakes. Flores Fishing.</footer>
-</main>
-<script src="lakes.js"></script><script src="fish.js"></script><script src="app.js"></script>
+<canvas id="c" role="img" aria-label="The lake in 3D. Drag to turn it, pinch to zoom, tap the water for the depth."></canvas>
+<header id="top"><div class="nm"><h1><button id="pickb" aria-haspopup="dialog" aria-label="Change lake"><span id="nm"></span></button></h1><p id="lv" aria-live="polite"></p></div><button id="wd" hidden><span id="ar"></span><span id="mph"></span></button></header>
+<p id="alert" hidden></p><div id="pin" hidden><b></b></div>
+<main id="panel"><div class="tools"><span id="cn" aria-hidden="true">N</span><button class="pill" id="dr">Drain it</button></div>
+<div id="fish" role="group" aria-label="Fish, easiest bite first"></div>
+<div class="wh"><span id="when"></span><button id="today" hidden>Back to today</button><button id="derby" hidden></button></div><h2 id="depth"></h2><p id="why1"></p><p id="why2"></p>
+<div class="yr"><button id="play" aria-label="Play the year"></button><div id="rail" role="slider" tabindex="0" aria-label="Time of year" aria-valuemin="0" aria-valuemax="364" aria-valuenow="0"><svg id="rb" viewBox="0 0 360 74" aria-hidden="true"></svg></div></div>
+<div class="go"><button id="bh">How to catch them</button><button id="bi">Ask anything</button></div></main>
+<dialog id="how" aria-label="How to catch them"><button class="x" aria-label="Close">&times;</button><div class="in" tabindex="-1" autofocus></div></dialog>
+<dialog id="info" aria-label="Ask about this lake"><button class="x" aria-label="Close">&times;</button><div class="in" tabindex="-1" autofocus><form id="askf"><input id="aq" class="q" type="search" placeholder="Crappie limit, lake level..." aria-label="Ask about this lake" autocomplete="off" enterkeyhint="done"></form><div id="sug"><button>What's biting?</button><button>Lake level</button><button>Too windy?</button><button>Crappie limit</button><button>Water temperature</button><button>Boat ramps open?</button><button>Can I swim?</button><button>Camping</button></div><div id="ans" aria-live="polite" hidden></div><div id="about"></div></div></dialog>
+<dialog id="lakes" aria-label="Pick a lake"><button class="x" aria-label="Close">&times;</button><div class="in" tabindex="-1" autofocus><input id="lq" class="q" type="search" placeholder="Find a Kansas lake" aria-label="Find a Kansas lake" autocomplete="off"><div id="lks"></div></div></dialog>
+<script src="lakes.js"></script><script src="fish.js"></script><script src="lake3d.js"></script><script src="app.js"></script>
 </body></html>

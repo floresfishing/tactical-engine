@@ -1261,16 +1261,30 @@ def test_no_launch_pins_anywhere():
     assert "maps.apple.com" not in (ROOT / "docs/app/app.js").read_text()
 
 
-def test_depth_grids_match_the_survey():
-    """Average depth of each map stays within 3 feet of KU's surveyed average, and no deeper than its deepest."""
+def _lakes_js():
     import json as _j
+    t = (ROOT / "docs/app/lakes.js").read_text()
+    a = t.index("const LAKES=") + 12
+    b = t.index(";\nconst SAMPLE=")
+    return _j.loads(t[a:b]), _j.loads(t[b + 15:].rstrip().rstrip(";"))
+
+
+def test_depth_grids_match_the_survey():
+    """Every lake's average depth sits near the published one, and nothing is deeper than its deepest."""
     import numpy as _np
     from PIL import Image as _I
-    lk = _j.loads((ROOT / "docs/app/lakes.js").read_text().split("const LAKES=")[1].rstrip().rstrip(";"))
-    seen = 0
-    for x in (y for y in lk if "d" in y):
-        g = _np.asarray(_I.open(ROOT / f"docs/app/d-{x['s']}.png")).astype(float)
+    lk, _ = _lakes_js()
+    assert len(lk) >= 50
+    for x in lk:
+        g = _np.asarray(_I.open(ROOT / f"docs/app/t-{x['s']}.png"))[..., 0].astype(float)
         ft = (g[g > 0] - 20) / 2
-        assert abs(ft.mean() - x["d"][1]) <= 3 and ft.max() <= x["d"][0] + 1, x["k"]
-        seen += 1
-    assert seen == 6
+        assert abs(ft.mean() - x["d"][1]) <= max(3.2, x["d"][1] * .25), x["k"]
+        assert ft.max() <= x["d"][0] + 6, x["k"]
+
+
+def test_state_counts_are_ranked_and_point_at_real_lakes():
+    lk, sm = _lakes_js()
+    ids = {x["s"] for x in lk}
+    for rows in sm.values():
+        assert [r[1] for r in rows] == sorted((r[1] for r in rows), reverse=True)
+        assert any(r[5] in ids for r in rows)

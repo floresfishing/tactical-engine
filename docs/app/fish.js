@@ -59,12 +59,3 @@ flt:{n:"Flathead catfish",act:[[35,0],[45,.02],[59,.2],[68,.7],[78,1],[88,.85]],
 
 /* KDWP 2026 Fishing Forecast: fish per unit of sampling over three lengths, then heaviest fish sampled (lb). Same fish, lake against lake only: gear differs by species. */
 const CUT={lmb:[12,15,20],smb:[11,14,17],crp:[8,10,12],blg:[6,8,10],wal:[15,20,25],wht:[9,12,15],chn:[16,24,28],blu:[20,30,35],flt:[20,28,34]};
-const SAMPLE={
-lmb:[["Lake Fort Scott",37.61,11.2,.4,4.81],["Wilson",29.39,22.7,.26,4.84],["Bone Creek",27,16.29,1.07,5.41],["Big Hill",26,8,.86,6.81],["Melvern",10.43,2.57,0,2.43],["Perry",4.26,2.06,.15,4.83],["Milford",4.03,2.06,0,5.62]],
-smb:[["Wilson",18.35,10.35,2.7,3.7],["Melvern",17.71,9.43,1,2.86],["Milford",7.41,3.94,.37,5.17],["Big Hill",5.14,2.43,.14,3.41]],
-crp:[["Melvern",18.93,10.57,1.33,1.41],["Perry",16.48,6.52,.5,1.06],["Big Hill",12.6,5.8,.9,1.26],["Milford",2.77,1.85,.52,1.9]],
-blg:[["Big Hill",4.2,.1,0,.36],["Milford",2.56,.35,0,.52]],
-wal:[["Milford",1.62,1.08,.42,6.35],["Wilson",1.56,1.36,.6,6.41],["Big Hill",.33,.2,.03,4.85]],
-wht:[["Big Hill",7.07,5.57,.2,2.07],["Milford",4.58,3.9,.58,2.13],["Perry",3.85,2.32,.03,2.2],["Melvern",3.04,2.6,.58,2.38],["Wilson",2.41,2.26,1.43,2.82]],
-chn:[["Big Hill",8.6,.83,.17,9.56],["Lake Fort Scott",6.5,.17,0,5.31],["Wilson",3.38,.37,0,8.87],["Bone Creek",2.63,1.13,.25,16.81],["Perry",2.24,.44,.05,10.13],["Melvern",1.74,.09,.02,6.74]],
-blu:[["Perry",36.67,10.5,6.46,45.15],["Milford",21.14,1.1,.66,59.47],["Wilson",15.69,5.94,.75,32.82],["Melvern",14.5,5.75,.25,21.92]]};
