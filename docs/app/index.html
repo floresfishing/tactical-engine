@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Flores Fishing</title><meta name="robots" content="noindex"><meta name="theme-color" content="#0a1820">
-<meta name="description" content="See the bottom of Kansas lakes in 3D, and where the fish sit any week of the year.">
+<meta name="description" content="See the bottom of Kansas lakes in 3D, and what 31 tagged fish really did in one of them.">
 <link rel="icon" href="../favicon.png"><link rel="apple-touch-icon" href="../icon-180.png"><link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-title" content="Flores Fishing"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preload" href="bc.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -48,17 +48,19 @@ table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:ta
 #lks button{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:center;width:100%;text-align:left;padding:7px 0;border-top:1px solid var(--line)}#lks i{width:64px;height:64px;background:url(thumbs.png) 0 0/512px auto no-repeat}#lks b{display:block;font:700 25px/1.05 BC,sans-serif}#lks small{color:var(--mid);font-size:15px}#lks [aria-current] b{color:var(--sun)}
 .fr{display:grid;grid-template-columns:1fr 96px;gap:14px;align-items:center;width:100%;text-align:left;padding:9px 0;min-height:54px;border-top:1px solid var(--line)}.fr b{display:block}.fr small{color:var(--mid);font-size:15px}.fr>i{height:12px;border-radius:6px;background:var(--soft);overflow:hidden}.fr i i{display:block;height:100%;background:var(--sun)}.fr+.s{margin-top:12px!important}
 [hidden]{display:none!important}
+#sunt{color:#a9bac0;font-size:14px;white-space:nowrap}.wh{gap:8px}#when{white-space:nowrap}#key{display:flex;flex-wrap:wrap;gap:3px 14px;font-size:15px;font-weight:600;margin:0 0 3px}#key i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px}#side{margin:2px 0 8px}#side button{font-weight:600}#depth{font-size:min(36px,8.9vw);text-wrap:balance}#why2{-webkit-line-clamp:4;min-height:0}
+@media(max-height:720px){#why2{display:-webkit-box;-webkit-line-clamp:3}}
 </style></head><body>
 <canvas id="c" role="img" aria-label="The lake in 3D. Drag to turn it, pinch to zoom, tap the water for the depth."></canvas>
 <header id="top"><div class="nm"><h1><button id="pickb" aria-haspopup="dialog" aria-label="Change lake"><span id="nm"></span></button></h1><p id="lv" aria-live="polite"></p></div><button id="wd" hidden><span id="ar"></span><span id="mph"></span></button></header>
 <p id="alert" hidden></p><div id="pin" hidden><b></b></div>
 <main id="panel"><div class="tools"><span id="cn" aria-hidden="true">N</span><button class="pill" id="dr">Drain it</button></div>
-<div id="fish" role="group" aria-label="Fish, easiest bite first"></div>
-<div class="wh"><span id="when"></span><button id="today" hidden>Back to today</button><button id="derby" hidden></button></div><h2 id="depth"></h2><p id="why1"></p><p id="why2"></p>
+<div id="fish" role="group" aria-label="Pick a fish"></div>
+<div class="wh"><span id="when"></span><span id="sunt"></span><button id="today" hidden>Back to today</button><button id="derby" hidden></button></div><h2 id="depth"></h2><p id="why1"></p><div id="key" hidden></div><div id="side" class="seg" role="group" aria-label="Look at both sides" hidden><button data-i="0">The case for shallow</button><button data-i="1">The case for deep</button></div><p id="why2"></p>
 <div class="yr"><button id="play" aria-label="Play the year"></button><div id="rail" role="slider" tabindex="0" aria-label="Time of year" aria-valuemin="0" aria-valuemax="364" aria-valuenow="0"><svg id="rb" viewBox="0 0 360 74" aria-hidden="true"></svg></div></div>
-<div class="go"><button id="bh">How to catch them</button><button id="bi">Ask anything</button></div></main>
-<dialog id="how" aria-label="How to catch them"><button class="x" aria-label="Close">&times;</button><div class="in" tabindex="-1" autofocus></div></dialog>
-<dialog id="info" aria-label="Ask about this lake"><button class="x" aria-label="Close">&times;</button><div class="in" tabindex="-1" autofocus><form id="askf"><input id="aq" class="q" type="search" placeholder="Crappie limit, lake level..." aria-label="Ask about this lake" autocomplete="off" enterkeyhint="done"></form><div id="sug"><button>What's biting?</button><button>Lake level</button><button>Too windy?</button><button>Crappie limit</button><button>Water temperature</button><button>Boat ramps open?</button><button>Can I swim?</button><button>Camping</button></div><div id="ans" aria-live="polite" hidden></div><div id="about"></div></div></dialog>
+<div class="go"><button id="bh"></button><button id="bi">Ask anything</button></div></main>
+<dialog id="how" aria-label="What we know"><button class="x" aria-label="Close">&times;</button><div class="in" tabindex="-1" autofocus></div></dialog>
+<dialog id="info" aria-label="Ask about this lake"><button class="x" aria-label="Close">&times;</button><div class="in" tabindex="-1" autofocus><form id="askf"><input id="aq" class="q" type="search" placeholder="Crappie limit, lake level..." aria-label="Ask about this lake" autocomplete="off" enterkeyhint="done"></form><div id="sug"><button>What's in here?</button><button>Does lure color matter?</button><button>Lake level</button><button>Too windy?</button><button>Crappie limit</button><button>Boat ramps open?</button><button>Can I swim?</button><button>Camping</button></div><div id="ans" aria-live="polite" hidden></div><div id="about"></div></div></dialog>
 <dialog id="lakes" aria-label="Pick a lake"><button class="x" aria-label="Close">&times;</button><div class="in" tabindex="-1" autofocus><input id="lq" class="q" type="search" placeholder="Find a Kansas lake" aria-label="Find a Kansas lake" autocomplete="off"><div id="lks"></div></div></dialog>
-<script src="lakes.js"></script><script src="fish.js"></script><script src="lake3d.js"></script><script src="app.js"></script>
+<script src="lakes.js"></script><script src="fish.js"></script><script src="track.js"></script><script src="lake3d.js"></script><script src="app.js"></script>
 </body></html>
