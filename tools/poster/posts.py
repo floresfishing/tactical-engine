@@ -69,7 +69,7 @@ Don't go by color. Stand up the front fin on the back and look there first. Then
 
 In Kansas all three count together on your limit, so a mix up usually won't cost you. But if you know what you've got, you know what the state's been putting in your lake and whether it's working.
 
-The answer's in the link in the comments. Guess first.""",f"The answer, and what to look for on each one: {B}fish/walleye.html\nGot a fish you can't name? This helps you name it and tells you if you can keep it at your lake: {B}app/?catch"),
+It's number 2. One dark blotch at the back of that front fin, and a white tip on the tail. Number 1 is the sauger and number 3 is the saugeye.""",f"What to look for on each one: {B}fish/walleye.html\nGot a fish you can't name? This helps you name it and tells you if you can keep it at your lake: {B}app/?catch"),
 ('09-cheney','2027-01-23T10:00:00','Cheney',"""Before a bass is big enough to eat a shad, it eats something you can barely see. Water fleas, about the size of a pinhead.
 
 The U.S. Geological Survey pulled a small net through Cheney on 167 days over 14 years and counted what was in it. It climbs in April, tops out in May, and by August it's down by more than half.
@@ -146,7 +146,7 @@ It also had the best smallmouth count of the 8 lakes I could check. Smallmouth l
 
 Want to learn a lake for free? When the gauge says it's low, go walk the dry bank and take pictures of the rock. That's the bottom you'll be fishing when the water comes back up.
 
-I fish Wilson with Kansas Kayak Anglers on May 22. Who else is going to be there?""",f"Wilson's depth map, limits and counts: {B}lakes/wilson.html\nI write one email before each derby and one after, with what the lake taught me. It's free: {N}"),
+Kansas Kayak Anglers fishes Wilson on May 22. If you have a kayak and you've been curious, look them up. Their link's in the comments.""",f"Wilson's depth map, limits and counts: {B}lakes/wilson.html\nKansas Kayak Anglers: https://www.kansaskayakanglers.com"),
 ('18-big-hill','2027-02-23T18:30:00','Big Hill',"""Most lakes make you throw the little bass back. Big Hill flips it.
 
 Largemouth from 15 to 21 inches go back. You can keep five a day that are shorter than that, or longer.
@@ -187,21 +187,21 @@ That means how you let it go matters more than what you keep. Wet your hands fir
 
 In a kayak derby every one of them goes back. You lay it on the board, take the picture and let it go.
 
-This is one of three lakes open for the first Kansas Kayak Anglers derby of the year, on March 20. If you've ever thought about trying one, ask me.""",f"Lake Fort Scott's depth map, limits and counts: {B}lakes/lake-fort-scott.html"),
+This is one of three lakes open for the first Kansas Kayak Anglers derby of the year, on March 20. If you've ever thought about trying one, start with them. Their link's in the comments.""",f"Lake Fort Scott's depth map, limits and counts: {B}lakes/lake-fort-scott.html\nKansas Kayak Anglers: https://www.kansaskayakanglers.com"),
 ('23-cedar-creek','2027-03-13T10:00:00','Cedar Creek',"""About 180 acres of Cedar Creek are standing trees, and that's most of the lake. So a tree by itself doesn't tell you anything. There are thousands of them.
 
 Use one as a test. Start shallow, count your lure down and write down how deep you got bit. Then see if the next tree agrees. If it doesn't, you just learned something about that lake.
 
 I couldn't find a depth map of this one. What you're looking at is the valley the way the federal maps had it before the dam. So if you know it better than the map does, I believe you.
 
-It's the second of the three lakes open for the Kansas Kayak Anglers opener on the 20th.""",f"What we know about Cedar Creek: {B}lakes/cedar-creek.html"),
+It's the second of the three lakes open for the Kansas Kayak Anglers opener on the 20th.""",f"What we know about Cedar Creek: {B}lakes/cedar-creek.html\nKansas Kayak Anglers: https://www.kansaskayakanglers.com"),
 ('24-bone-creek','2027-03-16T18:30:00','Bone Creek',"""On a summer day you can see down 9 feet at Bone Creek. That's second of the 57 lakes I have samples for.
 
 Clear water works both ways. If you can see them, they can see you. So stay back, throw farther and get quieter before you start changing colors. In one study, anglers caught 119 largemouth on six worm colors and no color clearly beat the others.
 
 One thing before you keep a bass here. The state's two lists don't match. Keep only the ones that make 18 inches and you're legal on both.
 
-Bone Creek is the last of the three lakes open for the Kansas Kayak Anglers opener. It's Saturday.""",f"Bone Creek's page, with why the two lists don't match: {B}lakes/bone-creek.html"),
+Bone Creek is the last of the three lakes open for the Kansas Kayak Anglers opener. It's Saturday.""",f"Bone Creek's page, with why the two lists don't match: {B}lakes/bone-creek.html\nKansas Kayak Anglers: https://www.kansaskayakanglers.com"),
 ('25-three-lakes','2027-03-18T18:30:00','Three lakes, one Saturday',"""Saturday is the first Kansas Kayak Anglers derby of the year, and you can fish any one of these three.
 
 Bone Creek, 515 acres, and you can see down 9 feet. Cedar Creek, 218 acres, most of it standing trees. Lake Fort Scott, 344 acres, and the second best largemouth count of the 13 lakes I could check.
@@ -210,7 +210,7 @@ I spent the winter showing you the bottoms of these lakes. Saturday I go find ou
 
 I'll tell you how it went, good or bad.
 
-Which one would you pick?""",f"One email before each derby and one after, with what the lake taught me. It's free: {N}\nKansas Kayak Anglers runs the derbies. I just fish them."),
+Which one would you pick?""",f"Kansas Kayak Anglers runs these. Start with them if you want in: https://www.kansaskayakanglers.com"),
 ]
 if __name__=='__main__':
     import re,os,datetime as D

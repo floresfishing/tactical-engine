@@ -32,3 +32,9 @@ def test_google_can_find_everything():
 def test_every_page_says_who_this_is_before_the_footer():
     for p in pages('index.html','drain/*.html','lakes/*.html','fish/index.html','water/*.html','science/*.html','best/*.html'):
         h=rd(p);assert 'former fisheries biologist' in h[h.index('<body'):h.index('<footer')],p
+
+def test_kka_is_always_a_link_to_them():
+    import re
+    for p in pages('index.html','about.html','lakes/*.html'):
+        h=rd(p);b=re.sub(r'<(script|style)[^>]*>.*?</\1>','',h[h.index('<body'):],flags=re.S)
+        assert b.count('Kansas Kayak Anglers')==b.count('<a href="https://www.kansaskayakanglers.com/">Kansas Kayak Anglers</a>'),p
