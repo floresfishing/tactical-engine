@@ -58,7 +58,7 @@ if __name__=='__main__':
        '10-hillsdale':('hillsdale','Fifth of 27 lakes for crappie. {About 4 in 10 make the ruler.}'),
        '11-marion':('marion',"You can see down 22 inches. {It had the state's best walleye count.}"),
        '16-lake-shawnee':('lake-shawnee',"Green water and a lot of bass. {One didn't cause the other.}"),
-       '17-wilson':('wilson','{Half of it is deeper than 30 feet.} You can see down almost 9.'),
+       '17-wilson':('wilson','{About half of it is deeper than 28 feet.} You can see down almost 9.'),
        '18-big-hill':('big-hill','Here, {keeping a small bass} can help the lake.'),
        '21-fall-river':('fall-river','Half of it is 10 feet or less. {It had the heaviest white crappie the state counted.}'),
        '22-lake-fort-scott':('lake-fort-scott','You can keep two. {So how you let the rest go matters more.}'),

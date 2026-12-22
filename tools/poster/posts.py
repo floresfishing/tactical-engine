@@ -140,7 +140,7 @@ That's the trouble with going by one lake. It'll tell you whatever you already b
 The one thing that did hold up was clear water. Clear lakes had about as many 15 inch bass as muddy ones, and a lot more 13 inchers on top of that.
 
 What's something you believe about your lake that you've never checked?""",f"The 96 lakes: {B}science/green-water-bass.html"),
-('17-wilson','2027-02-20T10:00:00','Wilson',"""Half of Wilson is deeper than 30 feet. On a summer day you can see almost 9 feet down. No other big reservoir I have samples for gets past 5.
+('17-wilson','2027-02-20T10:00:00','Wilson',"""About half of Wilson is deeper than 28 feet. On a summer day you can see almost 9 feet down. No other big reservoir I have samples for gets past 5.
 
 It also had the best smallmouth count of the 8 lakes I could check. Smallmouth like rock and clear water, and that's what Wilson has.
 
