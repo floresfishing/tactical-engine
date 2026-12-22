@@ -4,7 +4,7 @@ const $=i=>document.getElementById(i),store={get(k){try{return JSON.parse(localS
 const WN=Object.keys(WATER).length,see=f=>f<2.95?Math.round(f*12)+" inches":f.toFixed(1)+" feet",water=()=>{const w=WATER[L.s];return w?`<p>On a usual summer visit you could see about <b>${see(w[0])}</b> down. That's number ${w[2]} of ${WN} lakes for clear water, and number ${w[3]} for green.</p><p>Green is algae, the bottom of the food chain. Bugs too small to see eat it, little fish eat the bugs, bass eat the little fish. But green alone doesn't mean good fishing. Across 96 Kansas lakes, greener water did not go with more largemouth. Clear lakes had about as many 15 inch bass as muddy ones, plus a lot more small ones to go through. Blue cats leaned toward the murkier lakes.</p><p class="s">Middle of ${w[4]} state visits, the last in ${w[5]}. It changes with rain and wind, so trust your own eyes. ${src("https://www.waterqualitydata.us/","KDHE samples")}. Thirteen lakes is a small test.</p>`:"<p>I couldn't find state water samples for this lake.</p>"};
 const DIRS=["north","northeast","east","southeast","south","southwest","west","northwest"],dir=d=>DIRS[Math.round((d%360)/45)%8],cap=s=>s[0].toUpperCase()+s.slice(1),low=s=>s[0].toLowerCase()+s.slice(1),clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const COL=["#4fb477","#f0a63c","#ef6a45"],rate=h=>h.w>=15||h.g>=22?2:h.w<10&&h.g<15?0:1;
-let L,WX=null,LV=null,gl3=false,doy=null,playing=0,RB=null;
+let L,WX=null,LV=null,gl3=false,doy=null,playing=0,RB=null,DRY=false;
 const OFF=()=>LV?LV.off:0,CAP=()=>Math.min(45,Math.round(L.d[0]+OFF()));
 
 /* ---------- forecast: National Weather Service grid ---------- */
@@ -125,7 +125,12 @@ $("derby").onclick=()=>{stop();if(!["lmb","smb"].includes(S.fish)){setF("lmb");c
 $("today").onclick=()=>{stop();scrub(null)};
 function stop(){if(playing){cancelAnimationFrame(playing);playing=0;$("play").setAttribute("aria-label","Play the year");$("play").classList.remove("on")}}
 $("play").onclick=()=>{if(playing)return stop();$("play").classList.add("on");$("play").setAttribute("aria-label","Pause");const F=followed(),a0=F?181:0,a1=F?333:364.5;let d=doy===null||doy>a1-4||doy<a0?a0:doy,l=performance.now();const go=n=>{d+=Math.min(.1,(n-l)/1000)*(F?13:24);l=n;if(d>=a1){stop();return scrub(null)}scrub(d);playing=requestAnimationFrame(go)};playing=requestAnimationFrame(go)};
-$("dr").onclick=()=>{const v=!Lake3D.draining;Lake3D.drain(v);$("dr").textContent=v?"Fill the lake":"Drain the lake"};
+$("dr").onclick=()=>{const v=!Lake3D.draining;Lake3D.drain(v);$("dr").textContent=v?"Fill the lake":"Drain the lake";dry(v)};
+/* once the water is out, there's a picture of it to send. It's fetched ahead of the tap because phones only open the share sheet right on a tap. */
+const CARD={},dry=v=>{$("snd").hidden=!v;$("hint").hidden=v;const s=L.s;if(v&&!CARD[s])fetch("cards/"+s+".jpg").then(r=>r.ok?r.blob():null).then(b=>{if(b)CARD[s]=b}).catch(()=>{})};
+$("snd").onclick=async()=>{const s=L.s,u=new URL("../drain/"+s+".html",location.href).href,b=CARD[s],f=b&&new File([b],s+".jpg",{type:"image/jpeg"});
+  try{if(f&&navigator.canShare&&navigator.canShare({files:[f]}))return await navigator.share({files:[f],text:L.k+" with the water let out. Turn it yourself: "+u});if(!b&&navigator.share)return await navigator.share({title:L.k,url:u})}catch(e){if(e.name==="AbortError")return}
+  open("cards/"+s+".jpg","_blank")};
 
 /* ---------- shell ---------- */
 function lay(){const p=$("panel").getBoundingClientRect(),t=$("top").getBoundingClientRect(),w=$("alert");w.style.top=t.bottom+10+"px";if(!gl3)return;Lake3D.free.top=(w.hidden?t.bottom:w.getBoundingClientRect().bottom)+4;Lake3D.free.bottom=innerWidth>=900?40:innerHeight-p.top+6}
@@ -135,17 +140,17 @@ async function pick(k){
   const lev=d=>{LV=d;if(gl3)Lake3D.set({L:d.off});status();ribbon()};
   const useWx=(p,at)=>{WX={d:days(p),at};const mph=x=>x*.621371,t=Math.floor(Date.now()/36e5)*36e5,g=(q,f)=>expand(p[q],f)[t],w=g("windSpeed",mph),d=g("windDirection",x=>x);WX.now=w==null||d==null?null:{w:Math.round(w),g:Math.round(Math.max(g("windGust",mph)||w,w)),d,c:g("skyCover",x=>x)};
     status();ribbon()};
-  Calls.tag();chips();body3();$("dr").textContent=$("b1").textContent="Drain the lake";crowd();
+  Calls.tag();chips();body3();$("dr").textContent=$("b1").textContent="Drain the lake";dry(false);crowd();
   if(c.lv&&Date.now()-c.lv.at<864e5)lev(c.lv);if(c.wx&&Date.now()-c.wxAt<36*36e5)useWx(c.wx,c.wxAt);status();ribbon();lay();
-  if(gl3){const n=WX&&WX.now;try{await Lake3D.show(L,{a:10,z:20,glow:false,L:OFF(),doy:DOY,wind:n?n.d:200,mph:n?n.w:8,sun:sun(new Date)})}catch(e){console.error(e.message)}if(L!==me)return;lastT="";tell()}else flat();
+  if(gl3){const n=WX&&WX.now;try{await Lake3D.show(L,{a:10,z:20,glow:false,L:OFF(),doy:DOY,wind:n?n.d:200,mph:n?n.w:8,sun:sun(new Date)})}catch(e){console.error(e.message)}if(L!==me)return;lastT="";tell();if(DRY)dryUp(me)}else flat();
   if(!c.wx||Date.now()-c.wxAt>20*6e4)j("https://api.weather.gov/gridpoints/"+L.g).then(r=>{const p=r.properties,o={};for(const q of["windSpeed","windGust","windDirection","skyCover"])o[q]={values:p[q].values};save({wx:o,wxAt:Date.now()});if(L===me)useWx(o,Date.now())}).catch(()=>{});
   if(L.l)level(L.l).then(d=>{save({lv:d});if(L===me)lev(d)}).catch(()=>{});
   j("https://api.weather.gov/alerts/active?point="+L.c.join(",")).then(r=>{const a=(r.features||[]).map(f=>f.properties).filter(p=>/wind|storm|tornado|flood|blizzard|ice|freez|cold/i.test(p.event))[0];if(L===me&&a){$("alert").textContent=`${a.event} until ${part(Date.parse(a.ends||a.expires),{weekday:"long",hour:"numeric"})}`;$("alert").hidden=false;lay();if(gl3)Lake3D.refit()}}).catch(()=>{})}
 /* no 3D on this phone: a plain shaded map */
 function flat(){const i=new Image;i.onload=()=>{const c=$("c"),x=c.getContext("2d");c.width=i.width;c.height=i.height;c.style.objectFit="contain";x.drawImage(i,0,0);const m=x.getImageData(0,0,i.width,i.height),d=m.data;for(let q=0;q<d.length;q+=4){let v=[10,24,32];if(d[q]){const f=(d[q]-20)/2+OFF(),t=Math.min(1,f/L.d[0]);v=[70-55*t,140-95*t,155-85*t]}d[q]=v[0];d[q+1]=v[1];d[q+2]=v[2]}x.putImageData(m,0,0)};i.src="t-"+L.s+".png"}
 /* pick a lake: derby lakes first, then the most searched in Kansas */
-function finder(q){q=q.toLowerCase().trim();const hit=LAKES.filter(x=>!q||(x.k+" "+x.co+" "+(x.near||"")).toLowerCase().includes(q)),row=x=>`<button data-s="${x.s}"${x===L?' aria-current="true"':""}><i style="background-position:${-x.i%8*64}px ${-(x.i>>3)*64}px"></i><span><b>${x.k}</b><small>${x.e?"Derby "+md(x.e)+", ":""}${x.co}</small></span></button>`,D=hit.filter(x=>x.e),O=hit.filter(x=>!x.e);
-  $("lks").innerHTML=(D.length?(q?"":"<h3>2027 KKA derby lakes</h3>")+D.map(row).join(""):"")+(O.length?(q?"":"<h3>Most searched in Kansas</h3>")+O.map(row).join(""):"")||"<p>That one isn't in here yet. It needs a published depth survey before I'll draw it.</p>"}
+function finder(q){q=q.toLowerCase().trim();const hit=LAKES.filter(x=>!q||(x.k+" "+x.co+" "+(x.near||"")).toLowerCase().includes(q)),row=x=>`<button data-s="${x.s}"${x===L?' aria-current="true"':""}><i style="background-position:${-x.i%8*64}px ${-(x.i>>3)*64}px"></i><span><b>${x.k}</b><small>${x.e&&!DRY?"Derby "+md(x.e)+", ":""}${x.co}</small></span></button>`,D=DRY?[]:hit.filter(x=>x.e),O=DRY?hit.slice().sort((a,b)=>a.k<b.k?-1:1):hit.filter(x=>!x.e);
+  $("lks").innerHTML=(D.length?(q?"":"<h3>2027 KKA derby lakes</h3>")+D.map(row).join(""):"")+(O.length?(q?"":(DRY?"<h3>"+LAKES.length+" Kansas lakes, A to Z</h3>":"<h3>Most searched in Kansas</h3>"))+O.map(row).join(""):"")||"<p>That one isn't in here yet. It needs a published depth survey before I'll draw it.</p>"}
 $("pickb").onclick=()=>{stop();$("lq").value="";finder("");$("lakes").showModal();$("lakes").querySelector(".in").scrollTop=0;$("lq").blur()};$("lq").oninput=e=>finder(e.target.value);$("lks").onclick=e=>{const b=e.target.closest("button");if(b){$("lakes").close();pick(b.dataset.s)}};$("lakes").onclick=e=>{if(e.target===$("lakes"))$("lakes").close()};
 try{gl3=Lake3D.init($("c"))}catch(e){gl3=false;console.error(e.message)}$("dr").hidden=!gl3;
 if(gl3){Lake3D.onView((yaw,s)=>{const y=yaw*180/Math.PI;$("ar").style.transform=`rotate(${s.wind+180-y}deg)`;$("cn").style.transform=`rotate(${-y}deg)`});
@@ -181,7 +186,9 @@ $("sug").onclick=e=>{const b=e.target.closest("button");if(b&&b.dataset.c)caught
 $("ans").onclick=e=>{const b=e.target.closest("[data-f],[data-c]");if(!b)return;if(b.dataset.c)return caught(b.dataset.c);$("info").close();setF(b.dataset.f);quiet(false)};
 /* open the picture key, at the first question or right at the one that settles it */
 const caught=c=>{if($("info").open)$("info").close();sheet("catch",()=>Catch.open(c))};
-const START=new URLSearchParams(location.search);pick(START.get("lake")||store.get("ff-lake2")||"milford");
+/* ?dry is the link under a post: pick your lake and the water goes out by itself */
+const dryUp=me=>setTimeout(()=>{if(L===me&&!Lake3D.draining&&!document.querySelector("dialog[open]"))$("b1").click()},1500);
+const START=new URLSearchParams(location.search);DRY=gl3&&START.has("dry");pick(START.get("lake")||store.get("ff-lake2")||"milford");
 if("serviceWorker"in navigator&&(location.protocol==="https:"||START.has("sw"))){navigator.serviceWorker.register("sw.js").catch(()=>{});
   if(!(navigator.connection&&navigator.connection.saveData))setTimeout(()=>navigator.serviceWorker.ready.then(r=>r.active&&r.active.postMessage({pics:Catch.pics()})).catch(()=>{}),6e3)}
 
@@ -194,3 +201,4 @@ $("c").addEventListener("pointerdown",()=>{$("hint").textContent="Drag to turn i
 quiet(true);
 /* links from the fish and lake pages: ?catch opens the key, ?fish=blue-catfish opens that fish with this lake's rule */
 if(START.has("fish")&&Catch.has("="+START.get("fish")))caught("="+START.get("fish"));else if(START.has("catch"))caught(Catch.has(START.get("catch"))?START.get("catch"):"start");
+else if(DRY&&!START.has("lake")){$("lh").hidden=false;$("pickb").click()}

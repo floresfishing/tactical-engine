@@ -1,6 +1,6 @@
 """Builds every public page: lakes, science, rankings, sitemap, 404. Run: python3 tools/build_site.py site.json hyps.json"""
 import json,sys,os,html,math,datetime
-R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));sys.path.insert(0,R+'/data');sys.path.insert(1,R+'/tools');import public_lakes as P,state_limits as SL,limits;limits.main(sys.argv[1])
+R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));sys.path.insert(0,R+'/data');sys.path.insert(1,R+'/tools');import public_lakes as P,state_limits as SL,limits,drain_pages;limits.main(sys.argv[1]);drain_pages.main(sys.argv[1])
 O=json.load(open(sys.argv[1]));HY=json.load(open(sys.argv[2]));L={l['s']:l for l in O['LAKES']};W=O['WATER'];S=O['SAMPLE'];CUT=O['CUT'];D=R+'/docs/';U='https://floresfishing.github.io/tactical-engine/';DAY='2026-12-22';CHK=SL.CHECKED
 for s,n in P.NEW.items():
     for k in('w','t','sw'):
