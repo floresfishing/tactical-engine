@@ -60,7 +60,7 @@ function tell(){const now=doy===null,d=now?DOY:doy,k=S.fish,f=FISH[k],m=monAt(d)
   else if(q){const s=side(),z=S.pick===null?null:s[S.pick];h=z?z[0]+"? Sometimes.":"Shallow or deep?";a="";b=z?z[1]:"I found no published tracking of Milford's blues from December to June. Good fishermen and good studies disagree. Look at both.";$("side").querySelectorAll("button").forEach((x,i)=>x.setAttribute("aria-pressed",S.pick===i))}
   else{const r=mine(k);h=r?`${nth(r.i+1)} of ${r.n} lakes`:"No count I trust";a=r?`${f.n}, by the state's 2026 sampling.`:`${f.n} at ${L.k}.`;b="I found no published tracking here, so these fish are scattered on purpose. Finding them is your job."}
   $("depth").textContent=h;$("why1").textContent=a;$("why1").hidden=!a;$("why2").textContent=b;$("rail").setAttribute("aria-valuetext",day+". "+h);$("today").hidden=now;$("derby").hidden=!L.e||dd||!!T;
-  $("bh").textContent=followed()?"What it teaches":"Best lakes for "+low(f.n).replace(/ and .*/,"").replace(" catfish"," cats").replace("white bass","whites").replace(" bass","");
+  $("bh").textContent=followed()?"What it teaches":"Best lakes";
   if(gl3){const key=T?L.s+(m+1):"";if(key!==lastT){lastT=key;Lake3D.follow(T)}const r=mine(k);Lake3D.count(T?31:q?0:r?Math.round(12+100*Math.sqrt(r.sh)):40);const z=q&&S.pick!==null?side()[S.pick]:null;Lake3D.set({glow:!!z,...(z?{a:z[2],z:z[3]}:{}),doy:d,sun:sun(now?new Date:new Date(NOW.getFullYear(),0,1+Math.floor(d),12,40))})}}
 /* where the sun really is: x east, y up, z south */
 function sun(t){const r=Math.PI/180,D=t/864e5+2440587.5-2451545,g=(357.529+.98560028*D)*r,q=280.459+.98564736*D,l=(q+1.915*Math.sin(g)+.02*Math.sin(2*g))*r,e=23.43*r,ra=Math.atan2(Math.cos(e)*Math.sin(l),Math.cos(l)),dc=Math.asin(Math.sin(e)*Math.sin(l)),H=((18.697374558+24.06570982441908*D)%24*15+L.c[1])*r-ra,p=L.c[0]*r;return[-Math.cos(dc)*Math.sin(H),Math.sin(p)*Math.sin(dc)+Math.cos(p)*Math.cos(dc)*Math.cos(H),-(Math.sin(dc)*Math.cos(p)-Math.cos(dc)*Math.sin(p)*Math.cos(H))]}
@@ -102,7 +102,7 @@ function lake(){const m=mon+1,inS=m>=4&&m<=10,corps=!!L.t&&/^Corps/.test(L.t[0])
   <h3>Level</h3><p>${LV?`${(L.l.normal+LV.off).toFixed(1)} feet. Normal is ${L.l.normal.toFixed(1)}. ${Math.abs(LV.week)<.13?"Holding steady.":(LV.week>0?"Up ":"Down ")+ft(LV.week)+" in a week."}`:L.l?"The gauge isn't answering right now.":"Nobody posts a live level for this lake."}</p>
   <h3>Ramps, camping, open or closed</h3>${L.t?`<p>Ask the ${L.t[0]}.</p>`:"<p>I don't have a number I trust for this lake yet. Check who runs it and whether it's open to the public before you go.</p>"}${tel()}${L.cp?`<p><a href="${L.cp}">Campgrounds on Recreation.gov</a></p>`:""}${corps?'<p><a href="https://corpslakes.erdc.dren.mil/visitors/status.cfm?state=KS">Corps list of open and closed areas</a></p>':""}
   <h3>Swimming and algae</h3><p>${L.sw?L.sw.replace(/^Yes\. /,""):"I couldn't confirm a public beach here."} The state checks for blue-green algae April through October${inS?"":", so nobody is checking now"}. <a href="https://www.kdhe.ks.gov/hab">Current list</a>, or call 855-422-5253.</p>${L.w&&L.w.length?`<h3>Good to know</h3><ul class="r">${L.w.map(x=>`<li>${x}</li>`).join("")}</ul>`:""}
-  <h3>More from Flores Fishing</h3><p><a href="../">Home</a>, <a href="../lakes/">all the lakes</a>, <a href="../best/">best lakes by fish</a>, <a href="../science/">the science</a> and <a href="https://floresfishing.beehiiv.com">the newsletter</a>.</p>
+  <h3>What is this?</h3><p><button class="btn sh" id="hlp">Show me how it works</button></p><p>A free place to learn how Kansas lakes work, from a former fisheries biologist. No spots, and a source for every number. <a href="../about.html">Why I built it</a>.</p><h3>More from Flores Fishing</h3><p><a href="../">Home</a>, <a href="../lakes/">all the lakes</a>, <a href="../best/">best lakes by fish</a>, <a href="../science/">the science</a> and <a href="https://floresfishing.beehiiv.com">the newsletter</a>.</p>
   <h3>Where this bottom comes from</h3><p>${L.src==="predam"?"I couldn't find a published depth survey of this lake. This is the valley the way federal maps had it before the dam flooded it. I tested the same method at Big Hill, where there is a survey, and a typical spot was off by about 3 feet.":`The Kansas Biological Survey at KU mapped it in ${L.d[3]}. I smoothed between their depth lines.`} ${L.l?"Depths move with today's lake level. ":""}Silt has filled some of it since. The height is stretched so you can see it. Don't steer by it.</p><p class="s">Land: USGS. ${L.l?`Level: ${L.l.src==="cwms"?"Army Corps of Engineers":"USGS"}. `:""}${L.d[2].toLocaleString()} acres.</p>`}
 
 /* ---------- actions ---------- */
@@ -113,7 +113,7 @@ function setF(k){S.fish=k;S.pick=null;chips();body3();ribbon();if(!gl3)flat()}
 $("fish").onclick=e=>{const b=e.target.closest("button");if(!b)return;stop();const x=$("fish").scrollLeft;setF(b.dataset.f);$("fish").scrollLeft=x};
 $("side").onclick=e=>{const b=e.target.closest("button");if(!b)return;const i=+b.dataset.i;S.pick=S.pick===i?null:i;tell()};
 $("how").onclick=e=>{if(e.target===$("how"))$("how").close()};
-$("info").onclick=e=>{if(e.target===$("info"))return $("info").close();if(e.target.id==="shr"){const u=L.pg?new URL("../lakes/"+L.s+".html",location.href).href:location.href.split("?")[0]+"?lake="+L.s;navigator.share?navigator.share({title:L.k,url:u}).catch(()=>{}):navigator.clipboard&&navigator.clipboard.writeText(u).then(()=>e.target.textContent="Link copied")}};$("bc").onclick=()=>sheet("call",Calls.open);
+$("info").onclick=e=>{if(e.target===$("info"))return $("info").close();if(e.target.id==="hlp"){$("info").close();hello();return}if(e.target.id==="shr"){const u=L.pg?new URL("../lakes/"+L.s+".html",location.href).href:location.href.split("?")[0]+"?lake="+L.s;navigator.share?navigator.share({title:L.k,url:u}).catch(()=>{}):navigator.clipboard&&navigator.clipboard.writeText(u).then(()=>e.target.textContent="Link copied")}};$("bc").onclick=()=>sheet("call",Calls.open);
 const sheet=(id,f)=>{stop();if(doy!==null)scrub(null);f();$(id).showModal();$(id).querySelector(".in").scrollTop=0};$("bh").onclick=()=>sheet("how",how);$("bi").onclick=()=>sheet("info",()=>{lake();$("aq").value="";ask("");setTimeout(()=>$("aq").blur())});$("wd").onclick=()=>sheet("info",()=>{lake();$("aq").value="Too windy?";ask("Too windy?");setTimeout(()=>$("aq").blur())});document.querySelectorAll(".x").forEach(b=>b.onclick=()=>b.closest("dialog").close());
 function scrub(d){const w=followed()&&side();doy=d===null?null:clamp(d,0,364.9);if(w&&w!==side())S.pick=null;tell()}
 const rail=$("rail"),drag=e=>{const r=rail.getBoundingClientRect();scrub((e.clientX-r.left)/r.width*365)};
@@ -123,7 +123,7 @@ $("derby").onclick=()=>{stop();if(!["lmb","smb"].includes(S.fish)){setF("lmb");c
 $("today").onclick=()=>{stop();scrub(null)};
 function stop(){if(playing){cancelAnimationFrame(playing);playing=0;$("play").setAttribute("aria-label","Play the year");$("play").classList.remove("on")}}
 $("play").onclick=()=>{if(playing)return stop();$("play").classList.add("on");$("play").setAttribute("aria-label","Pause");const F=followed(),a0=F?181:0,a1=F?333:364.5;let d=doy===null||doy>a1-4||doy<a0?a0:doy,l=performance.now();const go=n=>{d+=Math.min(.1,(n-l)/1000)*(F?13:24);l=n;if(d>=a1){stop();return scrub(null)}scrub(d);playing=requestAnimationFrame(go)};playing=requestAnimationFrame(go)};
-$("dr").onclick=()=>{const v=!Lake3D.draining;Lake3D.drain(v);$("dr").textContent=v?"Fill it":"Drain it"};
+$("dr").onclick=()=>{const v=!Lake3D.draining;Lake3D.drain(v);$("dr").textContent=v?"Fill the lake":"Drain the lake"};
 
 /* ---------- shell ---------- */
 function lay(){if(!gl3)return;const p=$("panel").getBoundingClientRect(),t=$("top").getBoundingClientRect();Lake3D.free.top=t.bottom+4;Lake3D.free.bottom=innerWidth>=900?40:innerHeight-p.top+6}
@@ -133,7 +133,7 @@ async function pick(k){
   const lev=d=>{LV=d;if(gl3)Lake3D.set({L:d.off});status();ribbon()};
   const useWx=(p,at)=>{WX={d:days(p),at};const mph=x=>x*.621371,t=Math.floor(Date.now()/36e5)*36e5,g=(q,f)=>expand(p[q],f)[t],w=g("windSpeed",mph),d=g("windDirection",x=>x);WX.now=w==null||d==null?null:{w:Math.round(w),g:Math.round(Math.max(g("windGust",mph)||w,w)),d,c:g("skyCover",x=>x)};
     status();ribbon()};
-  Calls.tag();chips();body3();$("dr").textContent="Drain it";
+  Calls.tag();chips();body3();$("dr").textContent="Drain the lake";
   if(c.lv&&Date.now()-c.lv.at<864e5)lev(c.lv);if(c.wx&&Date.now()-c.wxAt<36*36e5)useWx(c.wx,c.wxAt);status();ribbon();lay();
   if(gl3){const n=WX&&WX.now;try{await Lake3D.show(L,{a:10,z:20,glow:false,L:OFF(),doy:DOY,wind:n?n.d:200,mph:n?n.w:8,sun:sun(new Date)})}catch(e){console.error(e.message)}if(L!==me)return;lastT="";tell()}else flat();
   if(!c.wx||Date.now()-c.wxAt>20*6e4)j("https://api.weather.gov/gridpoints/"+L.g).then(r=>{const p=r.properties,o={};for(const q of["windSpeed","windGust","windDirection","skyCover"])o[q]={values:p[q].values};save({wx:o,wxAt:Date.now()});if(L===me)useWx(o,Date.now())}).catch(()=>{});
@@ -176,3 +176,7 @@ $("sug").onclick=e=>{const b=e.target.closest("button");if(b){$("aq").value=b.te
 $("ans").onclick=e=>{const b=e.target.closest("[data-f]");if(b){$("info").close();setF(b.dataset.f)}};
 pick(new URLSearchParams(location.search).get("lake")||store.get("ff-lake2")||"milford");
 if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+
+/* first visit: four plain steps, once */
+function hello(){$("hi").querySelector(".in").innerHTML=`<h2>Learn the lake before you fish it</h2><p>Free. Nothing to sign up for.</p><ol><li><b>Tap the lake's name</b> to pick a different lake.</li><li><b>Drag it</b> with one finger to turn it. Two fingers make it bigger.</li><li><b>Tap Drain the lake</b> to see the bottom.</li><li><b>Tap Ask a question</b> for limits, wind, ramps and more.</li></ol><button class="btn" id="hp">Pick my lake</button><button class="btn" id="hs">Show me ${L.k}</button>`;$("hi").showModal();$("hi").onclose=()=>store.set("ff-hi",1);$("hp").onclick=()=>{$("hi").close();$("pickb").click()};$("hs").onclick=()=>$("hi").close()}
+if(!store.get("ff-hi"))setTimeout(()=>{if(!document.querySelector("dialog[open]"))hello()},900);
