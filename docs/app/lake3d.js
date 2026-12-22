@@ -20,7 +20,7 @@ void main(){vec3 n=normalize(N);float e=A.x,d=L-e,wet=smoothstep(.0,.5,d)*smooth
  c=c*(amb+sunC*lit);
  float dep=-e,fw=fwidth(dep)+1e-4,ln=abs(fract(dep/step10+.5)-.5)*step10/fw;
  float line=(1.-smoothstep(.5,1.4,ln))*step(.5,A.y)*step(1.,dep)*(1.-smoothstep(1.5,5.,fw))*smoothstep(.012,.05,length(n.xz)/n.y);
- if(wet>0.){float k=exp(-d*.052);vec3 w=mix(DEEP,SHAL,exp(-d*.085))*(amb*1.15+sunC*.42);vec3 u=mix(w,c*vec3(.62,.95,.92),k*.8);u+=c*lit*.12;
+ if(wet>0.){float k=exp(-d*.052);vec3 w=mix(DEEP,SHAL,exp(-d*.085))*(amb*1.15+sunC*.42);vec3 u=mix(w,c*vec3(.62,.95,.92),k*.8);u+=c*lit*.12;u*=mix(vec3(.34,.50,.54),vec3(1.),smoothstep(0.,7.,d));
   float inb=smoothstep(band.x-1.2,band.x+1.2,d)*(1.-smoothstep(band.y-1.2,band.y+1.2,d))*glow;
   float ed=(1.-smoothstep(.6,1.8,min(abs(d-band.x),abs(d-band.y))/fw))*glow;
   vec3 gold=vec3(1.,.40,.018)*(.30+.42*lit+.24*g)*(.55+dot(sunC,vec3(.33))*.55);u=mix(u,gold,inb*.80);u=mix(u,vec3(1.1,.62,.12),ed*.6);u+=line*.05*(1.-inb*.5);
@@ -32,15 +32,15 @@ void main(){if(A.y<.12||A.z<.02)discard;vec2 q=P.xz,w=wind,s=vec2(-w.y,w.x);vec2
  vec2 g=vec2(0.);float f=46.,a=1.;for(int i=0;i<4;i++){float ph=r.x*f-t*(1.6+.5*float(i))+sin(r.y*f*.33+float(i)*2.1+t*.4)*1.4+ns(q*f*.18)*5.;g+=(w+s*.35*sin(r.y*f*.2))*cos(ph)*a;f*=1.9;a*=.62;}
  float lane=ns(vec2(r.x*3.-t*.15,r.y*26.));vec3 n=normalize(vec3(-g.x*amp*(.6+.8*lane),1.,-g.y*amp*(.6+.8*lane)));
  vec3 v=normalize(eye-P),hv=normalize(v+sun);float fr=.03+.97*pow(1.-max(dot(n,v),0.),5.);
- vec3 sky=mix(vec3(.05,.10,.17),vec3(.30,.47,.60),day);float sp=pow(max(dot(n,hv),0.),220.)*2.2+pow(max(dot(n,hv),0.),40.)*.10;
+ vec3 sky=mix(vec3(.05,.10,.17),vec3(.30,.47,.60),day);float sp=pow(max(dot(n,hv),0.),220.)*2.2+pow(max(dot(n,hv),0.),40.)*.10;sp=.16*sp/(.16+sp);
  float d=max(L-A.x,0.);vec3 c=sky*(.5+.6*n.y);float al=clamp(fr*1.05+.03+.04*lane*amp*6.,0.,.7);al=mix(al,.0,1.-smoothstep(0.,.5,d));
- float edge=(1.-smoothstep(.15,1.1,d))*.14;vec3 col=fin(c*al+sunC*sp*.8+vec3(.6,.75,.75)*edge*(amb+sunC*.3));
+ float edge=(1.-smoothstep(.15,.9,d))*.05;vec3 col=fin(c*al+sunC*sp*.8+vec3(.6,.75,.75)*edge*(amb+sunC*.3));
  float oa=clamp(al+sp*.6+edge,0.,1.)*open*A.z;o=vec4(col*open*A.z,oa);}`;
 const FV=`#version 300 es
 precision highp float;layout(location=0)in vec3 p;layout(location=1)in vec3 n;layout(location=3)in vec4 i0;layout(location=4)in vec4 i1;uniform mat4 M;uniform vec3 shape;uniform float t;out vec3 P,N;out float Y,D,Al,G;
 void main(){G=floor(i1.z/10.);float ph=i1.x+t*(5.+3.*(i1.z-10.*G));vec3 q=vec3(p.x,p.y*shape.x,p.z*shape.y);float b=.13*sin(ph-p.x*3.2)*(1.-smoothstep(-.6,.55,p.x)*.85);q.z+=b;q*=i0.w;float c=cos(i1.y),s=sin(i1.y);
  mat3 R=mat3(c,0.,s,0.,1.,0.,-s,0.,c);P=R*q+i0.xyz;N=R*vec3(n.x,n.y/shape.x,n.z/shape.y);Y=p.y;D=i1.w;Al=1.;gl_Position=M*vec4(P,1.);}`;
-const FF=LIB+`in vec3 P,N;in float Y,D,Al,G;uniform vec3 back,belly;void main(){vec3 tint=G<.5?vec3(1.):G<1.5?vec3(.10,.62,.95):G<2.5?vec3(1.,.50,.02):vec3(1.,.10,.04);vec3 n=normalize(N);float l=max(dot(n,sun),0.);vec3 c=mix(belly,back,smoothstep(-.25,.35,Y));float w=dot(amb,vec3(.4))+dot(sunC,vec3(.33))*(.4+.8*l);if(G>.5)c=mix(tint*.34,tint*.95,smoothstep(.5,-.5,Y));c*=G>.5?.75+w*.35:.55+w*1.25;c=mix(c,mix(DEEP,SHAL,exp(-D*.07))*1.8,(1.-exp(-D*.007))*(G>.5?.12:1.));o=vec4(fin(c),1.);}`;
+const FF=LIB+`in vec3 P,N;in float Y,D,Al,G;uniform vec3 back,belly;void main(){vec3 tint=G<.5?vec3(1.):G<1.5?vec3(1.05,1.08,1.1):G<2.5?vec3(1.,.50,.02):vec3(1.,.10,.04);vec3 n=normalize(N);float l=max(dot(n,sun),0.);vec3 c=mix(belly,back,smoothstep(-.25,.35,Y));float w=dot(amb,vec3(.4))+dot(sunC,vec3(.33))*(.4+.8*l);if(G>.5)c=mix(tint*.34,tint*.95,smoothstep(.5,-.5,Y));c*=G>.5?.75+w*.35:.55+w*1.25;c=mix(c,mix(DEEP,SHAL,exp(-D*.07))*1.8,(1.-exp(-D*.007))*(G>.5?.12:1.));o=vec4(fin(c),1.);}`;
 const mul=(a,b)=>{const o=new Float32Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++){let s=0;for(let k=0;k<4;k++)s+=a[k*4+r]*b[c*4+k];o[c*4+r]=s}return o};
 const nrm=v=>{const l=Math.hypot(...v)||1;return v.map(x=>x/l)},crs=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const TAU=Math.PI*2,calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
