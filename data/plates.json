@@ -243,5 +243,150 @@
     "https://tpwd.texas.gov/huntwild/wild/species/gsh/"
    ]
   ]
+ },
+ {
+  "s": "smallmouth-bass",
+  "p": [
+   [
+    14.5,
+    58.8,
+    "The jaw stops by the back of the eye."
+   ],
+   [
+    55.7,
+    17.8,
+    "The back fins are joined, with only a shallow dip."
+   ],
+   [
+    56.9,
+    46.6,
+    "Bars that run up and down. No stripe."
+   ],
+   [
+    21.0,
+    46.4,
+    "Dark bars off the eye, and tiny scales on the cheek."
+   ]
+  ],
+  "x": [
+   [
+    "Missouri's field guide",
+    "https://mdc.mo.gov/discover-nature/field-guide/smallmouth-bass"
+   ],
+   [
+    "Texas Parks and Wildlife's bass guide",
+    "https://tpwd.texas.gov/regulations/outdoor-annual/fishing/freshwater-fishing/bass-identification"
+   ]
+  ]
+ },
+ {
+  "s": "walleye",
+  "p": [
+   [
+    50.0,
+    25.8,
+    "No rows of spots. One dark blotch at the back of the fin."
+   ],
+   [
+    95.0,
+    67.0,
+    "White tip on the bottom of the tail."
+   ],
+   [
+    18.8,
+    51.6,
+    "Smooth cheek."
+   ],
+   [
+    54.2,
+    48.3,
+    "Faint marks that stay up near the middle line."
+   ]
+  ],
+  "x": [
+   [
+    "KDWP's walleye, sauger and saugeye poster",
+    "https://kgi.contentdm.oclc.org/digital/api/collection/p16884coll14/id/646/download"
+   ],
+   [
+    "Minnesota DNR on the tail",
+    "https://dnr.state.mn.us/fish/walleye"
+   ]
+  ]
+ },
+ {
+  "s": "sauger",
+  "p": [
+   [
+    37.6,
+    22.0,
+    "Rows of round spots. No blotch at the back."
+   ],
+   [
+    94.6,
+    66.5,
+    "No white tip."
+   ],
+   [
+    18.8,
+    51.6,
+    "Rough cheek. It has scales."
+   ],
+   [
+    45.5,
+    47.9,
+    "Dark blotches that run below the middle line."
+   ]
+  ],
+  "x": [
+   [
+    "KDWP's walleye, sauger and saugeye poster",
+    "https://kgi.contentdm.oclc.org/digital/api/collection/p16884coll14/id/646/download"
+   ],
+   [
+    "Minnesota DNR on the tail",
+    "https://dnr.state.mn.us/fish/walleye"
+   ]
+  ]
+ },
+ {
+  "s": "saugeye",
+  "p": [
+   [
+    37.6,
+    21.1,
+    "Dark bars in the fin, often with a row or two of spots at the bottom."
+   ],
+   [
+    50.0,
+    26.6,
+    "A blotch at the back that can be faint."
+   ],
+   [
+    18.8,
+    51.6,
+    "Rough cheek, like a sauger."
+   ],
+   [
+    61.2,
+    47.7,
+    "Dark blotches that run below the middle line."
+   ],
+   [
+    94.8,
+    66.8,
+    "Often a thin white edge on the tail."
+   ]
+  ],
+  "x": [
+   [
+    "KDWP's walleye, sauger and saugeye poster",
+    "https://kgi.contentdm.oclc.org/digital/api/collection/p16884coll14/id/646/download"
+   ],
+   [
+    "West Virginia DNR on saugeye tails",
+    "https://wvdnr.gov/plants-animals/sportfish/sauger"
+   ]
+  ]
  }
 ]
