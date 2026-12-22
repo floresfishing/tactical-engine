@@ -1,9 +1,7 @@
 # lake_intel.py
 from __future__ import annotations
 
-import json
 import math
-from pathlib import Path
 
 from engine import compass
 from map_engine import fetch_lake_polygons, score_shoreline_segments
@@ -138,13 +136,8 @@ def get_lake_intel(lake_key: str) -> dict:
 
 
 def get_ramps_for_lake(lake_key: str) -> dict[str, tuple[float, float]]:
-    """Mapped ramps only (data/ramps.json). The hand-typed ones were up to 7 miles off, some in open water, so they're not used."""
-    try:
-        real = json.loads((Path(__file__).with_name("data") / "ramps.json").read_text())["ramps"]
-    except (OSError, ValueError, KeyError):
-        return {}
-    clean = lake_key.split(" (")[0].strip().lower()
-    return next(({n: tuple(p) for n, p in v.items()} for k, v in real.items() if k.lower() in clean), {})
+    """No launch points. The hand-typed pins were wrong (some in open water) and there's no source we trust yet."""
+    return {}
 
 
 def _dist_and_bearing(lat1: float, lon1: float, lat2: float, lon2: float) -> tuple[float, float]:

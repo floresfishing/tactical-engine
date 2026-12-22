@@ -1255,20 +1255,22 @@ def test_no_shoreline_means_no_sheltered_launch():
     assert SI.evaluate([ramp], {"n": 0}, 25.0) == []
 
 
-def test_ramp_pins_are_near_the_water():
+def test_no_launch_pins_anywhere():
+    from lake_intel import KANSAS_INTEL, get_ramps_for_lake
+    assert not any(get_ramps_for_lake(k) for k in KANSAS_INTEL)
+    assert "maps.apple.com" not in (ROOT / "docs/app/app.js").read_text()
+
+
+def test_depth_grids_match_the_survey():
+    """Average depth of each map stays within 3 feet of KU's surveyed average, and no deeper than its deepest."""
     import json as _j
-    import math as _m
-    lakes_js = (ROOT / "docs/app/lakes.js").read_text().split("const LAKES=")[1].rstrip().rstrip(";")
-    for lk in _j.loads(lakes_js):
-        pts = []
-        for e in lk["r"]:
-            x, y = e[0], e[1]
-            ring = [(x, y)]
-            for i in range(2, len(e), 2):
-                x, y = x + e[i], y + e[i + 1]
-                ring.append((x, y))
-            for (ax, ay), (bx, by) in zip(ring, ring[1:]):
-                pts += [((ax + (bx - ax) * t / 20) / 1e5, (ay + (by - ay) * t / 20) / 1e5) for t in range(21)]
-        for name, la, lo in lk["p"]:
-            k = 111320 * _m.cos(_m.radians(la))
-            assert min(_m.hypot((px - lo) * k, (py - la) * 110540) for px, py in pts) < 220, (lk["k"], name)
+    import numpy as _np
+    from PIL import Image as _I
+    lk = _j.loads((ROOT / "docs/app/lakes.js").read_text().split("const LAKES=")[1].rstrip().rstrip(";"))
+    seen = 0
+    for x in (y for y in lk if "d" in y):
+        g = _np.asarray(_I.open(ROOT / f"docs/app/d-{x['s']}.png")).astype(float)
+        ft = (g[g > 0] - 20) / 2
+        assert abs(ft.mean() - x["d"][1]) <= 3 and ft.max() <= x["d"][0] + 1, x["k"]
+        seen += 1
+    assert seen == 6

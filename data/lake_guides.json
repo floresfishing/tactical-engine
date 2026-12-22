@@ -159,14 +159,15 @@
     "KDWP special limits table, June 21, 2024",
     "https://www.ksoutdoors.gov/home/showpublisheddocument/2314/639099580238330000"
    ]
-  ]
+  ],
+  "depth": "44 feet at the deepest"
  },
  {
   "slug": "milford",
   "name": "Milford Lake",
   "near": "Junction City",
   "acres": "16,200 acres",
-  "depth": "65 feet at the deepest",
+  "depth": "64 feet at the deepest",
   "lat": 39.1041,
   "lon": -96.8947,
   "grid": "TOP/39,51",
@@ -235,7 +236,7 @@
   "name": "Wilson Lake",
   "near": "Russell",
   "acres": "9,040 acres",
-  "depth": "65 feet at the deepest",
+  "depth": "78 feet at the deepest",
   "lat": 38.9385,
   "lon": -98.4985,
   "grid": "ICT/22,91",
@@ -360,14 +361,15 @@
     "KDWP Melvern page",
     "https://ksoutdoors.gov/Fishing/Where-to-Fish-in-Kansas/Fishing-Locations-Public-Waters/Fishing-in-Southeast-Kansas/Melvern-Reservoir"
    ]
-  ]
+  ],
+  "depth": "60 feet at the deepest"
  },
  {
   "slug": "big-hill",
   "name": "Big Hill Lake",
   "near": "Cherryvale",
   "acres": "1,240 acres",
-  "depth": "60 feet at the deepest",
+  "depth": "58 feet at the deepest",
   "lat": 37.2696,
   "lon": -95.4695,
   "grid": "ICT/128,14",
@@ -496,6 +498,7 @@
     "KDWP Perry page",
     "https://kdwpt.ks.gov/Fishing/Where-to-Fish-in-Kansas/Fishing-Locations-Public-Waters/Fishing-in-Northeast-Kansas/Perry-Reservoir"
    ]
-  ]
+  ],
+  "depth": "53 feet at the deepest"
  }
 ]

@@ -1,27 +1,9 @@
 "use strict";
 const $=i=>document.getElementById(i),store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const DIRS=["north","northeast","east","southeast","south","southwest","west","northwest"],dir=d=>DIRS[Math.round((d%360)/45)%8],cap=s=>s[0].toUpperCase()+s.slice(1),low=s=>s[0].toLowerCase()+s.slice(1);
-const COL=["var(--go)","var(--mind)","var(--no)"];
-let L,WX=null,day=0,hr=0,all=false,tab="wind";
-
-/* ---------- wind and waves ----------
-   A bank gets waves when wind crosses open water to reach it. fetchM() measures that water, both straight on and over a 90-degree fan, and keeps the bigger one.
-   Wave height is the standard fetch-limited estimate. No forecast means no answer: nothing here defaults to calm. */
-function geo(l){if(l.G)return l.G;
-  const k=111320*Math.cos(l.c[0]*Math.PI/180),rings=l.r.map(e=>{let x=e[0],y=e[1];const o=[[x,y]];for(let i=2;i<e.length;i+=2){x+=e[i];y+=e[i+1];o.push([x,y])}return o.map(p=>[(p[0]/1e5-l.c[1])*k,(p[1]/1e5-l.c[0])*110540])});
-  const E=[];let per=0;rings.forEach(r=>{for(let i=1;i<r.length;i++){E.push([r[i-1][0],r[i-1][1],r[i][0]-r[i-1][0],r[i][1]-r[i-1][1]]);per+=Math.hypot(r[i][0]-r[i-1][0],r[i][1]-r[i-1][1])}});
-  const wet=(x,y)=>{let c=false;for(const[a,b,u,v]of E)if((b>y)!==(b+v>y)&&x<a+u*(y-b)/v)c=!c;return c};
-  const step=per/420,S=[];rings.forEach(r=>{for(let i=1;i<r.length;i++){const[a,b]=r[i-1],u=r[i][0]-a,v=r[i][1]-b,n=Math.hypot(u,v),m=Math.max(1,Math.round(n/step));if(!n)continue;
-    for(let j=0;j<m;j++){const x=a+u*(j+.5)/m,y=b+v*(j+.5)/m;let o=null;for(const f of[12,-12,3,-3])if(wet(x-v/n*f,y+u/n*f)){o=[x-v/n*f,y+u/n*f];break}if(o)S.push({a:[a+u*j/m,b+v*j/m],b:[a+u*(j+1)/m,b+v*(j+1)/m],p:o})}}});
-  const R=l.p.map(p=>{const x=(p[2]-l.c[1])*k,y=(p[1]-l.c[0])*110540;let at=S[0],d=1e9;for(const s of S){const z=Math.hypot(s.p[0]-x,s.p[1]-y);if(z<d){d=z;at=s}}
-    const out=[];for(let g=0;g<360;g+=30){const q=[at.p[0]+400*Math.sin(g*Math.PI/180),at.p[1]+400*Math.cos(g*Math.PI/180)];if(wet(...q))out.push(q)}return{n:p[0],la:p[1],lo:p[2],x,y,at:at.p,out}});
-  return l.G={rings,E,S,R,c:{}}}
-function ray(E,x,y,dx,dy){let t=16000;for(let i=0;i<E.length;i++){const e=E[i],d=dx*e[3]-dy*e[2];if(d<1e-9&&d>-1e-9)continue;const ax=e[0]-x,ay=e[1]-y,s=(ax*e[3]-ay*e[2])/d;if(s<=0||s>=t)continue;const u=(ax*dy-ay*dx)/d;if(u>=0&&u<=1)t=s}return t}
-function fan(E,p,from,W){let s=0,w=0;for(let o=-W;o<=W;o+=15){const a=(from+o)*Math.PI/180,c=Math.cos(o*Math.PI/180);const m=ray(E,p[0],p[1],Math.sin(a),Math.cos(a));if(m>=16e3)continue;s+=m*c*c;w+=c}return w?s/w:0}
-/* the wider and the straight-on reading, whichever gives bigger waves */
-const fetchM=(E,p,from)=>Math.max(fan(E,p,from,45),fan(E,p,from,15));
-const inches=(mph,f)=>{const u=mph*.44704;return Math.min(.0016*u*Math.sqrt(f/9.81),.243*u*u/9.81)*39.37},cls=i=>i<5?0:i<13?1:2;
-function exposure(l,from){const G=geo(l),k=Math.round(from/10)*10%360;if(!G.c[k])G.c[k]={s:G.S.map(s=>fetchM(G.E,s.p,k)),r:G.R.map(r=>[fetchM(G.E,r.at,k),Math.max(...[r.at,...r.out].map(q=>fetchM(G.E,q,k)))])};return G.c[k]}
+const COL=["var(--go)","var(--mind)","var(--no)"],ans=(id,t)=>{$(id).querySelector("summary b").textContent=t},body=(id,h)=>{$(id).querySelector(".in").innerHTML=h};
+let L,WX=null,LV=null,day=0;
+const OFF=()=>LV?LV.off:0;      // depths move with the lake
 const rate=h=>h.w>=15||h.g>=22?2:h.w<10&&h.g<15?0:1;
 
 /* ---------- forecast: National Weather Service grid ---------- */
@@ -35,51 +17,52 @@ async function j(u,h){const c=new AbortController(),t=setTimeout(()=>c.abort(),1
 async function level(l){const n=Date.now(),wk=n-7*864e5;let p;
   if(l.src==="usgs")p=(await j("https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?f=json&monitoring_location_id=USGS-"+l.id+"&parameter_code=62614&time=P7D&limit=1000&skipGeometry=true&properties=time,value")).features.map(f=>[Date.parse(f.properties.time),+f.properties.value]);
   else p=(await j("https://cwms-data.usace.army.mil/cwms-data/timeseries?"+new URLSearchParams({name:l.id,office:l.office,unit:"ft",begin:new Date(wk).toISOString(),end:new Date(n).toISOString(),"page-size":400}),{Accept:"application/json;version=2"})).values.filter(v=>v[1]!=null);
-  p=p.filter(x=>x[1]>100).sort((a,b)=>a[0]-b[0]);const e=p[p.length-1];if(!e||n-e[0]>2*864e5)throw 0;return{off:e[1]-l.normal,week:e[1]-p[0][1]}}
+  p=p.filter(x=>x[1]>100).sort((a,b)=>a[0]-b[0]);const e=p[p.length-1];if(!e||n-e[0]>2*864e5)throw 0;return{off:e[1]-l.normal,week:e[1]-p[0][1],at:e[0]}}
 const ft=x=>{x=Math.abs(x);const i=Math.round(x*12);return i<12?i+(i===1?" inch":" inches"):x.toFixed(1)+" feet"};
-function showLevel(d){if(!d){$("lev").textContent=L.l?"Lake level isn't answering":"No level gauge on this lake";return}
-  $("lev").textContent=(Math.abs(d.off)<.13?"Normal level":cap(ft(d.off))+(d.off>0?" high":" low"))+(Math.abs(d.week)<.13?", steady this week":(d.week>0?", up ":", down ")+ft(d.week)+" this week")}
 
+/* ---------- lake level ---------- */
+function showLevel(st){
+  if(LV){const o=Math.abs(LV.off)<.13?"Right at normal":cap(ft(LV.off))+(LV.off>0?" high":" low"),w=Math.abs(LV.week)<.13?"steady":(LV.week>0?"up ":"down ")+ft(LV.week)+" this week";ans("level",o+", "+w);
+    body("level",`<p>${(L.l.normal+LV.off).toFixed(1)} feet above sea level. Normal is ${L.l.normal.toFixed(1)}.</p><p><b>For fishing:</b> ${LV.week>.13?"Rising water pulls fish shallow, into whatever just got covered.":LV.week<-.13?"Falling water pulls fish off the bank, to the first drop.":"Steady water means fish have settled. What worked last trip should still work."}</p><p class="s">${L.l.src==="usgs"?"U.S. Geological Survey":"Army Corps of Engineers"} gauge, read ${part(LV.at,{weekday:"short",hour:"numeric",minute:"2-digit"})}.</p>`)}
+  else if(!L.l){ans("level","No public gauge here");body("level",`<p>Nobody posts a live level for this lake. Call the ${L.t[0]}.</p>`+tel())}
+  else{ans("level",st==="fail"?"The gauge isn't answering":"Checking the gauge");body("level",st==="fail"?"<p>Try again in a bit, or call the lake office.</p>"+tel():"")}}
+const tel=()=>`<a class="tel" href="tel:${L.t[1].replace(/\D/g,"")}">Call ${L.t[1]}</a>`;
+
+/* ---------- wind ---------- */
 function showWind(){
-  const ok=WX&&WX.d.length;$("wx").hidden=!ok;
-  if(!ok){$("v").textContent=WX===null?"Checking the wind":"No wind forecast";$("v2").textContent=WX===null?"":"I can't tell you if it's safe without it. Check weather.gov before you launch.";return}
-  day=Math.min(day,WX.d.length-1);const H=WX.d[day][1],name=k=>k===ymd(Date.now())?"today":k===ymd(Date.now()+864e5)?"tomorrow":part(Date.parse(k+"T18:00:00Z"),{weekday:"long"}),nm=name(WX.d[day][0]);
-  const isT=nm==="today",past=x=>isT&&x.t+36e5<=Date.now(),F=H.filter(x=>!past(x));if(!H.some(x=>x.h===hr))hr=(F[0]||H[0]).h;
-  let best=[],run=[];for(const x of F){if(rate(x)===0)run.push(x);else run=[];if(run.length>best.length)best=run.slice()}
-  const mild=F.filter(x=>rate(x)<2),top=F.reduce((a,b)=>b.g>a.g?b:a,F[0]);
-  const peak=`Worst at ${ampm(top.h)}: ${top.w} mph, gusts ${top.g}.`;
-  if(best.length>=2){$("v").textContent=best.length===F.length?`Good all day ${nm}`:`Go ${ampm(best[0].h)} to ${ampm(best[best.length-1].h+1)} ${nm}`;$("v2").textContent=peak}
-  else if(mild.length>=2){$("v").textContent=`Hug the bank ${nm}`;$("v2").textContent=`Choppy ${mild.length===F.length?"all day":"from "+ampm(mild[0].h)+" to "+ampm(mild[mild.length-1].h+1)+", rougher outside that"}. ${peak}`;
-    if(mild.length!==F.length&&mild[mild.length-1].h-mild[0].h+1!==mild.length)$("v2").textContent=`It comes and goes. Tap an hour to check it. ${peak}`}
-  else{$("v").textContent=`Stay off the water ${nm}`;$("v2").textContent=peak}
-  $("days").innerHTML=WX.d.map(([k],i)=>`<button data-i="${i}" aria-pressed="${i===day}">${cap(name(k))}</button>`).join("");
-  const mx=Math.max(20,...H.map(x=>x.w));
-  $("hrs").innerHTML=H.map(x=>`<button data-h="${x.h}" class="${past(x)?"past":""}" aria-pressed="${x.h===hr}" aria-label="${ampm(x.h)}, ${x.w} miles an hour"><b>${x.w}</b><i style="height:${x.w/mx*50}px;--c:${COL[rate(x)]}"></i><span>${x.h%12||12}${x.h<12?"a":"p"}</span></button>`).join("");
-  hour()}
-function hour(){
-  const H=WX.d[day][1],x=H.find(q=>q.h===hr)||H[0],R=rate(x),G=geo(L),X=exposure(L,x.d);
-  document.querySelectorAll("#hrs button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.h===x.h));
-  $("arr").setAttribute("transform",`rotate(${(x.d+180)%360} 30 30)`);
-  $("nw").textContent=`${ampm(x.h)}: ${x.w} mph from the ${dir(x.d)}`;
-  const pw=(x.w+x.g)/2,W=X.s.map(f=>inches(pw,f)),big=Math.max(...W);
-  $("nb").textContent=`Gusts ${x.g}. Biggest waves about ${Math.round(big)} inches, on the ${dir((x.d+180)%360)} side.`;
-  let a=1e9,b=1e9,c=-1e9,d=-1e9;for(const[p,q]of G.rings[0]){a=Math.min(a,p);c=Math.max(c,p);b=Math.min(b,q);d=Math.max(d,q)}
-  const k=Math.min(330/(c-a),370/(d-b)),w=(c-a)*k,h=(d-b)*k,ox=(360-w)/2,PX=p=>[(ox+(p[0]-a)*k).toFixed(1),(15+(d-p[1])*k).toFixed(1)];
-  const path=G.rings.map(r=>"M"+r.map(p=>PX(p).join(" ")).join("L")+"Z").join("");
-  const B=["","",""];let last=-1,end=null;G.S.forEach((s,i)=>{const z=cls(W[i]),p=PX(s.a),q=PX(s.b);B[z]+=(z===last&&end&&end[0]===p[0]&&end[1]===p[1]?"":"M"+p.join(" "))+"L"+q.join(" ");last=z;end=q});
-  const list=G.R.map((r,i)=>({...r,at0:inches(pw,X.r[i][0]),o:inches(pw,X.r[i][1])})).sort((p,q)=>p.o-q.o||p.at0-q.at0);
-  const show=all?list:list.slice(0,3);
-  $("map").setAttribute("viewBox",`0 0 360 ${(h+30).toFixed(0)}`);
-  $("map").innerHTML=`<path d="${path}" fill="#cfe2e8" fill-rule="evenodd"/>`+[0,1,2].map(z=>`<path d="${B[z]}" fill="none" stroke="${COL[z]}" stroke-width="${[2.5,4,6][z]}" stroke-linecap="round" stroke-linejoin="round"/>`).join("")
-   +(all?"":list.slice(3).map(r=>{const p=PX([r.x,r.y]);return`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#fff" stroke="#12231f" stroke-width="1.5"/>`}).join(""))
-   +show.map((r,i)=>[r,i]).reverse().map(([r,i])=>{const p=PX([r.x,r.y]);return`<circle cx="${p[0]}" cy="${p[1]}" r="11" fill="#12231f" stroke="#fff" stroke-width="2"/><text x="${p[0]}" y="${+p[1]+4.2}" text-anchor="middle" fill="#fff">${i+1}</text>`}).join("");
-  const say=i=>i<2?"flat":Math.round(i)+"-inch waves";
-  $("lh").textContent=!list.length?"Launches":R===2?`Stay off at ${ampm(x.h)}. These are only the most protected.`:`Best launches at ${ampm(x.h)}`;
-  $("ramps").innerHTML=list.length?show.map((r,i)=>`<li><span class="n">${i+1}</span><span><b>${r.n}</b><small>${cap(say(r.at0))} at the ramp${say(r.at0)===say(r.o)?" and just outside":", "+say(r.o)+" just outside"}</small></span><a href="https://maps.apple.com/?daddr=${r.la},${r.lo}">Drive</a></li>`).join(""):`<li style="display:block">${L.s==="bone-creek"?"One ramp, on the south side.":"Check the lake's sign for the ramp."} I don't have a pin I trust, so I'm not giving you one.</li>`;
-  $("more").hidden=list.length<=3;$("more").textContent=all?"Show the best 3":`Show all ${list.length} launches`;
-  const cold=S.temp<60?`Water's likely near ${S.temp}°. Dress for a swim and wear the life jacket. `:"";
-  $("cap").textContent=cold+`Waves are estimated from the wind, halfway between steady and gusts, and how much open water it crosses. Look before you launch. Wind: National Weather Service${WX.at&&Date.now()-WX.at>36e5?", last loaded "+part(WX.at,{weekday:"short",hour:"numeric",minute:"2-digit"}):""}. Shorelines: USGS. Ramps: OpenStreetMap.`;
-  const nw=x.w<6?"calm":x.w<15?"breeze":"hard",sk=x.c==null?S.sky:x.c>=60||x.h<=7||x.h>=17?"cloud":"sun";if(!S.mine.wind)S.wind=nw;if(!S.mine.sky&&S.sky!=="front")S.sky=sk;drawFish()}
+  if(!WX||!WX.d.length){ans("windy",WX?"No forecast right now":"Checking the forecast");body("windy",WX?"<p>I can't tell you if it's safe without one. Check weather.gov before you launch.</p>":"");return}
+  day=Math.min(day,WX.d.length-1);const now=Date.now(),name=k=>k===ymd(now)?"today":k===ymd(now+864e5)?"tomorrow":part(Date.parse(k+"T18:00:00Z"),{weekday:"long"});
+  const sum=i=>{const[k,H]=WX.d[i],nm=name(k),F=H.filter(x=>x.t+36e5>now),run=t=>{let b=[],r=[];for(const x of F){if(t(x))r.push(x);else r=[];if(r.length>b.length)b=r.slice()}return b};
+    const g=run(x=>rate(x)===0),m=run(x=>rate(x)<2),sp=b=>`${ampm(b[0].h)} to ${ampm(b[b.length-1].h+1)}`;
+    return g.length>=2?(g.length===F.length?`Good all day ${nm}`:`Good ${sp(g)} ${nm}`):m.length>=2?(m.length===F.length?`Choppy all day ${nm}. Hug the bank`:m[m.length-1]===F[F.length-1]?`Yes, until ${ampm(m[0].h)} ${nm}. Then choppy`:m[0]===F[0]?`Choppy until ${ampm(m[m.length-1].h+1)} ${nm}. Then stay off`:`Choppy ${sp(m)} ${nm}. Stay off the rest`):`Yes. Stay off ${nm}`};
+  ans("windy",sum(0));
+  const H=WX.d[day][1],mx=Math.max(20,...H.map(x=>x.g)),top=H.reduce((a,b)=>b.g>a.g?b:a),mid=H[Math.floor(H.length/2)];
+  body("windy",`<div class="seg" id="days">${WX.d.map(([k],i)=>`<button data-i="${i}" aria-pressed="${i===day}">${cap(name(k))}</button>`).join("")}</div>${day?`<p style="margin:12px 0 0"><b>${sum(day)}.</b></p>`:""}
+  <div class="hrs" role="img" aria-label="Wind by hour. ${H.map(x=>ampm(x.h)+" "+x.w).join(", ")}">${H.map(x=>`<div class="${x.t+36e5<=now?"past":""}"><b>${x.w}</b><i style="height:${Math.max(4,x.w/mx*70)}px;background:${COL[rate(x)]}"></i>${x.h%12||12}${x.h<12?"a":"p"}</div>`).join("")}</div>
+  <div class="key"><span><i style="background:var(--go)"></i>Good</span><span><i style="background:var(--mind)"></i>Hug the bank</span><span><i style="background:var(--no)"></i>Stay off</span></div>
+  <p>Mostly from the ${dir(mid.d)}. Strongest at ${ampm(top.h)}: ${top.w} mph, gusts ${top.g}.</p><p class="s">Good is under 10 mph with gusts under 15. Stay off starts at 15, or gusts of 22.${S.temp<60?" Water this cold is dangerous fast. Wear the life jacket.":""} National Weather Service${WX.at&&now-WX.at>36e5?", loaded "+part(WX.at,{weekday:"short",hour:"numeric"}):""}.</p>`);
+  const n=WX.d[0][1].filter(x=>x.t+36e5>now)[0]||WX.d[0][1][0];if(!S.mine.wind)S.wind=n.w<6?"calm":n.w<15?"breeze":"hard";if(!S.mine.sky&&S.sky!=="front"&&n.c!=null)S.sky=n.c>=60||n.h<=7||n.h>=17?"cloud":"sun";drawFish()}
+
+/* ---------- depth map ----------
+   Each lake is a small gray picture: value 0 is land, else (feet x 2) + 20 at normal level. Today's level is added on top. */
+const maps={};
+function depth(){const s=L.s;if(!L.z)return Promise.resolve(null);return maps[s]=maps[s]||new Promise((ok,no)=>{const i=new Image;i.onload=()=>{const c=document.createElement("canvas");c.width=i.width;c.height=i.height;const x=c.getContext("2d",{willReadFrequently:true});x.drawImage(i,0,0);const d=x.getImageData(0,0,i.width,i.height).data,o=new Float32Array(i.width*i.height);for(let j=0;j<o.length;j++)o[j]=d[j*4]?(d[j*4]-20)/2:-99;ok({w:i.width,h:i.height,o})};i.onerror=()=>{delete maps[s];no()};i.src="d-"+s+".png"})}
+async function paint(cv,out,a,z){
+  const me=L,m=await depth().catch(()=>null);if(me!==L)return 0;if(!m){cv.hidden=true;return 0}
+  cv.hidden=false;cv.width=m.w;cv.height=m.h;const box=Math.min(innerWidth,560)-36,k=Math.min(box/m.w,(m.h>m.w?400:330)/m.h);cv.style.width=Math.round(m.w*k)+"px";
+  const x=cv.getContext("2d"),im=x.createImageData(m.w,m.h),D=im.data,off=OFF(),top=L.d[0];let wet=0,hit=0;
+  for(let i=0;i<m.o.length;i++){const v=m.o[i];if(v<0)continue;const f=v+off;let r=255,g=255,b=255,al=255;
+    if(f<=0){r=226;g=216;b=200}else{wet++;const t=Math.min(1,f/top);r=205-195*t;g=230-180*t;b=238-158*t;if(a!=null){if(f>=a&&f<=z){hit++;r=242;g=170;b=40}else{r=r*.55+150*.45;g=g*.55+175*.45;b=b*.55+185*.45}}}
+    D[i*4]=r;D[i*4+1]=g;D[i*4+2]=b;D[i*4+3]=al}
+  x.putImageData(im,0,0);
+  cv.onclick=e=>{const q=cv.getBoundingClientRect(),px=Math.floor((e.clientX-q.left)/q.width*m.w),py=Math.floor((e.clientY-q.top)/q.height*m.h),v=m.o[py*m.w+px];
+    x.putImageData(im,0,0);if(v===undefined||v<0){out.textContent="That's land. Tap the water.";return}x.beginPath();x.arc(px,py,6,0,7);x.lineWidth=2.5;x.strokeStyle="#fff";x.stroke();x.beginPath();x.arc(px,py,8,0,7);x.lineWidth=1.5;x.strokeStyle="#05080f";x.stroke();const f=v+off;out.textContent=f<=0?"Likely dry at today's level":`About ${Math.round(f)} ${Math.round(f)===1?"foot":"feet"} deep there today`};
+  return wet?hit/wet:0}
+function showDeep(){
+  if(!L.d){ans("deep","No survey I could find");body("deep",`<p>It covers ${L.a}. I couldn't find a published depth survey, so I won't guess.</p>`);return}
+  const[mx,av,ac,yr]=L.d;ans("deep",`${mx} feet at the deepest, ${av} on average`);
+  body("deep",`<canvas id="cd"></canvas><p class="tap s" id="td">Tap the lake for the depth</p><div class="scale"><span>Shallow</span><i></i><span>${mx} ft</span></div><p>${ac.toLocaleString()} acres at normal level.${LV&&Math.abs(LV.off)>=.5?` The map is set to today's level, ${ft(LV.off)} ${LV.off>0?"high":"low"}.`:""}</p><p class="s">Surveyed in ${yr} by the Kansas Biological Survey at KU. I filled in between their depth lines. Silt has moved since then, so don't steer by it.</p>`);
+  if($("deep").open)paint($("cd"),$("td"))}
 
 /* ---------- fish ---------- */
 const TYP=[39,41,49,58,68,78,84,84,77,65,53,43],mon=new Date().getMonth(),up=mon<6;
@@ -89,7 +72,7 @@ const word=v=>v>=.8?"Eating well":v>=.55?"Willing":v>=.3?"Slow":v>=.12?"A grind"
 function stage(k){let s=FISH[k][up?"up":"down"].find(x=>S.temp<x[0])[1];if(s==="spawn"&&mon<MIN[k])s=k==="wal"?"cold":"pre";return s}
 const HEAD={cold:"cold water, winter mode",pre:"warming up, on the move",spawn:"spawning time",warm:"summer pattern",fall:"fall feeding"};
 function solve(){
-  const k=S.fish,f=FISH[k],st=stage(k),b=f[st],why=[],cat=f.cat,pond=!L.g,deep=b.d[0]>=14;let[a,z]=b.d;const mul=m=>{a*=m;z*=m};
+  const k=S.fish,f=FISH[k],st=stage(k),b=f[st],why=[],cat=f.cat,deep=b.d[0]>=14;let[a,z]=b.d;const mul=m=>{a*=m;z*=m};
   why.push([`${S.temp} degrees, ${up?"warming":"cooling"}.`,`For ${f.n.toLowerCase()} that's ${k==="wal"&&st==="pre"?"after the spawn":HEAD[st]}. ${b.s}`]);
   if(S.clear==="mud"){mul(.7);why.push(["Muddy.",cat?"Doesn't bother a catfish. It eats by smell and taste, and comes shallower.":"Fish come shallower and sit tight to cover. Go bright or loud, right on their nose."])}
   if(S.clear==="clear"){mul(1.3);why.push(["Clear.",cat?"Pushes catfish deeper in daylight. Evening is better.":"If you can see them, they can see you. Go deeper, stay back, use thinner line."])}
@@ -102,58 +85,69 @@ function solve(){
   if(S.lev!=="same"&&deep)why.push([S.lev==="up"?"Lake coming up.":"Lake dropping.","Matters less this deep. Don't let it change your plan."]);
   if(S.lev==="up"&&!deep){a*=.7;why.push(["Lake coming up.","Fresh water over dry ground is new food. Check the brush that just got wet first."])}
   if(S.lev==="down"&&!deep)why.push(["Lake dropping.","Fish pull off the bank so they don't get stranded. Start at the first drop."]);
-  if(pond)why.push(["A pond.","When this says channel or main lake, read it as the deepest end, usually by the dam."]);
-  a=Math.max(1,Math.round(a));z=Math.min(a+12,Math.max(a+3,Math.round(z)));const top=pond?12:45;z=Math.min(z,top);a=Math.min(a,z-3);
+  a=Math.max(1,Math.round(a));z=Math.min(a+12,Math.max(a+3,Math.round(z)));const top=L.d?Math.min(45,Math.round(L.d[0]+OFF())):40;z=Math.min(z,top);a=Math.min(a,z-3);
   if(S.shift){const w=Math.max(4,Math.min(10,z-a)),dn=z+4<=top;if(dn){a=z;z=Math.min(top,z+w)}else{z=a;a=Math.max(1,a-w);if(z-a<3)z=a+3}S.dir=dn?"deeper":"shallower";why.push(["Three places, nothing.",`The places probably weren't wrong. The depth was. Same places, ${S.dir}.`])}
   return{a,z,b,why,f}}
+
+const here=()=>L.f.map(k=>[k,eager(k,S.temp)]).sort((x,y)=>y[1]-x[1]);
 function drawFish(){
-  const R=Object.keys(FISH).map(k=>[k,eager(k,S.temp)]).sort((x,y)=>y[1]-x[1]);if(!S.fish)S.fish=R[0][0];
-  $("fish").innerHTML=R.map(([k,v])=>`<button data-f="${k}" aria-pressed="${k===S.fish}">${FISH[k].n}<small>${word(v)}</small></button>`).join("");
-  $("clues").firstElementChild.textContent=[S.temp+"°",{mud:"muddy",ok:"stained",clear:"clear"}[S.clear],{calm:"calm",breeze:"breezy",hard:"windy"}[S.wind],{sun:"sunny",cloud:"low light",front:"after a front"}[S.sky],{up:"rising",same:"steady",down:"dropping"}[S.lev]].join(", ");
-  $("tv").textContent=S.temp+"°";$("temp").value=S.temp;document.querySelectorAll("#ed .seg button").forEach(b=>b.setAttribute("aria-pressed",S[b.parentNode.dataset.k]===b.dataset.v));
-  const r=solve(),n=r.f.n;$("start").textContent=`${r.a} to ${r.z} feet deep, ${/^(under|where|drifting|just|fishing)/.test(r.b.p[S.out][0])?"":"at "}${r.b.p[S.out][0]}`;
-  const max=Math.max(20,Math.ceil((r.z+6)/10)*10),y=d=>22+d/max*148,m=(y(r.a)+y(r.z))/2,s=max>30?10:5;let t="";for(let d=s;d<max;d+=s)t+=`<text x="14" y="${y(d)+5}" font-size="14" fill="#dbe8ec">${d}</text><path d="M40 ${y(d)}H390" stroke="#fff" stroke-opacity=".13"/>`;
-  $("w").innerHTML=`<path d="M0 22H390V170H0Z" fill="#17657f"/><path d="M40 ${y(r.a)}H390V${y(r.z)}H40Z" fill="#f2b33d" fill-opacity=".4"/>${t}<path d="M390 8V170H180C240 150 262 110 290 62S340 16 390 8Z" fill="#6d5a43"/><g transform="translate(118 ${m}) scale(.8)"><path d="M-34 0C-20-17 12-17 32 0 12 15-20 15-34 0ZM-30 0L-52-14-46 0-52 14Z" fill="#05080f"/><circle cx="20" cy="-3" r="2.4" fill="#f2b33d"/></g>`;
-  $("spots").innerHTML=r.b.p.map(([x,q],i)=>`<li class="${i<S.out?"out":i===S.out?(S.hit?"hit":"now1"):""}"><span class="n">${i+1}</span><span><b>${cap(x)}</b><small>${cap(q)}</small></span></li>`).join("");
+  const R=here();if(!S.fish||!L.f.includes(S.fish))S.fish=R[0][0];
+  const good=R.filter(x=>x[1]>=.55);
+  ans("biting",good.length?FISH[good[0][0]].n+(good[1]?", then "+low(FISH[good[1][0]].n):""):`Slow all around. ${FISH[R[0][0]].n} is your best shot`);
+  body("biting",R.map(([k,v])=>{const T=SAMPLE[k],i=T?T.findIndex(x=>x[0]===L.k):-1;return`<button class="fishrow" data-f="${k}"><span><b>${FISH[k].n}</b><small>${word(v)}${i>=0&&T.length>2?i?`. Number ${i+1} of ${T.length} derby lakes`:`. Number 1 of ${T.length} derby lakes`:""}</small></span><i><i style="width:${Math.max(3,v*100)}%"></i></i></button>`}).join("")+`<p class="s" style="margin-top:12px">Longer bar, easier bite in ${S.temp}° water. This is how each fish acts at this temperature, not a dock report. Tap one to see where. Counts: KDWP 2026 sampling.</p>`);
+  $("fish").innerHTML=R.map(([k])=>`<button data-f="${k}" aria-pressed="${k===S.fish}">${FISH[k].n}</button>`).join("");
+  $("tv").textContent=S.temp+"°";$("temp").value=S.temp;ans("wtemp",S.mine.temp?`${S.temp}°, your reading`:`Usually near ${S.temp}° in ${NAMES[mon]}`);
+  document.querySelectorAll("#ed .seg button").forEach(b=>b.setAttribute("aria-pressed",S[b.parentNode.dataset.k]===b.dataset.v));
+  const r=solve(),n=r.f.n;ans("where",`${n}: ${r.a} to ${r.z} feet deep`);
+  $("spots").innerHTML=r.b.p.map(([x,q],i)=>`<li class="${i<S.out?"out":i===S.out?(S.hit?"hit":"now"):""}"><span class="n">${i+1}</span><span><b>${cap(x)}</b><small>${cap(q)}</small></span></li>`).join("");
   $("bait").innerHTML=`<b>Throw</b> ${r.b.b}.`;$("q").textContent=`Fished place ${S.out+1} for 30 minutes?`;$("again").hidden=!(S.out||S.shift||S.hit);
-  $("why").innerHTML=r.why.map(([x,q])=>`<p><b>${x}</b> ${q}</p>`).join("")+'<p class="q">General fish behavior, turned into a first guess. The lake gets the last word.</p>';
-  const T=SAMPLE[S.fish],c=CUT[S.fish];$("sh").textContent=`Which lake has the most ${n==="Bluegill"||n==="Crappie"?n.toLowerCase():low(n)}?`;
-  $("st").innerHTML=T?`<table><tr><th>Lake</th>${c.map(x=>`<th>${x}+ in</th>`).join("")}<th>Heaviest</th></tr>${T.map(x=>`<tr class="${x[0]===L.k?"me":""}"><td>${x[0]}</td>${[1,2,3].map(i=>`<td>${x[i].toFixed(1)}</td>`).join("")}<td>${x[4].toFixed(1)} lb</td></tr>`).join("")}</table><p class="q" style="margin-top:8px">Fish per round of state sampling${{wal:", walleye only",crp:", white crappie only",wht:", white bass only"}[S.fish]||""}. Twice the number is about twice the fish. KDWP 2026 forecast. A missing lake has no number I could check.</p>`:"<p>No checked numbers for this fish yet.</p>"}
-const TIP='Tap one. "No bites" counts. It tells you where they aren\'t.';
+  $("why").innerHTML=r.why.map(([x,q])=>`<p><b>${x}</b> ${q}</p>`).join("")+'<p class="s">General fish behavior, turned into a first guess. The lake gets the last word.</p>';
+  const T=SAMPLE[S.fish],c=CUT[S.fish];$("sh").textContent="Which derby lake has the most?";
+  $("st").innerHTML=T?`<table><tr><th>${n}</th>${c.map(x=>`<th>${x}+ in</th>`).join("")}<th>Heaviest</th></tr>${T.map(x=>`<tr class="${x[0]===L.k?"me":""}"><td>${x[0]}</td>${[1,2,3].map(i=>`<td>${x[i].toFixed(1)}</td>`).join("")}<td>${x[4].toFixed(1)} lb</td></tr>`).join("")}</table><p class="s" style="margin-top:8px">Fish per round of state sampling${{wal:", walleye only",crp:", white crappie only",wht:", white bass only"}[S.fish]||""}. Twice the number is about twice the fish. A missing lake has no number I could check.</p>`:"<p>No checked numbers for this fish yet.</p>";
+  if($("where").open){$("tw").textContent=L.z?"":"No depth map for this lake yet";paint($("cw"),$("tw"),r.a,r.z).then(p=>{if(L.z)$("tw").textContent=p?`Gold is ${r.a} to ${r.z} feet deep today, about ${Math.max(1,Math.round(p*100))}% of the lake`:"The depth map didn't load"})}}
+const NAMES=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const TIP='"No bites" counts. It tells you where they aren\'t.';
 function setF(o,keep){Object.assign(S,o);if(!keep){Object.assign(S,{out:0,shift:0,hit:false});$("say").textContent=TIP}drawFish()}
 $("say").textContent=TIP;
+$("biting").onclick=e=>{const b=e.target.closest("[data-f]");if(!b)return;S.fish=b.dataset.f;setF({});$("biting").open=false;$("where").open=true;$("where").scrollIntoView()};
 $("fish").onclick=e=>{const b=e.target.closest("button");if(!b)return;const x=$("fish").scrollLeft;setF({fish:b.dataset.f});$("fish").scrollLeft=x};
-$("clues").onclick=()=>{const h=$("ed").hidden=!$("ed").hidden;$("clues").setAttribute("aria-expanded",!h);$("clues").lastElementChild.textContent=h?"Change":"Done"};
 $("ed").onclick=e=>{const b=e.target.closest(".seg button");if(b){const k=b.parentNode.dataset.k;S.mine[k]=1;setF({[k]:b.dataset.v})}};
 $("temp").oninput=e=>{S.mine.temp=1;setF({temp:+e.target.value})};
 $("none").onclick=()=>{let t;
   if(S.hit)t="They moved, or you caught the active one. Go a little deeper on the same place before you leave it.";
   else if(S.out<2){setF({out:S.out+1},1);t="One answer crossed off. Move, but keep the same bait and depth, so you know what made the difference."}
-  else if(!S.shift){setF({out:0,shift:1},1);t="Three places at one depth, nothing. So the depth is off. Go back to the first place and fish it "+S.dir+"."}
-  else{const k=Object.keys(FISH).sort((x,y)=>eager(y,S.temp)-eager(x,S.temp)).find(q=>q!==S.fish);t=`Three places, two depths, ruled out. Wait for the last hour of light, or switch to ${FISH[k].n.toLowerCase()}.`}
+  else if(!S.shift){setF({out:0,shift:1},1);t="Three places at one depth, nothing. So the depth is off. Go back to the first place and fish it "+S.dir+". The gold on the map moved."}
+  else{const k=here().map(x=>x[0]).find(q=>q!==S.fish);t=`Three places, two depths, ruled out. Wait for the last hour of light, or switch to ${FISH[k].n.toLowerCase()}.`}
   $("say").textContent=t};
 $("bump").onclick=()=>{$("say").textContent="You found them. Don't move. Change one thing about the bait: smaller first, then slower."};
 $("got").onclick=()=>{setF({hit:true},1);$("say").textContent="Look around before you cast. How deep? Next to what? Which way is the wind hitting? Find another place just like it. That's a pattern."};
 $("again").onclick=()=>setF({});
 
+/* ---------- the plain ones ---------- */
+function facts(){
+  ans("keep",L.b.split(/(?<=[.])\s/)[0].replace(/^Keep/,"Bass: keep").replace(/^Largemouth and smallmouth: keep/,"Bass: keep").replace(/\.$/,""));
+  body("keep",`<p><b>Bass:</b> ${L.b}</p><ul class="r">${L.m.map(x=>`<li><b>${x[0]}:</b> ${x[1]}, ${x[2]}${x[3]?`<small>${x[3]}</small>`:""}</li>`).join("")}</ul><p class="s">Checked December 21, 2026. The sign at the ramp and <a href="https://ksoutdoors.gov/Fishing/Fishing-Regulations">KDWP's rules</a> win.</p>`);
+  const corps=/^Corps/.test(L.t[0]);
+  ans("ramps","Call before you haul");body("ramps",`<p>Ramps close for low water, floods and repairs, and nobody posts it live in one place I trust. The ${L.t[0]} will know.</p>${tel()}${corps?'<p>You can also check the <a href="https://corpslakes.erdc.dren.mil/visitors/status.cfm?state=KS">Corps list of open and closed areas</a>.</p>':""}${L.w.length?`<ul class="r">${L.w.map(x=>`<li>${x}</li>`).join("")}</ul>`:""}`);
+  const m=mon+1,inS=m>=4&&m<=10;
+  ans("swim",inS?"Check today's algae list first":"Algae testing starts again April 1");
+  body("swim",`<p>${L.sw||`I couldn't confirm a public beach here. Ask the ${L.t[0]}.`}</p><p>The state tests for blue-green algae April through October. ${inS?"":"It's off season now, so nobody is checking. "}If the water looks like spilled paint or pea soup, stay out and keep dogs out.</p><p><a href="https://www.kdhe.ks.gov/hab">See the state's current list</a>, or call:</p><a class="tel" href="tel:8554225253">855-422-5253</a>`);
+  ans("camp",L.cp?"Yes. Book on Recreation.gov":corps?"Yes. The lake office can tell you what's open":"Ask first");
+  body("camp",L.cp?`<p><a href="${L.cp}">See campgrounds and open sites</a>.</p><p>Off season, some loops close and some go first come, first served. The office will know.</p>`+tel():corps?"<p>Campgrounds open and close with the season.</p>"+tel():`<p>I couldn't confirm the camping rules here. The ${L.t[0]} can tell you.</p>`+tel())}
+
 /* ---------- shell ---------- */
-function show(t){tab=t;["wind","fish","rules"].forEach(x=>$("t-"+x).hidden=x!==t);document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===t));scrollTo(0,0);store.set("ff-tab",t)}
-document.querySelector("nav").onclick=e=>{const b=e.target.closest("button");if(b)show(b.dataset.t)};
-$("days").onclick=e=>{const b=e.target.closest("button");if(b){day=+b.dataset.i;hr=day?7:hr;if(!day)hr=-1;showWind()}};
-$("hrs").onclick=e=>{const b=e.target.closest("button");if(b){hr=+b.dataset.h;hour()}};
-$("more").onclick=()=>{all=!all;hour()};
-function rules(){$("bass").innerHTML=L.b?`<b>Bass:</b> ${L.b}`:"";$("lim").innerHTML=(L.m||[]).map(x=>`<li><b>${x[0]}:</b> ${x[1]}, ${x[2]}${x[3]?`<small>${x[3]}</small>`:""}</li>`).join("")||"<li>Pick one of the eight lakes, or check the sign.</li>";$("know").innerHTML=(L.w||[]).map(x=>`<li>${x}</li>`).join("");$("know").previousElementSibling.hidden=!(L.w||[]).length}
-async function pick(k){
-  L=LAKES.find(x=>x.s===k)||{s:"pond",k:"A pond or another lake"};store.set("ff-lake",L.s);all=false;day=0;hr=-1;S.mine={};S.lev="same";WX=null;$("alert").hidden=true;rules();setF({});
-  if(!L.g){$("lev").textContent="";$("wx").hidden=true;$("v").textContent="No wind map for this one yet";$("v2").textContent="Pick one of the eight lakes up top. The Fish tab works anywhere.";return}
-  const me=L,c=store.get("ff-"+L.s)||{};$("lev").textContent="Checking the lake level";
-  const lev=d=>{showLevel(d);if(d&&!S.mine.lev)setF({lev:d.week>.13?"up":d.week<-.13?"down":"same"})};
-  const useWx=(p,at)=>{WX={d:days(p),at};showWind()};
-  if(c.wx&&Date.now()-c.wxAt<36*36e5)useWx(c.wx,c.wxAt);else showWind();if(c.lv&&Date.now()-c.lvAt<864e5)lev(c.lv);
-  if(!c.wx||Date.now()-c.wxAt>20*6e4)j("https://api.weather.gov/gridpoints/"+L.g).then(r=>{const p=r.properties,o={};for(const q of["windSpeed","windGust","windDirection","skyCover"])o[q]={values:p[q].values};store.set("ff-"+me.s,Object.assign(store.get("ff-"+me.s)||{},{wx:o,wxAt:Date.now()}));if(L===me)useWx(o,Date.now())}).catch(()=>{if(L===me&&!WX){WX={d:[]};showWind()}});
-  if(L.l)level(L.l).then(d=>{store.set("ff-"+me.s,Object.assign(store.get("ff-"+me.s)||{},{lv:d,lvAt:Date.now()}));if(L===me)lev(d)}).catch(()=>{if(L===me&&!c.lv)showLevel(null)});else showLevel(null);
+document.addEventListener("toggle",e=>{const d=e.target;if(!d.open)return;if(d.id==="where")drawFish();if(d.id==="deep")showDeep()},true);
+$("windy").addEventListener("click",e=>{const b=e.target.closest("#days button");if(b){day=+b.dataset.i;showWind()}});
+function pick(k){
+  L=LAKES.find(x=>x.s===k)||LAKES[7];$("lake").value=L.s;store.set("ff-lake",L.s);day=0;WX=null;LV=null;$("alert").hidden=true;
+  Object.assign(S,{mine:S.mine.temp?{temp:1}:{},lev:"same",fish:null});facts();showLevel();showWind();showDeep();setF({});
+  const me=L,c=store.get("ff2-"+L.s)||{},save=o=>store.set("ff2-"+me.s,Object.assign(store.get("ff2-"+me.s)||{},o));
+  const lev=d=>{LV=d;if(!S.mine.lev)S.lev=d.week>.13?"up":d.week<-.13?"down":"same";showLevel();showDeep();drawFish()},useWx=(p,at)=>{WX={d:days(p),at};showWind()};
+  if(c.wx&&Date.now()-c.wxAt<36*36e5)useWx(c.wx,c.wxAt);if(c.lv&&Date.now()-c.lv.at<864e5)lev(c.lv);
+  if(!c.wx||Date.now()-c.wxAt>20*6e4)j("https://api.weather.gov/gridpoints/"+L.g).then(r=>{const p=r.properties,o={};for(const q of["windSpeed","windGust","windDirection","skyCover"])o[q]={values:p[q].values};save({wx:o,wxAt:Date.now()});if(L===me)useWx(o,Date.now())}).catch(()=>{if(L===me&&!WX){WX={d:[]};showWind()}});
+  if(L.l)level(L.l).then(d=>{save({lv:d});if(L===me)lev(d)}).catch(()=>{if(L===me&&!LV)showLevel("fail")});
   j("https://api.weather.gov/alerts/active?point="+L.c.join(",")).then(r=>{const a=(r.features||[]).map(f=>f.properties).filter(p=>/wind|storm|tornado|flood|blizzard|ice|freez|cold/i.test(p.event))[0];if(L===me&&a){$("alert").textContent=`${a.event} until ${part(Date.parse(a.ends||a.expires),{weekday:"long",hour:"numeric"})}`;$("alert").hidden=false}}).catch(()=>{})}
-$("lake").innerHTML=LAKES.map(x=>`<option value="${x.s}">${x.k}</option>`).join("")+'<option value="pond">A pond or another lake</option>';
-const q=new URLSearchParams(location.search).get("lake"),k0=q||store.get("ff-lake")||"perry";$("lake").value=k0;if(!$("lake").value)$("lake").value="perry";$("lake").onchange=e=>pick(e.target.value);
-show(["wind","fish","rules"].includes(store.get("ff-tab"))?store.get("ff-tab"):"wind");pick($("lake").value);
+$("lake").innerHTML=LAKES.map(x=>`<option value="${x.s}">${x.k}${x.s==="cedar-creek"?" (Bourbon Co.)":""}</option>`).join("");$("lake").onchange=e=>pick(e.target.value);
+pick(new URLSearchParams(location.search).get("lake")||store.get("ff-lake")||"perry");
+const h=location.hash.slice(1);if(h&&$(h)&&$(h).matches(".qa"))$(h).open=true;
 if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
