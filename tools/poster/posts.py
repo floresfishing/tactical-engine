@@ -186,7 +186,7 @@ That means how you let it go matters more than what you keep. Wet your hands fir
 In a kayak derby every one of them goes back. You lay it on the board, take the picture and let it go.
 
 This is one of three lakes open for the first Kansas Kayak Anglers derby of the year, on March 20. If you've ever thought about trying one, ask me.""",f"Lake Fort Scott's depth map, limits and counts: {B}lakes/lake-fort-scott.html"),
-('23-cedar-creek','2027-03-13T10:00:00','Cedar Creek',"""About 180 of the 220 acres at Cedar Creek are standing trees. So a tree by itself doesn't tell you anything. There are thousands of them.
+('23-cedar-creek','2027-03-13T10:00:00','Cedar Creek',"""About 180 acres of Cedar Creek are standing trees, and that's most of the lake. So a tree by itself doesn't tell you anything. There are thousands of them.
 
 Use one as a test. Start shallow, count your lure down and write down how deep you got bit. Then see if the next tree agrees. If it doesn't, you just learned something about that lake.
 

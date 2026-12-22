@@ -62,7 +62,7 @@ if __name__=='__main__':
        '18-big-hill':('big-hill','Here, {keeping a small bass} can help the lake.'),
        '21-fall-river':('fall-river','Half of it is 10 feet or less. {It had the heaviest white crappie the state counted.}'),
        '22-lake-fort-scott':('lake-fort-scott','You can keep two. {So how you let the rest go matters more.}'),
-       '23-cedar-creek':('cedar-creek','180 of its 220 acres are standing trees. {So one tree tells you nothing.}'),
+       '23-cedar-creek':('cedar-creek','About 180 acres here are standing trees. {So one tree tells you nothing.}'),
        '24-bone-creek':('bone-creek','You can see down 9 feet. {If you can see them, they can see you.}')}
     os.makedirs(O,exist_ok=True)
     for k,(s,t) in T.items():
