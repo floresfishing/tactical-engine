@@ -3,7 +3,7 @@ const $=i=>document.getElementById(i),store={get(k){try{return JSON.parse(localS
 /* the bottom of the ladder: how far you can see down, and how green it is */
 const WN=Object.keys(WATER).length,see=f=>f<2.95?Math.round(f*12)+" inches":f.toFixed(1)+" feet",water=()=>{const w=WATER[L.s];return w?`<p>On a usual summer visit you could see about <b>${see(w[0])}</b> down. That's number ${w[2]} of ${WN} lakes for clear water, and number ${w[3]} for green.</p><p>Green is algae, the bottom of the food chain. Bugs too small to see eat it, little fish eat the bugs, bass eat the little fish. But green alone doesn't mean good fishing. Across 96 Kansas lakes, greener water did not go with more largemouth. Clear lakes had about as many 15 inch bass as muddy ones, plus a lot more small ones to go through. Blue cats leaned toward the murkier lakes.</p><p class="s">Middle of ${w[4]} state visits, the last in ${w[5]}. It changes with rain and wind, so trust your own eyes. ${src("https://www.waterqualitydata.us/","KDHE samples")}. Thirteen lakes is a small test.</p>`:"<p>I couldn't find state water samples for this lake.</p>"};
 const DIRS=["north","northeast","east","southeast","south","southwest","west","northwest"],dir=d=>DIRS[Math.round((d%360)/45)%8],cap=s=>s[0].toUpperCase()+s.slice(1),low=s=>s[0].toLowerCase()+s.slice(1),clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
-const COL=["#4fb477","#f2b33d","#ef6a45"],rate=h=>h.w>=15||h.g>=22?2:h.w<10&&h.g<15?0:1;
+const COL=["#4fb477","#f0a63c","#ef6a45"],rate=h=>h.w>=15||h.g>=22?2:h.w<10&&h.g<15?0:1;
 let L,WX=null,LV=null,gl3=false,doy=null,playing=0,RB=null;
 const OFF=()=>LV?LV.off:0,CAP=()=>Math.min(45,Math.round(L.d[0]+OFF()));
 
@@ -48,7 +48,7 @@ spring:[["Shallow","A Milford guide has found blues in a foot of water when spri
 const side=()=>SIDES[monthNow()>=3&&monthNow()<=6?"spring":"winter"];
 function ribbon(){const W=360,H=74,X=d=>d/365*W,n=X(DOY).toFixed(1);let g="";
   if(followed()){for(let m=1;m<=12;m++){const T=TRACK[m],x=(m-1)*30+1.5;if(!T){g+=`<rect x="${x}" y="4" width="27" height="50" fill="#fff" fill-opacity=".07"/>`;continue}let y=54;for(const q of[2,1,0]){const h=T.filter(t=>t[2]===q).length/31*50;y-=h;g+=`<rect x="${x}" y="${y.toFixed(1)}" width="27" height="${h.toFixed(1)}" fill="${HUE[q]}"/>`}}}
-  else{const y=h=>54-(h-8.5)/7*46,P=[];for(let d=0;d<=365;d+=7)P.push(X(d).toFixed(1)+" "+y(daylight(Math.min(d,364)).hrs).toFixed(1));g=`<path d="M0 54L${P.join("L")}L360 54Z" fill="#f2b33d" fill-opacity=".85"/>`;if(L.e)g+=`<circle cx="${X(L.ed).toFixed(1)}" cy="${y(daylight(L.ed).hrs).toFixed(1)}" r="4" fill="#fff"/>`}
+  else{const y=h=>54-(h-8.5)/7*46,P=[];for(let d=0;d<=365;d+=7)P.push(X(d).toFixed(1)+" "+y(daylight(Math.min(d,364)).hrs).toFixed(1));g=`<path d="M0 54L${P.join("L")}L360 54Z" fill="#f0a63c" fill-opacity=".85"/>`;if(L.e)g+=`<circle cx="${X(L.ed).toFixed(1)}" cy="${y(daylight(L.ed).hrs).toFixed(1)}" r="4" fill="#fff"/>`}
   $("rb").innerHTML=g+`<path d="M${n} 4V54" stroke="#fff" stroke-opacity=".5" stroke-dasharray="2 3"/>`+[..."JFMAMJJASOND"].map((m,i)=>`<text x="${(i+.5)*30}" y="${H-2}" text-anchor="middle" fill="${i===mon?"#fff":"#8fa3ab"}" font-weight="${i===mon?700:400}" font-size="12">${m}</text>`).join("")+`<g id="ph"><path d="M0 0V56" stroke="#fff" stroke-width="2"/><circle r="5" fill="#fff"/></g>`;tell()}
 let lastT=0;
 function tell(){const now=doy===null,d=now?DOY:doy,k=S.fish,f=FISH[k],m=monAt(d),dd=L.e&&!now&&Math.abs(d-L.ed)<1.5,T=tracks(),q=followed()&&!T,D=daylight(d);
@@ -58,7 +58,7 @@ function tell(){const now=doy===null,d=now?DOY:doy,k=S.fish,f=FISH[k],m=monAt(d)
   $("side").hidden=!q;$("key").hidden=!T;let h,a,b;
   if(T){h=TOLD[m+1][0];a="";b=TOLD[m+1][1];$("key").innerHTML=[0,1,2].map(g=>[g,T.filter(t=>t[2]===g).length]).filter(x=>x[1]).map(([g,n])=>`<span><i style="background:${HUE[g]}"></i>${n} ${g===0&&m>8?"spread down the lake":GN[g]}</span>`).join("")}
   else if(q){const s=side(),z=S.pick===null?null:s[S.pick];h=z?z[0]+"? Sometimes.":"Shallow or deep?";a="";b=z?z[1]:"I found no published tracking of Milford's blues from December to June. Good fishermen and good studies disagree. Look at both.";$("side").querySelectorAll("button").forEach((x,i)=>x.setAttribute("aria-pressed",S.pick===i))}
-  else{const r=mine(k);h=r?`${nth(r.i+1)} of ${r.n} lakes`:"No count I trust";a=r?`${f.n}, by the state's 2026 sampling.`:`${f.n} at ${L.k}.`;b="I found no published tracking here, so these fish are scattered on purpose. Finding them is your job."}
+  else{const r=mine(k);h=r?`${nth(r.i+1)} of ${r.n} lakes`:"No count I trust";a=r?`${f.n}, by the state's 2026 sampling.`:`${f.n} at ${L.k}.`;b=EATS[k]+" Where they are today is yours to find."}
   $("depth").textContent=h;$("why1").textContent=a;$("why1").hidden=!a;$("why2").textContent=b;$("rail").setAttribute("aria-valuetext",day+". "+h);$("today").hidden=now;$("derby").hidden=!L.e||dd||!!T;
   $("bh").textContent=followed()?"What it teaches":"Best lakes";
   if(gl3){const key=T?L.s+(m+1):"";if(key!==lastT){lastT=key;Lake3D.follow(T)}const r=mine(k);Lake3D.count(T?31:q?0:r?Math.round(12+100*Math.sqrt(r.sh)):40);const z=q&&S.pick!==null?side()[S.pick]:null;Lake3D.set({glow:!!z,...(z?{a:z[2],z:z[3]}:{}),doy:d,sun:sun(now?new Date:new Date(NOW.getFullYear(),0,1+Math.floor(d),12,40))})}}
@@ -108,6 +108,8 @@ function lake(){const m=mon+1,inS=m>=4&&m<=10,corps=!!L.t&&/^Corps/.test(L.t[0])
 /* ---------- actions ---------- */
 function chips(){const R=ranked();if(!S.fish||!L.f.includes(S.fish))S.fish=R[0][0];$("fish").innerHTML=R.map(([k,v])=>`<button data-f="${k}" aria-pressed="${k===S.fish}">${FISH[k].n.replace(/ and (saugeye|wiper)/,"").replace(" catfish"," cat")}<small>${L.s==="milford"&&k==="blu"?"31 followed":v?nth(v.i+1)+" of "+v.n:"No count"}</small></button>`).join("");const c=$("fish").querySelector("[aria-pressed=true]");if(c)$("fish").scrollLeft=Math.max(0,c.offsetLeft-60)}
 const mine=k=>{const T=SAMPLE[k]||[],i=T.findIndex(x=>x[5]===L.s);return i<0?null:{r:T[i],i,n:T.length,sh:T[i][1]/T[0][1]}};
+const REAL={blu:1.5,flt:1.4,chn:1.1,wal:1,lmb:.95,smb:.8,wht:.75,crp:.62,blg:.48},HUNT={lmb:1,smb:1,wal:1,wht:1,blu:1,crp:1};
+function crowd(){if(!gl3)return;const K=L.f.map(k=>{const b=BODY[k],r=mine(k);return{shape:[b[0],b[1],0],back:b[2],belly:b[3],s:REAL[k],hunt:HUNT[k],n:Math.round(r?7+15*Math.sqrt(r.sh):9)}});K.unshift({shape:[.34,.09,0],back:[.30,.38,.42],belly:[1,1.02,1.04],s:.3,bait:1,n:154});Lake3D.crowd(K)}
 function body3(){const b=BODY[S.fish];if(gl3)Lake3D.fish([b[0],b[1],0],[b[2],b[3]])}
 function setF(k){S.fish=k;S.pick=null;chips();body3();ribbon();if(!gl3)flat()}
 $("fish").onclick=e=>{const b=e.target.closest("button");if(!b)return;stop();const x=$("fish").scrollLeft;setF(b.dataset.f);$("fish").scrollLeft=x};
@@ -133,7 +135,7 @@ async function pick(k){
   const lev=d=>{LV=d;if(gl3)Lake3D.set({L:d.off});status();ribbon()};
   const useWx=(p,at)=>{WX={d:days(p),at};const mph=x=>x*.621371,t=Math.floor(Date.now()/36e5)*36e5,g=(q,f)=>expand(p[q],f)[t],w=g("windSpeed",mph),d=g("windDirection",x=>x);WX.now=w==null||d==null?null:{w:Math.round(w),g:Math.round(Math.max(g("windGust",mph)||w,w)),d,c:g("skyCover",x=>x)};
     status();ribbon()};
-  Calls.tag();chips();body3();$("dr").textContent="Drain the lake";
+  Calls.tag();chips();body3();$("dr").textContent=$("b1").textContent="Drain the lake";crowd();
   if(c.lv&&Date.now()-c.lv.at<864e5)lev(c.lv);if(c.wx&&Date.now()-c.wxAt<36*36e5)useWx(c.wx,c.wxAt);status();ribbon();lay();
   if(gl3){const n=WX&&WX.now;try{await Lake3D.show(L,{a:10,z:20,glow:false,L:OFF(),doy:DOY,wind:n?n.d:200,mph:n?n.w:8,sun:sun(new Date)})}catch(e){console.error(e.message)}if(L!==me)return;lastT="";tell()}else flat();
   if(!c.wx||Date.now()-c.wxAt>20*6e4)j("https://api.weather.gov/gridpoints/"+L.g).then(r=>{const p=r.properties,o={};for(const q of["windSpeed","windGust","windDirection","skyCover"])o[q]={values:p[q].values};save({wx:o,wxAt:Date.now()});if(L===me)useWx(o,Date.now())}).catch(()=>{});
@@ -179,4 +181,8 @@ if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWo
 
 /* first visit: four plain steps, once */
 function hello(){$("hi").querySelector(".in").innerHTML=`<h2>Learn the lake before you fish it</h2><p>Free. Nothing to sign up for.</p><ol><li><b>Tap the lake's name</b> to pick a different lake.</li><li><b>Drag it</b> with one finger to turn it. Two fingers make it bigger.</li><li><b>Tap Drain the lake</b> to see the bottom.</li><li><b>Tap Ask a question</b> for limits, wind, ramps and more.</li></ol><button class="btn" id="hp">Pick my lake</button><button class="btn" id="hs">Show me ${L.k}</button>`;$("hi").showModal();$("hi").onclose=()=>store.set("ff-hi",1);$("hp").onclick=()=>{$("hi").close();$("pickb").click()};$("hs").onclick=()=>$("hi").close()}
-if(!store.get("ff-hi"))setTimeout(()=>{if(!document.querySelector("dialog[open]"))hello()},900);
+/* quiet first: the lake and three buttons. The rest opens when you ask for it. */
+const quiet=v=>{document.body.classList.toggle("quiet",v);if(gl3)Lake3D.set({mix:v});stop();lay();if(gl3)Lake3D.refit()};
+$("b1").onclick=()=>{$("dr").click();$("b1").textContent=$("dr").textContent};$("b2").onclick=()=>quiet(false);$("b3").onclick=()=>$("bi").click();$("less").onclick=()=>quiet(true);
+$("c").addEventListener("pointerdown",()=>{$("hint").textContent="Drag to turn it. The fish are for show, not spots.";store.set("ff-hi",1)},{once:true});if(store.get("ff-hi"))$("hint").textContent="Drag to turn it. The fish are for show, not spots.";
+quiet(true);
