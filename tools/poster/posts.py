@@ -79,7 +79,7 @@ That same net had baby zebra mussels in it on 45 of 56 summer days. You can't se
 In May, dip a clear jar off the dock and hold it up to the sun. Tell me what you see.""",f"What was in the net, month by month: {B}science/when-the-lake-is-full-of-food.html"),
 ('10-hillsdale','2027-01-26T18:30:00','Hillsdale',"""Hillsdale came in fifth of 27 lakes when the state counted crappie. So how do you catch fish all day there and come home with a light cooler?
 
-You need 10 inches at Hillsdale. Of the crappie 8 inches and up that the state counted, a little over a third made it. Catch 20 and you might keep seven.
+You need 10 inches at Hillsdale. Of the crappie 8 inches and up that the state counted, a little over a third made it. Catch 20 and you might keep seven or eight.
 
 That isn't a bad lake. That's a lot of fish that need another year. Bring a ruler, keep the good ones and let the 8 inch fish have it.
 
