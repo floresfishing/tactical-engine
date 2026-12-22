@@ -1,0 +1,247 @@
+[
+ {
+  "s": "bluegill",
+  "p": [
+   [
+    29.6,
+    43.4,
+    "Black ear flap."
+   ],
+   [
+    67.5,
+    25.2,
+    "Dark smudge at the back of the top fin."
+   ],
+   [
+    45.8,
+    50.0,
+    "Long, pointed side fin."
+   ],
+   [
+    6.9,
+    53.5,
+    "Small mouth. The jaw doesn't get past the front of the eye."
+   ]
+  ],
+  "x": [
+   [
+    "Missouri's field guide",
+    "https://mdc.mo.gov/discover-nature/field-guide/bluegill"
+   ]
+  ]
+ },
+ {
+  "s": "largemouth-bass",
+  "p": [
+   [
+    16.9,
+    58.3,
+    "The jaw reaches well past the back of the eye."
+   ],
+   [
+    54.6,
+    20.1,
+    "Deep dip between the two back fins."
+   ],
+   [
+    47.9,
+    46.6,
+    "Dark stripe from gill to tail."
+   ],
+   [
+    60.6,
+    64.2,
+    "Plain lower side. Neat rows of spots down there mean spotted bass."
+   ]
+  ],
+  "x": [
+   [
+    "Missouri's field guide",
+    "https://mdc.mo.gov/discover-nature/field-guide/largemouth-bass"
+   ],
+   [
+    "Texas Parks and Wildlife's bass guide",
+    "https://tpwd.texas.gov/regulations/outdoor-annual/fishing/freshwater-fishing/bass-identification"
+   ]
+  ]
+ },
+ {
+  "s": "white-crappie",
+  "p": [
+   [
+    36.5,
+    13.0,
+    "Six spines in the top fin. A black crappie has seven or eight."
+   ],
+   [
+    49.4,
+    45.6,
+    "Bars that run up and down. A black crappie is speckled instead."
+   ]
+  ],
+  "x": [
+   [
+    "Missouri's field guide",
+    "https://mdc.mo.gov/discover-nature/field-guide/white-crappie"
+   ]
+  ]
+ },
+ {
+  "s": "blue-catfish",
+  "p": [
+   [
+    64.8,
+    78.4,
+    "Straight edge on the bottom fin, with 30 or more rays. This one has 32."
+   ],
+   [
+    44.0,
+    42.2,
+    "No spots, at any age."
+   ],
+   [
+    16.7,
+    39.0,
+    "The back runs down to the nose in a straight line, like a wedge."
+   ],
+   [
+    90.8,
+    49.0,
+    "Forked tail."
+   ]
+  ],
+  "x": [
+   [
+    "Missouri's field guide",
+    "https://mdc.mo.gov/discover-nature/field-guide/blue-catfish"
+   ]
+  ]
+ },
+ {
+  "s": "channel-catfish",
+  "p": [
+   [
+    64.9,
+    78.4,
+    "Rounded bottom fin, with 24 to 29 rays. This one has 27."
+   ],
+   [
+    50.0,
+    43.7,
+    "Small dark spots. The littlest ones and the big old ones may not have any."
+   ],
+   [
+    90.2,
+    49.2,
+    "Forked tail. That rules out a flathead."
+   ],
+   [
+    3.8,
+    52.7,
+    "The top jaw sticks out past the bottom one."
+   ]
+  ],
+  "x": [
+   [
+    "Missouri's field guide",
+    "https://mdc.mo.gov/discover-nature/field-guide/channel-catfish"
+   ]
+  ]
+ },
+ {
+  "s": "flathead-catfish",
+  "p": [
+   [
+    4.1,
+    55.0,
+    "The bottom jaw sticks out past the top one."
+   ],
+   [
+    14.6,
+    42.2,
+    "Wide, flat head with small eyes."
+   ],
+   [
+    92.9,
+    50.0,
+    "Square tail. No deep fork."
+   ],
+   [
+    70.6,
+    69.5,
+    "Short, rounded bottom fin."
+   ]
+  ],
+  "x": [
+   [
+    "Missouri's field guide",
+    "https://mdc.mo.gov/discover-nature/field-guide/flathead-catfish"
+   ]
+  ]
+ },
+ {
+  "s": "white-bass",
+  "p": [
+   [
+    79.6,
+    50.8,
+    "Only one stripe makes it all the way to the tail. On a wiper, several do."
+   ],
+   [
+    54.2,
+    22.6,
+    "Two separate fins on the back."
+   ],
+   [
+    37.4,
+    67.4,
+    "Deep body. A striped bass is longer and thinner."
+   ]
+  ],
+  "x": [
+   [
+    "Texas Parks and Wildlife's bass guide",
+    "https://tpwd.texas.gov/regulations/outdoor-annual/fishing/freshwater-fishing/bass-identification"
+   ],
+   [
+    "Missouri's field guide",
+    "https://mdc.mo.gov/discover-nature/field-guide/white-bass"
+   ]
+  ]
+ },
+ {
+  "s": "gizzard-shad",
+  "p": [
+   [
+    5.0,
+    57.1,
+    "The mouth tucks under a blunt nose."
+   ],
+   [
+    65.7,
+    27.4,
+    "Long whip at the back of the top fin."
+   ],
+   [
+    25.4,
+    42.6,
+    "Dark shoulder spot. Big old ones can lose it."
+   ],
+   [
+    30.9,
+    82.0,
+    "Saw-edge belly. Rub it toward the head and you'll feel it."
+   ]
+  ],
+  "x": [
+   [
+    "Missouri's field guide",
+    "https://mdc.mo.gov/discover-nature/field-guide/gizzard-shad"
+   ],
+   [
+    "Texas Parks and Wildlife on shad",
+    "https://tpwd.texas.gov/huntwild/wild/species/gsh/"
+   ]
+  ]
+ }
+]
