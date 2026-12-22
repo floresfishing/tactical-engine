@@ -28,3 +28,7 @@ def test_google_can_find_everything():
     g=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',rd('index.html'),re.S).group(1))['@graph'];o=[x for x in g if x['@type']=='Organization'][0]
     assert o['name']=='Flores Fishing' and 'fishflores3' in o['alternateName'] and o['areaServed']['name']=='Kansas' and len(o['sameAs'])==5
     assert [x for x in g if x['@type']=='Person'][0]['name']=='Ernesto Flores'
+
+def test_every_page_says_who_this_is_before_the_footer():
+    for p in pages('index.html','drain/*.html','lakes/*.html','fish/index.html','water/*.html','science/*.html','best/*.html'):
+        h=rd(p);assert 'former fisheries biologist' in h[h.index('<body'):h.index('<footer')],p
