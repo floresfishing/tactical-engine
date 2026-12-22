@@ -8,7 +8,7 @@ Here's why. Crappie don't have a good hatch every year. A lake can live off one 
 
 So the 8 incher you let go isn't a small fish. It's next year's fish fry.
 
-What do you remember about Perry that's different now?""",f"Turn Perry with your finger and watch the water go out: {B}drain/perry.html\nDepth map, limits and what the state counted: {B}lakes/perry.html"),
+You can turn Perry on your phone and let the water out. Link's in the comments. I'm still dialing it in, so try it and tell me what's missing or what looks off.""",f"Turn Perry with your finger and watch the water go out: {B}drain/perry.html\nDepth map, limits and what the state counted: {B}lakes/perry.html"),
 ('02-melvern','2026-12-29T18:30:00','Melvern',"""Starting Friday you can keep a 15 inch walleye at Melvern. It's been 18.
 
 Here's what changed. The walleye they stock there live just fine, but they grow slow once they get close to 18 inches. So hardly anybody ever got to keep one.
@@ -17,7 +17,7 @@ Anglers said something. The state looked into it, printed what it wanted to do a
 
 It's still five a day, and sauger and saugeye count with them.
 
-What's a rule at your lake you've never understood? Ask me. I'm a former fisheries biologist, and if I don't know, I'll go find out.""",f"How a fishing rule gets made, and how to have your say: {B}water/how-a-fishing-rule-gets-made.html"),
+I put how a rule like this gets made on one page, and where you get your say. Link's in the comments. Give it a read and tell me what I left out or what doesn't make sense, and I'll fix it.""",f"How a fishing rule gets made, and how to have your say: {B}water/how-a-fishing-rule-gets-made.html"),
 ('03-john-redmond','2027-01-02T10:00:00','John Redmond',"""John Redmond has lost 44 percent of its everyday water to mud. On a summer day you can see down about 16 inches.
 
 It also came in first when the state counted blue catfish. Ahead of Milford, ahead of Perry, first of the 13 lakes with a count.
@@ -26,14 +26,16 @@ So mud doesn't just take fish away. It changes which fish you've got. The muddie
 
 They dredged 3 million cubic yards out of Redmond in 2016. The Neosho keeps bringing more.
 
-What did Redmond look like when you were a kid?""",f"Which lakes are filling in, and what it does to the fish: {B}water/mud.html\nWatch the water go out of Redmond: {B}drain/john-redmond.html"),
+Redmond's in the comments with the water let out. If you know that lake and something on there looks off, tell me. You've probably seen things that aren't on any map, and I'd like to get it right.""",f"Which lakes are filling in, and what it does to the fish: {B}water/mud.html\nWatch the water go out of Redmond: {B}drain/john-redmond.html"),
 ('04-tuttle-creek','2027-01-05T18:30:00','Tuttle Creek',"""Tuttle Creek is about half full of mud, and about 6 million cubic yards more come in every year.
 
 So the Army Corps and the Kansas Water Office are testing something that hadn't been tried in a lake before. A barge blows water down into the mud. The mud loosens up, gets heavy, slides along the bottom to the dam and goes out the low gates into the river.
 
 Here's what I'd want to know. That mud runs down the old river channel, and so do the blue cats. K-State and the state put tags in some of them in 2023 and 2024, and I'm one of the authors on that study. The blues at Tuttle averaged about 900 feet from the old channel.
 
-So where do they go when the floor starts moving? Nobody's answered that one yet.""",f"How it works and what's happened so far: {B}water/tuttle-creek-dredging.html"),
+So where do they go when the floor starts moving? Nobody's answered that one yet.
+
+I'm keeping what we know on one page. Link's in the comments. Look it over and tell me what's missing or what you'd want to see on there.""",f"How it works and what's happened so far: {B}water/tuttle-creek-dredging.html"),
 ('05-milford','2027-01-09T10:00:00','Milford',"""People worry the blue cats at Milford will push out the channel cats. So K-State and the state tagged 120 catfish at Milford and Tuttle Creek, and checked what 639 catfish had been eating. I'm one of the seven authors.
 
 Neither fish had one main food. Spring was mayflies and gar eggs. Fall was ants, grasshoppers, fish and zebra mussels. They ate whatever the season dropped on them.
