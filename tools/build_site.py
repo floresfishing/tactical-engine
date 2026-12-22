@@ -46,6 +46,8 @@ def who(s,n):
     i=LB[s];v=[f for f in FX['F'] if i in FX['allb'](f)];t=[f for f in v if f['st']]
     return f'<h2>Who else lives here?</h2><p>{len(v)} kinds of fish have been found in the river basin {e(n)} sits in.'+(f' {len(t)} of them are on the state\'s lists of fish in trouble.' if len(t)>1 else '')+f' {A(f"../fish/?b={i}&n="+n.replace(" ","%20"),"Meet them")}.</p>'
 # ---------------- lakes
+KRPI={'tuttle-creek','perry','hillsdale','pomona','cheney','fall-river','elk-city','big-hill'}   # Kansas Reservoir Protection Initiative lakes with a page here (John Redmond and Kanopolis have none yet)
+MUD={'tuttle-creek':"The state says 51 percent of the everyday lake has filled in with mud."}
 MEAL={'cheney':"The tiny animals that baby fish eat peak here in May.",'milford':"In July 2018, blue-greens were 86 percent of the algae cells here, but only about 1 percent of the bulk."}
 def lakepage(s):
     l=L[s];n=nm(l);h=HY[s];w=W.get(s);sv=l['src']=='survey';mx,av,ac=l['d'][:3];pc=lambda x:f"{round(x*100)}%"
@@ -80,7 +82,7 @@ def lakepage(s):
     body=f'''<h1>{e(n)}</h1><p class="lead">{e(facts)}, {mx} feet at the deepest.</p>
 <div class="now">{'<div><b id="lv">Checking the gauge</b><span id="lt">Live from '+('the Army Corps' if l['l']['src']=='cwms' else 'USGS')+'.</span></div>' if l.get('l') else ''}<div><b id="wn">Checking the wind</b><span id="wt">From the National Weather Service.</span></div></div>
 <a class="hero" href="../app/?lake={s}"><img src="img/{s}.webp" alt="{e(n)} in 3D, showing the shape of the bottom" width="1200" height="800" fetchpriority="high"><span class="btn">Turn it in 3D</span></a>
-<h2>How deep is {e(n)}?</h2><div class="col"><p>{e(P1)}</p></div><a class="map" style="display:block" href="img/{s}-depth-map.webp"><img src="img/{s}-depth-map.webp" alt="{e(n)} depth map with depth lines in feet" loading="lazy" width="{iw}" height="{ih}"></a><p class="s">Tap the map to open it full size. {e(src)} Don't steer by it.</p>
+<h2>How deep is {e(n)}?</h2><div class="col"><p>{e(P1)}</p></div><a class="map" style="display:block" href="img/{s}-depth-map.webp"><img src="img/{s}-depth-map.webp" alt="{e(n)} depth map with depth lines in feet" loading="lazy" width="{iw}" height="{ih}"></a><p class="s">Tap the map to open it full size. {e(src)} Don't steer by it.</p>{f'<p>{MUD.get(s,"Mud is still coming in. This is one of ten lakes where the state helps pay to keep the dirt up on the land.")} {A("../water/mud.html","What the mud does to the fish")}.</p>' if s in KRPI else ''}
 <h2>What can you keep at {e(n)}?</h2><div class="col">{keep}<p class="s">Checked {CHK}{' on '+A(ks,"KDWP's page")+' and' if ks else ' on'} the state's {A("https://www.ksoutdoors.gov/home/showpublisheddocument/2314/639099580238330000","special limits table")}. Anything not listed follows the {A("https://ksoutdoors.gov/Fishing/Fishing-Regulations","statewide limit")}. The state's new table starts January 1, 2027. {'Its notice lists a change here, and this page has it.' if s=='melvern' else 'Its notice listed no change for this lake.'}</p></div>
 {one}{counted}<div class="col">{clear}{who(s,n)}</div>
 <h2>Is it too windy for a kayak?</h2><div id="wd"></div><p class="s">Green is under 10 mph. Red starts at 15. That's my line for a kayak on open water, and yours might be lower.</p>
