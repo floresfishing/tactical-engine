@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://floresfishing.github.io/tactical-engine/sitemap.xml

@@ -18,3 +18,13 @@ def test_a_draining_lake_tells_its_page_which_lake():
 def test_a_note_goes_to_his_form_with_the_right_field_numbers():
     t=rd('tell.js');assert 'docs.google.com/forms/d/e/1FAIpQLSdDJ8_zerZGUayUtvRAv4qAaNv_2I5Va8frgKxMoI3hVfnl6w/formResponse' in t and 'formsubmit' not in t
     for n in ('entry.1737491918":t','entry.1480165440":f.elements.who','entry.920478583":document.title'):assert n in t,n
+
+def test_catch_page_has_the_signup_right_above_the_note_box():
+    a=rd('app/catch.js');assert '?SIGN+TELL:' in a and 'subscribe-forms.beehiiv.com/v3/loader.js' in a and 'e8c8204e-b969-4e64-a59d-91cb78966f60' in a
+    assert '.sgb:has(iframe) .btn{display:none}' in rd('app/index.html')
+def test_google_can_find_everything():
+    import json,re
+    r=rd('robots.txt');assert 'Disallow' not in r and 'Sitemap: https://floresfishing.github.io/tactical-engine/sitemap.xml' in r
+    g=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',rd('index.html'),re.S).group(1))['@graph'];o=[x for x in g if x['@type']=='Organization'][0]
+    assert o['name']=='Flores Fishing' and 'fishflores3' in o['alternateName'] and o['areaServed']['name']=='Kansas' and len(o['sameAs'])==5
+    assert [x for x in g if x['@type']=='Person'][0]['name']=='Ernesto Flores'
