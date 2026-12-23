@@ -29,9 +29,15 @@ def test_google_can_find_everything():
     assert o['name']=='Flores Fishing' and 'fishflores3' in o['alternateName'] and o['areaServed']['name']=='Kansas' and len(o['sameAs'])==5
     assert [x for x in g if x['@type']=='Person'][0]['name']=='Ernesto Flores'
 
-def test_every_page_says_who_this_is_before_the_footer():
-    for p in pages('index.html','drain/*.html','lakes/*.html','fish/index.html','water/*.html','science/*.html','best/*.html'):
-        h=rd(p);assert 'former fisheries biologist' in h[h.index('<body'):h.index('<footer')],p
+def test_the_lake_is_the_subject_not_ernesto():
+    """He asked for this on December 23, 2026: no attention on himself. What he used to do for a living gets one line, on the About page."""
+    P=pages('*.html','*/*.html')
+    for p in P:
+        if p in('about.html','work.html','grand/index.html'):continue
+        h=rd(p);assert 'former fisheries biologist' not in h.lower() and 'used to be a fisheries' not in h and "I'm Ernesto" not in h,p
+    assert 'fisheries biologist' not in rd('app/app.js') and rd('about.html').count('fisheries biologist')==1
+    for p in pages('drain/*.html','lakes/*.html','fish/index.html','water/*.html','science/*.html','best/*.html'):
+        h=rd(p);assert 'A free place to learn how Kansas lakes' in h[h.index('<body'):h.index('<footer')],p
 
 def test_kka_is_always_a_link_to_them():
     import re
