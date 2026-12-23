@@ -179,4 +179,5 @@ h=re.sub(r'(href|src)="(?!https?:|/|#|tel:)([^"]+)"',r'\1="/tactical-engine/\2"'
 al=['','app/']+[p.replace('index.html','') for p in pages]
 imgs={f'lakes/{s}.html':[f'lakes/img/{s}-depth-map.webp',f'lakes/img/{s}.webp'] for s in P.PUBLIC};imgs['science/milford-blue-catfish.html']=['science/img/milford-tagged-blue-catfish.webp']
 open(D+'sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'+''.join(f'<url><loc>{U}{p}</loc><lastmod>{DAY}</lastmod>{"".join(f"<image:image><image:loc>{U}{i}</image:loc></image:image>" for i in imgs.get(p,[]))}</url>\n' for p in al)+'</urlset>\n')
+import work_page,grand_page;work_page.build(D+'about.html',D+'work.html');grand_page.build(D+'grand/index.html')   # only people with the link
 json.dump([U+p for p in al],open(R+'/data/urls.json','w'));print(len(al),'pages')
