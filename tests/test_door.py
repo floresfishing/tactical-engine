@@ -72,7 +72,7 @@ def test_the_same_bar_is_on_every_page():
         s = f.read_text(encoding="utf8")
         assert s.count('<nav class="tb"') == 1, rel
         r = "../" * rel.count("/")
-        for h in ("lakes/", "app/?map", "fish/", "science/"):
+        for h in ("lakes/", "maps/", "fish/", "science/"):
             assert f'href="{r}{h}"' in s[s.index('<nav class="tb"'):], (rel, h)
         n += 1
     assert n > 200
@@ -92,3 +92,16 @@ def test_every_lake_has_a_map_to_save_except_the_march_ones():
         assert f.exists() != (x["s"] in hold), x["s"]
         if f.exists():
             assert Image.open(f).size == (1080, 1350), x["s"]
+
+
+def test_the_maps_page_has_every_lake():
+    import json, pathlib, re
+    docs = pathlib.Path(__file__).resolve().parent.parent / "docs"
+    raw = (docs / "app" / "lakes.js").read_text(encoding="utf8")
+    lakes = json.JSONDecoder().raw_decode(raw, raw.index("["))[0]
+    s = (docs / "maps" / "index.html").read_text(encoding="utf8")
+    for x in lakes:
+        assert f'href="../app/?map&amp;lake={x["s"]}"' in s, x["s"]
+    for src in re.findall(r'<img src="([^"]+)"', s):
+        assert (docs / "maps" / src).resolve().exists(), src
+    assert (docs / "maps" / "card.jpg").exists()

@@ -4,7 +4,7 @@ const $=i=>document.getElementById(i),store={get(k){try{return JSON.parse(localS
 const WN=Object.keys(WATER).length,see=f=>f<2.95?Math.round(f*12)+" inches":f.toFixed(1)+" feet",water=()=>{const w=WATER[L.s];return w?`<p>On a usual summer visit you could see about <b>${see(w[0])}</b> down. That's number ${w[2]} of ${WN} lakes for clear water, and number ${w[3]} for green.</p><p>Green is algae, the bottom of the food chain. Bugs too small to see eat it, little fish eat the bugs, bass eat the little fish. But green alone doesn't mean good fishing. Across 96 Kansas lakes, greener water did not go with more largemouth. Clear lakes had about as many 15 inch bass as muddy ones, plus a lot more small ones to go through. Blue cats leaned toward the murkier lakes.</p><p class="s">Middle of ${w[4]} state visits, the last in ${w[5]}. It changes with rain and wind, so trust your own eyes. ${src("https://www.waterqualitydata.us/","KDHE samples")}. Thirteen lakes is a small test.</p>`:"<p>I couldn't find state water samples for this lake.</p>"};
 const DIRS=["north","northeast","east","southeast","south","southwest","west","northwest"],dir=d=>DIRS[Math.round((d%360)/45)%8],cap=s=>s[0].toUpperCase()+s.slice(1),low=s=>s[0].toLowerCase()+s.slice(1),clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const COL=["#4fb477","#f0a63c","#ef6a45"],rate=h=>h.w>=15||h.g>=22?2:h.w<10&&h.g<15?0:1;
-let flatOn=false,H1=false,skip=false,hT=0,L,WX=null,LV=null,gl3=false,doy=null,playing=0,RB=null,DRY=false;
+let flatOn=false,baseMap=false,H1=false,skip=false,hT=0,L,WX=null,LV=null,gl3=false,doy=null,playing=0,RB=null,DRY=false;
 const OFF=()=>LV?LV.off:0,CAP=()=>Math.min(45,Math.round(L.d[0]+OFF()));
 
 /* ---------- forecast: National Weather Service grid ---------- */
@@ -133,7 +133,7 @@ const CARD={},grab=u=>{if(!CARD[u])fetch(u).then(r=>r.ok?r.blob():null).then(b=>
 async function send(u,text){const s=L.s,b=CARD[u],f=b&&new File([b],s+(u[0]==="m"?"-depth-map":"")+".jpg",{type:"image/jpeg"});try{if(f&&navigator.canShare&&navigator.canShare({files:[f]}))return await navigator.share({files:[f],text})}catch(e){if(e.name==="AbortError")return}location.href=u}
 /* saving: iPhones save from the share sheet, Android and computers download it, and inside Facebook, Instagram or TikTok the picture just opens to press and hold */
 const UA=navigator.userAgent,IOS=/iP(hone|ad|od)/.test(UA)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1),INAPP=/FBA[NV]|Instagram|musical_ly|Bytedance|TikTok/i.test(UA);
-$("sav").onclick=()=>{const u="maps/"+L.s+".jpg";if(IOS)return send(u,L.k+" depth map. Every other lake is here, free: "+new URL("?map",location.href.split("?")[0]).href);if(INAPP)return location.href=u;const a=document.createElement("a");a.href=u;a.download=L.s+"-depth-map.jpg";document.body.append(a);a.click();a.remove()};
+$("sav").onclick=()=>{const u="maps/"+L.s+".jpg";if(IOS)return send(u,L.k+" depth map. Every other lake is here, free: "+new URL("../maps/",location.href).href);if(INAPP)return location.href=u;const a=document.createElement("a");a.href=u;a.download=L.s+"-depth-map.jpg";document.body.append(a);a.click();a.remove()};
 $("snd").onclick=()=>send("cards/"+L.s+".jpg",L.k+" with the water let out. Turn it yourself: "+new URL("../drain/"+L.s+".html",location.href).href);
 
 /* ---------- shell ---------- */
@@ -141,7 +141,7 @@ $("snd").onclick=()=>send("cards/"+L.s+".jpg",L.k+" with the water let out. Turn
 const FRAMED=self!==top;if(FRAMED)document.body.classList.add("framed");if(FRAMED)document.head.append(Object.assign(document.createElement("base"),{target:"_top"}));
 function lay(){const p=$("panel").getBoundingClientRect(),t=$("top").getBoundingClientRect(),w=$("alert");w.style.top=t.bottom+10+"px";const a=(w.hidden?t.bottom:w.getBoundingClientRect().bottom)+4,b=innerWidth>=900?90:innerHeight-p.top+6;LakeMap.free.top=a;LakeMap.free.bottom=b;if(gl3){Lake3D.free.top=a;Lake3D.free.bottom=b}}
 async function pick(k){
-  stop();L=LAKES.find(x=>x.s===k)||LAKES.find(x=>x.s==="milford");$("nm").textContent=L.k;$("nm").style.setProperty("--n",L.k.length);document.title=L.k+" · Flores Fishing";$("derby").hidden=!L.e;if(L.e){L.ed=dayOf(L.e);$("derby").textContent="Derby day, "+md(L.e)}try{history.replaceState(null,"","?lake="+L.s)}catch(e){}store.set("ff-lake2",L.s);if(FRAMED)parent.postMessage({ff:{s:L.s,k:L.k,d:L.d,pg:L.pg}},location.origin);WX=null;LV=null;doy=null;$("alert").hidden=true;S.pick=null;lastT="";if(gl3)Lake3D.follow(null);if(L.s==="milford"&&!S.seen){S.seen=1;S.fish="blu"}
+  stop();L=LAKES.find(x=>x.s===k)||LAKES.find(x=>x.s==="milford");$("nm").textContent=L.k;$("nm").style.setProperty("--n",L.k.length);document.title=L.k+" · Flores Fishing";$("derby").hidden=!L.e;if(L.e){L.ed=dayOf(L.e);$("derby").textContent="Derby day, "+md(L.e)}try{history.replaceState(null,"",(baseMap?"?map&lake=":"?lake=")+L.s)}catch(e){}store.set("ff-lake2",L.s);if(FRAMED)parent.postMessage({ff:{s:L.s,k:L.k,d:L.d,pg:L.pg}},location.origin);WX=null;LV=null;doy=null;$("alert").hidden=true;S.pick=null;lastT="";if(gl3)Lake3D.follow(null);if(L.s==="milford"&&!S.seen){S.seen=1;S.fish="blu"}
   const me=L,c=store.get("ff2-"+L.s)||{},save=o=>store.set("ff2-"+me.s,Object.assign(store.get("ff2-"+me.s)||{},o));
   const lev=d=>{LV=d;if(gl3)Lake3D.set({L:d.off});status();ribbon();LakeMap.redraw()};
   const useWx=(p,at)=>{WX={d:days(p),at};const mph=x=>x*.621371,t=Math.floor(Date.now()/36e5)*36e5,g=(q,f)=>expand(p[q],f)[t],w=g("windSpeed",mph),d=g("windDirection",x=>x);WX.now=w==null||d==null?null:{w:Math.round(w),g:Math.round(Math.max(g("windGust",mph)||w,w)),d,c:g("skyCover",x=>x)};
@@ -204,14 +204,14 @@ if("serviceWorker"in navigator&&(location.protocol==="https:"||START.has("sw")))
 function hello(){$("hi").querySelector(".in").innerHTML=`<h2>Learn the lake before you fish it</h2><p>Free. Nothing to sign up for.</p><ol><li><b>Tap the lake's name</b> to pick a different lake.</li><li><b>3D:</b> drag it with one finger to turn it. Tap Drain the lake to see the bottom.</li><li><b>Map:</b> tap the water and it tells you how deep it is.</li><li><b>Fish ID:</b> I'll help you name what you caught and tell you if you can keep it here.</li><li><b>Ask:</b> wind, ramps, limits, camping and the rest.</li></ol><p>Those stay at the bottom the whole time. Back is always at the top left.</p><button class="btn" id="hp">Pick my lake</button><button class="btn" id="hs">Show me ${L.k}</button>`;show("hi");store.set("ff-hi",1);$("hp").onclick=()=>{$("hi").close();$("pickb").click()};$("hs").onclick=()=>$("hi").close()}
 /* ---------- getting around ----------
    One bar at the bottom of every screen, one Back button at the top left, and the phone's own back does the same thing. */
-const openD=()=>document.querySelector("dialog[open]"),isQ=()=>document.body.classList.contains("quiet"),away=()=>!!openD()||!isQ()||flatOn;
+const openD=()=>document.querySelector("dialog[open]"),isQ=()=>document.body.classList.contains("quiet"),away=()=>!!openD()||!isQ()||flatOn!==baseMap;
 function show(id){for(const d of document.querySelectorAll("dialog[open]"))if(d.id!==id)d.close();if(!$(id).open)$(id).show();$(id).querySelector(".in").scrollTop=0;nav()}
 function nav(){const d=openD(),t=d&&(d.id==="catch"||d.id==="info")?d.id:flatOn?"map":"lake",w="Back to the "+(flatOn?"map":"lake");
   document.querySelectorAll("#tabs button").forEach(b=>b.dataset.t===t?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
   $("scrim").hidden=!d;for(const i of["c","m","top","panel"])$(i).inert=!!d;document.querySelectorAll("dialog .bk").forEach(b=>b.textContent=b.closest("dialog").id==="catch"&&Catch.deep()?"Back":w);
   if(FRAMED)return;clearTimeout(hT);if(away()){if(!H1){H1=true;history.pushState({ff:1},"")}}else if(H1)hT=setTimeout(()=>{if(!away()&&H1){H1=false;skip=true;history.back()}},200)}
-function back(){const d=openD();if(d){if(d.id==="catch"&&Catch.back())return nav();d.close()}else if(!isQ())quiet(true);else if(flatOn)flatMap(false);nav()}
-addEventListener("popstate",()=>{if(skip){skip=false;try{history.replaceState(null,"","?lake="+L.s)}catch(e){}return}H1=false;if(away())back()});
+function back(){const d=openD();if(d){if(d.id==="catch"&&Catch.back())return nav();d.close()}else if(!isQ())quiet(true);else if(flatOn!==baseMap)flatMap(baseMap);nav()}
+addEventListener("popstate",()=>{if(skip){skip=false;try{history.replaceState(null,"",(baseMap?"?map&lake=":"?lake=")+L.s)}catch(e){}return}H1=false;if(away())back()});
 addEventListener("keydown",e=>{if(e.key==="Escape"&&away())back()});
 document.querySelectorAll(".bk").forEach(b=>b.onclick=back);document.querySelectorAll("dialog").forEach(d=>d.addEventListener("close",()=>nav()));$("scrim").onclick=()=>{const d=openD();if(d)d.close()};
 /* pull a sheet down by its top edge to put it away */
@@ -228,4 +228,4 @@ quiet(true);
 if(START.has("fish")&&Catch.has("="+START.get("fish")))caught("="+START.get("fish"));else if(START.has("catch"))caught(Catch.has(START.get("catch"))?START.get("catch"):"start");
 else if(DRY&&!START.has("lake")){$("lh").hidden=false;$("pickb").click()}
 /* ?map is the link under the map post and the Maps button on the site: pick your lake, then its depth map. Anyone who has picked one before goes straight to it */
-if(START.has("map")){flatMap(true);if(!START.has("lake")&&!SEEN){$("lh").textContent="Which lake?";$("lh").hidden=false;$("pickb").click()}}
+if(START.has("map")){baseMap=true;flatMap(true);if(!START.has("lake")&&!SEEN){$("lh").textContent="Which lake?";$("lh").hidden=false;$("pickb").click()}}

@@ -18,7 +18,8 @@ def cut(p):
     a=cv2.imread(p)[...,::-1];bg=a[2:8,2:8].reshape(-1,3).mean(0)
     d=np.abs(a.astype('f4')-bg).max(2);m=cv2.morphologyEx((d>9).astype(np.uint8),cv2.MORPH_OPEN,np.ones((5,5),np.uint8))
     ys,xs=np.where(m);y0,y1,x0,x1=max(0,ys.min()-6),ys.max()+7,max(0,xs.min()-6),xs.max()+7
-    return a[y0:y1,x0:x1],np.clip(d[y0:y1,x0:x1]/14,0,1)
+    H,W=d.shape;yy,xx=np.mgrid[0:H,0:W];e=np.clip(np.minimum(np.minimum(xx,W-1-xx),np.minimum(yy,H-1-yy))/34,0,1);e=e*e*(3-2*e)      # land that runs off the shot fades out instead of ending in a straight line
+    return a[y0:y1,x0:x1],(np.clip(d/14,0,1)*e)[y0:y1,x0:x1]
 
 def put(cv,c,cx,cy,bw,bh):
     a,al=c;h,w=al.shape;k=min(bw/w,bh/h);z=(max(1,round(w*k)),max(1,round(h*k)));q=cv2.INTER_AREA if k<1 else cv2.INTER_CUBIC
@@ -59,6 +60,14 @@ def send(s,c,out):
     if s=='john-redmond':t='University of Kansas sonar, 2007. Dredged in 2016. Heights are stretched.'
     d.text((57,1322),t,font=IN(23),fill=SOFT,anchor='ls');logo(im,160,1080-44-160,1350-26);im.save(out,quality=88,subsampling=0)
 
+def mapwide(s,big,sub,small,out,q=86,box=(600,56,1150,574)):
+    """link card with the depth map running under the words"""
+    S=2;im,m,T,k,_=render(s,1200,630,box,S,turn=False,land=.62);labels(im,m,T,S,size=21,gap=64,every=300,top=20,low=20);A=np.asarray(im).astype('f4')
+    g=np.clip((640*S-np.arange(im.width))/(330*S),0,1);g=(g*g*(3-2*g)*.96)[None,:,None];im=Image.fromarray((A*(1-g)+np.array(NAVY,'f4')*g).astype(np.uint8)).resize((1200,630),Image.LANCZOS)
+    d=ImageDraw.Draw(im);stripes(d,1200,9);ln,z=lines(d,big,112,500);y=66
+    for t in ln:d.text((48,y),t,font=BC(z),fill=CREAM,stroke_width=5,stroke_fill=NAVY);y+=round(z*.96)
+    d.text((50,y+18),sub,font=BC(48),fill=SUN,stroke_width=5,stroke_fill=NAVY);d.text((50,y+88),small,font=IN(27),fill=CREAM,stroke_width=4,stroke_fill=NAVY);logo(im,128,44,630-34);im.save(out,quality=q,optimize=True,progressive=True)
+
 def flat(s,out,CW=1200):
     """the flat map on the lake's page: north up, as tall as the lake needs"""
     m=json.load(open(APP+f'm/{s}.json'));Q=np.concatenate([np.array(p).reshape(-1,2) for p in m['shore']]);w,h=Q.max(0)-Q.min(0)
@@ -68,7 +77,12 @@ def flat(s,out,CW=1200):
     ramp_bar(d,56*S,(CH-70)*S,(CW-112)*S,22*S,m['mx'],S,IN(22*S,'SemiBold'))
     im=im.resize((CW,CH),Image.LANCZOS);im.save(out,quality=84,method=6);return CH
 
+def doors():
+    """the link cards for the front page and the maps page"""
+    mapwide('clinton','See the lake before you fish it','58 Kansas lakes. Free.','Depth, level, wind and limits',D+'share.jpg')
+    mapwide('el-dorado','Kansas lake depth maps','58 lakes. Free.','Find yours and save it',D+'maps/card.jpg')
 if __name__=='__main__':
+    if ONLY==['doors']:doors();sys.exit()
     for s in ONLY or list(LK):
         fu,dr=f'{SH}/{s}-full.png',f'{SH}/{s}-dry.png'
         if not(os.path.exists(fu) and os.path.exists(dr)):print('no shot',s);continue
@@ -78,8 +92,10 @@ if __name__=='__main__':
         if s in P.PUBLIC:
             f=Image.open(fu).convert('RGB').resize((1200,800),Image.LANCZOS);f.save(D+f'lakes/img/{s}.webp',quality=82,method=6)
             f.resize((600,400),Image.LANCZOS).save(D+f'lakes/img/{s}-s.webp',quality=78,method=6)
-            wide(s,cut(fu),'Depth map, live level, limits',f'{LK[s]["d"][2]:,} acres',D+f'lakes/img/{s}-card.jpg')
-            if s not in HOLD:
+            ac=f'{LK[s]["d"][2]:,} acres'
+            if s in HOLD:wide(s,cut(fu),'Level, wind and limits',ac,D+f'lakes/img/{s}-card.jpg')
+            else:
+                mapwide(s,name(s),'Depth map, level, limits',ac,D+f'lakes/img/{s}-card.jpg')
                 CH=flat(s,D+f'lakes/img/{s}-depth-map.webp');p=D+f'lakes/{s}.html';h=open(p,encoding='utf8').read()
                 h2,n=re.subn(rf'(<img src="img/{s}-depth-map\.webp"[^>]*?width=")\d+(" height=")\d+(")',rf'\g<1>1200\g<2>{CH}\g<3>',h)
                 assert n==1,(s,n);open(p,'w',encoding='utf8').write(h2)
