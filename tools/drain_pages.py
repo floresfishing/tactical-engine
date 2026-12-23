@@ -12,7 +12,7 @@ def page(title,desc,url,img,cls,body):
 {boxes.FOOT('../')}</body></html>
 '''
 def main(site):
-    D=ROOT+'/docs/drain/';os.makedirs(D,exist_ok=True);L=json.load(open(site))['LAKES'];n=0
+    H=json.load(open(ROOT+'/docs/app/half.json'));D=ROOT+'/docs/drain/';os.makedirs(D,exist_ok=True);L=json.load(open(site))['LAKES'];n=0
     import public_lakes as P
     A2Z=sorted(L,key=lambda l:l['k']);home='<nav class="nav" aria-label="Main"><a class="b" href="../"><img src="../logo.webp" alt="" width="52" height="52">Flores Fishing</a></nav>'
     grid=''.join(f'<a href="{l["s"]}.html" data-q="{e((l["k"]+" "+l["co"]+" "+(l.get("near") or "")).lower())}"><img src="img/{l["s"]}-s.webp" alt="" width="300" height="300"{"" if i<12 else " loading=lazy"}><b>{e(l["k"])}</b><span>{l["d"][0]} ft</span></a>' for i,l in enumerate(A2Z))
@@ -22,7 +22,7 @@ def main(site):
     AGE={'john-redmond':' when it was mapped in 2007.',**{x:' when it was mapped in 2008. The U.S. Geological Survey mapped it again in 2024, and that one isn\'t in here yet.' for x in('marion','council-grove')}}
     for l in L:
         k,s,d=l['k'],l['s'],l['d'];f=f'{d[0]} feet at the deepest, {d[1]} on average'+AGE.get(s,'.')
-        open(D+s+'.html','w').write(page(f'{k} with the water let out',f+' Turn it with your finger.',f'drain/{s}.html',f'drain/img/{s}.jpg','dr',f'''<iframe id="lk" src="../app/?lake={s}&amp;dry" title="{e(k)} in 3D with the water going out"></iframe>
+        open(D+s+'.html','w').write(page(f'{k} with the water let out',(f'Drop it {H[s]} feet and about half the lake is dry ground.' if s in H else f)+' Turn it with your finger.',f'drain/{s}.html',f'drain/img/{s}.jpg','dr',f'''<iframe id="lk" src="../app/?lake={s}&amp;dry" title="{e(k)} in 3D with the water going out"></iframe>
 <main><h1 class="t" id="nm">{e(k)} with the water let out</h1><p class="lead" id="fx">{f}</p><p class="why">A free place to learn how Kansas lakes work, from a former fisheries biologist. <a href="../about.html">Why I built it</a></p><p class="lk"><a href="./">Pick another lake</a>{more(l)}</p>
 {boxes.SIGN()}{boxes.TELL('../')}</main>
 <script>/* changed lakes up there? keep the words under it right */
