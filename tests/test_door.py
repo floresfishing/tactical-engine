@@ -116,6 +116,14 @@ def test_the_halfway_number_is_the_same_everywhere():
     assert json.loads(re.search(r"const HALF=(\{.*?\});", js).group(1)) == half
     for s in ("bone-creek", "cedar-creek", "lake-fort-scott"):
         assert s not in half
+    # the lake pages worked it out from the survey itself, so they are the ones to match
+    seen = 0
+    for page in (docs / "lakes").glob("*.html"):
+        m = re.search(r"Half of it is about (\d+) feet deep or less", page.read_text(encoding="utf8"))
+        if m and page.stem in half:
+            assert int(m.group(1)) == half[page.stem], page.stem
+            seen += 1
+    assert seen >= 15
     home = (docs / "index.html").read_text(encoding="utf8")
     plan = json.loads(re.search(r"const P=(\[\[.*?\]\]),n=", home).group(1))
     assert plan == sorted(plan)
