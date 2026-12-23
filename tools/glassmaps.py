@@ -1,5 +1,5 @@
 """New-look map for every lake with a University of Kansas sonar survey: airphoto on the land, depth colors on the bottom, the survey's own depth lines.
-Writes docs/app/m/<slug>.webp and .json, lined up exactly with docs/app/t-<slug>.png. The three March 20 derby lakes are drawn only from the depths that were already public in the app, on purpose."""
+The airphoto is the statewide 2014 set, which Kansas NG911 lists as public domain. Writes docs/app/m/<slug>.webp and .json, lined up exactly with docs/app/t-<slug>.png. The three March 20 derby lakes are drawn only from the depths that were already public in the app, on purpose."""
 from glasslib import *
 from concurrent.futures import ThreadPoolExecutor,ProcessPoolExecutor
 import rasterio.features as rf,contourpy
@@ -21,7 +21,7 @@ def lines(s,ring,big):
     with ThreadPoolExecutor(5) as ex:return {d:L for d,L in ex.map(one,D) if L}
 def gather(s):
     ring=coarse(s)[0];big=LK[s]['d'][2]>1500;lv=None if s in HOLD else lines(s,ring,big);b,w,h=bounds(s);A=LK[s]['d'][2];LONG=2400 if A>5000 else 2000 if A>900 else 1500
-    t=cv2.imread(APP+f't-{s}.png',-1);H0,W0=t.shape[:2];f=LONG/max(W0,H0);W,H=round(W0*f),round(H0*f);photo(s,b,W,H,'ng21');return s,lv,b,(W,H)
+    t=cv2.imread(APP+f't-{s}.png',-1);H0,W0=t.shape[:2];f=LONG/max(W0,H0);W,H=round(W0*f),round(H0*f);photo(s,b,W,H,'hro14');return s,lv,b,(W,H)
 def lap(g,sg):return cv2.GaussianBlur(g,(0,0),sg)
 def make(a):
     s,lv,b,(W,H)=a;cv2.setNumThreads(1);t=cv2.imread(APP+f't-{s}.png',-1);r=t[...,2].astype('f4');m0=(r>0).astype('f4');d0=np.where(r>0,(r-20)/2,0).clip(0);H0,W0=r.shape;f=W/W0
@@ -55,7 +55,7 @@ def make(a):
     col=LUT[np.clip((z*min(45/mx,2.1)*20).astype(int),0,1080)]
     zs=lap(z,f*1.9)/np.maximum(lap(lake.astype('f4'),f*1.9),.35);gx=cv2.Sobel(zs,cv2.CV_32F,1,0,ksize=3)/8;gy=cv2.Sobel(zs,cv2.CV_32F,0,1,ksize=3)/8;ftpx=(b[2]-b[0])*111320*math.cos(math.radians(b[1]))*3.281/W;ex=9;nx,ny=gx*ex/ftpx,gy*ex/ftpx;sh=((nx+ny)*.7+.75)/np.sqrt(nx*nx+ny*ny+1)
     inside=col*np.clip(.50+.66*sh,.45,1.28)[...,None]
-    N=cv2.imread(C+f'{s}_ng21_{W}.jpg')[...,::-1].astype('f4');lo,hi=np.percentile(N[~lake],[1,99.2]);N=np.clip((N-lo)/(hi-lo),0,1)*235;y=N@np.array([.3,.59,.11],'f4');land=N*.86+y[...,None]*.14
+    N=cv2.imread(C+f'{s}_hro14_{W}.jpg')[...,::-1].astype('f4');lo,hi=np.percentile(N[~lake],[1,99.2]);N=np.clip((N-lo)/(hi-lo),0,1)*235;y=N@np.array([.3,.59,.11],'f4');land=N*.86+y[...,None]*.14
     a_=lap(lake.astype('f4'),.8)[...,None];o=land*(1-a_)+np.clip(inside,0,255)*a_
     out=OUT+s
     for ql in(74,66,58,50):

@@ -32,4 +32,6 @@ const play=y=>{const a=[];for(const t of SP[y][0].split(" ")){const[v,n]=t.split
  const f=n=>{const u=Math.max(0,Math.min(1,(n-t0)/9000)),x=u*(a.length-1),i=Math.floor(x),v=a[i]+((a[i+1]??a[i])-a[i])*(x-i);Lake3D.set({L:v-34});$("pd").textContent=day(i)+". "+ft(v)+".";if(u<1)id=requestAnimationFrame(f);else id=setTimeout(end,500)};id=requestAnimationFrame(f)};
 try{if(!Lake3D.init($("lk")))throw 0;Object.assign(Lake3D.free,{top:10,bottom:10});Lake3D.count(0);
 Lake3D.show({s:"elk-flood",src:"t-elk-flood.png",q:3,bl:1,st:10,vx:.2,ax:105.1,nrm:-34},{a:10,z:20,glow:false,L:-34,doy:140,wind:180,mph:9,sun:[-.62,.6,-.5]}).then(()=>{Lake3D.count(0);go("day");let tk=0;for(const b of B)b.onclick=()=>{tk=1;go(b.dataset.k)};for(const b of document.querySelectorAll(".gr button"))b.onclick=()=>{tk=1;play(b.dataset.y)};setTimeout(()=>tk||go("up"),2600)}).catch(still)}catch(e){still()}})();
-</script></body></html>
+</script>
+<nav class="tb" aria-label="Get around"><a class="t-home" href="../">Home</a><a class="t-lakes" href="../lakes/" aria-current="page">Lakes</a><a class="t-maps" href="../app/">Maps</a><a class="t-fish" href="../fish/">Fish</a><a class="t-science" href="../science/">Science</a></nav>
+</body></html>

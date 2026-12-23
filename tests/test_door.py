@@ -58,3 +58,21 @@ def test_march_lakes_only_show_what_was_already_public():
     app = pathlib.Path(__file__).resolve().parent.parent / "docs" / "app" / "m"
     for s in ("bone-creek", "cedar-creek", "lake-fort-scott"):
         assert set(json.loads((app / f"{s}.json").read_text())) == {"w", "h", "ft", "mx", "con", "shore"}
+
+
+def test_the_same_bar_is_on_every_page():
+    import pathlib
+    docs = pathlib.Path(__file__).resolve().parent.parent / "docs"
+    skip = {"app/index.html", "find.html", "work.html", "grand/index.html"}
+    n = 0
+    for f in docs.rglob("*.html"):
+        rel = f.relative_to(docs).as_posix()
+        if rel in skip:
+            continue
+        s = f.read_text(encoding="utf8")
+        assert s.count('<nav class="tb"') == 1, rel
+        r = "../" * rel.count("/")
+        for h in ("lakes/", "app/", "fish/", "science/"):
+            assert f'href="{r}{h}"' in s[s.index('<nav class="tb"'):], (rel, h)
+        n += 1
+    assert n > 200
