@@ -1,10 +1,10 @@
 """Elk City Lake, the one people asked for. One page: the lake empty, on a normal day and in the summer 2007 flood, and what that does to the fish.
 READ is Ernesto's. It stays empty until he says it, and the page shows nothing there while it's empty.
-LIVE stays False (search engines told to skip it, nothing links to it) until he says post it."""
+LIVE went True on Dec 22, 2026, when he said to put the post up. The lake page links to it."""
 import html,json,os,sys
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));import boxes
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-B='https://floresfishing.github.io/tactical-engine/';READ='';LIVE=False
+B='https://floresfishing.github.io/tactical-engine/';READ='';LIVE=True
 # Every spring on the Corps gauge. Words are only what the gauge shows, plus what the crappie study found for the two hatches it checked.
 SPR={2015:('Up 25 feet. Stayed up from May 11 into July. The state found a good hatch that fall.','good hatch'),2016:('Close to normal, with one 7 foot bump in May.',''),2017:('Up 22 feet. Stayed up from April 30 to June 12.',''),
 2018:('Close to normal, with one bump in May. The study found hardly any crappie from this hatch.','hardly any'),2019:('Up 33 feet. Stayed up from May 1 through July. The study found a strong hatch.','strong hatch'),2020:('Up 21 feet in May, and back down in about three weeks.',''),
