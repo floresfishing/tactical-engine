@@ -130,3 +130,15 @@ def test_the_halfway_number_is_the_same_everywhere():
     for day, slug, name, feet in plan:
         assert half[slug] == feet, slug
         assert (docs / "drain" / (slug + ".html")).exists() and (docs / "drain" / "img" / (slug + "-s.webp")).exists()
+
+
+def test_the_slider_drains_every_lake_but_the_three_in_march():
+    app = rd("app/app.js")
+    page = rd("app/index.html")
+    lake = rd("app/lake3d.js")
+    assert page.count('id="wat"') == 1 and page.count('id="sl"') == 1
+    ids = re.findall(r'\bid="([^"]+)"', page)
+    assert len(ids) == len(set(ids)), "two things on the page share a name"
+    assert re.search(r'const HOLD=\["bone-creek","cedar-creek","lake-fort-scott"\]', app)
+    assert "SL.hidden=!gl3||HOLD.includes(L.s)" in app          # no stopping at any depth on those until the derby is over
+    assert "if(k>.03);else if(opt.mix" in lake                   # no fish in the last pool: that would read as a spot
