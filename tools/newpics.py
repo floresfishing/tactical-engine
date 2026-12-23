@@ -81,6 +81,9 @@ def doors():
     """the link cards for the front page and the maps page"""
     mapwide('clinton','See the lake before you fish it','58 Kansas lakes. Free.','Depth, level, wind and limits',D+'share.jpg')
     mapwide('el-dorado','Kansas lake depth maps','58 lakes. Free.','Find yours and save it',D+'maps/card.jpg')
+    cv=np.empty((630,1200,3),np.uint8);cv[:]=NAVY;put(cv,cut(f'{SH}/wilson-dry.png'),600,268,1160,470);im=Image.fromarray(cv);d=ImageDraw.Draw(im);stripes(d,1200,9)
+    d.text((600,592),'Pick your lake. Watch the water go out.',font=BC(66),fill=CREAM,anchor='ms',stroke_width=6,stroke_fill=NAVY);im.save(D+'drain/img/front.jpg',quality=86,optimize=True,progressive=True)
+    cv=np.empty((600,960,3),np.uint8);cv[:]=NAVY;put(cv,cut(f'{SH}/wilson-dry.png'),480,300,940,560);Image.fromarray(cv).save(D+'work/wilson.jpg',quality=88)      # the page about Ernesto
 if __name__=='__main__':
     if ONLY==['doors']:doors();sys.exit()
     for s in ONLY or list(LK):
