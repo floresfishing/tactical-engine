@@ -126,11 +126,15 @@ $("today").onclick=()=>{stop();scrub(null)};
 function stop(){if(playing){cancelAnimationFrame(playing);playing=0;$("play").setAttribute("aria-label","Play the year");$("play").classList.remove("on")}}
 $("play").onclick=()=>{if(playing)return stop();$("play").classList.add("on");$("play").setAttribute("aria-label","Pause");const F=followed(),a0=F?181:0,a1=F?333:364.5;let d=doy===null||doy>a1-4||doy<a0?a0:doy,l=performance.now();const go=n=>{d+=Math.min(.1,(n-l)/1000)*(F?13:24);l=n;if(d>=a1){stop();return scrub(null)}scrub(d);playing=requestAnimationFrame(go)};playing=requestAnimationFrame(go)};
 $("dr").onclick=()=>{const v=!Lake3D.draining;Lake3D.drain(v);$("dr").textContent=v?"Fill the lake":"Drain the lake";dry(v)};
+/* the March 20 derby lakes don't get a map to save until that derby is over */
+const HOLD=["bone-creek","cedar-creek","lake-fort-scott"];
 /* once the water is out, there's a picture of it to send. It's fetched ahead of the tap because phones only open the share sheet right on a tap. */
-const CARD={},dry=v=>{$("snd").hidden=!v;$("hint").hidden=v;const s=L.s;if(v&&!CARD[s])fetch("cards/"+s+".jpg").then(r=>r.ok?r.blob():null).then(b=>{if(b)CARD[s]=b}).catch(()=>{})};
-$("snd").onclick=async()=>{const s=L.s,u=new URL("../drain/"+s+".html",location.href).href,b=CARD[s],f=b&&new File([b],s+".jpg",{type:"image/jpeg"});
-  try{if(f&&navigator.canShare&&navigator.canShare({files:[f]}))return await navigator.share({files:[f],text:L.k+" with the water let out. Turn it yourself: "+u});if(!b&&navigator.share)return await navigator.share({title:L.k,url:u})}catch(e){if(e.name==="AbortError")return}
-  open("cards/"+s+".jpg","_blank")};
+const CARD={},grab=u=>{if(!CARD[u])fetch(u).then(r=>r.ok?r.blob():null).then(b=>{if(b)CARD[u]=b}).catch(()=>{})},dry=v=>{$("snd").hidden=!v;$("hint").hidden=v;if(v)grab("cards/"+L.s+".jpg")};
+async function send(u,text){const s=L.s,b=CARD[u],f=b&&new File([b],s+(u[0]==="m"?"-depth-map":"")+".jpg",{type:"image/jpeg"});try{if(f&&navigator.canShare&&navigator.canShare({files:[f]}))return await navigator.share({files:[f],text})}catch(e){if(e.name==="AbortError")return}location.href=u}
+/* saving: iPhones save from the share sheet, Android and computers download it, and inside Facebook, Instagram or TikTok the picture just opens to press and hold */
+const UA=navigator.userAgent,IOS=/iP(hone|ad|od)/.test(UA)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1),INAPP=/FBA[NV]|Instagram|musical_ly|Bytedance|TikTok/i.test(UA);
+$("sav").onclick=()=>{const u="maps/"+L.s+".jpg";if(IOS)return send(u,L.k+" depth map. Every other lake is here, free: "+new URL("?map",location.href.split("?")[0]).href);if(INAPP)return location.href=u;const a=document.createElement("a");a.href=u;a.download=L.s+"-depth-map.jpg";document.body.append(a);a.click();a.remove()};
+$("snd").onclick=()=>send("cards/"+L.s+".jpg",L.k+" with the water let out. Turn it yourself: "+new URL("../drain/"+L.s+".html",location.href).href);
 
 /* ---------- shell ---------- */
 /* /drain/<lake>.html shows the app in a frame on its page */
@@ -192,7 +196,7 @@ $("ans").onclick=e=>{const b=e.target.closest("[data-f],[data-c]");if(!b)return;
 const caught=c=>{if($("info").open)$("info").close();sheet("catch",()=>Catch.open(c))};
 /* ?dry is the link under a post: pick your lake and the water goes out by itself */
 const dryUp=me=>setTimeout(()=>{if(L===me&&!Lake3D.draining&&!document.querySelector("dialog[open]"))$("b1").click()},1500);
-const START=new URLSearchParams(location.search);DRY=gl3&&START.has("dry");pick(START.get("lake")||store.get("ff-lake2")||"milford");
+const START=new URLSearchParams(location.search);const SEEN=store.get("ff-lake2");DRY=gl3&&START.has("dry");pick(START.get("lake")||store.get("ff-lake2")||"milford");
 if("serviceWorker"in navigator&&(location.protocol==="https:"||START.has("sw"))){navigator.serviceWorker.register("sw.js").catch(()=>{});
   if(!(navigator.connection&&navigator.connection.saveData))setTimeout(()=>navigator.serviceWorker.ready.then(r=>r.active&&r.active.postMessage({pics:Catch.pics()})).catch(()=>{}),6e3)}
 
@@ -213,7 +217,7 @@ document.querySelectorAll(".bk").forEach(b=>b.onclick=back);document.querySelect
 /* pull a sheet down by its top edge to put it away */
 document.querySelectorAll("dialog .hd").forEach(h=>{let y=null;h.style.touchAction="none";h.addEventListener("pointerdown",e=>{y=e.clientY});h.addEventListener("pointermove",e=>{if(y!==null&&e.clientY-y>64){y=null;h.closest("dialog").close()}});for(const n of["pointerup","pointercancel","pointerleave"])h.addEventListener(n,()=>{y=null})});
 /* the flat map, in the same spot on the screen as the 3D */
-function flatMap(v){flatOn=v;document.body.classList.toggle("flat",v);$("pin").hidden=true;if(gl3)Lake3D.pause(v);lay();if(v){const s=L.s,p=$("mk").querySelector("p");p.textContent="Tap the water to read it. Pinch to zoom.";LakeMap.show(s).then(m=>{if(!m)return;$("mkb").style.background=LakeMap.key(m.mx);$("mkd").textContent=Math.round(m.mx)+" feet";lay()}).catch(()=>{p.textContent="This map isn't loading. Check your signal and tap Map again."})}else{LakeMap.hide();if(gl3)Lake3D.refit()}nav()}
+function flatMap(v){flatOn=v;document.body.classList.toggle("flat",v);$("pin").hidden=true;if(gl3)Lake3D.pause(v);lay();if(v){const s=L.s,p=$("mk").querySelector("p");p.textContent="Tap the water to read it. Pinch to zoom.";LakeMap.show(s).then(m=>{if(!m)return;$("mkb").style.background=LakeMap.key(m.mx);$("mkd").textContent=Math.round(m.mx)+" feet";const own=!HOLD.includes(s);$("sav").hidden=!own;lay();LakeMap.refit();if(own)grab("maps/"+s+".jpg")}).catch(()=>{p.textContent="This map isn't loading. Check your signal and tap Map again."})}else{LakeMap.hide();if(gl3)Lake3D.refit()}nav()}
 $("tabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;const t=b.dataset.t,d=openD();if(t==="lake"||t==="map"){if(d)d.close();if(!isQ())quiet(true);if(flatOn!==(t==="map"))flatMap(t==="map");nav()}else if(d&&d.id===t)d.close();else if(t==="catch")caught("start");else $("bi").click()};
 /* quiet first: the lake and two buttons. The rest opens when you ask for it. */
 const quiet=v=>{document.body.classList.toggle("quiet",v);if(gl3)Lake3D.set({mix:v});stop();lay();if(gl3)Lake3D.refit();nav()};
@@ -223,3 +227,5 @@ quiet(true);
 /* links from the fish and lake pages: ?catch opens the key, ?fish=blue-catfish opens that fish with this lake's rule */
 if(START.has("fish")&&Catch.has("="+START.get("fish")))caught("="+START.get("fish"));else if(START.has("catch"))caught(Catch.has(START.get("catch"))?START.get("catch"):"start");
 else if(DRY&&!START.has("lake")){$("lh").hidden=false;$("pickb").click()}
+/* ?map is the link under the map post and the Maps button on the site: pick your lake, then its depth map. Anyone who has picked one before goes straight to it */
+if(START.has("map")){flatMap(true);if(!START.has("lake")&&!SEEN){$("lh").textContent="Which lake?";$("lh").hidden=false;$("pickb").click()}}

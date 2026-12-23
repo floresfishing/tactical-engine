@@ -65,7 +65,8 @@ def make(a):
     cs,_=cv2.findContours(cv2.resize(lake.astype(np.uint8)*255,(W*2,H*2),interpolation=cv2.INTER_LINEAR),cv2.RETR_CCOMP,cv2.CHAIN_APPROX_NONE)
     for c in cs:
         if len(c)>60:c=cv2.GaussianBlur(np.vstack([c[-6:],c,c[:6]]).astype('f4').reshape(-1,1,2),(1,9),0)[6:-6];shore.append(np.round(cv2.approxPolyDP(c,.9,True)[:,0]).astype(int).ravel().tolist())
-    json.dump(dict(w=W,h=H,ft=round(ftpx,2),mx=round(mx,1),con=con,shore=shore),open(out+'.json','w'),separators=(',',':'))
+    vs={c[0] for c in con};st=10 if any(v%10==0 for v in vs) else 6 if {6,12}<=vs else 5       # which lines carry the numbers. Three surveys never drew a ten
+    json.dump(dict(w=W,h=H,ft=round(ftpx,2),mx=round(mx,1),**({} if st==10 else dict(st=st)),con=con,shore=shore),open(out+'.json','w'),separators=(',',':'))
     # how far the finished depths sit from the survey's own lines
     er=np.abs(V-z)[(M>0)&(V>0)&lake] if not own else np.zeros(1);return s,(W,H),len(con),round(mx,1),[round(float(np.percentile(er,p)),2) for p in(50,90)],os.path.getsize(out+'.webp')//1024,os.path.getsize(out+'.json')//1024
 if __name__=='__main__':

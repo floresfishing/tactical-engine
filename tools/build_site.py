@@ -9,7 +9,7 @@ for s,n in P.NEW.items():
 for s,n in P.NEAR.items():L[s]['near']=n
 FN={'lmb':'Largemouth bass','smb':'Smallmouth bass','crp':'White crappie','blg':'Bluegill','wal':'Walleye','wht':'White bass','chn':'Channel catfish','blu':'Blue catfish','flt':'Flathead catfish'}
 e=lambda x:html.escape(str(x),quote=True);nth=lambda n:f"{n}"+('th' if 10<=n%100<=13 else {1:'st',2:'nd',3:'rd'}.get(n%10,'th'))
-nm=lambda l:l['k'] if 'Lake' in l['k'] else l['k']+' Lake'
+nm=lambda l:l['k'] if 'Lake' in l['k'] or 'Reservoir' in l['k'] else l['k']+' Lake'
 low=lambda s:s[0].lower()+s[1:]
 see=lambda f:f"{round(f*12)} inches" if f<2.95 else f"{f:.1f} feet"
 mon=lambda d:datetime.date.fromisoformat(d).strftime('%B ')+str(int(d[8:]))
@@ -152,7 +152,7 @@ def where(x):
 opts=''.join(f'<option value="{"lakes/"+l["s"]+".html" if l["s"] in P.PUBLIC else "app/?lake="+l["s"]}">{e(nm(l))}</option>' for l in sorted(O['LAKES'],key=lambda l:l['k']))
 gh=lambda x:f'<a href="lakes/{x}.html"><img src="lakes/img/{x}-s.webp" alt="{e(nm(L[x]))} in 3D" loading="lazy" width="600" height="400"><b>{e(nm(L[x]))}</b><span>{L[x]["d"][2]:,} acres, {L[x]["d"][0]} feet deep</span></a>'
 page('index.html','Kansas Lake Maps, Levels, Wind and Limits | Flores Fishing','A free place to learn how Kansas lakes work. 58 lakes in 3D, live levels and wind, limits, fish counts and real science, from a former fisheries biologist.',f'''<div class="top"><div><h1>See the lake before you fish it</h1><p class="lead">This is a free place to learn how Kansas lakes work, from a former fisheries biologist. Look at the bottom of 58 of them, check the wind and the level, see what fish have really done, and make your own call.</p>
-<p class="two2"><a class="btn" href="app/">Open the 3D lakes</a><a class="btn q" href="app/?catch">What did I catch?</a></p><label class="pick"><span>Or go straight to yours</span><select id="go"><option value="">Pick a lake</option>{opts}</select></label></div>
+<p class="two2"><a class="btn" href="app/">Open the 3D lakes</a><a class="btn q" href="app/?map">Depth maps</a><a class="btn q" href="app/?catch">What did I catch?</a></p><label class="pick"><span>Or go straight to yours</span><select id="go"><option value="">Pick a lake</option>{opts}</select></label></div>
 <a class="film" href="science/milford-blue-catfish.html"><video autoplay muted loop playsinline preload="metadata" poster="hero.webp" width="720" height="960" aria-label="Milford Lake in 3D with 31 tagged blue catfish moving from July to November"><source src="hero.mp4" type="video/mp4"></video><span>31 tagged blue catfish at Milford Lake, July to November. Same fish, same lake, three answers. <u>See what they did</u></span></a></div>
 <h2>What this place is for</h2><p class="lead">The science on our lakes is public. People have mapped the bottoms, counted the fish and put tags in them. It's just scattered across reports, tables and gauges. I used to be a fisheries biologist, so I read it and put it where you can use it.</p><p class="lead">When more of us know how a lake works, we fish it better and we take better care of it.</p>
 <div class="three"><a href="app/"><b>See it</b><span>Turn the lake in 3D and drain it.</span></a><a href="science/"><b>Learn it</b><span>What's been measured, in plain words.</span></a><a href="app/"><b>Call it</b><span>Guess before you launch. Grade it after.</span></a></div><p><a href="about.html">Why I built it, and where it's going</a></p>

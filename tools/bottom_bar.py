@@ -2,7 +2,7 @@
 import os,re,sys
 D=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/docs/'
 SKIP={'app/index.html','find.html','work.html','grand/index.html'}
-TABS=[('home','./','Home'),('lakes','lakes/','Lakes'),('maps','app/','Maps'),('fish','fish/','Fish'),('science','science/','Science')]
+TABS=[('home','./','Home'),('lakes','lakes/','Lakes'),('maps','app/?map','Maps'),('fish','fish/','Fish'),('science','science/','Science')]
 def lit(p):
     a=p.split('/')[0]
     return 'home' if p=='index.html' else 'lakes' if a in('lakes','drain','before','best','elk-city') else 'fish' if a=='fish' else 'science' if a in('science','water') else ''

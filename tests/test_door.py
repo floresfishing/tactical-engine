@@ -72,7 +72,23 @@ def test_the_same_bar_is_on_every_page():
         s = f.read_text(encoding="utf8")
         assert s.count('<nav class="tb"') == 1, rel
         r = "../" * rel.count("/")
-        for h in ("lakes/", "app/", "fish/", "science/"):
+        for h in ("lakes/", "app/?map", "fish/", "science/"):
             assert f'href="{r}{h}"' in s[s.index('<nav class="tb"'):], (rel, h)
         n += 1
     assert n > 200
+
+
+def test_every_lake_has_a_map_to_save_except_the_march_ones():
+    import json, pathlib, re
+    from PIL import Image
+    app = pathlib.Path(__file__).resolve().parent.parent / "docs" / "app"
+    raw = (app / "lakes.js").read_text(encoding="utf8")
+    lakes = json.JSONDecoder().raw_decode(raw, raw.index("["))[0]
+    js = (app / "app.js").read_text(encoding="utf8")
+    hold = set(json.loads(re.search(r"HOLD=(\[[^\]]*\])", js).group(1)))
+    assert hold == {"bone-creek", "cedar-creek", "lake-fort-scott"}
+    for x in lakes:
+        f = app / "maps" / (x["s"] + ".jpg")
+        assert f.exists() != (x["s"] in hold), x["s"]
+        if f.exists():
+            assert Image.open(f).size == (1080, 1350), x["s"]
