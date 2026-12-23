@@ -17,7 +17,7 @@ void main(){vec3 n=normalize(N);float e=A.x,d=L-e,wet=smoothstep(.0,.5,d)*smooth
  vec3 grass=pow(land,vec3(1.25))*(.95+.7*g);grass=mix(grass,vec3(.20,.17,.13),smoothstep(.9,.6,n.y)*.6);
  vec3 mud=mix(vec3(.30,.235,.165),vec3(.19,.15,.115),clamp(-e/45.,0.,1.))*(.8+.35*g);
  vec3 c=mix(grass,mud,smoothstep(.2,.55,A.y)*step(e,nrm+1.5));
- float land_=0.;if(skin>0.){vec3 ph=pow(texture(tex,P.xz*uvk+.5).rgb,vec3(2.2));ph=mix(ph,vec3(dot(ph,vec3(.3,.59,.11))),.3*dry)*mix(1.,.42,dry);float bed=smoothstep(.35,.65,A.y);float sl=skin*(1.-bed);c=mix(c,ph*.95*(.95+.1*g),sl);c=mix(c,c*mix(vec3(1.22,1.10,.92),vec3(1.95,1.72,1.42),dry),skin*bed);land_=sl;}
+ float land_=0.;if(skin>0.){vec3 ph=pow(texture(tex,P.xz*uvk+.5).rgb,vec3(2.2));ph=mix(ph,vec3(dot(ph,vec3(.3,.59,.11))),.3*dry)*mix(.74,.42,dry);float bed=smoothstep(.35,.65,A.y);float sl=skin*(1.-bed);c=mix(c,ph*.95*(.95+.1*g),sl);c=mix(c,c*mix(vec3(1.22,1.10,.92),vec3(1.95,1.72,1.42),dry),skin*bed);land_=sl;}
  c=c*(amb*mix(1.,1.45,land_)+sunC*mix(lit,.34+.56*lit,land_));
  float dep=-e,fw=fwidth(dep)+1e-4,ln=abs(fract(dep/step10+.5)-.5)*step10/fw;
  float l5=abs(fract(dep/5.+.5)-.5)*5./fw;float thin=(1.-smoothstep(.3,1.1,l5))*step(.5,A.y)*step(1.-nrm,dep)*(1.-smoothstep(.5,1.6,fw))*smoothstep(.012,.05,length(n.xz)/n.y);

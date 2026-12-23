@@ -196,7 +196,7 @@ $("ans").onclick=e=>{const b=e.target.closest("[data-f],[data-c]");if(!b)return;
 const caught=c=>{if($("info").open)$("info").close();sheet("catch",()=>Catch.open(c))};
 /* ?dry is the link under a post: pick your lake and the water goes out by itself */
 const dryUp=me=>setTimeout(()=>{if(L===me&&!Lake3D.draining&&!document.querySelector("dialog[open]"))$("b1").click()},1500);
-const START=new URLSearchParams(location.search);const SEEN=store.get("ff-lake2");DRY=gl3&&START.has("dry");pick(START.get("lake")||store.get("ff-lake2")||"milford");
+const START=new URLSearchParams(location.search);const SEEN=store.get("ff-lake2");baseMap=START.has("map");DRY=gl3&&START.has("dry");pick(START.get("lake")||store.get("ff-lake2")||"milford");
 if("serviceWorker"in navigator&&(location.protocol==="https:"||START.has("sw"))){navigator.serviceWorker.register("sw.js").catch(()=>{});
   if(!(navigator.connection&&navigator.connection.saveData))setTimeout(()=>navigator.serviceWorker.ready.then(r=>r.active&&r.active.postMessage({pics:Catch.pics()})).catch(()=>{}),6e3)}
 
@@ -228,4 +228,4 @@ quiet(true);
 if(START.has("fish")&&Catch.has("="+START.get("fish")))caught("="+START.get("fish"));else if(START.has("catch"))caught(Catch.has(START.get("catch"))?START.get("catch"):"start");
 else if(DRY&&!START.has("lake")){$("lh").hidden=false;$("pickb").click()}
 /* ?map is the link under the map post and the Maps button on the site: pick your lake, then its depth map. Anyone who has picked one before goes straight to it */
-if(START.has("map")){baseMap=true;flatMap(true);if(!START.has("lake")&&!SEEN){$("lh").textContent="Which lake?";$("lh").hidden=false;$("pickb").click()}}
+if(baseMap){flatMap(true);if(!START.has("lake")&&!SEEN){$("lh").textContent="Which lake?";$("lh").hidden=false;$("pickb").click()}}
