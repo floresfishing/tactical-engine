@@ -34,3 +34,27 @@ def test_every_lake_opens_its_own_picture():
     for x in lakes:
         assert "." not in str(x.get("src", "")), x["s"]
         assert (app / f"t-{x['s']}.png").stat().st_size > 1000, x["s"]
+
+
+def test_every_lake_has_the_new_map_and_a_way_back():
+    """The flat map, the bottom bar and the one Back button in the app."""
+    import json, pathlib
+    app = pathlib.Path(__file__).resolve().parent.parent / "docs" / "app"
+    raw = (app / "lakes.js").read_text()
+    for x in json.JSONDecoder().raw_decode(raw, raw.index("["))[0]:
+        assert (app / "m" / f"{x['s']}.webp").stat().st_size > 20000, x["s"]
+        d = json.loads((app / "m" / f"{x['s']}.json").read_text())
+        assert d["shore"] and d["w"] > 300 and d["h"] > 300, x["s"]
+    page = (app / "index.html").read_text()
+    assert page.count('<div class="hd"><button class="bk">') == 6 and 'class="x"' not in page
+    for t in ("lake", "map", "catch", "info"):
+        assert f'data-t="{t}"' in page
+    js = (app / "app.js").read_text()
+    assert "showModal" not in js and "popstate" in js and '"map.js"' in (app / "sw.js").read_text()
+
+
+def test_march_lakes_only_show_what_was_already_public():
+    import json, pathlib
+    app = pathlib.Path(__file__).resolve().parent.parent / "docs" / "app" / "m"
+    for s in ("bone-creek", "cedar-creek", "lake-fort-scott"):
+        assert set(json.loads((app / f"{s}.json").read_text())) == {"w", "h", "ft", "mx", "con", "shore"}

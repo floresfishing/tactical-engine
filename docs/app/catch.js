@@ -18,7 +18,7 @@ function keep(f){const g=f.r,R=KRULE[L.s],S=KSTATE[g],sign=`<p class="s">${R?"Ch
 const drawn="Drawings made with AI, then corrected against field guides.";
 function credit(P){const C={},seen={};let d=0,n=0;for(const p of P){const c=KCRED[p.split("/").pop().replace(".webp","")];if(!c)d=1;else if(!seen[c[2]]){seen[c[2]]=1;n++;(C[c[0]+", "+c[1]]=C[c[0]+", "+c[1]]||[]).push(c)}}
   const T=Object.values(C).map(g=>g.map((c,i)=>`<a href="${c[2]}">${i?i+1:c[0]}</a>`).join(" and ")+", "+g[0][1]);return(n?`Photo${n>1?"s":""}: ${T.join(". ")}. Cropped. `:"")+(d?drawn:"")}
-const back=()=>path.length>1?'<button class="kb" data-back>Back</button>':"";
+const back=()=>"";   // the Back button at the top of the screen steps through these
 function step(id){const k=KEY[id];return`${back()}<h2>${k.q}</h2>${k.s?`<p>${k.s}</p>`:""}<div class="an${id==="start"?" g":k.a.length>2?" n3":""}">${k.a.map(x=>`<button data-to="${x[4]}"><img src="../${x[2]}" alt="${x[3]}" width="760" height="380"><span>${x[0]}${x[1]?`<small>${x[1]}</small>`:""}</span></button>`).join("")}</div><p class="s kc">${credit(k.a.map(x=>x[2]))}</p>`}
 const others=()=>`${back()}<h2>One of these?</h2><p>Tap it to see where it lives and what the law says.</p><div class="an g">${KELSE.map(x=>`<a href="../fish/${x[0]}.html"><img src="../fish/img/${x[0]}-s.webp" alt="" width="240" height="160"><span>${x[1]}</span></a>`).join("")}</div><p>Still stumped? Take a picture of its whole side and one of the fin under the tail before you let it go.</p>${around()}<p class="s kc">Each fish's page says who took the photo.</p>`;
 function fish(s){const f=KF[s],keyed=path.length>1,v=keep(f),inLake=f.k&&L.f.includes(f.k);
@@ -33,17 +33,16 @@ const TELL='<form class="tell"><h3>Still dialing this in.</h3><p>Try it out and 
 function draw(){const c=path[path.length-1];box().innerHTML=(c==="else"?others():c[0]==="="?fish(c.slice(1)):step(c))+(c==="start"||c==="else"||c[0]==="="?SIGN+TELL:"");box().scrollTop=0;
   const sb=box().querySelector(".sgb");if(sb){const f=document.createElement("script");f.async=true;f.src="https://subscribe-forms.beehiiv.com/v3/loader.js";f.dataset.beehiivForm="e8c8204e-b969-4e64-a59d-91cb78966f60";sb.prepend(f)}
   if(c[0]!=="="&&KEY[c])KEY[c].a.forEach(x=>(KEY[x[4]]||{a:[]}).a.forEach(y=>{new Image().src="../"+y[2]}))}
-const go=c=>{if(c==="start")path=["start"];else if(path[path.length-1]!==c)path.push(c);draw();box().focus({preventScroll:true})};
-$("catch").addEventListener("click",e=>{if(e.target===$("catch"))return $("catch").close();const b=e.target.closest("[data-to],[data-back],[data-n],[data-see],[data-lake],[data-send]");if(!b)return;const d=b.dataset;
+const go=c=>{if(c==="start")path=["start"];else if(path[path.length-1]!==c)path.push(c);draw();nav();box().focus({preventScroll:true})};
+$("catch").addEventListener("click",e=>{if(e.target===$("catch"))return $("catch").close();const b=e.target.closest("[data-to],[data-n],[data-see],[data-lake],[data-send]");if(!b)return;const d=b.dataset;
   if(d.n){const on=b.classList.contains("on");box().querySelectorAll("[data-n]").forEach(x=>x.classList.toggle("on",!on&&x.dataset.n===d.n));return}
-  if("back"in d){path.pop();draw();return}
   if(d.to)return go(d.to);
   if(d.see){$("catch").close();setF(d.see);quiet(false);return}
   if("lake"in d){wait=path.slice();$("catch").close();$("pickb").click();return}
   if(d.send){const u=new URL("../fish/"+d.send+".html"+(KF[d.send].p?"#know":""),location.href).href;navigator.share?navigator.share({title:KF[d.send].n+": how to tell",url:u}).catch(()=>{}):navigator.clipboard&&navigator.clipboard.writeText(u).then(()=>b.textContent="Link copied")}});
 /* picked another lake from the fish card: come back to the same card with that lake's rule */
 $("lakes").addEventListener("close",()=>{if(!wait)return;const p=wait;wait=null;sheet("catch",()=>{path=p;draw()})});
-return{open(c){path=!c||c==="start"?["start"]:c[0]==="="?[c]:["start",c];draw()},has:c=>c in KEY||c[0]==="="&&c.slice(1)in KF,
+return{deep:()=>path.length>1,back(){if(path.length<2)return false;path.pop();draw();return true},open(c){path=!c||c==="start"?["start"]:c[0]==="="?[c]:["start",c];draw()},has:c=>c in KEY||c[0]==="="&&c.slice(1)in KF,
 /* every picture the key uses, questions first, so the phone can save them for a lake with no signal */
 pics:()=>[...new Set(Object.values(KEY).flatMap(k=>k.a.map(x=>"../"+x[2])).concat(Object.keys(KF).map(s=>"../fish/"+(KF[s].p?"plates/":"img/")+s+".webp"),KELSE.map(x=>"../fish/img/"+x[0]+"-s.webp")))],
 /* which question to open for what somebody typed: "blue or channel", "is this a saugeye" */
