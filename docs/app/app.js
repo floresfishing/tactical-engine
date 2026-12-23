@@ -125,11 +125,14 @@ $("derby").onclick=()=>{stop();if(!["lmb","smb"].includes(S.fish)){setF("lmb");c
 $("today").onclick=()=>{stop();scrub(null)};
 function stop(){if(playing){cancelAnimationFrame(playing);playing=0;$("play").setAttribute("aria-label","Play the year");$("play").classList.remove("on")}}
 $("play").onclick=()=>{if(playing)return stop();$("play").classList.add("on");$("play").setAttribute("aria-label","Pause");const F=followed(),a0=F?181:0,a1=F?333:364.5;let d=doy===null||doy>a1-4||doy<a0?a0:doy,l=performance.now();const go=n=>{d+=Math.min(.1,(n-l)/1000)*(F?13:24);l=n;if(d>=a1){stop();return scrub(null)}scrub(d);playing=requestAnimationFrame(go)};playing=requestAnimationFrame(go)};
-$("dr").onclick=()=>{const v=!Lake3D.draining;Lake3D.drain(v);$("dr").textContent=v?"Fill the lake":"Drain the lake";dry(v)};
+/* how far each lake drops before about half of it is dry, worked out from the survey's own depth lines at normal level (tools/half.py) */
+const HALF={"milford":25,"wilson":29,"melvern":24,"big-hill":22,"perry":21,"clinton":16,"el-dorado":19,"cheney":15,"hillsdale":16,"lake-shawnee":18,"marion":13,"toronto":8,"pomona":15,"wyandotte-county":26,"elk-city":10,"lone-star":17,"fall-river":9,"lovewell":14,"eureka":11,"tuttle-creek":23,"lake-kahola":13,"council-grove":15,"augusta-santa-fe":4,"cedar-creek-garnett":15,"rock-creek":5,"pony-creek":14,"parsons":11,"kirwin":16,"miola":15,"centralia":10,"winfield-city":16,"john-redmond":6,"banner-creek":14,"madison-city":11,"council-grove-city":19,"augusta-city":11,"yates-center-reservoir":6,"herington-reservoir":12,"gardner-city":17,"leavenworth-county-sfl":19,"strowbridge-reservoir":11,"herington-city":7,"new-olathe":21,"chase-county-sfl":17,"douglas-county-sfl":15,"louisburg-sfl":8,"wilson-county-sfl":16,"pleasanton-reservoir":10,"sedan-city-south":12,"severy-city":9,"wabaunsee-county":16,"moline-reservoir":8,"new-yates-center":16};
+let halfT="";const halfSay=st=>{const h=HALF[L.s];if(!h||!Lake3D.draining)return;const n=Math.max(0,Math.round(-st.L)),t=st.at||st.held||n>=h?`Drop it ${h} feet and about half the lake is dry ground.`:n===1?"1 foot down":n+" feet down";if(t!==halfT)$("half").textContent=halfT=t};
+$("dr").onclick=()=>{const v=!Lake3D.draining;Lake3D.drain(v,HALF[L.s]);$("dr").textContent=v?"Fill the lake":"Drain the lake";dry(v);lay();Lake3D.refit()};
 /* the March 20 derby lakes don't get a map to save until that derby is over */
 const HOLD=["bone-creek","cedar-creek","lake-fort-scott"];
 /* once the water is out, there's a picture of it to send. It's fetched ahead of the tap because phones only open the share sheet right on a tap. */
-const CARD={},grab=u=>{if(!CARD[u])fetch(u).then(r=>r.ok?r.blob():null).then(b=>{if(b)CARD[u]=b}).catch(()=>{})},dry=v=>{$("snd").hidden=!v;$("hint").hidden=v;if(v)grab("cards/"+L.s+".jpg")};
+const CARD={},grab=u=>{if(!CARD[u])fetch(u).then(r=>r.ok?r.blob():null).then(b=>{if(b)CARD[u]=b}).catch(()=>{})},dry=v=>{$("snd").hidden=!v;$("hint").hidden=v;$("half").hidden=!v||!HALF[L.s];if(v)grab("cards/"+L.s+".jpg")};
 async function send(u,text){const s=L.s,b=CARD[u],f=b&&new File([b],s+(u[0]==="m"?"-depth-map":"")+".jpg",{type:"image/jpeg"});try{if(f&&navigator.canShare&&navigator.canShare({files:[f]}))return await navigator.share({files:[f],text})}catch(e){if(e.name==="AbortError")return}location.href=u}
 /* saving: iPhones save from the share sheet, Android and computers download it, and inside Facebook, Instagram or TikTok the picture just opens to press and hold */
 const UA=navigator.userAgent,IOS=/iP(hone|ad|od)/.test(UA)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1),INAPP=/FBA[NV]|Instagram|musical_ly|Bytedance|TikTok/i.test(UA);
@@ -161,7 +164,7 @@ $("pickb").onclick=()=>{stop();$("lq").value="";finder("");show("lakes");$("lq")
 const pinAt=(x,y,d)=>{const p=$("pin");if(x===null){p.hidden=true;return}p.hidden=false;p.style.transform=`translate(${x}px,${y}px) translate(-50%,-100%)`;const t=d<=0?"Dry today":Math.round(d)+" ft";if(p.firstChild.textContent!==t)p.firstChild.textContent=t};
 LakeMap.onPin(pinAt);LakeMap.off(OFF);
 try{gl3=Lake3D.init($("c"))}catch(e){gl3=false;console.error(e.message)}$("dr").hidden=!gl3;
-if(gl3){Lake3D.onView((yaw,s)=>{const y=yaw*180/Math.PI;$("ar").style.transform=`rotate(${s.wind+180-y}deg)`;$("cn").style.transform=`rotate(${-y}deg)`});
+if(gl3){Lake3D.onView((yaw,s)=>{const y=yaw*180/Math.PI;$("ar").style.transform=`rotate(${s.wind+180-y}deg)`;$("cn").style.transform=`rotate(${-y}deg)`;halfSay(s)});
   Lake3D.onPin(pinAt)}
 addEventListener("resize",()=>{lay();if(gl3)Lake3D.refit();LakeMap.refit()});setInterval(()=>{if(doy===null)tell()},6e4);
 /* ---------- ask it anything ---------- */

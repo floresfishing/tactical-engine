@@ -105,3 +105,20 @@ def test_the_maps_page_has_every_lake():
     for src in re.findall(r'<img src="([^"]+)"', s):
         assert (docs / "maps" / src).resolve().exists(), src
     assert (docs / "maps" / "card.jpg").exists()
+
+
+def test_the_halfway_number_is_the_same_everywhere():
+    """The clips, the app and the front page all say how far a lake drops before about half of it is dry."""
+    import json, pathlib, re
+    docs = pathlib.Path(__file__).resolve().parent.parent / "docs"
+    half = json.loads((docs / "app" / "half.json").read_text())
+    js = (docs / "app" / "app.js").read_text(encoding="utf8")
+    assert json.loads(re.search(r"const HALF=(\{.*?\});", js).group(1)) == half
+    for s in ("bone-creek", "cedar-creek", "lake-fort-scott"):
+        assert s not in half
+    home = (docs / "index.html").read_text(encoding="utf8")
+    plan = json.loads(re.search(r"const P=(\[\[.*?\]\]),n=", home).group(1))
+    assert plan == sorted(plan)
+    for day, slug, name, feet in plan:
+        assert half[slug] == feet, slug
+        assert (docs / "drain" / (slug + ".html")).exists() and (docs / "drain" / "img" / (slug + "-s.webp")).exists()
