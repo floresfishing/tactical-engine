@@ -19,3 +19,18 @@ def test_pictures_exist():
             f=os.path.normpath(os.path.join(d,u.split('#')[0].split('?')[0]));assert os.path.exists(f),(p,u)
     assert os.path.exists(R+'grand/t-grand.png') and os.path.exists(R+'grand/grand-lake.jpg')
 def test_olathe_has_its_own_name():assert 'New Olathe' not in rd('app/lakes.js') and 'Lake Olathe with the water let out' in rd('drain/new-olathe.html')
+
+
+def test_every_lake_opens_its_own_picture():
+    """A lake's "src" says where its level comes from. It was once read as the picture's name, and no lake drew for a day."""
+    import json, pathlib, re
+    app = pathlib.Path(__file__).resolve().parent.parent / "docs" / "app"
+    js = (app / "lake3d.js").read_text()
+    line = re.search(r"im\.src=([^;]+);", js).group(1)
+    assert line == r'/\./.test(l.src||"")?l.src:"t-"+l.s+".png"'
+    raw = (app / "lakes.js").read_text()
+    lakes = json.JSONDecoder().raw_decode(raw, raw.index("["))[0]
+    assert len(lakes) >= 58
+    for x in lakes:
+        assert "." not in str(x.get("src", "")), x["s"]
+        assert (app / f"t-{x['s']}.png").stat().st_size > 1000, x["s"]
