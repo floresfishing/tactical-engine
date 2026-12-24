@@ -142,3 +142,17 @@ def test_the_slider_drains_every_lake_but_the_three_in_march():
     assert re.search(r'const HOLD=\["bone-creek","cedar-creek","lake-fort-scott"\]', app)
     assert "SL.hidden=!gl3||HOLD.includes(L.s)" in app          # no stopping at any depth on those until the derby is over
     assert "if(k>.03);else if(opt.mix" in lake                   # no fish in the last pool: that would read as a spot
+
+
+def test_the_land_is_drawn_at_its_real_height():
+    """He stood at Banner Creek and the hills didn't look like that: the land had been stretched along with the bottom."""
+    j = rd("app/lake3d.js")
+    assert "xl=1/(S*Math.sqrt(l.d[2]*43560/nl))" in j and "e[i]*xl+ex*.35" in j
+    assert "Math.log(1+f/9)" not in j
+
+
+def test_the_slider_says_what_it_is_for():
+    """Biting at 12 feet? The edge of the water, 12 feet down, is everywhere that deep. Counted from today's level."""
+    a, h = rd("app/app.js"), rd("app/index.html")
+    assert "and see everywhere that deep." in a and "The edge of the water is" in a and "st.L0-st.L" in a
+    assert 'id="why"' in h and '$("why").hidden=!gl3||HOLD.includes(L.s)' in a
