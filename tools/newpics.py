@@ -56,8 +56,8 @@ def send(s,c,out):
     for b,t in((f'{av} feet','deep on average'),(f'{ac:,}','acres')):
         d.text((x,1206),b,font=BC(80),fill=CREAM,anchor='ls',stroke_width=5,stroke_fill=NAVY)
         d.text((x+2,1250),t,font=IN(28),fill=SOFT,anchor='ls');x+=max(BC(80).getlength(b),IN(28).getlength(t))+56
-    t=f'University of Kansas sonar, {yr}. Heights are stretched.' if LK[s]['src']=='survey' else 'No depth survey. Shaped from old federal maps. Heights are stretched.'
-    if s=='john-redmond':t='University of Kansas sonar, 2007. Dredged in 2016. Heights are stretched.'
+    t=f'University of Kansas sonar, {yr}. The bottom is stretched.' if LK[s]['src']=='survey' else 'No depth survey. Shaped from old federal maps. The bottom is stretched.'
+    if s=='john-redmond':t='University of Kansas sonar, 2007. Dredged in 2016. The bottom is stretched.'
     d.text((57,1322),t,font=IN(23),fill=SOFT,anchor='ls');logo(im,160,1080-44-160,1350-26);im.save(out,quality=88,subsampling=0)
 
 def mapwide(s,big,sub,small,out,q=86,box=(600,56,1150,574)):
@@ -81,8 +81,9 @@ def doors():
     """the link cards for the front page and the maps page"""
     mapwide('clinton','See the lake before you fish it','58 Kansas lakes. Free.','Depth, level, wind and limits',D+'share.jpg')
     mapwide('el-dorado','Kansas lake depth maps','58 lakes. Free.','Find yours and save it',D+'maps/card.jpg')
-    cv=np.empty((630,1200,3),np.uint8);cv[:]=NAVY;put(cv,cut(f'{SH}/wilson-dry.png'),600,268,1160,470);im=Image.fromarray(cv);d=ImageDraw.Draw(im);stripes(d,1200,9)
-    d.text((600,592),'Pick your lake. Watch the water go out.',font=BC(66),fill=CREAM,anchor='ms',stroke_width=6,stroke_fill=NAVY);im.save(D+'drain/img/front.jpg',quality=86,optimize=True,progressive=True)
+    # 12 feet let out, with the gold line: python3 tools/shots.py <folder> clinton 12
+    cv=np.empty((630,1200,3),np.uint8);cv[:]=NAVY;put(cv,cut(f'{SH}/clinton-12.png'),600,272,1160,500);im=Image.fromarray(cv);d=ImageDraw.Draw(im);stripes(d,1200,9)
+    d.text((600,592),'Biting at 12 feet? See everywhere that deep.',font=BC(66),fill=CREAM,anchor='ms',stroke_width=6,stroke_fill=NAVY);im.save(D+'drain/img/front.jpg',quality=86,optimize=True,progressive=True)
     cv=np.empty((600,960,3),np.uint8);cv[:]=NAVY;put(cv,cut(f'{SH}/wilson-dry.png'),480,300,940,560);Image.fromarray(cv).save(D+'work/wilson.jpg',quality=88)      # the page about Ernesto
 if __name__=='__main__':
     if ONLY==['doors']:doors();sys.exit()
