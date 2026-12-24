@@ -35,7 +35,7 @@ void main(){if(A.y<.12||A.z<.02||A.x>=L)discard;vec2 q=P.xz,w=wind,s=vec2(-w.y,w
  float lane=ns(vec2(r.x*3.-t*.15,r.y*26.));vec3 n=normalize(vec3(-g.x*amp*(.6+.8*lane),1.,-g.y*amp*(.6+.8*lane)));
  vec3 v=normalize(eye-P),hv=normalize(v+sun);float fr=.03+.97*pow(1.-max(dot(n,v),0.),5.);
  vec3 sky=mix(vec3(.05,.10,.17),vec3(.30,.47,.60),day);float sp=pow(max(dot(n,hv),0.),220.)*2.2+pow(max(dot(n,hv),0.),40.)*.10;sp=.16*sp/(.16+sp);
- float d=max(L-A.x,0.);sp*=smoothstep(0.,.5,d);vec3 c=sky*(.5+.6*n.y);float al=clamp(fr*1.05+.03+.04*lane*amp*6.,0.,.7);al=mix(al,.0,1.-smoothstep(0.,.5,d));
+ float d=max(L-A.x,0.);sp*=smoothstep(0.,.5,d)*(.2+.8*foam);vec3 c=sky*(.5+.6*n.y);float al=clamp(fr*1.05+.03+.04*lane*amp*6.,0.,.7);al=mix(al,.0,1.-smoothstep(0.,.5,d));
  float edge=(1.-smoothstep(.15,.9,d))*.05*foam;vec3 col=fin(c*al+sunC*sp*.8+vec3(.6,.75,.75)*edge*(amb+sunC*.3));
  float oa=clamp(al+sp*.6+edge,0.,1.)*open*A.z;o=vec4(col*open*A.z,oa);}`;
 const FV=`#version 300 es
