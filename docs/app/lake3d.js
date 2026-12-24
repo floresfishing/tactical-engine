@@ -29,27 +29,38 @@ void main(){vec3 n=normalize(N);float e=A.x,d=L-e,wet=smoothstep(.0,.5,d)*smooth
   c=mix(c,u,wet);}
  else c+=line*vec3(.10,.09,.06)+thin*vec3(.045,.04,.028);
  float see=A.z;if(P.y<0.)see=min(see,texture(edge,mix(eye,P,eye.y/(eye.y-P.y)).xz*uvk+.5).r);c=fin(c);o=vec4(mix(bg,c,see),1.);}`;
-const WF=LIB+`in vec3 P,N,A;uniform vec2 wind;uniform float amp,open;
+const WF=LIB+`in vec3 P,N,A;uniform vec2 wind;uniform float amp,open,foam;
 void main(){if(A.y<.12||A.z<.02||A.x>=L)discard;vec2 q=P.xz,w=wind,s=vec2(-w.y,w.x);vec2 r=vec2(dot(q,w),dot(q,s));
  vec2 g=vec2(0.);float f=46.,a=1.;for(int i=0;i<4;i++){float ph=r.x*f-t*(1.6+.5*float(i))+sin(r.y*f*.33+float(i)*2.1+t*.4)*1.4+ns(q*f*.18)*5.;g+=(w+s*.35*sin(r.y*f*.2))*cos(ph)*a;f*=1.9;a*=.62;}
  float lane=ns(vec2(r.x*3.-t*.15,r.y*26.));vec3 n=normalize(vec3(-g.x*amp*(.6+.8*lane),1.,-g.y*amp*(.6+.8*lane)));
  vec3 v=normalize(eye-P),hv=normalize(v+sun);float fr=.03+.97*pow(1.-max(dot(n,v),0.),5.);
  vec3 sky=mix(vec3(.05,.10,.17),vec3(.30,.47,.60),day);float sp=pow(max(dot(n,hv),0.),220.)*2.2+pow(max(dot(n,hv),0.),40.)*.10;sp=.16*sp/(.16+sp);
- float d=max(L-A.x,0.);vec3 c=sky*(.5+.6*n.y);float al=clamp(fr*1.05+.03+.04*lane*amp*6.,0.,.7);al=mix(al,.0,1.-smoothstep(0.,.5,d));
- float edge=(1.-smoothstep(.15,.9,d))*.05;vec3 col=fin(c*al+sunC*sp*.8+vec3(.6,.75,.75)*edge*(amb+sunC*.3));
+ float d=max(L-A.x,0.);sp*=smoothstep(0.,.5,d);vec3 c=sky*(.5+.6*n.y);float al=clamp(fr*1.05+.03+.04*lane*amp*6.,0.,.7);al=mix(al,.0,1.-smoothstep(0.,.5,d));
+ float edge=(1.-smoothstep(.15,.9,d))*.05*foam;vec3 col=fin(c*al+sunC*sp*.8+vec3(.6,.75,.75)*edge*(amb+sunC*.3));
  float oa=clamp(al+sp*.6+edge,0.,1.)*open*A.z;o=vec4(col*open*A.z,oa);}`;
 const FV=`#version 300 es
 precision highp float;layout(location=0)in vec3 p;layout(location=1)in vec3 n;layout(location=3)in vec4 i0;layout(location=4)in vec4 i1;uniform mat4 M;uniform vec3 shape;uniform float t;out vec3 P,N;out float Y,D,Al,G;
 void main(){G=floor(i1.z/10.);float ph=i1.x+t*(5.+3.*(i1.z-10.*G));vec3 q=vec3(p.x,p.y*shape.x,p.z*shape.y);float b=.13*sin(ph-p.x*3.2)*(1.-smoothstep(-.6,.55,p.x)*.85);q.z+=b;q*=i0.w;float c=cos(i1.y),s=sin(i1.y);
  mat3 R=mat3(c,0.,s,0.,1.,0.,-s,0.,c);P=R*q+i0.xyz;N=R*vec3(n.x,n.y/shape.x,n.z/shape.y);Y=p.y;D=i1.w;Al=1.;gl_Position=M*vec4(P,1.);}`;
 const FF=LIB+`in vec3 P,N;in float Y,D,Al,G;uniform vec3 back,belly;void main(){vec3 tint=G<.5?vec3(1.):G<1.5?vec3(1.05,1.08,1.1):G<2.5?vec3(1.,.50,.02):vec3(1.,.10,.04);vec3 n=normalize(N);float l=max(dot(n,sun),0.);vec3 c=mix(belly,back,smoothstep(-.25,.35,Y));float w=dot(amb,vec3(.4))+dot(sunC,vec3(.33))*(.4+.8*l);if(G>.5)c=mix(tint*.34,tint*.95,smoothstep(.5,-.5,Y));c*=G>.5?.75+w*.35:.55+w*1.25;c=mix(c,mix(DEEP,SHAL,exp(-D*.07))*1.8,(1.-exp(-D*.007))*(G>.5?.12:1.));o=vec4(fin(c),1.);}`;
+/* the gold line: the edge of the water, traced through the same triangles the lake is drawn with, so every bit of it is the same depth */
+const GV=`#version 300 es
+precision highp float;layout(location=0)in vec2 q;layout(location=1)in vec4 s;uniform mat4 M;uniform vec3 w;out float v;void main(){vec4 a=M*vec4(s.x,w.x,s.y,1.),b=M*vec4(s.z,w.x,s.w,1.);vec2 d=(b.xy/b.w-a.xy/a.w)/w.yz;d=dot(d,d)>1e-9?normalize(d):vec2(1.,0.);vec4 p=q.x<.5?a:b;p.xy+=(vec2(-d.y,d.x)*q.y+d*(q.x*2.-1.)*.5)*w.yz*p.w;p.z-=.0009*p.w;v=q.y;gl_Position=p;}`;
+const GF=`#version 300 es
+precision highp float;in float v;uniform float al;out vec4 o;void main(){float g=1.-smoothstep(.46,.66,abs(v)),k=(1.-smoothstep(.7,1.,abs(v)))*al;o=vec4(mix(vec3(.05,.07,.15),vec3(1.,.76,.27),g)*k*mix(.55,1.,g),k*mix(.55,1.,g));}`;
+function trace(m,lv){const W=m.W,F=m.ft;if(!m.quads){const q=[];for(let y=0;y<m.H-1;y++)for(let x=0;x<W-1;x++){const i=y*W+x;if(m.lake[i]||m.lake[i+1]||m.lake[i+W]||m.lake[i+W+1])q.push(i)}m.quads=new Uint32Array(q)}
+  let n=0;const P=(a,b)=>{const t=(lv-F[a])/(F[b]-F[a]),ax=a%W,ay=(a/W)|0;gold[n++]=(ax+((b%W)-ax)*t-W/2)/m.S;gold[n++]=(ay+(((b/W)|0)-ay)*t-m.H/2)/m.S};
+  const T=(a,b,c)=>{const A=F[a]<lv,B=F[b]<lv,C=F[c]<lv;if(A===B&&B===C||n>gold.length-4)return;if(A!==B)P(a,b);if(B!==C)P(b,c);if(A!==C)P(a,c)};
+  for(const i of m.quads){T(i,i+W,i+1);T(i+1,i+W,i+W+1)}return n/4}
+const gold=new Float32Array(64000);let goldN=0,goldK="",gb,gv;
 const mul=(a,b)=>{const o=new Float32Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++){let s=0;for(let k=0;k<4;k++)s+=a[k*4+r]*b[c*4+k];o[c*4+r]=s}return o};
 const nrm=v=>{const l=Math.hypot(...v)||1;return v.map(x=>x/l)},crs=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const TAU=Math.PI*2,calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
-let cv,gl,pT,pW,pF,sk=null,cur=null,U={},cam={yaw:0,pitch:.95,dist:3,x:0,z:0},home={},free={top:120,bottom:330},fishMesh,ib,inst=new Float32Array(420*8),fish=[],opt={to:-1,a:10,z:20,L:0,wind:180,mph:8,doy:355,sun:[0,1,0]},st={L:0,a:10,z:20,open:1,drain:0,mph:8,wind:180,land:[.3,.3,.2],glow:0},pin=null,onPin=()=>{},onView=()=>{},cache={},last=0,busy=0,shape=[.3,.16,0],cols=[[.1,.1,.1],[.8,.7,.5]],MV,E3,running=true,T0=performance.now(),spin=0;
+let cv,gl,pT,pW,pF,pG,sk=null,cur=null,U={},cam={yaw:0,pitch:.95,dist:3,x:0,z:0},home={},free={top:120,bottom:330},fishMesh,ib,inst=new Float32Array(420*8),fish=[],opt={to:-1,a:10,z:20,L:0,wind:180,mph:8,doy:355,sun:[0,1,0]},st={L:0,a:10,z:20,open:1,drain:0,mph:8,wind:180,land:[.3,.3,.2],glow:0},pin=null,onPin=()=>{},onView=()=>{},cache={},last=0,busy=0,shape=[.3,.16,0],cols=[[.1,.1,.1],[.8,.7,.5]],MV,E3,running=true,T0=performance.now(),spin=0;
 function prog(v,f){const p=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]]){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(o));gl.attachShader(p,o)}gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));const u={};for(let i=0;i<gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i++){const n=gl.getActiveUniform(p,i).name;u[n]=gl.getUniformLocation(p,n)}return{p,u}}
 function init(c){cv=c;gl=cv.getContext("webgl2",{antialias:true,alpha:false,powerPreference:"high-performance"});if(!gl)return false;
-  pT=prog(V,TF);pW=prog(V,WF);pF=prog(FV,FF);
+  pT=prog(V,TF);pW=prog(V,WF);pF=prog(FV,FF);pG=prog(GV,GF);
+  gv=gl.createVertexArray();gl.bindVertexArray(gv);{const c=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,c);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([0,-1,1,-1,0,1,1,1]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);gb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,gb);gl.bufferData(gl.ARRAY_BUFFER,gold.byteLength,gl.DYNAMIC_DRAW);gl.enableVertexAttribArray(1);gl.vertexAttribPointer(1,4,gl.FLOAT,false,0,0);gl.vertexAttribDivisor(1,1)}gl.bindVertexArray(null);
   // one fish: a tapered body plus tail and top fin
   const v=[],id=[],R=10,Q=8,prof=x=>Math.pow(Math.max(0,1-Math.pow(Math.abs((x-.12)/(x>.12?.40:.58)),2.1)),.62);
   for(let i=0;i<=R;i++){const x=.5-i/R*.94,r=Math.max(prof(x),i===R?.16:.02);for(let j=0;j<Q;j++){const a=j/Q*TAU;v.push(x,Math.sin(a)*r,Math.cos(a)*r,.15*(x>.1?1:-1),Math.sin(a),Math.cos(a))}}
@@ -82,7 +93,7 @@ async function build(l){
   const wv=vb.slice();for(let i=0;i<N;i++){wv[i*9+1]=0;wv[i*9+7]=Math.max(vb[i*9+7],mask[i])}
   const fd=new Uint8Array(N);for(let i=0;i<N;i++)fd[i]=vb[i*9+8]*255;const edge=gl.createTexture();gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,edge);gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);gl.texImage2D(gl.TEXTURE_2D,0,gl.R8,W,H,0,gl.RED,gl.UNSIGNED_BYTE,fd);gl.pixelStorei(gl.UNPACK_ALIGNMENT,4);for(const[a,b]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,a,b);gl.activeTexture(gl.TEXTURE0);
   const cells=[],rim=[];for(let i=0;i<N;i++)if(lake[i]){cells.push(i);if(i%7===0||mask[i]<.9)rim.push(i)}
-  return cache[l.s]={W,H,S,ex,xl,edge,e,lake,Yf,land:mk(vb,ix),water:mk(wv,wx),cells,rim:rim.filter((_,i)=>i%5===0),mx,step:l.st||10,l}}
+  return cache[l.s]={W,H,S,ex,xl,edge,ft:sm,e,lake,Yf,land:mk(vb,ix),water:mk(wv,wx),cells,rim:rim.filter((_,i)=>i%5===0),mx,step:l.st||10,l}}
 const world=(m,i)=>[(i%m.W-m.W/2)/m.S,0,(((i/m.W)|0)-m.H/2)/m.S];
 function view(c){const f=[Math.sin(c.yaw)*Math.cos(c.pitch),-Math.sin(c.pitch),-Math.cos(c.yaw)*Math.cos(c.pitch)],e=[c.x-f[0]*c.dist,-f[1]*c.dist-.05,c.z-f[2]*c.dist],r=nrm(crs(f,[0,1,0])),u=crs(r,f);
   const W=cv.clientWidth,H=cv.clientHeight,t=Math.tan(.33),n=.05,F=20,as=W/H,off=((H-free.bottom+free.top)/2-H/2)/(H/2);
@@ -132,7 +143,9 @@ function frame(now){requestAnimationFrame(frame);if(!cur||!running||document.hid
   let u=com(pT);gl.uniform2f(u.band,st.a+(st.L-st.L0),st.z+(st.L-st.L0));gl.uniform1f(u.glow,(1-k)*st.glow);gl.uniform1f(u.step10,m.step);gl.uniform1f(u.nrm,m.l.nrm||0);{const ok=sk&&sk.m===m;gl.uniform1f(u.skin,ok?sk.a:0);gl.uniform1f(u.dry,k);gl.uniform2f(u.uvk,m.S/m.W,m.S/m.H);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,ok?sk.t:blank);gl.uniform1i(u.tex,0);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,m.edge);gl.uniform1i(u.edge,1);gl.activeTexture(gl.TEXTURE0)}gl.bindVertexArray(m.land.a);gl.drawElements(gl.TRIANGLES,m.land.n,gl.UNSIGNED_INT,0);
   const put=(n,sh,cb,cy)=>{if(!n)return;u=com(pF);gl.uniform3fv(u.shape,sh);gl.uniform3fv(u.back,cb);gl.uniform3fv(u.belly,cy);gl.bindVertexArray(fishMesh.vao);gl.bindBuffer(gl.ARRAY_BUFFER,ib);gl.bufferSubData(gl.ARRAY_BUFFER,0,inst.subarray(0,n*8));gl.drawElementsInstanced(gl.TRIANGLES,fishMesh.n,gl.UNSIGNED_SHORT,0,n)};
   if(k>.03);else if(opt.mix&&mix.length){const keep=shown;shown=1;school(dt,t);let o=0;kinds.forEach((q,k)=>{put(swim(dt,t,mix.slice(o,o+q.n),.026),q.shape,q.back,q.belly);o+=q.n});shown=keep}else put(swim(dt,t,fish,.027),shape,cols[0],cols[1]);
-  gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);const up=new Float32Array(v.M);for(let q=0;q<4;q++)up[12+q]+=v.M[4+q]*st.L*(st.L>0?m.xl:m.ex);u=com(pW);gl.uniformMatrix4fv(u.M,false,up);const wr=(st.wind+180)*Math.PI/180;gl.uniform2f(u.wind,Math.sin(wr),-Math.cos(wr));gl.uniform1f(u.amp,clamp(st.mph/25,.06,1)*.17);gl.uniform1f(u.open,1-clamp((k-.96)/.04,0,1));gl.bindVertexArray(m.water.a);gl.drawElements(gl.TRIANGLES,m.water.n,gl.UNSIGNED_INT,0);gl.depthMask(true);gl.bindVertexArray(null);
+  gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);const up=new Float32Array(v.M);for(let q=0;q<4;q++)up[12+q]+=v.M[4+q]*st.L*(st.L>0?m.xl:m.ex);u=com(pW);gl.uniformMatrix4fv(u.M,false,up);const wr=(st.wind+180)*Math.PI/180;gl.uniform2f(u.wind,Math.sin(wr),-Math.cos(wr));gl.uniform1f(u.amp,clamp(st.mph/25,.06,1)*.17);gl.uniform1f(u.foam,1-clamp(k*30,0,1));gl.uniform1f(u.open,1-clamp((k-.96)/.04,0,1));gl.bindVertexArray(m.water.a);gl.drawElements(gl.TRIANGLES,m.water.n,gl.UNSIGNED_INT,0);
+  if(opt.gold&&k>.004&&k<.985){const key=m.l.s+Math.round(st.L*20);gl.bindVertexArray(gv);if(key!==goldK){goldK=key;goldN=trace(m,st.L);gl.bindBuffer(gl.ARRAY_BUFFER,gb);gl.bufferSubData(gl.ARRAY_BUFFER,0,gold.subarray(0,goldN*4))}u=com(pG);const hw=2.4*cv.width/cv.clientWidth;gl.uniform3f(u.w,st.L*(st.L>0?m.xl:m.ex),2*hw/cv.width,2*hw/cv.height);gl.uniform1f(u.al,clamp(k*30,0,1));gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,goldN)}
+  gl.depthMask(true);gl.bindVertexArray(null);
   if(pin){const q=proj(v.M,[pin.x,pin.y,pin.z]);onPin((q[0]+1)/2*cv.clientWidth,(1-q[1])/2*cv.clientHeight,st.L0-pin.e)}}
 function pick(px,py){if(!cur||!E3)return;const m=cur,v=E3,nx=px/cv.clientWidth*2-1,ny=1-py/cv.clientHeight*2,a=nx*v.t*v.as,b=(ny+v.off)*v.t,d=nrm([0,1,2].map(i=>v.f[i]+v.r[i]*a+v.u[i]*b));for(let s=.2;s<14;s+=.004){const x=v.e[0]+d[0]*s,y=v.e[1]+d[1]*s,z=v.e[2]+d[2]*s,X=Math.round(x*m.S+m.W/2),Y=Math.round(z*m.S+m.H/2);if(y>.5||X<0||Y<0||X>=m.W||Y>=m.H)continue;const i=Y*m.W+X;if(y<=m.Yf[i]){pin=m.lake[i]?{x,y:m.Yf[i],z,e:el(m,x,z)}:null;if(!pin)onPin(null);return}if(m.lake[i]&&!opt.drain&&y<=st.L*m.ex&&!pick.w){}}pin=null;onPin(null)}
 function touch(){const P=new Map;let mv=0,pd=0,tap=0;const hit=()=>{busy=performance.now();goal=null};

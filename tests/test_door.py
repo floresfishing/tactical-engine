@@ -154,5 +154,6 @@ def test_the_land_is_drawn_at_its_real_height():
 def test_the_slider_says_what_it_is_for():
     """Biting at 12 feet? The edge of the water, 12 feet down, is everywhere that deep. Counted from today's level."""
     a, h = rd("app/app.js"), rd("app/index.html")
-    assert "and see everywhere that deep." in a and "The edge of the water is" in a and "st.L0-st.L" in a
+    assert "and see everywhere that deep." in a and "Everywhere on the gold line is" in a and "st.L0-st.L" in a
+    assert "gold:!HOLD.includes(L.s)" in a and "function trace(m,lv)" in rd("app/lake3d.js")
     assert 'id="why"' in h and '$("why").hidden=!gl3||HOLD.includes(L.s)' in a
