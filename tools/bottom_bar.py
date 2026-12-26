@@ -5,7 +5,7 @@ SKIP={'app/index.html','find.html','work.html','grand/index.html'}
 TABS=[('home','./','Home'),('lakes','lakes/','Lakes'),('maps','maps/','Maps'),('fish','fish/','Fish'),('science','science/','Science')]
 def lit(p):
     a=p.split('/')[0]
-    return 'home' if p=='index.html' else 'maps' if a=='maps' else 'lakes' if a in('lakes','drain','before','best','elk-city') else 'fish' if a=='fish' else 'science' if a in('science','water') else ''
+    return 'home' if p=='index.html' else 'maps' if a in('maps','prints') else 'lakes' if a in('lakes','drain','before','best','elk-city') else 'fish' if a=='fish' else 'science' if a in('science','water') else ''
 def bar(p):
     r='../'*p.count('/');on=lit(p)
     return '<nav class="tb" aria-label="Get around">'+''.join(f'<a class="t-{k}" href="{(r+h).replace(".././","../") if r else h}"{" aria-current=\"page\"" if k==on else ""}>{n}</a>' for k,h,n in TABS)+'</nav>'
