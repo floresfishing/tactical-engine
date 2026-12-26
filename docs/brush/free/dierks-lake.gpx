@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Flores Fishing" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><name>Dierks Lake free sample</name></metadata>
+<wpt lat="34.153136" lon="-94.092707"><name>SPOT10</name><desc>Dierks Lake | Wooden</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.151746" lon="-94.096800"><name>BAMB13</name><desc>Dierks Lake | Cane Bamboo</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.149806" lon="-94.086705"><name>BAMB14</name><desc>Dierks Lake | Cane Bamboo</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.148606" lon="-94.120917"><name>MOSS8</name><desc>Dierks Lake | Composite Material (Mossback)</desc><sym>Fishing Area</sym></wpt>
+</gpx>

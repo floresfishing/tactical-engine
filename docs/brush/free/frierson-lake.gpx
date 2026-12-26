@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Flores Fishing" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><name>Frierson Lake free sample</name></metadata>
+<wpt lat="35.982427" lon="-90.714196"><name>PVC1</name><desc>Frierson Lake | PVC</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.981687" lon="-90.714436"><name>PVC3</name><desc>Frierson Lake | PVC</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.978137" lon="-90.717436"><name>PVC12</name><desc>Frierson Lake | PVC</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.973167" lon="-90.724066"><name>BRSH13</name><desc>Frierson Lake | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.971607" lon="-90.720126"><name>PVC25</name><desc>Frierson Lake | PVC</desc><sym>Fishing Area</sym></wpt>
+</gpx>

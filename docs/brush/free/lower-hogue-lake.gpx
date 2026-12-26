@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Flores Fishing" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><name>Lower Hogue Lake free sample</name></metadata>
+<wpt lat="35.589648" lon="-90.962298"><name>PVC8</name><desc>Lower Hogue Lake | PVC</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.589611" lon="-90.962280"><name>PVC23</name><desc>Lower Hogue Lake | PVC</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.589611" lon="-90.962113"><name>PVC24</name><desc>Lower Hogue Lake | PVC</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.587087" lon="-90.960946"><name>PVC31</name><desc>Lower Hogue Lake | PVC</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.586407" lon="-90.962626"><name>PVC32</name><desc>Lower Hogue Lake | PVC</desc><sym>Fishing Area</sym></wpt>
+</gpx>

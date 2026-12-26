@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Flores Fishing" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><name>Lake Barkley free sample</name></metadata>
+<wpt lat="37.032587" lon="-88.087125"><name>STAK32</name><desc>Lake Barkley | stakebed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.989114" lon="-88.145485"><name>BRSH24</name><desc>Lake Barkley | brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.984307" lon="-88.073285"><name>STAK57</name><desc>Lake Barkley | stakebed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.899205" lon="-87.975397"><name>STAK102</name><desc>Lake Barkley | stakebed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.885724" lon="-88.012496"><name>BRSH44</name><desc>Lake Barkley | brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.877495" lon="-88.018943"><name>STAK116</name><desc>Lake Barkley | stakebed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.861507" lon="-88.013565"><name>BRSH51</name><desc>Lake Barkley | bouy/brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.850369" lon="-88.005146"><name>STAK129</name><desc>Lake Barkley | stakebed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.795049" lon="-88.000811"><name>STAK153</name><desc>Lake Barkley | stakebed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.744454" lon="-87.926904"><name>STAK177</name><desc>Lake Barkley | stakebed</desc><sym>Fishing Area</sym></wpt>
+</gpx>

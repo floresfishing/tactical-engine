@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Flores Fishing" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><name>Douglas Lake free sample</name></metadata>
+<wpt lat="35.990988" lon="-83.419661"><name>STAK5-15F</name><desc>Douglas Lake | Stake Beds</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.959893" lon="-83.476054"><name>ROCK6-20F</name><desc>Douglas Lake | Reef Balls</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.958473" lon="-83.533051"><name>XMAS14-20F</name><desc>Douglas Lake | Christmas Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.955167" lon="-83.521054"><name>XMAS18-20F</name><desc>Douglas Lake | Christmas Tree</desc><sym>Fishing Area</sym></wpt>
+</gpx>

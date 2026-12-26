@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Flores Fishing" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><name>Center Hill Lake free sample</name></metadata>
+<wpt lat="36.044337" lon="-85.808155"><name>MOSS4-20F</name><desc>Center Hill Lake | Mossback</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.037547" lon="-85.855295"><name>MOSS8-20F</name><desc>Center Hill Lake | Mossback</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.037371" lon="-85.810219"><name>CEDR8</name><desc>Center Hill Lake | Cedar trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.025383" lon="-85.771810"><name>CEDR10</name><desc>Center Hill Lake | Cedar trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.009086" lon="-85.833703"><name>CEDR13</name><desc>Center Hill Lake | Cedar trees</desc><sym>Fishing Area</sym></wpt>
+</gpx>

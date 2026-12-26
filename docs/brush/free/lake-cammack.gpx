@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Flores Fishing" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><name>Lake Cammack free sample</name></metadata>
+<wpt lat="36.211200" lon="-79.413300"><name>PVC6-15F</name><desc>Lake Cammack | PVC Barrel</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.194600" lon="-79.408400"><name>PVC14-14F</name><desc>Lake Cammack | PVC Barrel</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.192200" lon="-79.406900"><name>PVC15-12F</name><desc>Lake Cammack | PVC Barrel</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.186643" lon="-79.415382"><name>SPOT9-20F</name><desc>Lake Cammack | Other</desc><sym>Fishing Area</sym></wpt>
+</gpx>

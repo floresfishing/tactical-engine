@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Flores Fishing" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><name>Harris Lake free sample</name></metadata>
+<wpt lat="35.622500" lon="-78.914700"><name>SPDR4</name><desc>Harris Lake | Shelbyville Cube, Spider Block</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.618700" lon="-78.927200"><name>CUBE4</name><desc>Harris Lake | Shelbyville Cube</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.612600" lon="-78.930800"><name>BRSH10</name><desc>Harris Lake | Quad Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.603400" lon="-78.949500"><name>SPDR21-3F</name><desc>Harris Lake | Spider Block</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.588300" lon="-78.980100"><name>SPDR39-3F</name><desc>Harris Lake | Spider Block</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.587900" lon="-78.979700"><name>SPDR43-4F</name><desc>Harris Lake | Spider Block</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.587700" lon="-78.926400"><name>BRSH22</name><desc>Harris Lake | Cut and Cabled Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.584300" lon="-78.969900"><name>SPDR52</name><desc>Harris Lake | Spider Block, PVC Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.578000" lon="-78.975300"><name>SPDR63-5F</name><desc>Harris Lake | Spider Block</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.578000" lon="-78.957000"><name>PVC37</name><desc>Harris Lake | PVC Tree</desc><sym>Fishing Area</sym></wpt>
+</gpx>

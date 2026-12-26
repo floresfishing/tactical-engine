@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Flores Fishing" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><name>Lake Chicot free sample</name></metadata>
+<wpt lat="33.374536" lon="-91.225086"><name>MOSS3</name><desc>Lake Chicot | Composite Material (Mossback)</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.371026" lon="-91.240446"><name>MOSS5</name><desc>Lake Chicot | Composite Material (Mossback)</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.343656" lon="-91.274616"><name>PVC21</name><desc>Lake Chicot | PVC</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.312517" lon="-91.273444"><name>PVC34</name><desc>Lake Chicot | PVC</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.305455" lon="-91.271654"><name>PVC36</name><desc>Lake Chicot | PVC</desc><sym>Fishing Area</sym></wpt>
+</gpx>

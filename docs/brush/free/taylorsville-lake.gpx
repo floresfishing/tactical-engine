@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Flores Fishing" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><name>Taylorsville Lake free sample</name></metadata>
+<wpt lat="38.008860" lon="-85.262880"><name>BRSH15</name><desc>Taylorsville Lake | Brush Pile</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.004710" lon="-85.292710"><name>BRSH19</name><desc>Taylorsville Lake | Brush Pile</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.994730" lon="-85.290130"><name>BRSH28</name><desc>Taylorsville Lake | Brush Pile</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.994380" lon="-85.242180"><name>PVC3</name><desc>Taylorsville Lake | PVC Structure</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.973800" lon="-85.157000"><name>STAK1</name><desc>Taylorsville Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+</gpx>

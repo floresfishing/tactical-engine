@@ -14,7 +14,7 @@ def main():
     for w,_,fs in os.walk(D):
         for f in fs:
             p=os.path.relpath(os.path.join(w,f),D)
-            if not f.endswith('.html') or p in SKIP:continue
+            if not f.endswith('.html') or p in SKIP or p.startswith('one-test-away/'):continue
             s=open(D+p,encoding='utf8').read();s=re.sub(r'\n?<nav class="tb".*?</nav>','',s,flags=re.S)
             assert '</body>' in s,p;i=s.rfind('</body>');open(D+p,'w',encoding='utf8').write(s[:i].rstrip('\n')+'\n'+bar(p)+'\n'+s[i:]);n+=1
     print(n,'pages have the bar')

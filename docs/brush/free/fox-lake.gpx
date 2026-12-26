@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Flores Fishing" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><name>Fox Lake free sample</name></metadata>
+<wpt lat="33.443811" lon="-83.732411"><name>STAK3-8F</name><desc>Fox Lake | Stake bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.443508" lon="-83.731236"><name>BRSH3-7F</name><desc>Fox Lake | Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.443500" lon="-83.729800"><name>STAK5-6F</name><desc>Fox Lake | Stake bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.442222" lon="-83.729722"><name>BRSH7-20F</name><desc>Fox Lake | Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.441700" lon="-83.729875"><name>STAK11-9F</name><desc>Fox Lake | Stake bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.440000" lon="-83.739250"><name>SPDR6</name><desc>Fox Lake | Porcupine attractors</desc><sym>Fishing Area</sym></wpt>
+</gpx>
