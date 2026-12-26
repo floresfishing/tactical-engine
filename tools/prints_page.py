@@ -7,8 +7,8 @@ import boxes
 ETSY=''   # the listing's address once the shop is open
 # Lakes sold as a $15 download on Gumroad. New lake: add a line here, put <slug>-files.webp and <slug>-s.webp in docs/prints/img, run this, then maps_page.py and bottom_bar.py. Run it again after build_site.py too.
 SELL={'council-grove-city':('Council Grove City Lake','https://fishflores3.gumroad.com/l/council-grove-city-lake'),'clinton':('Clinton Lake','https://fishflores3.gumroad.com/l/clinton-lake')}
-def buy(s,h=True):
-    n,u=SELL[s];return f'<!--buy-->'+('<h2>Want it on your wall?</h2>' if h else '')+f'<a class="td" href="{u}"><img src="../prints/img/{s}-s.webp" alt="" width="96" height="96" loading="lazy"><span><b>{n}, night and day</b><i>Two 18 by 24 prints you download, plus both for your phone. $15.</i><u>Buy it on Gumroad</u></span></a><!--/buy-->'
+def buy(s):   # one quiet line, no picture and no button (Ernesto, December 26, 2026)
+    n,u=SELL[s];return f'<!--buy--><p class="s">If you want {n} on your wall, there\'s a <a href="{u}">print you can download</a>, $15.</p><!--/buy-->'
 B='https://floresfishing.github.io/tactical-engine/';HOLD=('bone-creek','cedar-creek','lake-fort-scott');e=lambda s:html.escape(s,quote=True)
 raw=open(D+'app/lakes.js',encoding='utf8').read();LAKES=json.JSONDecoder().raw_decode(raw,raw.index('['))[0]
 NAV='<nav class="nav" aria-label="Main"><a class="b" href="../"><img src="../logo.webp" alt="" width="52" height="52">Flores Fishing</a><a href="../lakes/">Lakes</a><a href="../fish/">Fish</a><a href="../water/">Water</a><a href="../science/">Science</a><a href="../about.html">About</a></nav>'

@@ -45,3 +45,8 @@ def test_top_links_go_to_the_same_lake():
     assert '../under/' not in rd(R+'temp/douglas-lake-michigan.html') and '../under/douglas-lake.html' in rd(R+'temp/douglas-lake-tennessee.html')
 def test_the_lake_list_has_no_spots_and_no_march_lakes():
     s=rd(R+'../data/lake_points.json');assert not re.search(r'Bone Creek|Fort Scott|Cedar Creek Lake.{0,20}KS',s);assert all(len(str(q).split('.')[-1])<=3 for v in json.loads(s).values() for q in v['p'])
+def test_no_buy_boxes_on_fishing_pages():
+    """Ernesto, December 26, 2026: the paid stuff felt greedy. One small line at the bottom, never a button or a box."""
+    for f in glob.glob(R+'**/*.html',recursive=True):
+        if '/one-test-away/' in f or f.endswith('/prints/index.html'):continue
+        s=rd(f);assert not re.search(r'class="(?:btn|td)[^"]*" href="[^"]*gumroad|class="sale"><h2',s),f;assert s.count('gumroad.com/l/')<=2,f
