@@ -1,8 +1,50 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Flores Fishing" xmlns="http://www.topografix.com/GPX/1/1">
-<metadata><name>Patrick Lake free sample</name></metadata>
-<wpt lat="31.401041" lon="-83.359089"><name>MOSS6-7F</name><desc>Patrick Lake | MossBack</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="31.400781" lon="-83.358940"><name>SPOT10-8F</name><desc>Patrick Lake | Wooden spools</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="31.400685" lon="-83.358889"><name>PVC8-9F</name><desc>Patrick Lake | PVC tree</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="31.399874" lon="-83.358701"><name>SPOT14-8F</name><desc>Patrick Lake | The state didn&#x27;t say</desc><sym>Fishing Area</sym></wpt>
+<metadata><name>Patrick Lake</name></metadata>
+<wpt lat="31.410841" lon="-83.364343"><name>SPOT1-5F</name><cmt>Patrick Lake | 5 ft | placed 2019</cmt><desc>Patrick Lake | 5 ft | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="31.410276" lon="-83.362645"><name>MOSS1-5F</name><cmt>Patrick Lake | MossBack | 5 ft | placed 2019</cmt><desc>Patrick Lake | MossBack | 5 ft | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="31.410069" lon="-83.363216"><name>BRSH1-6F</name><cmt>Patrick Lake | Trees | 6 ft | placed 2020</cmt><desc>Patrick Lake | Trees | 6 ft | placed 2020</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="31.409933" lon="-83.364953"><name>MOSS2-5F</name><cmt>Patrick Lake | MossBack | 5 ft | placed 2019</cmt><desc>Patrick Lake | MossBack | 5 ft | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="31.409753" lon="-83.362228"><name>BRSH2-6F</name><cmt>Patrick Lake | Trees | 6 ft | placed 2020</cmt><desc>Patrick Lake | Trees | 6 ft | placed 2020</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="31.409481" lon="-83.365460"><name>MOSS3-5F</name><cmt>Patrick Lake | MossBack | 5 ft | placed 2019</cmt><desc>Patrick Lake | MossBack | 5 ft | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="31.409253" lon="-83.365768"><name>BRSH3-5F</name><cmt>Patrick Lake | Trees | 5 ft | placed 2020</cmt><desc>Patrick Lake | Trees | 5 ft | placed 2020</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="31.408975" lon="-83.364124"><name>BRSH4</name><cmt>Patrick Lake | Trees | placed 2020</cmt><desc>Patrick Lake | Trees | placed 2020</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="31.407752" lon="-83.363269"><name>BRSH5-6F</name><cmt>Patrick Lake | Trees | 6 ft | placed 2019</cmt><desc>Patrick Lake | Trees | 6 ft | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="31.407124" lon="-83.362287"><name>MOSS4-6F</name><cmt>Patrick Lake | MossBack | 6 ft | placed 2019</cmt><desc>Patrick Lake | MossBack | 6 ft | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="31.406408" lon="-83.361649"><name>PVC1-6F</name><cmt>Patrick Lake | PVC tree | 6 ft | placed 2019</cmt><desc>Patrick Lake | PVC tree | 6 ft | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="31.406380" lon="-83.360754"><name>SPOT2-4F</name><cmt>Patrick Lake | 4 ft | placed 2019</cmt><desc>Patrick Lake | 4 ft | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="31.405997" lon="-83.362581"><name>SPOT3-7F</name><cmt>Patrick Lake | Wooden spools | 7 ft | placed 2019</cmt><desc>Patrick Lake | Wooden spools | 7 ft | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="31.405657" lon="-83.364100"><name>BRSH6-5F</name><cmt>Patrick Lake | Trees | 5 ft | placed 2019</cmt><desc>Patrick Lake | Trees | 5 ft | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="31.405610" lon="-83.360065"><name>SPOT4-4F</name><cmt>Patrick Lake | 4 ft | placed 2019</cmt><desc>Patrick Lake | 4 ft | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="31.405307" lon="-83.363669"><name>BRSH7-6F</name><cmt>Patrick Lake | Trees | 6 ft | placed 2020</cmt><desc>Patrick Lake | Trees | 6 ft | placed 2020</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="31.404678" lon="-83.360466"><name>BRSH8-8F</name><cmt>Patrick Lake | Trees | 8 ft | placed 2019</cmt><desc>Patrick Lake | Trees | 8 ft | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="31.404640" lon="-83.359772"><name>PVC2-7F</name><cmt>Patrick Lake | PVC tree | 7 ft | placed 2019</cmt><desc>Patrick Lake | PVC tree | 7 ft | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="31.404402" lon="-83.358707"><name>BRSH9-14F</name><cmt>Patrick Lake | Trees | 14 ft | placed 2019</cmt><desc>Patrick Lake | Trees | 14 ft | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="31.404135" lon="-83.358716"><name>BRSH10-16F</name><cmt>Patrick Lake | Trees | 16 ft | placed 2019</cmt><desc>Patrick Lake | Trees | 16 ft | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="31.404129" lon="-83.358725"><name>SPOT5-16F</name><cmt>Patrick Lake | 16 ft | placed 2019</cmt><desc>Patrick Lake | 16 ft | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="31.404012" lon="-83.361982"><name>SPOT6-4F</name><cmt>Patrick Lake | Old fertilizer platform | 4 ft | placed 2019</cmt><desc>Patrick Lake | Old fertilizer platform | 4 ft | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="31.403928" lon="-83.362198"><name>BRSH11-6F</name><cmt>Patrick Lake | Trees | 6 ft | placed 2020</cmt><desc>Patrick Lake | Trees | 6 ft | placed 2020</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="31.403506" lon="-83.357439"><name>PVC3-11F</name><cmt>Patrick Lake | PVC | 11 ft | placed 2026</cmt><desc>Patrick Lake | PVC | 11 ft | placed 2026</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="31.403437" lon="-83.357328"><name>PVC4-8F</name><cmt>Patrick Lake | Artificial Rootballs | 8 ft | placed 2026</cmt><desc>Patrick Lake | Artificial Rootballs | 8 ft | placed 2026</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="31.403385" lon="-83.357397"><name>SPOT7-15F</name><cmt>Patrick Lake | Wooden Flower Crates 7ft x 4ft | 15 ft | placed 2026</cmt><desc>Patrick Lake | Wooden Flower Crates 7ft x 4ft | 15 ft | placed 2026</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="31.403031" lon="-83.357337"><name>SPOT8-10F</name><cmt>Patrick Lake | 10 ft | placed 2019</cmt><desc>Patrick Lake | 10 ft | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="31.403008" lon="-83.361282"><name>PVC5-7F</name><cmt>Patrick Lake | PVC tree | 7 ft | placed 2019</cmt><desc>Patrick Lake | PVC tree | 7 ft | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="31.402981" lon="-83.355821"><name>MOSS5-6F</name><cmt>Patrick Lake | MossBack | 6 ft | placed 2019</cmt><desc>Patrick Lake | MossBack | 6 ft | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="31.402809" lon="-83.355958"><name>BRSH12-7F</name><cmt>Patrick Lake | Trees | 7 ft | placed 2019</cmt><desc>Patrick Lake | Trees | 7 ft | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="31.402771" lon="-83.361615"><name>BRSH13-5F</name><cmt>Patrick Lake | Trees | 5 ft | placed 2020</cmt><desc>Patrick Lake | Trees | 5 ft | placed 2020</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="31.402766" lon="-83.358687"><name>BRSH14-11F</name><cmt>Patrick Lake | Trees | 11 ft | placed 2019</cmt><desc>Patrick Lake | Trees | 11 ft | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="31.402740" lon="-83.358662"><name>SPOT9-11F</name><cmt>Patrick Lake | 11 ft | placed 2019</cmt><desc>Patrick Lake | 11 ft | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="31.401924" lon="-83.360378"><name>PVC6-7F</name><cmt>Patrick Lake | PVC tree | 7 ft | placed 2019</cmt><desc>Patrick Lake | PVC tree | 7 ft | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="31.401335" lon="-83.360396"><name>PVC7-6F</name><cmt>Patrick Lake | PVC tree | 6 ft | placed 2019</cmt><desc>Patrick Lake | PVC tree | 6 ft | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="31.401130" lon="-83.357162"><name>BRSH15-9F</name><cmt>Patrick Lake | Trees | 9 ft | placed 2019</cmt><desc>Patrick Lake | Trees | 9 ft | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="31.401041" lon="-83.359089"><name>MOSS6-7F</name><cmt>Patrick Lake | MossBack | 7 ft | placed 2019</cmt><desc>Patrick Lake | MossBack | 7 ft | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="31.400781" lon="-83.358940"><name>SPOT10-8F</name><cmt>Patrick Lake | Wooden spools | 8 ft | placed 2019</cmt><desc>Patrick Lake | Wooden spools | 8 ft | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="31.400685" lon="-83.358889"><name>PVC8-9F</name><cmt>Patrick Lake | PVC tree | 9 ft | placed 2019</cmt><desc>Patrick Lake | PVC tree | 9 ft | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="31.400648" lon="-83.358815"><name>PVC9-9F</name><cmt>Patrick Lake | PVC tree | 9 ft | placed 2019</cmt><desc>Patrick Lake | PVC tree | 9 ft | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="31.400563" lon="-83.358794"><name>SPOT11-8F</name><cmt>Patrick Lake | Wooden spools | 8 ft | placed 2019</cmt><desc>Patrick Lake | Wooden spools | 8 ft | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="31.400357" lon="-83.357964"><name>PIPE1-10F</name><cmt>Patrick Lake | Metal Spool with curragated pipe | 10 ft | placed 2019</cmt><desc>Patrick Lake | Metal Spool with curragated pipe | 10 ft | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="31.400254" lon="-83.358872"><name>SPOT12</name><cmt>Patrick Lake | Wooden spool | placed 2019</cmt><desc>Patrick Lake | Wooden spool | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="31.399993" lon="-83.358846"><name>SPOT13-5F</name><cmt>Patrick Lake | What we den spool | 5 ft | placed 2019</cmt><desc>Patrick Lake | What we den spool | 5 ft | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="31.399874" lon="-83.358701"><name>SPOT14-8F</name><cmt>Patrick Lake | 8 ft | placed 2019</cmt><desc>Patrick Lake | 8 ft | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="31.399587" lon="-83.360772"><name>SPOT15</name><cmt>Patrick Lake | placed 2021</cmt><desc>Patrick Lake | placed 2021</desc><sym>Fishing Area</sym></wpt>
 </gpx>

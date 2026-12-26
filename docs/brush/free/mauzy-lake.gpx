@@ -1,7 +1,36 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Flores Fishing" xmlns="http://www.topografix.com/GPX/1/1">
-<metadata><name>Mauzy Lake free sample</name></metadata>
-<wpt lat="37.621039" lon="-87.857534"><name>BRSH7</name><desc>Mauzy Lake | Brush</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="37.619660" lon="-87.857280"><name>BRSH11</name><desc>Mauzy Lake | Brush</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="37.618294" lon="-87.854637"><name>STMP5</name><desc>Mauzy Lake | Log Pile</desc><sym>Fishing Area</sym></wpt>
+<metadata><name>Mauzy Lake</name></metadata>
+<wpt lat="37.623094" lon="-87.856822"><name>PVC1</name><cmt>Mauzy Lake | Plastic</cmt><desc>Mauzy Lake | Plastic</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.622687" lon="-87.857233"><name>BRSH1</name><cmt>Mauzy Lake | Brush</cmt><desc>Mauzy Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.622560" lon="-87.857383"><name>BRSH2</name><cmt>Mauzy Lake | Brush</cmt><desc>Mauzy Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.622471" lon="-87.857250"><name>SPOT1</name><cmt>Mauzy Lake | Submerged Island</cmt><desc>Mauzy Lake | Submerged Island</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.622307" lon="-87.857297"><name>BRSH3</name><cmt>Mauzy Lake | Brush</cmt><desc>Mauzy Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.622220" lon="-87.857378"><name>BRSH4</name><cmt>Mauzy Lake | Brush</cmt><desc>Mauzy Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.622123" lon="-87.857291"><name>BRSH5</name><cmt>Mauzy Lake | Brush</cmt><desc>Mauzy Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.621957" lon="-87.857203"><name>STMP1</name><cmt>Mauzy Lake | Log Pile</cmt><desc>Mauzy Lake | Log Pile</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.621851" lon="-87.857077"><name>BRSH6</name><cmt>Mauzy Lake | Brush</cmt><desc>Mauzy Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.621551" lon="-87.857167"><name>PVC2</name><cmt>Mauzy Lake | Plastic</cmt><desc>Mauzy Lake | Plastic</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.621435" lon="-87.857258"><name>STMP2</name><cmt>Mauzy Lake | Log Pile</cmt><desc>Mauzy Lake | Log Pile</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.621226" lon="-87.858653"><name>PVC3</name><cmt>Mauzy Lake | Plastic</cmt><desc>Mauzy Lake | Plastic</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.621210" lon="-87.859488"><name>PVC4</name><cmt>Mauzy Lake | Plastic</cmt><desc>Mauzy Lake | Plastic</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.621180" lon="-87.858176"><name>PVC5</name><cmt>Mauzy Lake | Plastic</cmt><desc>Mauzy Lake | Plastic</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.621039" lon="-87.857534"><name>BRSH7</name><cmt>Mauzy Lake | Brush</cmt><desc>Mauzy Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.621037" lon="-87.859402"><name>BRSH8</name><cmt>Mauzy Lake | Brush</cmt><desc>Mauzy Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.620900" lon="-87.855490"><name>BRSH9</name><cmt>Mauzy Lake | Brush</cmt><desc>Mauzy Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.619690" lon="-87.855010"><name>BRSH10</name><cmt>Mauzy Lake | Brush</cmt><desc>Mauzy Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.619660" lon="-87.857280"><name>BRSH11</name><cmt>Mauzy Lake | Brush</cmt><desc>Mauzy Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.619354" lon="-87.854903"><name>STMP3</name><cmt>Mauzy Lake | Log Pile</cmt><desc>Mauzy Lake | Log Pile</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.619195" lon="-87.855062"><name>PVC6</name><cmt>Mauzy Lake | Plastic</cmt><desc>Mauzy Lake | Plastic</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.618692" lon="-87.855009"><name>STMP4</name><cmt>Mauzy Lake | Log Pile</cmt><desc>Mauzy Lake | Log Pile</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.618576" lon="-87.854833"><name>BRSH12</name><cmt>Mauzy Lake | Brush</cmt><desc>Mauzy Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.618566" lon="-87.854710"><name>BRSH13</name><cmt>Mauzy Lake | Brush</cmt><desc>Mauzy Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.618294" lon="-87.854637"><name>STMP5</name><cmt>Mauzy Lake | Log Pile</cmt><desc>Mauzy Lake | Log Pile</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.617895" lon="-87.854668"><name>STMP6</name><cmt>Mauzy Lake | Log Pile</cmt><desc>Mauzy Lake | Log Pile</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.617709" lon="-87.854556"><name>STMP7</name><cmt>Mauzy Lake | Log Pile</cmt><desc>Mauzy Lake | Log Pile</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.617385" lon="-87.854408"><name>STMP8</name><cmt>Mauzy Lake | Log Pile</cmt><desc>Mauzy Lake | Log Pile</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.617026" lon="-87.854095"><name>BRSH14</name><cmt>Mauzy Lake | Brush</cmt><desc>Mauzy Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.616343" lon="-87.856738"><name>BRSH15</name><cmt>Mauzy Lake | Brush</cmt><desc>Mauzy Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.616257" lon="-87.856385"><name>STMP9</name><cmt>Mauzy Lake | Log Pile</cmt><desc>Mauzy Lake | Log Pile</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.616238" lon="-87.856811"><name>BRSH16</name><cmt>Mauzy Lake | Brush</cmt><desc>Mauzy Lake | Brush</desc><sym>Fishing Area</sym></wpt>
 </gpx>

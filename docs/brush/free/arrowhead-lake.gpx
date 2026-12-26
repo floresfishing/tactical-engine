@@ -1,7 +1,29 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Flores Fishing" xmlns="http://www.topografix.com/GPX/1/1">
-<metadata><name>Arrowhead Lake free sample</name></metadata>
-<wpt lat="34.443589" lon="-85.148100"><name>SPOT3</name><desc>Arrowhead Lake | The state didn&#x27;t say</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="34.443438" lon="-85.146312"><name>SPDR1-4F</name><desc>Arrowhead Lake | Porcupine attractors</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="34.442994" lon="-85.146730"><name>SPDR3-9F</name><desc>Arrowhead Lake | Porcupine attractors</desc><sym>Fishing Area</sym></wpt>
+<metadata><name>Arrowhead Lake</name></metadata>
+<wpt lat="34.444548" lon="-85.149360"><name>BRSH1-3F</name><cmt>Arrowhead Lake | Trees | 3 ft | placed 2020</cmt><desc>Arrowhead Lake | Trees | 3 ft | placed 2020</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.444273" lon="-85.147998"><name>MOSS1-5F</name><cmt>Arrowhead Lake | Mossback Fish Attractors | 5 ft | placed 2019 | 2 Safe Havens, 1 Trophy Tree, 3 Root Wads</cmt><desc>Arrowhead Lake | Mossback Fish Attractors | 5 ft | placed 2019 | 2 Safe Havens, 1 Trophy Tree, 3 Root Wads</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.444245" lon="-85.149491"><name>SPOT1</name><cmt>Arrowhead Lake | placed 2020 | 5-6' tall trees</cmt><desc>Arrowhead Lake | placed 2020 | 5-6' tall trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.443858" lon="-85.147471"><name>MOSS2-8F</name><cmt>Arrowhead Lake | Mossback Fish Attractors | 8 ft | placed 2019 | 3 Root Wads, 2 Safe Havens, 1 Trophy Tree</cmt><desc>Arrowhead Lake | Mossback Fish Attractors | 8 ft | placed 2019 | 3 Root Wads, 2 Safe Havens, 1 Trophy Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.443782" lon="-85.147158"><name>SPOT2-6F</name><cmt>Arrowhead Lake | 6 ft | placed 2019 | 1 Trophy Tree, 2 Root Wads</cmt><desc>Arrowhead Lake | 6 ft | placed 2019 | 1 Trophy Tree, 2 Root Wads</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.443641" lon="-85.146665"><name>PVC1-7F</name><cmt>Arrowhead Lake | PVC tree | 7 ft | placed 2023</cmt><desc>Arrowhead Lake | PVC tree | 7 ft | placed 2023</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.443632" lon="-85.147247"><name>MOSS3-9F</name><cmt>Arrowhead Lake | Mossback | 9 ft | placed 2019 | Reef Kit</cmt><desc>Arrowhead Lake | Mossback | 9 ft | placed 2019 | Reef Kit</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.443589" lon="-85.148100"><name>SPOT3</name><cmt>Arrowhead Lake | placed 2020</cmt><desc>Arrowhead Lake | placed 2020</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.443438" lon="-85.146312"><name>SPDR1-4F</name><cmt>Arrowhead Lake | Porcupine attractors | 4 ft | placed 2019</cmt><desc>Arrowhead Lake | Porcupine attractors | 4 ft | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.443409" lon="-85.147698"><name>SPOT4</name><cmt>Arrowhead Lake | placed 2020 | Liming - 32 tons (2 tons/ac.)</cmt><desc>Arrowhead Lake | placed 2020 | Liming - 32 tons (2 tons/ac.)</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.443355" lon="-85.148138"><name>MOSS4-7F</name><cmt>Arrowhead Lake | Mossback | 7 ft | placed 2019 | 2 Safe Haven XL Kits</cmt><desc>Arrowhead Lake | Mossback | 7 ft | placed 2019 | 2 Safe Haven XL Kits</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.443136" lon="-85.146462"><name>SPDR2-8F</name><cmt>Arrowhead Lake | Porcupine attractors | 8 ft | placed 2019</cmt><desc>Arrowhead Lake | Porcupine attractors | 8 ft | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.443056" lon="-85.147952"><name>MOSS5-7F</name><cmt>Arrowhead Lake | Mossback | 7 ft | placed 2019 | 2 Safe Havens, 1 Trophy Tree, 1 Root Wad</cmt><desc>Arrowhead Lake | Mossback | 7 ft | placed 2019 | 2 Safe Havens, 1 Trophy Tree, 1 Root Wad</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.442994" lon="-85.146730"><name>SPDR3-9F</name><cmt>Arrowhead Lake | Porcupine attractors | 9 ft | placed 2019</cmt><desc>Arrowhead Lake | Porcupine attractors | 9 ft | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.442972" lon="-85.149893"><name>BRSH2-4F</name><cmt>Arrowhead Lake | Trees | 4 ft | placed 2020 | 5/2020</cmt><desc>Arrowhead Lake | Trees | 4 ft | placed 2020 | 5/2020</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.442900" lon="-85.146931"><name>SPDR4-9F</name><cmt>Arrowhead Lake | Porcupine attractors | 9 ft | placed 2019</cmt><desc>Arrowhead Lake | Porcupine attractors | 9 ft | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.442820" lon="-85.149881"><name>BRSH3-4F</name><cmt>Arrowhead Lake | Trees | 4 ft | placed 2020 | 5/2020</cmt><desc>Arrowhead Lake | Trees | 4 ft | placed 2020 | 5/2020</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.442653" lon="-85.150170"><name>BRSH4-4F</name><cmt>Arrowhead Lake | Trees | 4 ft | placed 2020 | 5/2020</cmt><desc>Arrowhead Lake | Trees | 4 ft | placed 2020 | 5/2020</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.442541" lon="-85.149472"><name>BRSH5-2F</name><cmt>Arrowhead Lake | Trees | 2 ft | placed 2019 | Sweet gum blow down</cmt><desc>Arrowhead Lake | Trees | 2 ft | placed 2019 | Sweet gum blow down</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.442446" lon="-85.150114"><name>BRSH6-4F</name><cmt>Arrowhead Lake | Trees | 4 ft | placed 2020 | 5/2020</cmt><desc>Arrowhead Lake | Trees | 4 ft | placed 2020 | 5/2020</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.442148" lon="-85.149605"><name>BRSH7-4F</name><cmt>Arrowhead Lake | Trees | 4 ft | placed 2019 | Oak tree blow down</cmt><desc>Arrowhead Lake | Trees | 4 ft | placed 2019 | Oak tree blow down</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.442103" lon="-85.150381"><name>BRSH8-4F</name><cmt>Arrowhead Lake | Trees | 4 ft | placed 2020 | 5/2020</cmt><desc>Arrowhead Lake | Trees | 4 ft | placed 2020 | 5/2020</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.442029" lon="-85.149976"><name>PVC2-4F</name><cmt>Arrowhead Lake | PVC tree | 4 ft | placed 2019 | PVC Spike Balls</cmt><desc>Arrowhead Lake | PVC tree | 4 ft | placed 2019 | PVC Spike Balls</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.441859" lon="-85.150386"><name>BRSH9-4F</name><cmt>Arrowhead Lake | Trees | 4 ft | placed 2020 | 5/2020</cmt><desc>Arrowhead Lake | Trees | 4 ft | placed 2020 | 5/2020</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.441716" lon="-85.149967"><name>BRSH10-4F</name><cmt>Arrowhead Lake | Trees | 4 ft | placed 2019 | Oak tree blow down</cmt><desc>Arrowhead Lake | Trees | 4 ft | placed 2019 | Oak tree blow down</desc><sym>Fishing Area</sym></wpt>
 </gpx>

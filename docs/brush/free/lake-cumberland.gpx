@@ -1,10 +1,71 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Flores Fishing" xmlns="http://www.topografix.com/GPX/1/1">
-<metadata><name>Lake Cumberland free sample</name></metadata>
-<wpt lat="37.070610" lon="-84.695130"><name>BRSH26</name><desc>Lake Cumberland | Brush</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="37.070430" lon="-84.692430"><name>BRSH28</name><desc>Lake Cumberland | Brush</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="37.070200" lon="-84.692420"><name>BRSH31</name><desc>Lake Cumberland | Brush</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="37.070170" lon="-84.692400"><name>BRSH33</name><desc>Lake Cumberland | Brush</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="37.069860" lon="-84.692340"><name>BRSH39</name><desc>Lake Cumberland | Brush</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="37.065870" lon="-84.690160"><name>BRSH52</name><desc>Lake Cumberland | Brush</desc><sym>Fishing Area</sym></wpt>
+<metadata><name>Lake Cumberland</name></metadata>
+<wpt lat="37.083230" lon="-84.685730"><name>BRSH1</name><cmt>Lake Cumberland | Brush</cmt><desc>Lake Cumberland | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.081520" lon="-84.683100"><name>BRSH2</name><cmt>Lake Cumberland | Brush</cmt><desc>Lake Cumberland | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.080850" lon="-84.682920"><name>BRSH3</name><cmt>Lake Cumberland | Brush</cmt><desc>Lake Cumberland | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.080480" lon="-84.682850"><name>BRSH4</name><cmt>Lake Cumberland | Brush</cmt><desc>Lake Cumberland | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.078680" lon="-84.685280"><name>BRSH5</name><cmt>Lake Cumberland | Brush</cmt><desc>Lake Cumberland | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.077640" lon="-84.687740"><name>BRSH6</name><cmt>Lake Cumberland | Brush</cmt><desc>Lake Cumberland | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.077350" lon="-84.686030"><name>BRSH7</name><cmt>Lake Cumberland | Brush</cmt><desc>Lake Cumberland | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.077050" lon="-84.684890"><name>SPOT1</name><cmt>Lake Cumberland | Hybrid</cmt><desc>Lake Cumberland | Hybrid</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.076620" lon="-84.690300"><name>BRSH8</name><cmt>Lake Cumberland | Brush</cmt><desc>Lake Cumberland | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.076510" lon="-84.686990"><name>BRSH9</name><cmt>Lake Cumberland | Brush</cmt><desc>Lake Cumberland | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.076470" lon="-84.685840"><name>BRSH10</name><cmt>Lake Cumberland | Brush</cmt><desc>Lake Cumberland | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.076270" lon="-84.686580"><name>BRSH11</name><cmt>Lake Cumberland | Brush</cmt><desc>Lake Cumberland | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.074140" lon="-84.689620"><name>BRSH12</name><cmt>Lake Cumberland | Brush</cmt><desc>Lake Cumberland | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.074080" lon="-84.691330"><name>SPOT2</name><cmt>Lake Cumberland | Hybrid</cmt><desc>Lake Cumberland | Hybrid</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.072970" lon="-84.692130"><name>BRSH13</name><cmt>Lake Cumberland | Brush</cmt><desc>Lake Cumberland | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.072640" lon="-84.690570"><name>BRSH14</name><cmt>Lake Cumberland | Brush</cmt><desc>Lake Cumberland | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.071880" lon="-84.690790"><name>BRSH15</name><cmt>Lake Cumberland | Brush</cmt><desc>Lake Cumberland | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.071820" lon="-84.698800"><name>BRSH16</name><cmt>Lake Cumberland | Brush</cmt><desc>Lake Cumberland | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.071670" lon="-84.695550"><name>BRSH17</name><cmt>Lake Cumberland | Brush</cmt><desc>Lake Cumberland | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.071660" lon="-84.692660"><name>BRSH18</name><cmt>Lake Cumberland | Brush</cmt><desc>Lake Cumberland | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.071580" lon="-84.697940"><name>BRSH19</name><cmt>Lake Cumberland | Brush</cmt><desc>Lake Cumberland | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.071050" lon="-84.695550"><name>BRSH20</name><cmt>Lake Cumberland | Brush</cmt><desc>Lake Cumberland | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.071000" lon="-84.695360"><name>BRSH21</name><cmt>Lake Cumberland | Brush</cmt><desc>Lake Cumberland | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.070990" lon="-84.692460"><name>SPOT3</name><cmt>Lake Cumberland | Hybrid</cmt><desc>Lake Cumberland | Hybrid</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.070850" lon="-84.692600"><name>BRSH22</name><cmt>Lake Cumberland | Brush</cmt><desc>Lake Cumberland | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.070790" lon="-84.695180"><name>BRSH23</name><cmt>Lake Cumberland | Brush</cmt><desc>Lake Cumberland | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.070780" lon="-84.692580"><name>BRSH24</name><cmt>Lake Cumberland | Brush</cmt><desc>Lake Cumberland | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.070620" lon="-84.692450"><name>BRSH25</name><cmt>Lake Cumberland | Brush</cmt><desc>Lake Cumberland | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.070610" lon="-84.695130"><name>BRSH26</name><cmt>Lake Cumberland | Brush</cmt><desc>Lake Cumberland | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.070500" lon="-84.695090"><name>BRSH27</name><cmt>Lake Cumberland | Brush</cmt><desc>Lake Cumberland | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.070430" lon="-84.692430"><name>BRSH28</name><cmt>Lake Cumberland | Brush</cmt><desc>Lake Cumberland | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.070380" lon="-84.695040"><name>BRSH29</name><cmt>Lake Cumberland | Brush</cmt><desc>Lake Cumberland | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.070370" lon="-84.692420"><name>BRSH30</name><cmt>Lake Cumberland | Brush</cmt><desc>Lake Cumberland | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.070200" lon="-84.692420"><name>BRSH31</name><cmt>Lake Cumberland | Brush</cmt><desc>Lake Cumberland | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.070180" lon="-84.679430"><name>BRSH32</name><cmt>Lake Cumberland | Brush</cmt><desc>Lake Cumberland | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.070170" lon="-84.692400"><name>BRSH33</name><cmt>Lake Cumberland | Brush</cmt><desc>Lake Cumberland | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.070130" lon="-84.691330"><name>BRSH34</name><cmt>Lake Cumberland | Brush</cmt><desc>Lake Cumberland | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.070080" lon="-84.693130"><name>BRSH35</name><cmt>Lake Cumberland | Brush</cmt><desc>Lake Cumberland | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.070050" lon="-84.692430"><name>BRSH36</name><cmt>Lake Cumberland | Brush</cmt><desc>Lake Cumberland | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.069950" lon="-84.692470"><name>BRSH37</name><cmt>Lake Cumberland | Brush</cmt><desc>Lake Cumberland | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.069930" lon="-84.692530"><name>BRSH38</name><cmt>Lake Cumberland | Brush</cmt><desc>Lake Cumberland | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.069860" lon="-84.692340"><name>BRSH39</name><cmt>Lake Cumberland | Brush</cmt><desc>Lake Cumberland | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.069810" lon="-84.692590"><name>BRSH40</name><cmt>Lake Cumberland | Brush</cmt><desc>Lake Cumberland | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.069780" lon="-84.693000"><name>BRSH41</name><cmt>Lake Cumberland | Brush</cmt><desc>Lake Cumberland | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.069760" lon="-84.692690"><name>BRSH42</name><cmt>Lake Cumberland | Brush</cmt><desc>Lake Cumberland | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.069750" lon="-84.692840"><name>BRSH43</name><cmt>Lake Cumberland | Brush</cmt><desc>Lake Cumberland | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.069320" lon="-84.691110"><name>BRSH44</name><cmt>Lake Cumberland | Brush</cmt><desc>Lake Cumberland | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.068970" lon="-84.691950"><name>BRSH45</name><cmt>Lake Cumberland | Brush</cmt><desc>Lake Cumberland | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.068930" lon="-84.690240"><name>BRSH46</name><cmt>Lake Cumberland | Brush</cmt><desc>Lake Cumberland | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.068480" lon="-84.692950"><name>BRSH47</name><cmt>Lake Cumberland | Brush</cmt><desc>Lake Cumberland | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.067920" lon="-84.674820"><name>BRSH48</name><cmt>Lake Cumberland | Brush</cmt><desc>Lake Cumberland | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.066960" lon="-84.692120"><name>BRSH49</name><cmt>Lake Cumberland | Brush</cmt><desc>Lake Cumberland | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.066760" lon="-84.682740"><name>BRSH50</name><cmt>Lake Cumberland | Brush</cmt><desc>Lake Cumberland | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.066030" lon="-84.691730"><name>BRSH51</name><cmt>Lake Cumberland | Brush</cmt><desc>Lake Cumberland | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.065870" lon="-84.690160"><name>BRSH52</name><cmt>Lake Cumberland | Brush</cmt><desc>Lake Cumberland | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.065820" lon="-84.689900"><name>BRSH53</name><cmt>Lake Cumberland | Brush</cmt><desc>Lake Cumberland | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.065600" lon="-84.686570"><name>BRSH54</name><cmt>Lake Cumberland | Brush</cmt><desc>Lake Cumberland | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.065440" lon="-84.690820"><name>BRSH55</name><cmt>Lake Cumberland | Brush</cmt><desc>Lake Cumberland | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.065280" lon="-84.687880"><name>BRSH56</name><cmt>Lake Cumberland | Brush</cmt><desc>Lake Cumberland | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.065200" lon="-84.688330"><name>BRSH57</name><cmt>Lake Cumberland | Brush</cmt><desc>Lake Cumberland | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.065180" lon="-84.691940"><name>BRSH58</name><cmt>Lake Cumberland | Brush</cmt><desc>Lake Cumberland | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.065070" lon="-84.681400"><name>BRSH59</name><cmt>Lake Cumberland | Brush</cmt><desc>Lake Cumberland | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.064340" lon="-84.692840"><name>BRSH60</name><cmt>Lake Cumberland | Brush</cmt><desc>Lake Cumberland | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.063890" lon="-84.693420"><name>BRSH61</name><cmt>Lake Cumberland | Brush</cmt><desc>Lake Cumberland | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.063750" lon="-84.693870"><name>BRSH62</name><cmt>Lake Cumberland | Brush</cmt><desc>Lake Cumberland | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.063510" lon="-84.695080"><name>BRSH63</name><cmt>Lake Cumberland | Brush</cmt><desc>Lake Cumberland | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.063180" lon="-84.695690"><name>BRSH64</name><cmt>Lake Cumberland | Brush</cmt><desc>Lake Cumberland | Brush</desc><sym>Fishing Area</sym></wpt>
 </gpx>

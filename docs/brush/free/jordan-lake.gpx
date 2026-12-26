@@ -1,7 +1,37 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Flores Fishing" xmlns="http://www.topografix.com/GPX/1/1">
-<metadata><name>Jordan Lake free sample</name></metadata>
-<wpt lat="35.751000" lon="-79.007200"><name>PVC6</name><desc>Jordan Lake | PVC Barrel</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="35.671388" lon="-79.068174"><name>MOSS2-14F</name><desc>Jordan Lake | Mossback</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="35.650900" lon="-79.080700"><name>PVC23</name><desc>Jordan Lake | PVC Barrel</desc><sym>Fishing Area</sym></wpt>
+<metadata><name>Jordan Reservoir</name></metadata>
+<wpt lat="35.805200" lon="-79.024000"><name>PVC1</name><cmt>Jordan Reservoir | PVC Barrel</cmt><desc>Jordan Reservoir | PVC Barrel</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.799538" lon="-79.022990"><name>BRSH1</name><cmt>Jordan Reservoir | Cut and Cabled Tree</cmt><desc>Jordan Reservoir | Cut and Cabled Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.799471" lon="-79.022960"><name>BRSH2</name><cmt>Jordan Reservoir | Cut and Cabled Tree</cmt><desc>Jordan Reservoir | Cut and Cabled Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.797500" lon="-79.023600"><name>PVC2</name><cmt>Jordan Reservoir | PVC Barrel, PVC Tree</cmt><desc>Jordan Reservoir | PVC Barrel, PVC Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.790000" lon="-79.006200"><name>PVC3</name><cmt>Jordan Reservoir | PVC Barrel</cmt><desc>Jordan Reservoir | PVC Barrel</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.763894" lon="-79.016470"><name>BRSH3</name><cmt>Jordan Reservoir | Cut and Cabled Tree</cmt><desc>Jordan Reservoir | Cut and Cabled Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.763779" lon="-79.017085"><name>BRSH4</name><cmt>Jordan Reservoir | Cut and Cabled Tree</cmt><desc>Jordan Reservoir | Cut and Cabled Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.761290" lon="-79.033217"><name>MOSS1-17F</name><cmt>Jordan Reservoir | Mossback, Other | 17 ft</cmt><desc>Jordan Reservoir | Mossback, Other | 17 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.751500" lon="-79.007300"><name>PVC4</name><cmt>Jordan Reservoir | PVC Barrel</cmt><desc>Jordan Reservoir | PVC Barrel</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.751400" lon="-79.007300"><name>PVC5</name><cmt>Jordan Reservoir | PVC Barrel</cmt><desc>Jordan Reservoir | PVC Barrel</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.751000" lon="-79.007200"><name>PVC6</name><cmt>Jordan Reservoir | PVC Barrel</cmt><desc>Jordan Reservoir | PVC Barrel</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.750800" lon="-79.007100"><name>PVC7</name><cmt>Jordan Reservoir | PVC Barrel</cmt><desc>Jordan Reservoir | PVC Barrel</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.748600" lon="-79.015900"><name>PVC8</name><cmt>Jordan Reservoir | PVC Barrel</cmt><desc>Jordan Reservoir | PVC Barrel</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.722063" lon="-79.046308"><name>SPOT1-10F</name><cmt>Jordan Reservoir | Other | 10 ft</cmt><desc>Jordan Reservoir | Other | 10 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.721600" lon="-79.045200"><name>PVC9</name><cmt>Jordan Reservoir | PVC Barrel, PVC Tree</cmt><desc>Jordan Reservoir | PVC Barrel, PVC Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.703700" lon="-79.093100"><name>PVC10</name><cmt>Jordan Reservoir | PVC Barrel, PVC Tree</cmt><desc>Jordan Reservoir | PVC Barrel, PVC Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.702600" lon="-79.045900"><name>PVC11</name><cmt>Jordan Reservoir | PVC Barrel</cmt><desc>Jordan Reservoir | PVC Barrel</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.695600" lon="-79.018000"><name>PVC12</name><cmt>Jordan Reservoir | PVC Barrel</cmt><desc>Jordan Reservoir | PVC Barrel</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.694700" lon="-79.008200"><name>PVC13</name><cmt>Jordan Reservoir | PVC Barrel</cmt><desc>Jordan Reservoir | PVC Barrel</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.694647" lon="-79.008374"><name>SPOT2-18F</name><cmt>Jordan Reservoir | Other | 18 ft</cmt><desc>Jordan Reservoir | Other | 18 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.686900" lon="-79.047700"><name>PVC14</name><cmt>Jordan Reservoir | PVC Barrel</cmt><desc>Jordan Reservoir | PVC Barrel</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.684100" lon="-79.083700"><name>PVC15</name><cmt>Jordan Reservoir | PVC Barrel</cmt><desc>Jordan Reservoir | PVC Barrel</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.683000" lon="-79.065300"><name>PVC16</name><cmt>Jordan Reservoir | PVC Barrel</cmt><desc>Jordan Reservoir | PVC Barrel</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.682961" lon="-79.065100"><name>SPOT3</name><cmt>Jordan Reservoir | Other</cmt><desc>Jordan Reservoir | Other</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.671388" lon="-79.068174"><name>MOSS2-14F</name><cmt>Jordan Reservoir | Mossback | 14 ft</cmt><desc>Jordan Reservoir | Mossback | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.669600" lon="-79.070300"><name>PVC17</name><cmt>Jordan Reservoir | PVC Barrel</cmt><desc>Jordan Reservoir | PVC Barrel</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.669198" lon="-79.069816"><name>MOSS3-19F</name><cmt>Jordan Reservoir | Mossback | 19 ft</cmt><desc>Jordan Reservoir | Mossback | 19 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.668000" lon="-79.072100"><name>PVC18</name><cmt>Jordan Reservoir | PVC Barrel</cmt><desc>Jordan Reservoir | PVC Barrel</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.667300" lon="-79.062800"><name>PVC19</name><cmt>Jordan Reservoir | PVC Barrel</cmt><desc>Jordan Reservoir | PVC Barrel</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.667100" lon="-79.064400"><name>PVC20</name><cmt>Jordan Reservoir | PVC Tree</cmt><desc>Jordan Reservoir | PVC Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.657400" lon="-79.080200"><name>PVC21</name><cmt>Jordan Reservoir | PVC Barrel</cmt><desc>Jordan Reservoir | PVC Barrel</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.653200" lon="-79.081100"><name>PVC22</name><cmt>Jordan Reservoir | PVC Barrel</cmt><desc>Jordan Reservoir | PVC Barrel</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.650900" lon="-79.080700"><name>PVC23</name><cmt>Jordan Reservoir | PVC Barrel</cmt><desc>Jordan Reservoir | PVC Barrel</desc><sym>Fishing Area</sym></wpt>
 </gpx>

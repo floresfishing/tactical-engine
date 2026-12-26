@@ -1,7 +1,31 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Flores Fishing" xmlns="http://www.topografix.com/GPX/1/1">
-<metadata><name>Badin Lake free sample</name></metadata>
-<wpt lat="35.470200" lon="-80.076800"><name>PVC3</name><desc>Badin Lake | PVC Tree</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="35.463500" lon="-80.130800"><name>PVC11</name><desc>Badin Lake | PVC Tree</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="35.461800" lon="-80.128100"><name>PVC12</name><desc>Badin Lake | PVC Tree</desc><sym>Fishing Area</sym></wpt>
+<metadata><name>Badin Lake</name></metadata>
+<wpt lat="35.471500" lon="-80.076100"><name>PVC1</name><cmt>Badin Lake | PVC Tree</cmt><desc>Badin Lake | PVC Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.470600" lon="-80.138100"><name>PVC2</name><cmt>Badin Lake | PVC Tree</cmt><desc>Badin Lake | PVC Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.470200" lon="-80.076800"><name>PVC3</name><cmt>Badin Lake | PVC Tree</cmt><desc>Badin Lake | PVC Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.469900" lon="-80.137200"><name>PVC4</name><cmt>Badin Lake | PVC Tree</cmt><desc>Badin Lake | PVC Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.468200" lon="-80.136200"><name>PVC5</name><cmt>Badin Lake | PVC Tree</cmt><desc>Badin Lake | PVC Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.467500" lon="-80.135300"><name>PVC6</name><cmt>Badin Lake | PVC Tree</cmt><desc>Badin Lake | PVC Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.466000" lon="-80.075500"><name>PVC7</name><cmt>Badin Lake | PVC Tree</cmt><desc>Badin Lake | PVC Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.465600" lon="-80.071600"><name>PVC8</name><cmt>Badin Lake | PVC Tree</cmt><desc>Badin Lake | PVC Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.465400" lon="-80.084100"><name>PVC9</name><cmt>Badin Lake | PVC Tree</cmt><desc>Badin Lake | PVC Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.465100" lon="-80.071100"><name>PVC10</name><cmt>Badin Lake | PVC Tree</cmt><desc>Badin Lake | PVC Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.463500" lon="-80.130800"><name>PVC11</name><cmt>Badin Lake | PVC Tree</cmt><desc>Badin Lake | PVC Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.461800" lon="-80.128100"><name>PVC12</name><cmt>Badin Lake | PVC Tree</cmt><desc>Badin Lake | PVC Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.460700" lon="-80.078600"><name>PVC13</name><cmt>Badin Lake | PVC Tree</cmt><desc>Badin Lake | PVC Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.460600" lon="-80.079500"><name>PVC14</name><cmt>Badin Lake | PVC Tree</cmt><desc>Badin Lake | PVC Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.449700" lon="-80.078700"><name>PVC15</name><cmt>Badin Lake | PVC Tree</cmt><desc>Badin Lake | PVC Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.449200" lon="-80.122800"><name>PVC16</name><cmt>Badin Lake | PVC Tree</cmt><desc>Badin Lake | PVC Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.445600" lon="-80.075400"><name>PVC17</name><cmt>Badin Lake | PVC Tree</cmt><desc>Badin Lake | PVC Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.444500" lon="-80.122000"><name>PVC18</name><cmt>Badin Lake | PVC Tree</cmt><desc>Badin Lake | PVC Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.443400" lon="-80.073900"><name>PVC19</name><cmt>Badin Lake | PVC Tree</cmt><desc>Badin Lake | PVC Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.441000" lon="-80.118000"><name>PVC20</name><cmt>Badin Lake | PVC Tree</cmt><desc>Badin Lake | PVC Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.441000" lon="-80.085400"><name>PVC21</name><cmt>Badin Lake | PVC Tree</cmt><desc>Badin Lake | PVC Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.437700" lon="-80.079900"><name>PVC22</name><cmt>Badin Lake | PVC Tree</cmt><desc>Badin Lake | PVC Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.435200" lon="-80.083900"><name>PVC23</name><cmt>Badin Lake | PVC Tree</cmt><desc>Badin Lake | PVC Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.434800" lon="-80.104700"><name>PVC24</name><cmt>Badin Lake | PVC Tree</cmt><desc>Badin Lake | PVC Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.427300" lon="-80.093300"><name>PVC25</name><cmt>Badin Lake | PVC Tree</cmt><desc>Badin Lake | PVC Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.415200" lon="-80.106700"><name>PVC26</name><cmt>Badin Lake | PVC Tree</cmt><desc>Badin Lake | PVC Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.415000" lon="-80.104000"><name>PVC27</name><cmt>Badin Lake | PVC Tree</cmt><desc>Badin Lake | PVC Tree</desc><sym>Fishing Area</sym></wpt>
 </gpx>

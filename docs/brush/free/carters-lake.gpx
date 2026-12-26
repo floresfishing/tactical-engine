@@ -1,9 +1,56 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Flores Fishing" xmlns="http://www.topografix.com/GPX/1/1">
-<metadata><name>Carters Lake free sample</name></metadata>
-<wpt lat="34.628070" lon="-84.657420"><name>PALT5</name><desc>Carters Lake | Pallets</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="34.626950" lon="-84.618930"><name>PALT7</name><desc>Carters Lake | Pallets</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="34.619920" lon="-84.646350"><name>PVC8</name><desc>Carters Lake | PVC</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="34.606480" lon="-84.613240"><name>PALT20</name><desc>Carters Lake | Pallets</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="34.605220" lon="-84.654400"><name>PALT21</name><desc>Carters Lake | Pallets</desc><sym>Fishing Area</sym></wpt>
+<metadata><name>Carters Lake</name></metadata>
+<wpt lat="34.647120" lon="-84.653730"><name>PALT1</name><cmt>Carters Lake | Pallets | placed 2003 | PVC Pup Tent</cmt><desc>Carters Lake | Pallets | placed 2003 | PVC Pup Tent</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.634120" lon="-84.617980"><name>PVC1</name><cmt>Carters Lake | PVC tree | placed 2003 | PVC Trees</cmt><desc>Carters Lake | PVC tree | placed 2003 | PVC Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.633030" lon="-84.657140"><name>PALT2</name><cmt>Carters Lake | Pallets | placed 2015 | Plastic Pallet Tents</cmt><desc>Carters Lake | Pallets | placed 2015 | Plastic Pallet Tents</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.630830" lon="-84.627480"><name>PALT3</name><cmt>Carters Lake | Pallets | placed 2006 | Plastic Pallet Stacks</cmt><desc>Carters Lake | Pallets | placed 2006 | Plastic Pallet Stacks</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.628800" lon="-84.635750"><name>PALT4</name><cmt>Carters Lake | Pallets | placed 2008 | Plastic Pallet Tents</cmt><desc>Carters Lake | Pallets | placed 2008 | Plastic Pallet Tents</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.628070" lon="-84.657420"><name>PALT5</name><cmt>Carters Lake | Pallets | placed 2015 | Plastic Pallet Tents</cmt><desc>Carters Lake | Pallets | placed 2015 | Plastic Pallet Tents</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.627420" lon="-84.654080"><name>BRSH1</name><cmt>Carters Lake | Trees | placed 2008 | Christmas Trees and Pallets</cmt><desc>Carters Lake | Trees | placed 2008 | Christmas Trees and Pallets</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.627250" lon="-84.613480"><name>PALT6</name><cmt>Carters Lake | Pallets | placed 2008 | Plastic Pallet Tents</cmt><desc>Carters Lake | Pallets | placed 2008 | Plastic Pallet Tents</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.626950" lon="-84.618930"><name>PALT7</name><cmt>Carters Lake | Pallets | placed 2008 | Plastic Pallet Tents</cmt><desc>Carters Lake | Pallets | placed 2008 | Plastic Pallet Tents</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.625380" lon="-84.644800"><name>PALT8</name><cmt>Carters Lake | Pallets | placed 2003 | PVC Pup Tent</cmt><desc>Carters Lake | Pallets | placed 2003 | PVC Pup Tent</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.625180" lon="-84.655650"><name>PALT9</name><cmt>Carters Lake | Pallets | placed 2005 | PVC Pup Tent</cmt><desc>Carters Lake | Pallets | placed 2005 | PVC Pup Tent</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.623780" lon="-84.634350"><name>PVC2</name><cmt>Carters Lake | PVC | placed 2002 | PVC Cubes and Plastic Pallets</cmt><desc>Carters Lake | PVC | placed 2002 | PVC Cubes and Plastic Pallets</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.623670" lon="-84.660880"><name>PVC3</name><cmt>Carters Lake | PVC tree | placed 2007 | PVC Trees</cmt><desc>Carters Lake | PVC tree | placed 2007 | PVC Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.623400" lon="-84.654530"><name>PALT10</name><cmt>Carters Lake | Pallets | placed 2011 | Plastic Pallet Tents</cmt><desc>Carters Lake | Pallets | placed 2011 | Plastic Pallet Tents</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.623330" lon="-84.642010"><name>PVC4</name><cmt>Carters Lake | PVC | placed 2011 | PVC Cubes</cmt><desc>Carters Lake | PVC | placed 2011 | PVC Cubes</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.623320" lon="-84.620250"><name>PALT11</name><cmt>Carters Lake | Pallets | placed 2008 | Plastic Pallet Tents</cmt><desc>Carters Lake | Pallets | placed 2008 | Plastic Pallet Tents</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.622720" lon="-84.662640"><name>PVC5</name><cmt>Carters Lake | PVC | placed 2002 | PVC Cubes</cmt><desc>Carters Lake | PVC | placed 2002 | PVC Cubes</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.621480" lon="-84.667110"><name>PVC6</name><cmt>Carters Lake | PVC | placed 2002 | PVC Cubes</cmt><desc>Carters Lake | PVC | placed 2002 | PVC Cubes</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.620320" lon="-84.669080"><name>PVC7</name><cmt>Carters Lake | PVC tree | placed 2010 | PVC Trees</cmt><desc>Carters Lake | PVC tree | placed 2010 | PVC Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.620070" lon="-84.660950"><name>PALT12</name><cmt>Carters Lake | Pallets | placed 2011 | Plastic Pallet Tents</cmt><desc>Carters Lake | Pallets | placed 2011 | Plastic Pallet Tents</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.620070" lon="-84.642780"><name>PALT13</name><cmt>Carters Lake | Pallets | placed 2011 | Plastic Pallet Tents</cmt><desc>Carters Lake | Pallets | placed 2011 | Plastic Pallet Tents</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.619920" lon="-84.646350"><name>PVC8</name><cmt>Carters Lake | PVC | placed 2011 | PVC Cubes</cmt><desc>Carters Lake | PVC | placed 2011 | PVC Cubes</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.618580" lon="-84.613600"><name>PVC9</name><cmt>Carters Lake | PVC tree | placed 2005 | PVC Trees</cmt><desc>Carters Lake | PVC tree | placed 2005 | PVC Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.618400" lon="-84.631350"><name>PALT14</name><cmt>Carters Lake | Pallets | placed 2018 | Plastic Pallet Tents</cmt><desc>Carters Lake | Pallets | placed 2018 | Plastic Pallet Tents</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.617050" lon="-84.651990"><name>PVC10</name><cmt>Carters Lake | PVC tree | placed 2004 | PVC Trees</cmt><desc>Carters Lake | PVC tree | placed 2004 | PVC Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.616320" lon="-84.629870"><name>PVC11</name><cmt>Carters Lake | PVC | placed 2011 | PVC Cubes</cmt><desc>Carters Lake | PVC | placed 2011 | PVC Cubes</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.616220" lon="-84.645420"><name>PALT15</name><cmt>Carters Lake | Pallets | placed 2016 | Plastic Pallet Tents</cmt><desc>Carters Lake | Pallets | placed 2016 | Plastic Pallet Tents</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.615050" lon="-84.651020"><name>SPOT1</name><cmt>Carters Lake | placed 2003 | Chicken Cages</cmt><desc>Carters Lake | placed 2003 | Chicken Cages</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.613480" lon="-84.638020"><name>PALT16</name><cmt>Carters Lake | Pallets | placed 2005 | PVC Pup Tent</cmt><desc>Carters Lake | Pallets | placed 2005 | PVC Pup Tent</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.612570" lon="-84.651180"><name>PALT17</name><cmt>Carters Lake | Pallets | placed 2006 | Plastic Pallet stacks</cmt><desc>Carters Lake | Pallets | placed 2006 | Plastic Pallet stacks</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.611490" lon="-84.648610"><name>PVC12</name><cmt>Carters Lake | PVC | placed 2018 | PVC Cubes</cmt><desc>Carters Lake | PVC | placed 2018 | PVC Cubes</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.611350" lon="-84.612150"><name>PVC13</name><cmt>Carters Lake | PVC | placed 2011 | PVC Cubes</cmt><desc>Carters Lake | PVC | placed 2011 | PVC Cubes</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.611200" lon="-84.638620"><name>PVC14</name><cmt>Carters Lake | PVC | placed 2013 | PVC Cubes</cmt><desc>Carters Lake | PVC | placed 2013 | PVC Cubes</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.611180" lon="-84.653130"><name>PALT18</name><cmt>Carters Lake | Pallets | placed 2007 | Plastic Pallets and PVC Trees</cmt><desc>Carters Lake | Pallets | placed 2007 | Plastic Pallets and PVC Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.610650" lon="-84.661290"><name>SPOT2</name><cmt>Carters Lake | placed 2003 | Chicken Cages</cmt><desc>Carters Lake | placed 2003 | Chicken Cages</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.610270" lon="-84.641880"><name>SPDR1</name><cmt>Carters Lake | Porcupine attractors | placed 2016 | 45 Plastic Porcupines and 10 Plastic Pallet Tents</cmt><desc>Carters Lake | Porcupine attractors | placed 2016 | 45 Plastic Porcupines and 10 Plastic Pallet Tents</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.607680" lon="-84.641780"><name>PALT19</name><cmt>Carters Lake | Pallets | placed 2010 | Plastic Pallet Tents</cmt><desc>Carters Lake | Pallets | placed 2010 | Plastic Pallet Tents</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.606920" lon="-84.656700"><name>BRSH2</name><cmt>Carters Lake | Trees | placed 2003 | Shoreline Trees</cmt><desc>Carters Lake | Trees | placed 2003 | Shoreline Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.606480" lon="-84.613240"><name>PALT20</name><cmt>Carters Lake | Pallets | placed 2013 | Plastic Pallet Tents</cmt><desc>Carters Lake | Pallets | placed 2013 | Plastic Pallet Tents</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.605220" lon="-84.654400"><name>PALT21</name><cmt>Carters Lake | Pallets | placed 2006 | Plastic Pallet Stacks</cmt><desc>Carters Lake | Pallets | placed 2006 | Plastic Pallet Stacks</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.605150" lon="-84.659930"><name>BRSH3</name><cmt>Carters Lake | Trees | placed 2003 | Chicken Cages and Trees</cmt><desc>Carters Lake | Trees | placed 2003 | Chicken Cages and Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.605080" lon="-84.654690"><name>BRSH4</name><cmt>Carters Lake | Trees | placed 2003 | Shoreline Trees</cmt><desc>Carters Lake | Trees | placed 2003 | Shoreline Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.604370" lon="-84.656150"><name>BRSH5</name><cmt>Carters Lake | Trees | placed 2003 | Chicken Cages and Trees</cmt><desc>Carters Lake | Trees | placed 2003 | Chicken Cages and Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.604180" lon="-84.658040"><name>PVC15</name><cmt>Carters Lake | PVC | placed 1999 | PVC Cubes</cmt><desc>Carters Lake | PVC | placed 1999 | PVC Cubes</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.604050" lon="-84.630520"><name>PALT22</name><cmt>Carters Lake | Pallets | placed 2006 | Plastic Pallet Stacks</cmt><desc>Carters Lake | Pallets | placed 2006 | Plastic Pallet Stacks</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.603850" lon="-84.644300"><name>PALT23</name><cmt>Carters Lake | Pallets | placed 2010 | Plastic Pallet Tents</cmt><desc>Carters Lake | Pallets | placed 2010 | Plastic Pallet Tents</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.600950" lon="-84.634220"><name>PVC16</name><cmt>Carters Lake | PVC | placed 2002 | PVC Cubes</cmt><desc>Carters Lake | PVC | placed 2002 | PVC Cubes</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.600330" lon="-84.624110"><name>PALT24</name><cmt>Carters Lake | Pallets | placed 2006 | Plastic Pallet Stacks</cmt><desc>Carters Lake | Pallets | placed 2006 | Plastic Pallet Stacks</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.597030" lon="-84.641910"><name>PALT25</name><cmt>Carters Lake | Pallets | placed 2007 | Plastic Pallet Stacks</cmt><desc>Carters Lake | Pallets | placed 2007 | Plastic Pallet Stacks</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.596330" lon="-84.639200"><name>PVC17</name><cmt>Carters Lake | PVC tree | placed 2002 | PVC Trees</cmt><desc>Carters Lake | PVC tree | placed 2002 | PVC Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.596320" lon="-84.646150"><name>PVC18</name><cmt>Carters Lake | PVC tree | placed 2007 | PVC Trees</cmt><desc>Carters Lake | PVC tree | placed 2007 | PVC Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.593150" lon="-84.631710"><name>PVC19</name><cmt>Carters Lake | PVC | placed 2002 | PVC Cubes</cmt><desc>Carters Lake | PVC | placed 2002 | PVC Cubes</desc><sym>Fishing Area</sym></wpt>
 </gpx>

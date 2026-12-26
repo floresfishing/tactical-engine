@@ -1,14 +1,148 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Flores Fishing" xmlns="http://www.topografix.com/GPX/1/1">
-<metadata><name>Lake Lanier free sample</name></metadata>
-<wpt lat="34.390960" lon="-83.735430"><name>SPOT20</name><desc>Lake Lanier | The state didn&#x27;t say</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="34.380615" lon="-83.741289"><name>PALT9-10F</name><desc>Lake Lanier | Pallets</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="34.335405" lon="-83.797160"><name>SPOT45</name><desc>Lake Lanier | The state didn&#x27;t say</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="34.303860" lon="-83.941004"><name>SPOT51</name><desc>Lake Lanier | The state didn&#x27;t say</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="34.299542" lon="-83.872243"><name>SPOT55</name><desc>Lake Lanier | The state didn&#x27;t say</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="34.252414" lon="-83.914633"><name>PALT10-15F</name><desc>Lake Lanier | Pallets</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="34.232488" lon="-83.990180"><name>SPOT72</name><desc>Lake Lanier | The state didn&#x27;t say</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="34.222992" lon="-83.999337"><name>SPOT76</name><desc>Lake Lanier | The state didn&#x27;t say</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="34.166503" lon="-84.072531"><name>SPOT94</name><desc>Lake Lanier | The state didn&#x27;t say</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="34.155034" lon="-84.056684"><name>SPOT104</name><desc>Lake Lanier | The state didn&#x27;t say</desc><sym>Fishing Area</sym></wpt>
+<metadata><name>Lanier Lake</name></metadata>
+<wpt lat="34.398276" lon="-83.731797"><name>SPOT1</name><cmt>Lanier Lake | placed 2020</cmt><desc>Lanier Lake | placed 2020</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.398246" lon="-83.731824"><name>SPOT2</name><cmt>Lanier Lake | placed 2020</cmt><desc>Lanier Lake | placed 2020</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.398212" lon="-83.731122"><name>PALT1-10F</name><cmt>Lanier Lake | Pallets | 10 ft | placed 2019 | Two large tents, six small.</cmt><desc>Lanier Lake | Pallets | 10 ft | placed 2019 | Two large tents, six small.</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.397942" lon="-83.731742"><name>SPOT3</name><cmt>Lanier Lake | placed 2020</cmt><desc>Lanier Lake | placed 2020</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.397870" lon="-83.731832"><name>SPOT4</name><cmt>Lanier Lake | placed 2020</cmt><desc>Lanier Lake | placed 2020</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.395310" lon="-83.733070"><name>SPOT5</name><cmt>Lanier Lake | placed 2020</cmt><desc>Lanier Lake | placed 2020</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.395290" lon="-83.733000"><name>SPOT6</name><cmt>Lanier Lake | placed 2020</cmt><desc>Lanier Lake | placed 2020</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.394800" lon="-83.738670"><name>SPOT7</name><cmt>Lanier Lake | placed 2020 | Shoreline length is meters</cmt><desc>Lanier Lake | placed 2020 | Shoreline length is meters</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.394799" lon="-83.732808"><name>PALT2-9F</name><cmt>Lanier Lake | Pallets | 9 ft | placed 2019 | Two large and six small plastic pallet tents.</cmt><desc>Lanier Lake | Pallets | 9 ft | placed 2019 | Two large and six small plastic pallet tents.</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.394620" lon="-83.734030"><name>SPOT8</name><cmt>Lanier Lake | placed 2020</cmt><desc>Lanier Lake | placed 2020</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.394560" lon="-83.734170"><name>SPOT9</name><cmt>Lanier Lake | placed 2020</cmt><desc>Lanier Lake | placed 2020</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.394200" lon="-83.738960"><name>SPOT10</name><cmt>Lanier Lake | placed 2020 | shoreline length is in feet</cmt><desc>Lanier Lake | placed 2020 | shoreline length is in feet</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.393066" lon="-83.733802"><name>SPOT11</name><cmt>Lanier Lake | placed 2020</cmt><desc>Lanier Lake | placed 2020</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.393058" lon="-83.987105"><name>SPOT12</name><cmt>Lanier Lake</cmt><desc>Lanier Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.393050" lon="-83.738290"><name>SPOT13</name><cmt>Lanier Lake | placed 2020</cmt><desc>Lanier Lake | placed 2020</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.393037" lon="-83.733817"><name>SPOT14</name><cmt>Lanier Lake | placed 2020</cmt><desc>Lanier Lake | placed 2020</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.392980" lon="-83.733790"><name>SPOT15</name><cmt>Lanier Lake | placed 2020</cmt><desc>Lanier Lake | placed 2020</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.392970" lon="-83.733790"><name>SPOT16</name><cmt>Lanier Lake | placed 2020</cmt><desc>Lanier Lake | placed 2020</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.392950" lon="-83.738200"><name>SPOT17</name><cmt>Lanier Lake | placed 2020</cmt><desc>Lanier Lake | placed 2020</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.392824" lon="-83.986339"><name>SPOT18</name><cmt>Lanier Lake</cmt><desc>Lanier Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.392368" lon="-83.733124"><name>PALT3-8F</name><cmt>Lanier Lake | Pallets | 8 ft | placed 2019 | Two large and six small plastic pallet tents.</cmt><desc>Lanier Lake | Pallets | 8 ft | placed 2019 | Two large and six small plastic pallet tents.</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.392362" lon="-83.739352"><name>PALT4-8F</name><cmt>Lanier Lake | Pallets | 8 ft | placed 2019 | six small and two large plastic pallet tents.</cmt><desc>Lanier Lake | Pallets | 8 ft | placed 2019 | six small and two large plastic pallet tents.</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.391345" lon="-83.739011"><name>BAMB1-10F</name><cmt>Lanier Lake | Bamboo Structure | 10 ft | placed 2022 | Experimental Bamboo fish attractor design</cmt><desc>Lanier Lake | Bamboo Structure | 10 ft | placed 2022 | Experimental Bamboo fish attractor design</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.391255" lon="-83.738965"><name>PVC1-11F</name><cmt>Lanier Lake | PVC | 11 ft | placed 2019</cmt><desc>Lanier Lake | PVC | 11 ft | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.390990" lon="-83.735440"><name>SPOT19</name><cmt>Lanier Lake | placed 2020</cmt><desc>Lanier Lake | placed 2020</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.390960" lon="-83.735430"><name>SPOT20</name><cmt>Lanier Lake | placed 2020</cmt><desc>Lanier Lake | placed 2020</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.390840" lon="-83.738960"><name>SPOT21</name><cmt>Lanier Lake | placed 2020</cmt><desc>Lanier Lake | placed 2020</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.390813" lon="-83.735908"><name>PALT5-15F</name><cmt>Lanier Lake | Pallets | 15 ft | placed 2019 | Six small and two large plastic pallet tents.</cmt><desc>Lanier Lake | Pallets | 15 ft | placed 2019 | Six small and two large plastic pallet tents.</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.390810" lon="-83.738940"><name>SPOT22</name><cmt>Lanier Lake | placed 2020</cmt><desc>Lanier Lake | placed 2020</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.390330" lon="-83.738400"><name>SPOT23</name><cmt>Lanier Lake | placed 2020</cmt><desc>Lanier Lake | placed 2020</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.390297" lon="-83.738018"><name>PALT6-10F</name><cmt>Lanier Lake | Pallets | 10 ft | placed 2019 | Two large and six small plastic pallet tents.</cmt><desc>Lanier Lake | Pallets | 10 ft | placed 2019 | Two large and six small plastic pallet tents.</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.390100" lon="-83.738550"><name>SPOT24</name><cmt>Lanier Lake | placed 2020</cmt><desc>Lanier Lake | placed 2020</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.388594" lon="-83.741708"><name>SPOT25</name><cmt>Lanier Lake | placed 2020</cmt><desc>Lanier Lake | placed 2020</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.388588" lon="-83.741729"><name>SPOT26</name><cmt>Lanier Lake | placed 2020</cmt><desc>Lanier Lake | placed 2020</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.388524" lon="-83.739215"><name>PALT7-8F</name><cmt>Lanier Lake | Pallets | 8 ft | placed 2019 | Two large and six small plastic pallet tents</cmt><desc>Lanier Lake | Pallets | 8 ft | placed 2019 | Two large and six small plastic pallet tents</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.388212" lon="-83.741377"><name>PALT8-7F</name><cmt>Lanier Lake | Pallets | 7 ft | placed 2019 | Small and large plastic pallet tents</cmt><desc>Lanier Lake | Pallets | 7 ft | placed 2019 | Small and large plastic pallet tents</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.387241" lon="-83.738966"><name>PVC2-10F</name><cmt>Lanier Lake | PVC tree | 10 ft | placed 2019 | two large PVC trees, six small plastic pallet tents around perimeter.</cmt><desc>Lanier Lake | PVC tree | 10 ft | placed 2019 | two large PVC trees, six small plastic pallet tents around perimeter.</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.382956" lon="-83.737908"><name>SPOT27</name><cmt>Lanier Lake | placed 2020 | 1 mat</cmt><desc>Lanier Lake | placed 2020 | 1 mat</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.382943" lon="-83.737920"><name>SPOT28</name><cmt>Lanier Lake | placed 2020</cmt><desc>Lanier Lake | placed 2020</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.382841" lon="-83.734203"><name>PVC3-10F</name><cmt>Lanier Lake | PVC | 10 ft | placed 2022 | GA cubes</cmt><desc>Lanier Lake | PVC | 10 ft | placed 2022 | GA cubes</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.380615" lon="-83.741289"><name>PALT9-10F</name><cmt>Lanier Lake | Pallets | 10 ft | placed 2022 | Plastic Pallet tents enhanced with Bamboo</cmt><desc>Lanier Lake | Pallets | 10 ft | placed 2022 | Plastic Pallet tents enhanced with Bamboo</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.358372" lon="-83.829189"><name>SPOT29</name><cmt>Lanier Lake</cmt><desc>Lanier Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.354676" lon="-83.783454"><name>SPOT30</name><cmt>Lanier Lake</cmt><desc>Lanier Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.353995" lon="-84.019656"><name>BRSH1</name><cmt>Lanier Lake | Trees | Tree</cmt><desc>Lanier Lake | Trees | Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.353977" lon="-84.019052"><name>BRSH2</name><cmt>Lanier Lake | Trees | Tree</cmt><desc>Lanier Lake | Trees | Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.353458" lon="-84.018803"><name>BRSH3</name><cmt>Lanier Lake | Trees | Tree</cmt><desc>Lanier Lake | Trees | Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.352821" lon="-83.846337"><name>SPOT31</name><cmt>Lanier Lake</cmt><desc>Lanier Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.352809" lon="-84.018699"><name>BRSH4</name><cmt>Lanier Lake | Trees | Tree</cmt><desc>Lanier Lake | Trees | Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.352715" lon="-83.847114"><name>SPOT32</name><cmt>Lanier Lake</cmt><desc>Lanier Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.352426" lon="-83.848022"><name>SPOT33</name><cmt>Lanier Lake</cmt><desc>Lanier Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.351109" lon="-83.794831"><name>SPOT34</name><cmt>Lanier Lake</cmt><desc>Lanier Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.350963" lon="-83.793911"><name>SPOT35</name><cmt>Lanier Lake</cmt><desc>Lanier Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.350684" lon="-83.788621"><name>SPOT36</name><cmt>Lanier Lake</cmt><desc>Lanier Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.345614" lon="-83.791864"><name>SPOT37</name><cmt>Lanier Lake</cmt><desc>Lanier Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.345168" lon="-83.794455"><name>SPOT38</name><cmt>Lanier Lake</cmt><desc>Lanier Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.341910" lon="-83.797517"><name>SPOT39</name><cmt>Lanier Lake</cmt><desc>Lanier Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.339317" lon="-83.888055"><name>BAMB2-20F</name><cmt>Lanier Lake | Bamboo Fish Attractor with 4' PVC base | 20 ft | placed 2024 | Deployed by the North Georgia Crappie Angler club</cmt><desc>Lanier Lake | Bamboo Fish Attractor with 4' PVC base | 20 ft | placed 2024 | Deployed by the North Georgia Crappie Angler club</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.339190" lon="-83.797414"><name>SPOT40</name><cmt>Lanier Lake</cmt><desc>Lanier Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.337616" lon="-83.883733"><name>BAMB3-20F</name><cmt>Lanier Lake | Bamboo Fish Attractor on 4' PVC base | 20 ft | placed 2024 | Deployed by North Georgia Crappie Angler Club</cmt><desc>Lanier Lake | Bamboo Fish Attractor on 4' PVC base | 20 ft | placed 2024 | Deployed by North Georgia Crappie Angler Club</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.337549" lon="-83.799089"><name>SPOT41</name><cmt>Lanier Lake</cmt><desc>Lanier Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.337381" lon="-83.798391"><name>SPOT42</name><cmt>Lanier Lake | placed 2022</cmt><desc>Lanier Lake | placed 2022</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.337172" lon="-83.888373"><name>SPOT43</name><cmt>Lanier Lake</cmt><desc>Lanier Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.336760" lon="-83.797973"><name>SPOT44</name><cmt>Lanier Lake</cmt><desc>Lanier Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.335405" lon="-83.797160"><name>SPOT45</name><cmt>Lanier Lake | placed 2022</cmt><desc>Lanier Lake | placed 2022</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.334879" lon="-83.881802"><name>SPOT46</name><cmt>Lanier Lake</cmt><desc>Lanier Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.334413" lon="-83.879190"><name>PVC4-20F</name><cmt>Lanier Lake | Bamaboo fish attractor with 4' PVC base | 20 ft | placed 2023 | Deployed by North Georgia Crappie Angler club</cmt><desc>Lanier Lake | Bamaboo fish attractor with 4' PVC base | 20 ft | placed 2023 | Deployed by North Georgia Crappie Angler club</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.334114" lon="-83.879388"><name>BAMB4</name><cmt>Lanier Lake | Bamboo attractor on 4' PVC base | placed 2023 | Deployed by North Georgia Crappie Angler Club members</cmt><desc>Lanier Lake | Bamboo attractor on 4' PVC base | placed 2023 | Deployed by North Georgia Crappie Angler Club members</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.333892" lon="-83.964058"><name>SPOT47</name><cmt>Lanier Lake</cmt><desc>Lanier Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.332924" lon="-83.949062"><name>SPOT48</name><cmt>Lanier Lake</cmt><desc>Lanier Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.332562" lon="-83.879152"><name>BAMB5-20F</name><cmt>Lanier Lake | Bamboo Tree Fish Attractor on 4' PVC base | 20 ft | placed 2024 | Deployed by North Georgia Crappie Angler Club members</cmt><desc>Lanier Lake | Bamboo Tree Fish Attractor on 4' PVC base | 20 ft | placed 2024 | Deployed by North Georgia Crappie Angler Club members</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.329738" lon="-83.875127"><name>SPOT49</name><cmt>Lanier Lake</cmt><desc>Lanier Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.313845" lon="-83.945664"><name>BRSH5</name><cmt>Lanier Lake | Trees | Tree</cmt><desc>Lanier Lake | Trees | Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.313527" lon="-83.941295"><name>BRSH6</name><cmt>Lanier Lake | Trees | Tree</cmt><desc>Lanier Lake | Trees | Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.313259" lon="-83.944961"><name>BRSH7</name><cmt>Lanier Lake | Trees | Tree</cmt><desc>Lanier Lake | Trees | Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.313110" lon="-83.941799"><name>BRSH8</name><cmt>Lanier Lake | Trees | Tree</cmt><desc>Lanier Lake | Trees | Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.312985" lon="-83.945192"><name>BRSH9</name><cmt>Lanier Lake | Trees | Tree</cmt><desc>Lanier Lake | Trees | Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.312939" lon="-83.946184"><name>BRSH10</name><cmt>Lanier Lake | Trees | Tree</cmt><desc>Lanier Lake | Trees | Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.311817" lon="-83.945626"><name>BRSH11</name><cmt>Lanier Lake | Trees | Tree</cmt><desc>Lanier Lake | Trees | Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.307930" lon="-83.876263"><name>SPOT50</name><cmt>Lanier Lake</cmt><desc>Lanier Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.303860" lon="-83.941004"><name>SPOT51</name><cmt>Lanier Lake</cmt><desc>Lanier Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.303599" lon="-83.939967"><name>SPOT52</name><cmt>Lanier Lake</cmt><desc>Lanier Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.303257" lon="-83.941351"><name>SPOT53</name><cmt>Lanier Lake</cmt><desc>Lanier Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.302912" lon="-83.940626"><name>SPOT54</name><cmt>Lanier Lake</cmt><desc>Lanier Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.299542" lon="-83.872243"><name>SPOT55</name><cmt>Lanier Lake</cmt><desc>Lanier Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.296264" lon="-83.870256"><name>SPOT56</name><cmt>Lanier Lake</cmt><desc>Lanier Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.285489" lon="-83.906113"><name>SPOT57</name><cmt>Lanier Lake</cmt><desc>Lanier Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.285396" lon="-83.906910"><name>SPOT58</name><cmt>Lanier Lake</cmt><desc>Lanier Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.252414" lon="-83.914633"><name>PALT10-15F</name><cmt>Lanier Lake | Pallets | 15 ft | placed 2025</cmt><desc>Lanier Lake | Pallets | 15 ft | placed 2025</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.252333" lon="-83.914850"><name>PALT11-15F</name><cmt>Lanier Lake | Pallets | 15 ft | placed 2025</cmt><desc>Lanier Lake | Pallets | 15 ft | placed 2025</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.252264" lon="-83.914997"><name>PALT12-15F</name><cmt>Lanier Lake | Pallets | 15 ft | placed 2025</cmt><desc>Lanier Lake | Pallets | 15 ft | placed 2025</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.247375" lon="-84.041544"><name>SPOT59</name><cmt>Lanier Lake</cmt><desc>Lanier Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.247223" lon="-84.040694"><name>SPOT60</name><cmt>Lanier Lake</cmt><desc>Lanier Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.246808" lon="-84.041803"><name>SPOT61</name><cmt>Lanier Lake</cmt><desc>Lanier Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.246719" lon="-84.040893"><name>SPOT62</name><cmt>Lanier Lake</cmt><desc>Lanier Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.243160" lon="-84.048287"><name>SPOT63</name><cmt>Lanier Lake</cmt><desc>Lanier Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.242958" lon="-84.047757"><name>SPOT64</name><cmt>Lanier Lake</cmt><desc>Lanier Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.242731" lon="-84.047211"><name>SPOT65</name><cmt>Lanier Lake</cmt><desc>Lanier Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.242604" lon="-84.046619"><name>SPOT66</name><cmt>Lanier Lake</cmt><desc>Lanier Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.240908" lon="-84.049230"><name>SPOT67</name><cmt>Lanier Lake | placed 2025</cmt><desc>Lanier Lake | placed 2025</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.240873" lon="-84.049326"><name>SPOT68</name><cmt>Lanier Lake | placed 2025</cmt><desc>Lanier Lake | placed 2025</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.232666" lon="-83.990263"><name>SPOT69</name><cmt>Lanier Lake</cmt><desc>Lanier Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.232529" lon="-83.989700"><name>SPOT70</name><cmt>Lanier Lake</cmt><desc>Lanier Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.232515" lon="-83.990826"><name>SPOT71</name><cmt>Lanier Lake</cmt><desc>Lanier Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.232488" lon="-83.990180"><name>SPOT72</name><cmt>Lanier Lake</cmt><desc>Lanier Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.232399" lon="-83.990614"><name>SPOT73</name><cmt>Lanier Lake</cmt><desc>Lanier Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.226975" lon="-83.936620"><name>SPOT74</name><cmt>Lanier Lake</cmt><desc>Lanier Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.223308" lon="-83.950062"><name>SPOT75</name><cmt>Lanier Lake</cmt><desc>Lanier Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.222992" lon="-83.999337"><name>SPOT76</name><cmt>Lanier Lake</cmt><desc>Lanier Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.222218" lon="-83.998019"><name>SPOT77</name><cmt>Lanier Lake</cmt><desc>Lanier Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.221170" lon="-84.110109"><name>SPOT78</name><cmt>Lanier Lake | placed 2023</cmt><desc>Lanier Lake | placed 2023</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.220112" lon="-84.109449"><name>SPOT79</name><cmt>Lanier Lake | placed 2023</cmt><desc>Lanier Lake | placed 2023</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.219910" lon="-84.109062"><name>SPOT80</name><cmt>Lanier Lake | placed 2023</cmt><desc>Lanier Lake | placed 2023</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.219513" lon="-84.109973"><name>SPOT81</name><cmt>Lanier Lake | placed 2023</cmt><desc>Lanier Lake | placed 2023</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.188812" lon="-83.981249"><name>BRSH12</name><cmt>Lanier Lake | Trees | Tree</cmt><desc>Lanier Lake | Trees | Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.186370" lon="-83.989848"><name>BRSH13</name><cmt>Lanier Lake | Trees | Tree</cmt><desc>Lanier Lake | Trees | Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.185883" lon="-83.981558"><name>BRSH14</name><cmt>Lanier Lake | Trees | Tree</cmt><desc>Lanier Lake | Trees | Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.185882" lon="-83.980752"><name>BRSH15</name><cmt>Lanier Lake | Trees | Tree</cmt><desc>Lanier Lake | Trees | Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.185528" lon="-83.986258"><name>BRSH16</name><cmt>Lanier Lake | Trees | Tree</cmt><desc>Lanier Lake | Trees | Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.181023" lon="-83.941101"><name>SPOT82</name><cmt>Lanier Lake | placed 2021 | New location</cmt><desc>Lanier Lake | placed 2021 | New location</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.180373" lon="-83.941499"><name>SPOT83</name><cmt>Lanier Lake | placed 2021 | Observed good holdover of WW from planting a month prior.</cmt><desc>Lanier Lake | placed 2021 | Observed good holdover of WW from planting a month prior.</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.180320" lon="-83.941673"><name>SPOT84</name><cmt>Lanier Lake | placed 2021</cmt><desc>Lanier Lake | placed 2021</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.179689" lon="-83.939285"><name>SPOT85</name><cmt>Lanier Lake | placed 2021</cmt><desc>Lanier Lake | placed 2021</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.179114" lon="-83.940460"><name>SPOT86</name><cmt>Lanier Lake | placed 2021 | Observed holdover of WW from planting efforts a month prior</cmt><desc>Lanier Lake | placed 2021 | Observed holdover of WW from planting efforts a month prior</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.179084" lon="-83.940785"><name>SPOT87</name><cmt>Lanier Lake | placed 2021</cmt><desc>Lanier Lake | placed 2021</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.179046" lon="-83.937827"><name>SPOT88</name><cmt>Lanier Lake | placed 2021</cmt><desc>Lanier Lake | placed 2021</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.178997" lon="-83.937863"><name>SPOT89</name><cmt>Lanier Lake | placed 2021 | Observed excellent growth and condition (color) of WW previously planted at this site</cmt><desc>Lanier Lake | placed 2021 | Observed excellent growth and condition (color) of WW previously planted at this site</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.168402" lon="-84.072614"><name>SPOT90</name><cmt>Lanier Lake</cmt><desc>Lanier Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.167511" lon="-84.011043"><name>SPOT91</name><cmt>Lanier Lake</cmt><desc>Lanier Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.166682" lon="-84.016267"><name>SPOT92</name><cmt>Lanier Lake</cmt><desc>Lanier Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.166527" lon="-84.015808"><name>SPOT93</name><cmt>Lanier Lake</cmt><desc>Lanier Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.166503" lon="-84.072531"><name>SPOT94</name><cmt>Lanier Lake</cmt><desc>Lanier Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.166436" lon="-84.010471"><name>SPOT95</name><cmt>Lanier Lake</cmt><desc>Lanier Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.166195" lon="-84.017775"><name>SPOT96</name><cmt>Lanier Lake</cmt><desc>Lanier Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.165794" lon="-84.011405"><name>SPOT97</name><cmt>Lanier Lake</cmt><desc>Lanier Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.165764" lon="-84.016527"><name>SPOT98</name><cmt>Lanier Lake</cmt><desc>Lanier Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.161972" lon="-84.017294"><name>SPOT99</name><cmt>Lanier Lake</cmt><desc>Lanier Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.161893" lon="-84.013893"><name>SPOT100</name><cmt>Lanier Lake</cmt><desc>Lanier Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.161578" lon="-84.016822"><name>SPOT101</name><cmt>Lanier Lake</cmt><desc>Lanier Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.161142" lon="-84.014196"><name>SPOT102</name><cmt>Lanier Lake</cmt><desc>Lanier Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.160476" lon="-84.015732"><name>SPOT103</name><cmt>Lanier Lake</cmt><desc>Lanier Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.155034" lon="-84.056684"><name>SPOT104</name><cmt>Lanier Lake</cmt><desc>Lanier Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.154200" lon="-84.056652"><name>SPOT105</name><cmt>Lanier Lake</cmt><desc>Lanier Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.154106" lon="-84.060029"><name>SPOT106</name><cmt>Lanier Lake</cmt><desc>Lanier Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.153801" lon="-84.060263"><name>SPOT107</name><cmt>Lanier Lake</cmt><desc>Lanier Lake</desc><sym>Fishing Area</sym></wpt>
 </gpx>

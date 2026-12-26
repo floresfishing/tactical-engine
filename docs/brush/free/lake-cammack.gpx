@@ -1,8 +1,45 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Flores Fishing" xmlns="http://www.topografix.com/GPX/1/1">
-<metadata><name>Lake Cammack free sample</name></metadata>
-<wpt lat="36.211200" lon="-79.413300"><name>PVC6-15F</name><desc>Lake Cammack | PVC Barrel</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="36.194600" lon="-79.408400"><name>PVC14-14F</name><desc>Lake Cammack | PVC Barrel</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="36.192200" lon="-79.406900"><name>PVC15-12F</name><desc>Lake Cammack | PVC Barrel</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="36.186643" lon="-79.415382"><name>SPOT9-20F</name><desc>Lake Cammack | Other</desc><sym>Fishing Area</sym></wpt>
+<metadata><name>Lake Cammack</name></metadata>
+<wpt lat="36.219814" lon="-79.409970"><name>BRSH1</name><cmt>Lake Cammack | Cut and Cabled Tree</cmt><desc>Lake Cammack | Cut and Cabled Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.217100" lon="-79.409700"><name>PVC1-11F</name><cmt>Lake Cammack | Georgia DNR Design Plastic Attractor | 11 ft</cmt><desc>Lake Cammack | Georgia DNR Design Plastic Attractor | 11 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.215800" lon="-79.411100"><name>PVC2-12F</name><cmt>Lake Cammack | PVC Barrel | 12 ft</cmt><desc>Lake Cammack | PVC Barrel | 12 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.215116" lon="-79.414929"><name>BRSH2</name><cmt>Lake Cammack | Cut and Cabled Tree</cmt><desc>Lake Cammack | Cut and Cabled Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.215000" lon="-79.427100"><name>PVC3</name><cmt>Lake Cammack | PVC Barrel</cmt><desc>Lake Cammack | PVC Barrel</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.214900" lon="-79.414700"><name>SPDR1-12F</name><cmt>Lake Cammack | Porcupine | 12 ft</cmt><desc>Lake Cammack | Porcupine | 12 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.214457" lon="-79.428064"><name>BRSH3</name><cmt>Lake Cammack | Cut and Cabled Tree</cmt><desc>Lake Cammack | Cut and Cabled Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.214070" lon="-79.414657"><name>SPOT1-11F</name><cmt>Lake Cammack | Other | 11 ft</cmt><desc>Lake Cammack | Other | 11 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.214008" lon="-79.414670"><name>SPOT2-10F</name><cmt>Lake Cammack | Other | 10 ft</cmt><desc>Lake Cammack | Other | 10 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.214000" lon="-79.413900"><name>PVC4-14F</name><cmt>Lake Cammack | PVC Barrel | 14 ft</cmt><desc>Lake Cammack | PVC Barrel | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.213963" lon="-79.414660"><name>SPOT3-9F</name><cmt>Lake Cammack | Other | 9 ft</cmt><desc>Lake Cammack | Other | 9 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.213900" lon="-79.414800"><name>PVC5-14F</name><cmt>Lake Cammack | Georgia DNR Design Plastic Attractor | 14 ft</cmt><desc>Lake Cammack | Georgia DNR Design Plastic Attractor | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.212763" lon="-79.428679"><name>BRSH4</name><cmt>Lake Cammack | Cut and Cabled Tree</cmt><desc>Lake Cammack | Cut and Cabled Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.211200" lon="-79.413300"><name>PVC6-15F</name><cmt>Lake Cammack | PVC Barrel | 15 ft</cmt><desc>Lake Cammack | PVC Barrel | 15 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.211199" lon="-79.424423"><name>BRSH5</name><cmt>Lake Cammack | Cut and Cabled Tree</cmt><desc>Lake Cammack | Cut and Cabled Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.209900" lon="-79.423600"><name>PVC7</name><cmt>Lake Cammack | PVC Barrel</cmt><desc>Lake Cammack | PVC Barrel</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.204800" lon="-79.418100"><name>PVC8-15F</name><cmt>Lake Cammack | PVC Barrel | 15 ft</cmt><desc>Lake Cammack | PVC Barrel | 15 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.203660" lon="-79.420093"><name>SPOT4-13F</name><cmt>Lake Cammack | Other | 13 ft</cmt><desc>Lake Cammack | Other | 13 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.203659" lon="-79.420057"><name>SPOT5-15F</name><cmt>Lake Cammack | Other | 15 ft</cmt><desc>Lake Cammack | Other | 15 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.203633" lon="-79.420083"><name>SPDR2-15F</name><cmt>Lake Cammack | Porcupine | 15 ft</cmt><desc>Lake Cammack | Porcupine | 15 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.203599" lon="-79.420080"><name>SPOT6-11F</name><cmt>Lake Cammack | Other | 11 ft</cmt><desc>Lake Cammack | Other | 11 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.203500" lon="-79.422200"><name>PVC9-15F</name><cmt>Lake Cammack | PVC Barrel | 15 ft</cmt><desc>Lake Cammack | PVC Barrel | 15 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.200500" lon="-79.417100"><name>PVC10-14F</name><cmt>Lake Cammack | PVC Barrel | 14 ft</cmt><desc>Lake Cammack | PVC Barrel | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.198400" lon="-79.410300"><name>PVC11</name><cmt>Lake Cammack | PVC Barrel</cmt><desc>Lake Cammack | PVC Barrel</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.196700" lon="-79.414200"><name>MOSS1-12F</name><cmt>Lake Cammack | Mossback | 12 ft</cmt><desc>Lake Cammack | Mossback | 12 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.196700" lon="-79.408700"><name>MOSS2-13F</name><cmt>Lake Cammack | Mossback | 13 ft</cmt><desc>Lake Cammack | Mossback | 13 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.195524" lon="-79.410843"><name>SPOT7-24F</name><cmt>Lake Cammack | Other | 24 ft</cmt><desc>Lake Cammack | Other | 24 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.195200" lon="-79.413800"><name>PVC12-13F</name><cmt>Lake Cammack | PVC Barrel | 13 ft</cmt><desc>Lake Cammack | PVC Barrel | 13 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.194800" lon="-79.408500"><name>PVC13-12F</name><cmt>Lake Cammack | PVC Barrel | 12 ft</cmt><desc>Lake Cammack | PVC Barrel | 12 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.194600" lon="-79.408400"><name>PVC14-14F</name><cmt>Lake Cammack | PVC Barrel | 14 ft</cmt><desc>Lake Cammack | PVC Barrel | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.192200" lon="-79.406900"><name>PVC15-12F</name><cmt>Lake Cammack | PVC Barrel | 12 ft</cmt><desc>Lake Cammack | PVC Barrel | 12 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.192200" lon="-79.406800"><name>MOSS3-11F</name><cmt>Lake Cammack | Mossback | 11 ft</cmt><desc>Lake Cammack | Mossback | 11 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.192100" lon="-79.407100"><name>PVC16-11F</name><cmt>Lake Cammack | PVC Barrel | 11 ft</cmt><desc>Lake Cammack | PVC Barrel | 11 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.192100" lon="-79.407000"><name>PVC17</name><cmt>Lake Cammack | PVC Barrel</cmt><desc>Lake Cammack | PVC Barrel</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.190300" lon="-79.415000"><name>PVC18-12F</name><cmt>Lake Cammack | PVC Barrel | 12 ft</cmt><desc>Lake Cammack | PVC Barrel | 12 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.186677" lon="-79.415316"><name>SPOT8-18F</name><cmt>Lake Cammack | Other | 18 ft</cmt><desc>Lake Cammack | Other | 18 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.186643" lon="-79.415382"><name>SPOT9-20F</name><cmt>Lake Cammack | Other | 20 ft</cmt><desc>Lake Cammack | Other | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.186639" lon="-79.415452"><name>SPOT10-15F</name><cmt>Lake Cammack | Other | 15 ft</cmt><desc>Lake Cammack | Other | 15 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.186200" lon="-79.410300"><name>PVC19-12F</name><cmt>Lake Cammack | PVC Barrel | 12 ft</cmt><desc>Lake Cammack | PVC Barrel | 12 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.185237" lon="-79.413726"><name>BRSH6</name><cmt>Lake Cammack | Cut and Cabled Tree</cmt><desc>Lake Cammack | Cut and Cabled Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.180045" lon="-79.414559"><name>BRSH7-9F</name><cmt>Lake Cammack | Cut and Cabled Tree | 9 ft</cmt><desc>Lake Cammack | Cut and Cabled Tree | 9 ft</desc><sym>Fishing Area</sym></wpt>
 </gpx>

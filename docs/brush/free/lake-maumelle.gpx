@@ -1,9 +1,54 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Flores Fishing" xmlns="http://www.topografix.com/GPX/1/1">
-<metadata><name>Lake Maumelle free sample</name></metadata>
-<wpt lat="34.897863" lon="-92.581865"><name>PVC2</name><desc>Lake Maumelle | PVC</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="34.895669" lon="-92.577915"><name>PVC7</name><desc>Lake Maumelle | PVC</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="34.883992" lon="-92.637401"><name>PVC10</name><desc>Lake Maumelle | PVC</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="34.875633" lon="-92.647803"><name>PVC17</name><desc>Lake Maumelle | PVC</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="34.861381" lon="-92.529958"><name>PVC46</name><desc>Lake Maumelle | PVC</desc><sym>Fishing Area</sym></wpt>
+<metadata><name>Maumelle Lake</name></metadata>
+<wpt lat="34.901284" lon="-92.558803"><name>PVC1</name><cmt>Maumelle Lake | PVC</cmt><desc>Maumelle Lake | PVC</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.897863" lon="-92.581865"><name>PVC2</name><cmt>Maumelle Lake | PVC | GPS Data collected by Ben Batten</cmt><desc>Maumelle Lake | PVC | GPS Data collected by Ben Batten</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.897426" lon="-92.558631"><name>PVC3</name><cmt>Maumelle Lake | PVC | GPS Data collected by Ben Batten</cmt><desc>Maumelle Lake | PVC | GPS Data collected by Ben Batten</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.897325" lon="-92.581254"><name>PVC4</name><cmt>Maumelle Lake | PVC | GPS Data collected by Ben Batten</cmt><desc>Maumelle Lake | PVC | GPS Data collected by Ben Batten</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.896765" lon="-92.595432"><name>PVC5</name><cmt>Maumelle Lake | PVC</cmt><desc>Maumelle Lake | PVC</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.895912" lon="-92.578075"><name>PVC6</name><cmt>Maumelle Lake | PVC</cmt><desc>Maumelle Lake | PVC</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.895669" lon="-92.577915"><name>PVC7</name><cmt>Maumelle Lake | PVC</cmt><desc>Maumelle Lake | PVC</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.889376" lon="-92.614344"><name>PVC8</name><cmt>Maumelle Lake | PVC | GPS Data collected by Ben Batten</cmt><desc>Maumelle Lake | PVC | GPS Data collected by Ben Batten</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.887752" lon="-92.596194"><name>PVC9</name><cmt>Maumelle Lake | PVC | GPS Data collected by Ben Batten</cmt><desc>Maumelle Lake | PVC | GPS Data collected by Ben Batten</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.883992" lon="-92.637401"><name>PVC10</name><cmt>Maumelle Lake | PVC | GPS Data collected by Ben Batten</cmt><desc>Maumelle Lake | PVC | GPS Data collected by Ben Batten</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.881871" lon="-92.548536"><name>PVC11</name><cmt>Maumelle Lake | PVC | GPS Data Collected by Mark Oliver</cmt><desc>Maumelle Lake | PVC | GPS Data Collected by Mark Oliver</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.881236" lon="-92.523605"><name>PVC12</name><cmt>Maumelle Lake | PVC | GPS Data collected by Ben Batten</cmt><desc>Maumelle Lake | PVC | GPS Data collected by Ben Batten</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.878899" lon="-92.537869"><name>PVC13</name><cmt>Maumelle Lake | PVC | GPS Data Collected by Mark Oliver</cmt><desc>Maumelle Lake | PVC | GPS Data Collected by Mark Oliver</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.878392" lon="-92.602412"><name>PVC14</name><cmt>Maumelle Lake | PVC | GPS Data Collected by Mark Oliver</cmt><desc>Maumelle Lake | PVC | GPS Data Collected by Mark Oliver</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.877472" lon="-92.555673"><name>PVC15</name><cmt>Maumelle Lake | PVC | GPS Data collected by Ben Batten</cmt><desc>Maumelle Lake | PVC | GPS Data collected by Ben Batten</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.877009" lon="-92.630149"><name>PVC16</name><cmt>Maumelle Lake | PVC</cmt><desc>Maumelle Lake | PVC</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.875633" lon="-92.647803"><name>PVC17</name><cmt>Maumelle Lake | PVC | GPS Data collected by Ben Batten</cmt><desc>Maumelle Lake | PVC | GPS Data collected by Ben Batten</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.875610" lon="-92.648620"><name>PVC18</name><cmt>Maumelle Lake | PVC | GPS Data collected by Ben Batten</cmt><desc>Maumelle Lake | PVC | GPS Data collected by Ben Batten</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.874320" lon="-92.596183"><name>PVC19</name><cmt>Maumelle Lake | PVC</cmt><desc>Maumelle Lake | PVC</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.873187" lon="-92.593027"><name>PVC20</name><cmt>Maumelle Lake | PVC | GPS Data Collected by Mark Oliver</cmt><desc>Maumelle Lake | PVC | GPS Data Collected by Mark Oliver</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.871866" lon="-92.512616"><name>PVC21</name><cmt>Maumelle Lake | PVC | GPS Data Collected by Mark Oliver</cmt><desc>Maumelle Lake | PVC | GPS Data Collected by Mark Oliver</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.870184" lon="-92.588596"><name>PVC22</name><cmt>Maumelle Lake | PVC | Honey Hole Tree http://www.honeyholetree.com/image_rotator/images/ynKuP-BWFrd-uqJCF-mGBwR-</cmt><desc>Maumelle Lake | PVC | Honey Hole Tree http://www.honeyholetree.com/image_rotator/images/ynKuP-BWFrd-uqJCF-mGBwR-</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.868272" lon="-92.496497"><name>PVC23</name><cmt>Maumelle Lake | PVC | GPS Data collected by Ben Batten</cmt><desc>Maumelle Lake | PVC | GPS Data collected by Ben Batten</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.866631" lon="-92.546448"><name>PVC24</name><cmt>Maumelle Lake | PVC | GPS Data Collected by Mark Oliver</cmt><desc>Maumelle Lake | PVC | GPS Data Collected by Mark Oliver</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.866421" lon="-92.562125"><name>PVC25</name><cmt>Maumelle Lake | PVC | GPS Data collected by Ben Batten</cmt><desc>Maumelle Lake | PVC | GPS Data collected by Ben Batten</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.866319" lon="-92.562210"><name>PVC26</name><cmt>Maumelle Lake | PVC | GPS Data collected by Ben Batten</cmt><desc>Maumelle Lake | PVC | GPS Data collected by Ben Batten</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.865663" lon="-92.567150"><name>PVC27</name><cmt>Maumelle Lake | PVC | Honey Hole Tree http://www.honeyholetree.com/image_rotator/images/ynKuP-BWFrd-uqJCF-mGBwR-</cmt><desc>Maumelle Lake | PVC | Honey Hole Tree http://www.honeyholetree.com/image_rotator/images/ynKuP-BWFrd-uqJCF-mGBwR-</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.865653" lon="-92.567037"><name>PVC28</name><cmt>Maumelle Lake | PVC | Honey Hole Tree http://www.honeyholetree.com/image_rotator/images/ynKuP-BWFrd-uqJCF-mGBwR-</cmt><desc>Maumelle Lake | PVC | Honey Hole Tree http://www.honeyholetree.com/image_rotator/images/ynKuP-BWFrd-uqJCF-mGBwR-</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.865607" lon="-92.566903"><name>PVC29</name><cmt>Maumelle Lake | PVC | Honey Hole Tree http://www.honeyholetree.com/image_rotator/images/ynKuP-BWFrd-uqJCF-mGBwR-</cmt><desc>Maumelle Lake | PVC | Honey Hole Tree http://www.honeyholetree.com/image_rotator/images/ynKuP-BWFrd-uqJCF-mGBwR-</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.865601" lon="-92.567248"><name>PVC30</name><cmt>Maumelle Lake | PVC | Honey Hole Tree http://www.honeyholetree.com/image_rotator/images/ynKuP-BWFrd-uqJCF-mGBwR-</cmt><desc>Maumelle Lake | PVC | Honey Hole Tree http://www.honeyholetree.com/image_rotator/images/ynKuP-BWFrd-uqJCF-mGBwR-</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.865562" lon="-92.566806"><name>PVC31</name><cmt>Maumelle Lake | PVC | Honey Hole Tree http://www.honeyholetree.com/image_rotator/images/ynKuP-BWFrd-uqJCF-mGBwR-</cmt><desc>Maumelle Lake | PVC | Honey Hole Tree http://www.honeyholetree.com/image_rotator/images/ynKuP-BWFrd-uqJCF-mGBwR-</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.865513" lon="-92.566684"><name>PVC32</name><cmt>Maumelle Lake | PVC | Honey Hole Tree http://www.honeyholetree.com/image_rotator/images/ynKuP-BWFrd-uqJCF-mGBwR-</cmt><desc>Maumelle Lake | PVC | Honey Hole Tree http://www.honeyholetree.com/image_rotator/images/ynKuP-BWFrd-uqJCF-mGBwR-</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.865437" lon="-92.566493"><name>PVC33</name><cmt>Maumelle Lake | PVC</cmt><desc>Maumelle Lake | PVC</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.865354" lon="-92.566314"><name>PVC34</name><cmt>Maumelle Lake | PVC</cmt><desc>Maumelle Lake | PVC</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.865308" lon="-92.513162"><name>PVC35</name><cmt>Maumelle Lake | PVC | GPS Data Collected by Mark Oliver</cmt><desc>Maumelle Lake | PVC | GPS Data Collected by Mark Oliver</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.865203" lon="-92.513029"><name>PVC36</name><cmt>Maumelle Lake | PVC | GPS Data collected by Ben Batten</cmt><desc>Maumelle Lake | PVC | GPS Data collected by Ben Batten</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.865091" lon="-92.568830"><name>PVC37</name><cmt>Maumelle Lake | PVC | GPS Data collected by Ben Batten</cmt><desc>Maumelle Lake | PVC | GPS Data collected by Ben Batten</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.865015" lon="-92.561695"><name>PVC38</name><cmt>Maumelle Lake | PVC | GPS Data collected by Ben Batten</cmt><desc>Maumelle Lake | PVC | GPS Data collected by Ben Batten</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.864730" lon="-92.558300"><name>PVC39</name><cmt>Maumelle Lake | PVC | GPS Data collected by Ben Batten</cmt><desc>Maumelle Lake | PVC | GPS Data collected by Ben Batten</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.864403" lon="-92.552000"><name>PVC40</name><cmt>Maumelle Lake | PVC | GPS Data Collected by Mark Oliver</cmt><desc>Maumelle Lake | PVC | GPS Data Collected by Mark Oliver</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.864375" lon="-92.552048"><name>PVC41</name><cmt>Maumelle Lake | PVC | GPS Data Collected by Mark Oliver</cmt><desc>Maumelle Lake | PVC | GPS Data Collected by Mark Oliver</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.864357" lon="-92.501407"><name>PVC42</name><cmt>Maumelle Lake | PVC | GPS Data collected by Ben Batten</cmt><desc>Maumelle Lake | PVC | GPS Data collected by Ben Batten</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.863456" lon="-92.536617"><name>PVC43</name><cmt>Maumelle Lake | PVC | GPS Data collected by Ben Batten</cmt><desc>Maumelle Lake | PVC | GPS Data collected by Ben Batten</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.862620" lon="-92.560743"><name>PVC44</name><cmt>Maumelle Lake | PVC | GPS Data collected by Ben Batten</cmt><desc>Maumelle Lake | PVC | GPS Data collected by Ben Batten</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.862333" lon="-92.560865"><name>PVC45</name><cmt>Maumelle Lake | PVC | GPS Data collected by Ben Batten</cmt><desc>Maumelle Lake | PVC | GPS Data collected by Ben Batten</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.861381" lon="-92.529958"><name>PVC46</name><cmt>Maumelle Lake | PVC | GPS Data Collected by Mark Oliver</cmt><desc>Maumelle Lake | PVC | GPS Data Collected by Mark Oliver</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.856509" lon="-92.509810"><name>PVC47</name><cmt>Maumelle Lake | PVC | GPS Data collected by Ben Batten</cmt><desc>Maumelle Lake | PVC | GPS Data collected by Ben Batten</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.856434" lon="-92.511740"><name>PVC48</name><cmt>Maumelle Lake | PVC | GPS Data Collected by Mark Oliver</cmt><desc>Maumelle Lake | PVC | GPS Data Collected by Mark Oliver</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.852974" lon="-92.511484"><name>PVC49</name><cmt>Maumelle Lake | PVC | GPS Data Collected by Mark Oliver</cmt><desc>Maumelle Lake | PVC | GPS Data Collected by Mark Oliver</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.852374" lon="-92.510545"><name>PVC50</name><cmt>Maumelle Lake | PVC | GPS Data Collected by Mark Oliver</cmt><desc>Maumelle Lake | PVC | GPS Data Collected by Mark Oliver</desc><sym>Fishing Area</sym></wpt>
 </gpx>

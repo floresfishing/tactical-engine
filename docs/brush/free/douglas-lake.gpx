@@ -1,8 +1,44 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Flores Fishing" xmlns="http://www.topografix.com/GPX/1/1">
-<metadata><name>Douglas Lake free sample</name></metadata>
-<wpt lat="35.990988" lon="-83.419661"><name>STAK5-15F</name><desc>Douglas Lake | Stake Beds</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="35.959893" lon="-83.476054"><name>ROCK6-20F</name><desc>Douglas Lake | Reef Balls</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="35.958473" lon="-83.533051"><name>XMAS14-20F</name><desc>Douglas Lake | Christmas Tree</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="35.955167" lon="-83.521054"><name>XMAS18-20F</name><desc>Douglas Lake | Christmas Tree</desc><sym>Fishing Area</sym></wpt>
+<metadata><name>Douglas Lake</name></metadata>
+<wpt lat="36.007905" lon="-83.415485"><name>STAK1-15F</name><cmt>Douglas Lake | Stake Beds | 15 ft</cmt><desc>Douglas Lake | Stake Beds | 15 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.006413" lon="-83.413855"><name>STAK2-15F</name><cmt>Douglas Lake | Stake Beds | 15 ft</cmt><desc>Douglas Lake | Stake Beds | 15 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.006078" lon="-83.415981"><name>STAK3-15F</name><cmt>Douglas Lake | Stake Beds | 15 ft</cmt><desc>Douglas Lake | Stake Beds | 15 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.998227" lon="-83.426064"><name>PALT1-20F</name><cmt>Douglas Lake | Pallet Bed | 20 ft | Shadden Creek</cmt><desc>Douglas Lake | Pallet Bed | 20 ft | Shadden Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.997997" lon="-83.429214"><name>XMAS1-20F</name><cmt>Douglas Lake | Christmas Tree | 20 ft | Shadden Creek</cmt><desc>Douglas Lake | Christmas Tree | 20 ft | Shadden Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.997977" lon="-83.432264"><name>XMAS2-20F</name><cmt>Douglas Lake | Christmas Tree | 20 ft | Shadden Creek</cmt><desc>Douglas Lake | Christmas Tree | 20 ft | Shadden Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.997877" lon="-83.433004"><name>XMAS3-20F</name><cmt>Douglas Lake | Christmas Tree | 20 ft | Shadden Creek</cmt><desc>Douglas Lake | Christmas Tree | 20 ft | Shadden Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.997697" lon="-83.426824"><name>PALT2-20F</name><cmt>Douglas Lake | Pallet Bed | 20 ft | Shadden Creek</cmt><desc>Douglas Lake | Pallet Bed | 20 ft | Shadden Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.997677" lon="-83.427434"><name>XMAS4</name><cmt>Douglas Lake | Christmas Tree | Shadden Creek</cmt><desc>Douglas Lake | Christmas Tree | Shadden Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.997613" lon="-83.423821"><name>ROCK1-15F</name><cmt>Douglas Lake | Reef Balls | 15 ft</cmt><desc>Douglas Lake | Reef Balls | 15 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.997330" lon="-83.429533"><name>XMAS5-20F</name><cmt>Douglas Lake | Christmas Tree | 20 ft | Shadden Creek</cmt><desc>Douglas Lake | Christmas Tree | 20 ft | Shadden Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.996985" lon="-83.424004"><name>STAK4-15F</name><cmt>Douglas Lake | Stake Beds | 15 ft</cmt><desc>Douglas Lake | Stake Beds | 15 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.995887" lon="-83.426884"><name>XMAS6-20F</name><cmt>Douglas Lake | Christmas Tree | 20 ft | Shadden Creek</cmt><desc>Douglas Lake | Christmas Tree | 20 ft | Shadden Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.995177" lon="-83.430614"><name>XMAS7-20F</name><cmt>Douglas Lake | Christmas Tree | 20 ft | Shadden Creek</cmt><desc>Douglas Lake | Christmas Tree | 20 ft | Shadden Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.990988" lon="-83.419661"><name>STAK5-15F</name><cmt>Douglas Lake | Stake Beds | 15 ft</cmt><desc>Douglas Lake | Stake Beds | 15 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.990101" lon="-83.420293"><name>STAK6-15F</name><cmt>Douglas Lake | Stake Beds | 15 ft</cmt><desc>Douglas Lake | Stake Beds | 15 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.985427" lon="-83.426190"><name>ROCK2-20F</name><cmt>Douglas Lake | Reef Balls | 20 ft</cmt><desc>Douglas Lake | Reef Balls | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.982777" lon="-83.466304"><name>XMAS8-20F</name><cmt>Douglas Lake | Christmas Tree | 20 ft</cmt><desc>Douglas Lake | Christmas Tree | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.970369" lon="-83.494438"><name>XMAS9-20F</name><cmt>Douglas Lake | Christmas Tree | 20 ft</cmt><desc>Douglas Lake | Christmas Tree | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.969505" lon="-83.495354"><name>XMAS10</name><cmt>Douglas Lake | Christmas Tree</cmt><desc>Douglas Lake | Christmas Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.969446" lon="-83.498071"><name>XMAS11-20F</name><cmt>Douglas Lake | Christmas Tree | 20 ft</cmt><desc>Douglas Lake | Christmas Tree | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.969404" lon="-83.495733"><name>XMAS12-20F</name><cmt>Douglas Lake | Christmas Tree | 20 ft</cmt><desc>Douglas Lake | Christmas Tree | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.966285" lon="-83.489083"><name>CEDR1-15F</name><cmt>Douglas Lake | Cedar Tree Buckets | 15 ft</cmt><desc>Douglas Lake | Cedar Tree Buckets | 15 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.966180" lon="-83.500654"><name>XMAS13-20F</name><cmt>Douglas Lake | Christmas Tree | 20 ft</cmt><desc>Douglas Lake | Christmas Tree | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.960422" lon="-83.475973"><name>ROCK3-20F</name><cmt>Douglas Lake | Reef Balls | 20 ft</cmt><desc>Douglas Lake | Reef Balls | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.960040" lon="-83.475877"><name>ROCK4-20F</name><cmt>Douglas Lake | Reef Balls | 20 ft</cmt><desc>Douglas Lake | Reef Balls | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.959953" lon="-83.476290"><name>ROCK5-20F</name><cmt>Douglas Lake | Reef Balls | 20 ft</cmt><desc>Douglas Lake | Reef Balls | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.959893" lon="-83.476054"><name>ROCK6-20F</name><cmt>Douglas Lake | Reef Balls | 20 ft</cmt><desc>Douglas Lake | Reef Balls | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.959839" lon="-83.476762"><name>ROCK7-20F</name><cmt>Douglas Lake | Reef Balls | 20 ft</cmt><desc>Douglas Lake | Reef Balls | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.958473" lon="-83.533051"><name>XMAS14-20F</name><cmt>Douglas Lake | Christmas Tree | 20 ft | Flat Creek</cmt><desc>Douglas Lake | Christmas Tree | 20 ft | Flat Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.958467" lon="-83.477090"><name>STAK7-20F</name><cmt>Douglas Lake | Stake Beds | 20 ft</cmt><desc>Douglas Lake | Stake Beds | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.958388" lon="-83.476428"><name>ROCK8-20F</name><cmt>Douglas Lake | Reef Balls | 20 ft</cmt><desc>Douglas Lake | Reef Balls | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.956917" lon="-83.519084"><name>XMAS15-20F</name><cmt>Douglas Lake | Christmas Tree | 20 ft</cmt><desc>Douglas Lake | Christmas Tree | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.956157" lon="-83.519964"><name>XMAS16-20F</name><cmt>Douglas Lake | Christmas Tree | 20 ft</cmt><desc>Douglas Lake | Christmas Tree | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.955287" lon="-83.489704"><name>XMAS17-20F</name><cmt>Douglas Lake | Christmas Tree | 20 ft</cmt><desc>Douglas Lake | Christmas Tree | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.955167" lon="-83.521054"><name>XMAS18-20F</name><cmt>Douglas Lake | Christmas Tree | 20 ft</cmt><desc>Douglas Lake | Christmas Tree | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.955087" lon="-83.488464"><name>XMAS19-20F</name><cmt>Douglas Lake | Christmas Tree | 20 ft</cmt><desc>Douglas Lake | Christmas Tree | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.953717" lon="-83.521964"><name>BRSH1-20F</name><cmt>Douglas Lake | Brush Line | 20 ft</cmt><desc>Douglas Lake | Brush Line | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.947981" lon="-83.463619"><name>CEDR2-50F</name><cmt>Douglas Lake | Cedar Trees | 50 ft</cmt><desc>Douglas Lake | Cedar Trees | 50 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.947416" lon="-83.466280"><name>CEDR3-50F</name><cmt>Douglas Lake | Cedar Trees | 50 ft</cmt><desc>Douglas Lake | Cedar Trees | 50 ft</desc><sym>Fishing Area</sym></wpt>
 </gpx>

@@ -1,7 +1,36 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Flores Fishing" xmlns="http://www.topografix.com/GPX/1/1">
-<metadata><name>Lake Malone free sample</name></metadata>
-<wpt lat="37.076360" lon="-87.079630"><name>PALT3</name><desc>Lake Malone | Pallet Stack</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="37.076060" lon="-87.078680"><name>PALT9</name><desc>Lake Malone | Pallet Stack</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="37.075203" lon="-87.078774"><name>PALT23</name><desc>Lake Malone | Pallet Stack</desc><sym>Fishing Area</sym></wpt>
+<metadata><name>Lake Malone</name></metadata>
+<wpt lat="37.076390" lon="-87.079820"><name>PALT1</name><cmt>Lake Malone | Pallet Stack</cmt><desc>Lake Malone | Pallet Stack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.076380" lon="-87.079870"><name>PALT2</name><cmt>Lake Malone | Pallet Stack</cmt><desc>Lake Malone | Pallet Stack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.076360" lon="-87.079630"><name>PALT3</name><cmt>Lake Malone | Pallet Stack</cmt><desc>Lake Malone | Pallet Stack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.076360" lon="-87.079510"><name>PALT4</name><cmt>Lake Malone | Pallet Stack</cmt><desc>Lake Malone | Pallet Stack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.076270" lon="-87.079330"><name>PALT5</name><cmt>Lake Malone | Pallet Stack</cmt><desc>Lake Malone | Pallet Stack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.076210" lon="-87.079080"><name>PALT6</name><cmt>Lake Malone | Pallet Stack</cmt><desc>Lake Malone | Pallet Stack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.076150" lon="-87.079320"><name>PALT7</name><cmt>Lake Malone | Pallet Stack</cmt><desc>Lake Malone | Pallet Stack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.076100" lon="-87.079180"><name>PALT8</name><cmt>Lake Malone | Pallet Stack</cmt><desc>Lake Malone | Pallet Stack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.076060" lon="-87.078680"><name>PALT9</name><cmt>Lake Malone | Pallet Stack</cmt><desc>Lake Malone | Pallet Stack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.076050" lon="-87.079520"><name>PALT10</name><cmt>Lake Malone | Pallet Stack</cmt><desc>Lake Malone | Pallet Stack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.075899" lon="-87.078726"><name>PALT11</name><cmt>Lake Malone | Pallet Stack</cmt><desc>Lake Malone | Pallet Stack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.075870" lon="-87.078530"><name>PALT12</name><cmt>Lake Malone | Pallet Stack</cmt><desc>Lake Malone | Pallet Stack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.075822" lon="-87.078726"><name>PALT13</name><cmt>Lake Malone | Pallet Stack</cmt><desc>Lake Malone | Pallet Stack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.075800" lon="-87.078640"><name>PALT14</name><cmt>Lake Malone | Pallet Stack</cmt><desc>Lake Malone | Pallet Stack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.075762" lon="-87.078672"><name>PALT15</name><cmt>Lake Malone | Pallet Stack</cmt><desc>Lake Malone | Pallet Stack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.075743" lon="-87.078718"><name>PALT16</name><cmt>Lake Malone | Pallet Stack</cmt><desc>Lake Malone | Pallet Stack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.075628" lon="-87.078441"><name>PALT17</name><cmt>Lake Malone | Pallet Stack</cmt><desc>Lake Malone | Pallet Stack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.075556" lon="-87.078372"><name>PALT18</name><cmt>Lake Malone | Pallet Stack</cmt><desc>Lake Malone | Pallet Stack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.075502" lon="-87.078428"><name>PALT19</name><cmt>Lake Malone | Pallet Stack</cmt><desc>Lake Malone | Pallet Stack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.075382" lon="-87.078506"><name>PALT20</name><cmt>Lake Malone | Pallet Stack</cmt><desc>Lake Malone | Pallet Stack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.075258" lon="-87.078624"><name>PALT21</name><cmt>Lake Malone | Pallet Stack</cmt><desc>Lake Malone | Pallet Stack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.075244" lon="-87.078789"><name>PALT22</name><cmt>Lake Malone | Pallet Stack</cmt><desc>Lake Malone | Pallet Stack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.075203" lon="-87.078774"><name>PALT23</name><cmt>Lake Malone | Pallet Stack</cmt><desc>Lake Malone | Pallet Stack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.075054" lon="-87.078791"><name>PALT24</name><cmt>Lake Malone | Pallet Stack</cmt><desc>Lake Malone | Pallet Stack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.074056" lon="-87.033926"><name>PIPE1</name><cmt>Lake Malone | Gas Pipe</cmt><desc>Lake Malone | Gas Pipe</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.073126" lon="-87.039213"><name>PIPE2</name><cmt>Lake Malone | Gas Pipe</cmt><desc>Lake Malone | Gas Pipe</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.073035" lon="-87.039344"><name>MOSS1</name><cmt>Lake Malone | Mossback</cmt><desc>Lake Malone | Mossback</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.072920" lon="-87.039470"><name>PIPE3</name><cmt>Lake Malone | Gas Pipe</cmt><desc>Lake Malone | Gas Pipe</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.070710" lon="-87.044900"><name>XMAS1</name><cmt>Lake Malone | Christmas Trees</cmt><desc>Lake Malone | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.068401" lon="-87.051642"><name>XMAS2</name><cmt>Lake Malone | Christmas Trees</cmt><desc>Lake Malone | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.068349" lon="-87.051313"><name>XMAS3</name><cmt>Lake Malone | Christmas Trees</cmt><desc>Lake Malone | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.066293" lon="-87.051327"><name>SPOT1</name><cmt>Lake Malone | Timber</cmt><desc>Lake Malone | Timber</desc><sym>Fishing Area</sym></wpt>
 </gpx>

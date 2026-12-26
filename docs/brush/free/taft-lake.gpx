@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Flores Fishing" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><name>Taft Lake</name></metadata>
+<wpt lat="35.738103" lon="-95.534434"><name>PALT1-15F</name><cmt>Taft Lake | Pallet pallet structure | 15 ft | placed 2017 | dam</cmt><desc>Taft Lake | Pallet pallet structure | 15 ft | placed 2017 | dam</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.737929" lon="-95.530904"><name>PALT2-18F</name><cmt>Taft Lake | Pallet pallet structure | 18 ft | placed 2017 | spillway</cmt><desc>Taft Lake | Pallet pallet structure | 18 ft | placed 2017 | spillway</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.737866" lon="-95.530617"><name>SPDR1-13F</name><cmt>Taft Lake | Spider Blocks | 13 ft | placed 2009 | Taft #2</cmt><desc>Taft Lake | Spider Blocks | 13 ft | placed 2009 | Taft #2</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.736976" lon="-95.532357"><name>SPDR2-8F</name><cmt>Taft Lake | Spider Blocks | 8 ft | placed 2009 | Taft #1</cmt><desc>Taft Lake | Spider Blocks | 8 ft | placed 2009 | Taft #1</desc><sym>Fishing Area</sym></wpt>
+</gpx>

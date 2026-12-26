@@ -1,14 +1,184 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Flores Fishing" xmlns="http://www.topografix.com/GPX/1/1">
-<metadata><name>Harris Lake free sample</name></metadata>
-<wpt lat="35.622500" lon="-78.914700"><name>SPDR4</name><desc>Harris Lake | Shelbyville Cube, Spider Block</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="35.618700" lon="-78.927200"><name>CUBE4</name><desc>Harris Lake | Shelbyville Cube</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="35.612600" lon="-78.930800"><name>BRSH10</name><desc>Harris Lake | Quad Tree</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="35.603400" lon="-78.949500"><name>SPDR21-3F</name><desc>Harris Lake | Spider Block</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="35.588300" lon="-78.980100"><name>SPDR39-3F</name><desc>Harris Lake | Spider Block</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="35.587900" lon="-78.979700"><name>SPDR43-4F</name><desc>Harris Lake | Spider Block</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="35.587700" lon="-78.926400"><name>BRSH22</name><desc>Harris Lake | Cut and Cabled Tree</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="35.584300" lon="-78.969900"><name>SPDR52</name><desc>Harris Lake | Spider Block, PVC Tree</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="35.578000" lon="-78.975300"><name>SPDR63-5F</name><desc>Harris Lake | Spider Block</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="35.578000" lon="-78.957000"><name>PVC37</name><desc>Harris Lake | PVC Tree</desc><sym>Fishing Area</sym></wpt>
+<metadata><name>Harris Lake</name></metadata>
+<wpt lat="35.632300" lon="-78.933700"><name>SPDR1</name><cmt>Harris Lake | Quad Tree, PVC Tree, Shelbyville Cube, Spider Block</cmt><desc>Harris Lake | Quad Tree, PVC Tree, Shelbyville Cube, Spider Block</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.627900" lon="-78.937300"><name>CUBE1</name><cmt>Harris Lake | Rootwad Cube, Shelbyville Cube</cmt><desc>Harris Lake | Rootwad Cube, Shelbyville Cube</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.623700" lon="-78.918600"><name>PVC1</name><cmt>Harris Lake | PVC Tree</cmt><desc>Harris Lake | PVC Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.623700" lon="-78.916000"><name>PVC2</name><cmt>Harris Lake | PVC Tree</cmt><desc>Harris Lake | PVC Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.623400" lon="-78.915700"><name>PVC3</name><cmt>Harris Lake | PVC Tree</cmt><desc>Harris Lake | PVC Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.623300" lon="-78.938800"><name>SPDR2</name><cmt>Harris Lake | Spider Block, PVC Tree</cmt><desc>Harris Lake | Spider Block, PVC Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.623300" lon="-78.918500"><name>SPDR3</name><cmt>Harris Lake | Spider Block</cmt><desc>Harris Lake | Spider Block</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.622900" lon="-78.912700"><name>CUBE2</name><cmt>Harris Lake | Rootwad Cube, Quad Tree</cmt><desc>Harris Lake | Rootwad Cube, Quad Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.622500" lon="-78.914700"><name>SPDR4</name><cmt>Harris Lake | Shelbyville Cube, Spider Block</cmt><desc>Harris Lake | Shelbyville Cube, Spider Block</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.622100" lon="-78.919800"><name>PVC4</name><cmt>Harris Lake | PVC Tree</cmt><desc>Harris Lake | PVC Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.620800" lon="-78.943900"><name>PVC5</name><cmt>Harris Lake | PVC Tree</cmt><desc>Harris Lake | PVC Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.620600" lon="-78.943500"><name>SPDR5</name><cmt>Harris Lake | Spider Block, PVC Tree</cmt><desc>Harris Lake | Spider Block, PVC Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.620600" lon="-78.921300"><name>SPDR6</name><cmt>Harris Lake | Spider Block, PVC Tree</cmt><desc>Harris Lake | Spider Block, PVC Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.619900" lon="-78.925200"><name>SPDR7</name><cmt>Harris Lake | Spider Block, Shelbyville Cube</cmt><desc>Harris Lake | Spider Block, Shelbyville Cube</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.619600" lon="-78.924300"><name>SPDR8</name><cmt>Harris Lake | Spider Block</cmt><desc>Harris Lake | Spider Block</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.619200" lon="-78.925500"><name>CUBE3</name><cmt>Harris Lake | Shelbyville Cube</cmt><desc>Harris Lake | Shelbyville Cube</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.619100" lon="-78.925900"><name>BRSH1</name><cmt>Harris Lake | Quad Tree</cmt><desc>Harris Lake | Quad Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.619000" lon="-78.926500"><name>PVC6</name><cmt>Harris Lake | PVC Barrel</cmt><desc>Harris Lake | PVC Barrel</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.618900" lon="-78.926600"><name>PVC7</name><cmt>Harris Lake | PVC Barrel</cmt><desc>Harris Lake | PVC Barrel</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.618800" lon="-78.926600"><name>PVC8</name><cmt>Harris Lake | PVC Barrel</cmt><desc>Harris Lake | PVC Barrel</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.618700" lon="-78.927200"><name>CUBE4</name><cmt>Harris Lake | Shelbyville Cube</cmt><desc>Harris Lake | Shelbyville Cube</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.618200" lon="-78.920900"><name>BRSH2</name><cmt>Harris Lake | Cut and Cabled Tree</cmt><desc>Harris Lake | Cut and Cabled Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.618200" lon="-78.919600"><name>SPDR9</name><cmt>Harris Lake | Spider Block, PVC Tree</cmt><desc>Harris Lake | Spider Block, PVC Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.618100" lon="-78.921400"><name>BRSH3</name><cmt>Harris Lake | Cut and Cabled Tree</cmt><desc>Harris Lake | Cut and Cabled Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.617700" lon="-78.944400"><name>CUBE5</name><cmt>Harris Lake | Shelbyville Cube</cmt><desc>Harris Lake | Shelbyville Cube</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.617700" lon="-78.921900"><name>BRSH4</name><cmt>Harris Lake | Cut and Cabled Tree</cmt><desc>Harris Lake | Cut and Cabled Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.616800" lon="-78.930800"><name>PVC9</name><cmt>Harris Lake | PVC Tree</cmt><desc>Harris Lake | PVC Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.616700" lon="-78.923200"><name>SPDR10</name><cmt>Harris Lake | Spider Block</cmt><desc>Harris Lake | Spider Block</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.616400" lon="-78.923700"><name>SPDR11</name><cmt>Harris Lake | Spider Block, PVC Tree</cmt><desc>Harris Lake | Spider Block, PVC Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.615900" lon="-78.967900"><name>SPDR12</name><cmt>Harris Lake | Spider Block, Quad Tree</cmt><desc>Harris Lake | Spider Block, Quad Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.614900" lon="-78.966800"><name>PVC10</name><cmt>Harris Lake | PVC Tree</cmt><desc>Harris Lake | PVC Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.614900" lon="-78.928400"><name>SPDR13</name><cmt>Harris Lake | Spider Block, PVC Tree</cmt><desc>Harris Lake | Spider Block, PVC Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.614800" lon="-78.927500"><name>BRSH5</name><cmt>Harris Lake | Cut and Cabled Tree</cmt><desc>Harris Lake | Cut and Cabled Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.614700" lon="-78.927600"><name>BRSH6</name><cmt>Harris Lake | Cut and Cabled Tree</cmt><desc>Harris Lake | Cut and Cabled Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.614400" lon="-78.938900"><name>BRSH7</name><cmt>Harris Lake | Cut and Cabled Tree</cmt><desc>Harris Lake | Cut and Cabled Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.614200" lon="-78.947900"><name>PVC11</name><cmt>Harris Lake | PVC Tree</cmt><desc>Harris Lake | PVC Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.614200" lon="-78.940400"><name>BRSH8</name><cmt>Harris Lake | Cut and Cabled Tree</cmt><desc>Harris Lake | Cut and Cabled Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.614000" lon="-78.939600"><name>BRSH9</name><cmt>Harris Lake | Cut and Cabled Tree</cmt><desc>Harris Lake | Cut and Cabled Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.613700" lon="-78.947700"><name>PVC12</name><cmt>Harris Lake | PVC Tree</cmt><desc>Harris Lake | PVC Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.613200" lon="-78.944900"><name>PVC13</name><cmt>Harris Lake | PVC Tree</cmt><desc>Harris Lake | PVC Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.613100" lon="-78.951300"><name>PVC14</name><cmt>Harris Lake | PVC Tree</cmt><desc>Harris Lake | PVC Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.613100" lon="-78.945200"><name>MOSS1</name><cmt>Harris Lake | Mossback</cmt><desc>Harris Lake | Mossback</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.613100" lon="-78.945000"><name>PVC15</name><cmt>Harris Lake | PVC Tree</cmt><desc>Harris Lake | PVC Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.612700" lon="-78.931000"><name>CUBE6</name><cmt>Harris Lake | Shelbyville Cube, PVC Tree</cmt><desc>Harris Lake | Shelbyville Cube, PVC Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.612600" lon="-78.965200"><name>PVC16</name><cmt>Harris Lake | PVC Tree</cmt><desc>Harris Lake | PVC Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.612600" lon="-78.930800"><name>BRSH10</name><cmt>Harris Lake | Quad Tree</cmt><desc>Harris Lake | Quad Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.611100" lon="-78.936800"><name>PVC17</name><cmt>Harris Lake | PVC Tree</cmt><desc>Harris Lake | PVC Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.611100" lon="-78.936700"><name>BRSH11</name><cmt>Harris Lake | Quad Tree</cmt><desc>Harris Lake | Quad Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.610200" lon="-78.936900"><name>PVC18</name><cmt>Harris Lake | PVC Tree</cmt><desc>Harris Lake | PVC Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.610200" lon="-78.936800"><name>BRSH12</name><cmt>Harris Lake | Quad Tree</cmt><desc>Harris Lake | Quad Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.609500" lon="-78.965800"><name>PVC19</name><cmt>Harris Lake | PVC Tree</cmt><desc>Harris Lake | PVC Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.609500" lon="-78.953400"><name>SPDR14</name><cmt>Harris Lake | Spider Block, PVC Tree</cmt><desc>Harris Lake | Spider Block, PVC Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.609400" lon="-78.942900"><name>MOSS2</name><cmt>Harris Lake | Mossback</cmt><desc>Harris Lake | Mossback</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.608400" lon="-78.940400"><name>PVC20</name><cmt>Harris Lake | PVC Tree</cmt><desc>Harris Lake | PVC Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.608400" lon="-78.940300"><name>PVC21</name><cmt>Harris Lake | PVC Tree</cmt><desc>Harris Lake | PVC Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.608100" lon="-78.940300"><name>PVC22</name><cmt>Harris Lake | PVC Tree</cmt><desc>Harris Lake | PVC Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.607700" lon="-78.953200"><name>SPDR15</name><cmt>Harris Lake | Spider Block, Mossback</cmt><desc>Harris Lake | Spider Block, Mossback</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.607400" lon="-78.965300"><name>SPDR16</name><cmt>Harris Lake | Spider Block, PVC Tree</cmt><desc>Harris Lake | Spider Block, PVC Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.605300" lon="-78.964800"><name>SPDR17</name><cmt>Harris Lake | Spider Block, PVC Tree</cmt><desc>Harris Lake | Spider Block, PVC Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.604600" lon="-78.950900"><name>PVC23</name><cmt>Harris Lake | PVC Tree</cmt><desc>Harris Lake | PVC Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.604000" lon="-78.964500"><name>BRSH13</name><cmt>Harris Lake | Cut and Cabled Tree</cmt><desc>Harris Lake | Cut and Cabled Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.603600" lon="-78.948000"><name>SPDR18-3F</name><cmt>Harris Lake | Spider Block | 3 ft</cmt><desc>Harris Lake | Spider Block | 3 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.603500" lon="-78.948800"><name>SPDR19-3F</name><cmt>Harris Lake | Spider Block | 3 ft</cmt><desc>Harris Lake | Spider Block | 3 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.603500" lon="-78.946700"><name>SPDR20-3F</name><cmt>Harris Lake | Spider Block | 3 ft</cmt><desc>Harris Lake | Spider Block | 3 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.603400" lon="-78.949500"><name>SPDR21-3F</name><cmt>Harris Lake | Spider Block | 3 ft</cmt><desc>Harris Lake | Spider Block | 3 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.603400" lon="-78.945600"><name>SPDR22-3F</name><cmt>Harris Lake | Spider Block | 3 ft</cmt><desc>Harris Lake | Spider Block | 3 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.603300" lon="-78.947300"><name>CUBE7-10F</name><cmt>Harris Lake | Shelbyville Cube, Quad Tree | 10 ft</cmt><desc>Harris Lake | Shelbyville Cube, Quad Tree | 10 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.603300" lon="-78.946500"><name>CUBE8-9F</name><cmt>Harris Lake | Shelbyville Cube, Quad Tree | 9 ft</cmt><desc>Harris Lake | Shelbyville Cube, Quad Tree | 9 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.603300" lon="-78.945900"><name>CUBE9-3F</name><cmt>Harris Lake | Rootwad Cube | 3 ft</cmt><desc>Harris Lake | Rootwad Cube | 3 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.603200" lon="-78.949900"><name>MOSS3-10F</name><cmt>Harris Lake | Mossback Laydown | 10 ft</cmt><desc>Harris Lake | Mossback Laydown | 10 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.603200" lon="-78.948200"><name>CUBE10-12F</name><cmt>Harris Lake | Shelbyville Cube, Quad Tree | 12 ft</cmt><desc>Harris Lake | Shelbyville Cube, Quad Tree | 12 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.603100" lon="-78.949000"><name>CUBE11-16F</name><cmt>Harris Lake | Shelbyville Cube, Mossback | 16 ft</cmt><desc>Harris Lake | Shelbyville Cube, Mossback | 16 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.603000" lon="-78.949400"><name>BRSH14-19F</name><cmt>Harris Lake | Quad Tree | 19 ft</cmt><desc>Harris Lake | Quad Tree | 19 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.603000" lon="-78.947600"><name>SPDR23-3F</name><cmt>Harris Lake | Spider Block | 3 ft</cmt><desc>Harris Lake | Spider Block | 3 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.603000" lon="-78.946700"><name>SPDR24-3F</name><cmt>Harris Lake | Spider Block | 3 ft</cmt><desc>Harris Lake | Spider Block | 3 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.602900" lon="-78.958500"><name>CUBE12</name><cmt>Harris Lake | Shelbyville Cube</cmt><desc>Harris Lake | Shelbyville Cube</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.602900" lon="-78.948200"><name>PVC24-8F</name><cmt>Harris Lake | PVC Tree | 8 ft</cmt><desc>Harris Lake | PVC Tree | 8 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.602800" lon="-78.963800"><name>BRSH15</name><cmt>Harris Lake | Cut and Cabled Tree</cmt><desc>Harris Lake | Cut and Cabled Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.602800" lon="-78.958500"><name>PVC25</name><cmt>Harris Lake | PVC Tree</cmt><desc>Harris Lake | PVC Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.602700" lon="-78.948900"><name>SPDR25-3F</name><cmt>Harris Lake | Spider Block | 3 ft</cmt><desc>Harris Lake | Spider Block | 3 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.602700" lon="-78.948300"><name>SPDR26-3F</name><cmt>Harris Lake | Spider Block | 3 ft</cmt><desc>Harris Lake | Spider Block | 3 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.602700" lon="-78.948000"><name>SPDR27-3F</name><cmt>Harris Lake | Spider Block | 3 ft</cmt><desc>Harris Lake | Spider Block | 3 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.602500" lon="-78.949500"><name>PVC26-8F</name><cmt>Harris Lake | PVC Tree | 8 ft</cmt><desc>Harris Lake | PVC Tree | 8 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.602300" lon="-78.950100"><name>SPDR28-4F</name><cmt>Harris Lake | Spider Block | 4 ft</cmt><desc>Harris Lake | Spider Block | 4 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.602200" lon="-78.949700"><name>MOSS4-13F</name><cmt>Harris Lake | Mossback | 13 ft</cmt><desc>Harris Lake | Mossback | 13 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.601900" lon="-78.949300"><name>PVC27-7F</name><cmt>Harris Lake | PVC Tree | 7 ft</cmt><desc>Harris Lake | PVC Tree | 7 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.601700" lon="-78.949100"><name>CUBE13-5F</name><cmt>Harris Lake | Rootwad Cube | 5 ft</cmt><desc>Harris Lake | Rootwad Cube | 5 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.601600" lon="-78.949400"><name>BRSH16-8F</name><cmt>Harris Lake | Quad Tree | 8 ft</cmt><desc>Harris Lake | Quad Tree | 8 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.601200" lon="-78.949100"><name>SPDR29-3F</name><cmt>Harris Lake | Spider Block | 3 ft</cmt><desc>Harris Lake | Spider Block | 3 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.601100" lon="-78.949200"><name>CUBE14-4F</name><cmt>Harris Lake | Rootwad Cube | 4 ft</cmt><desc>Harris Lake | Rootwad Cube | 4 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.601000" lon="-78.949300"><name>SPDR30-3F</name><cmt>Harris Lake | Spider Block | 3 ft</cmt><desc>Harris Lake | Spider Block | 3 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.598100" lon="-78.962400"><name>PVC28</name><cmt>Harris Lake | PVC Tree</cmt><desc>Harris Lake | PVC Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.597700" lon="-78.966200"><name>SPDR31</name><cmt>Harris Lake | Spider Block, Quad Tree</cmt><desc>Harris Lake | Spider Block, Quad Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.597000" lon="-78.937500"><name>CUBE15</name><cmt>Harris Lake | Mossback, Quad Tree, Rootwad Cube</cmt><desc>Harris Lake | Mossback, Quad Tree, Rootwad Cube</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.597000" lon="-78.928600"><name>PVC29</name><cmt>Harris Lake | PVC Tree</cmt><desc>Harris Lake | PVC Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.596700" lon="-78.965100"><name>SPDR32</name><cmt>Harris Lake | Spider Block</cmt><desc>Harris Lake | Spider Block</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.596300" lon="-78.927600"><name>PVC30</name><cmt>Harris Lake | PVC Tree</cmt><desc>Harris Lake | PVC Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.595100" lon="-78.966300"><name>PVC31</name><cmt>Harris Lake | PVC Tree</cmt><desc>Harris Lake | PVC Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.593000" lon="-78.965100"><name>SPDR33</name><cmt>Harris Lake | Spider Block, Mossback</cmt><desc>Harris Lake | Spider Block, Mossback</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.592800" lon="-78.929700"><name>SPDR34</name><cmt>Harris Lake | Spider Block, PVC Tree</cmt><desc>Harris Lake | Spider Block, PVC Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.592400" lon="-78.954600"><name>SPDR35</name><cmt>Harris Lake | Spider Block, Quad Tree</cmt><desc>Harris Lake | Spider Block, Quad Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.590900" lon="-78.965500"><name>SPDR36</name><cmt>Harris Lake | Spider Block, Quad Tree</cmt><desc>Harris Lake | Spider Block, Quad Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.590900" lon="-78.932600"><name>CUBE16</name><cmt>Harris Lake | Shelbyville Cube</cmt><desc>Harris Lake | Shelbyville Cube</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.590800" lon="-78.924300"><name>PVC32</name><cmt>Harris Lake | PVC Tree</cmt><desc>Harris Lake | PVC Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.589700" lon="-78.921800"><name>BRSH17</name><cmt>Harris Lake | Cut and Cabled Tree</cmt><desc>Harris Lake | Cut and Cabled Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.589400" lon="-78.922400"><name>BRSH18</name><cmt>Harris Lake | Cut and Cabled Tree</cmt><desc>Harris Lake | Cut and Cabled Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.588900" lon="-78.924200"><name>BRSH19</name><cmt>Harris Lake | Cut and Cabled Tree</cmt><desc>Harris Lake | Cut and Cabled Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.588400" lon="-78.980000"><name>SPDR37-5F</name><cmt>Harris Lake | Rootwad Cube, Spider Block | 5 ft</cmt><desc>Harris Lake | Rootwad Cube, Spider Block | 5 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.588400" lon="-78.978600"><name>SPDR38-4F</name><cmt>Harris Lake | Spider Block | 4 ft</cmt><desc>Harris Lake | Spider Block | 4 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.588300" lon="-78.980100"><name>SPDR39-3F</name><cmt>Harris Lake | Spider Block | 3 ft</cmt><desc>Harris Lake | Spider Block | 3 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.588300" lon="-78.979100"><name>SPDR40-4F</name><cmt>Harris Lake | Spider Block | 4 ft</cmt><desc>Harris Lake | Spider Block | 4 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.588200" lon="-78.946600"><name>SPDR41</name><cmt>Harris Lake | Spider Block</cmt><desc>Harris Lake | Spider Block</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.588100" lon="-78.979400"><name>BRSH20-9F</name><cmt>Harris Lake | Quad Tree | 9 ft</cmt><desc>Harris Lake | Quad Tree | 9 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.588100" lon="-78.978700"><name>BRSH21-8F</name><cmt>Harris Lake | Quad Tree | 8 ft</cmt><desc>Harris Lake | Quad Tree | 8 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.588000" lon="-78.938700"><name>SPDR42</name><cmt>Harris Lake | Quad Tree, Rootwad Cube, Spider Block</cmt><desc>Harris Lake | Quad Tree, Rootwad Cube, Spider Block</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.587900" lon="-78.979700"><name>SPDR43-4F</name><cmt>Harris Lake | Spider Block | 4 ft</cmt><desc>Harris Lake | Spider Block | 4 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.587900" lon="-78.978700"><name>SPDR44-5F</name><cmt>Harris Lake | Spider Block | 5 ft</cmt><desc>Harris Lake | Spider Block | 5 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.587900" lon="-78.977900"><name>SPDR45-4F</name><cmt>Harris Lake | Spider Block | 4 ft</cmt><desc>Harris Lake | Spider Block | 4 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.587700" lon="-78.978900"><name>CUBE17-9F</name><cmt>Harris Lake | Shelbyville Cube | 9 ft</cmt><desc>Harris Lake | Shelbyville Cube | 9 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.587700" lon="-78.926400"><name>BRSH22</name><cmt>Harris Lake | Cut and Cabled Tree</cmt><desc>Harris Lake | Cut and Cabled Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.587600" lon="-78.977300"><name>SPDR46-3F</name><cmt>Harris Lake | Spider Block | 3 ft</cmt><desc>Harris Lake | Spider Block | 3 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.587500" lon="-78.978200"><name>MOSS5-13F</name><cmt>Harris Lake | Mossback | 13 ft</cmt><desc>Harris Lake | Mossback | 13 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.587300" lon="-78.976800"><name>SPDR47-3F</name><cmt>Harris Lake | Spider Block | 3 ft</cmt><desc>Harris Lake | Spider Block | 3 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.587300" lon="-78.929000"><name>BRSH23</name><cmt>Harris Lake | Cut and Cabled Tree</cmt><desc>Harris Lake | Cut and Cabled Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.587200" lon="-78.977800"><name>CUBE18-15F</name><cmt>Harris Lake | Shelbyville Cube | 15 ft</cmt><desc>Harris Lake | Shelbyville Cube | 15 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.587000" lon="-78.978300"><name>BRSH24-8F</name><cmt>Harris Lake | Quad Tree | 8 ft</cmt><desc>Harris Lake | Quad Tree | 8 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.587000" lon="-78.928400"><name>BRSH25</name><cmt>Harris Lake | Cut and Cabled Tree</cmt><desc>Harris Lake | Cut and Cabled Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.586800" lon="-78.977200"><name>BRSH26-15F</name><cmt>Harris Lake | Quad Tree | 15 ft</cmt><desc>Harris Lake | Quad Tree | 15 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.586700" lon="-78.977500"><name>PVC33-9F</name><cmt>Harris Lake | PVC Tree | 9 ft</cmt><desc>Harris Lake | PVC Tree | 9 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.586600" lon="-78.978000"><name>BRSH27-9F</name><cmt>Harris Lake | Quad Tree | 9 ft</cmt><desc>Harris Lake | Quad Tree | 9 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.586600" lon="-78.947100"><name>SPDR48</name><cmt>Harris Lake | Spider Block, PVC Tree</cmt><desc>Harris Lake | Spider Block, PVC Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.586100" lon="-78.978800"><name>SPDR49-5F</name><cmt>Harris Lake | Rootwad Cube, Spider Block | 5 ft</cmt><desc>Harris Lake | Rootwad Cube, Spider Block | 5 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.585800" lon="-78.948300"><name>PVC34</name><cmt>Harris Lake | PVC Tree</cmt><desc>Harris Lake | PVC Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.585700" lon="-78.966000"><name>SPDR50</name><cmt>Harris Lake | Spider Block, PVC Tree</cmt><desc>Harris Lake | Spider Block, PVC Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.585300" lon="-78.949700"><name>SPDR51</name><cmt>Harris Lake | Spider Block, PVC Tree</cmt><desc>Harris Lake | Spider Block, PVC Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.584300" lon="-78.969900"><name>SPDR52</name><cmt>Harris Lake | Spider Block, PVC Tree</cmt><desc>Harris Lake | Spider Block, PVC Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.581700" lon="-78.968100"><name>CUBE19</name><cmt>Harris Lake | Shelbyville Cube</cmt><desc>Harris Lake | Shelbyville Cube</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.581200" lon="-78.948900"><name>BRSH28</name><cmt>Harris Lake | Quad Tree</cmt><desc>Harris Lake | Quad Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.581100" lon="-78.972800"><name>BRSH29</name><cmt>Harris Lake | Cut and Cabled Tree</cmt><desc>Harris Lake | Cut and Cabled Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.580900" lon="-78.948800"><name>SPDR53</name><cmt>Harris Lake | Quad Tree, Rootwad Cube, Spider Block, Mossback</cmt><desc>Harris Lake | Quad Tree, Rootwad Cube, Spider Block, Mossback</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.579800" lon="-78.973800"><name>SPDR54-4F</name><cmt>Harris Lake | Spider Block | 4 ft</cmt><desc>Harris Lake | Spider Block | 4 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.579700" lon="-78.973500"><name>BRSH30-8F</name><cmt>Harris Lake | Quad Tree | 8 ft</cmt><desc>Harris Lake | Quad Tree | 8 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.579300" lon="-78.972800"><name>MOSS6-9F</name><cmt>Harris Lake | Mossback Laydown | 9 ft</cmt><desc>Harris Lake | Mossback Laydown | 9 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.579200" lon="-78.972400"><name>MOSS7-10F</name><cmt>Harris Lake | Mossback Laydown | 10 ft</cmt><desc>Harris Lake | Mossback Laydown | 10 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.579200" lon="-78.972000"><name>SPDR55-4F</name><cmt>Harris Lake | Spider Block | 4 ft</cmt><desc>Harris Lake | Spider Block | 4 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.579100" lon="-78.974400"><name>SPDR56-5F</name><cmt>Harris Lake | Rootwad Cube, Spider Block | 5 ft</cmt><desc>Harris Lake | Rootwad Cube, Spider Block | 5 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.579100" lon="-78.973600"><name>SPDR57-6F</name><cmt>Harris Lake | Spider Block | 6 ft</cmt><desc>Harris Lake | Spider Block | 6 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.578900" lon="-78.976300"><name>SPDR58-5F</name><cmt>Harris Lake | Rootwad Cube, Spider Block | 5 ft</cmt><desc>Harris Lake | Rootwad Cube, Spider Block | 5 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.578900" lon="-78.975600"><name>BRSH31</name><cmt>Harris Lake | Cut and Cabled Tree</cmt><desc>Harris Lake | Cut and Cabled Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.578900" lon="-78.974000"><name>MOSS8-9F</name><cmt>Harris Lake | Mossback Laydown | 9 ft</cmt><desc>Harris Lake | Mossback Laydown | 9 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.578700" lon="-78.976300"><name>SPDR59-5F</name><cmt>Harris Lake | Spider Block | 5 ft</cmt><desc>Harris Lake | Spider Block | 5 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.578700" lon="-78.976100"><name>PVC35-10F</name><cmt>Harris Lake | PVC Tree | 10 ft</cmt><desc>Harris Lake | PVC Tree | 10 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.578600" lon="-78.975800"><name>CUBE20-12F</name><cmt>Harris Lake | Shelbyville Cube, PVC Tree | 12 ft</cmt><desc>Harris Lake | Shelbyville Cube, PVC Tree | 12 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.578600" lon="-78.957000"><name>SPDR60</name><cmt>Harris Lake | Spider Block</cmt><desc>Harris Lake | Spider Block</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.578500" lon="-78.975300"><name>CUBE21-18F</name><cmt>Harris Lake | Shelbyville Cube, PVC Tree | 18 ft</cmt><desc>Harris Lake | Shelbyville Cube, PVC Tree | 18 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.578500" lon="-78.974800"><name>MOSS9-18F</name><cmt>Harris Lake | Mossback | 18 ft</cmt><desc>Harris Lake | Mossback | 18 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.578400" lon="-78.976100"><name>PVC36-8F</name><cmt>Harris Lake | PVC Tree | 8 ft</cmt><desc>Harris Lake | PVC Tree | 8 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.578300" lon="-78.976800"><name>SPDR61-4F</name><cmt>Harris Lake | Spider Block | 4 ft</cmt><desc>Harris Lake | Spider Block | 4 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.578300" lon="-78.976600"><name>CUBE22-4F</name><cmt>Harris Lake | Rootwad Cube | 4 ft</cmt><desc>Harris Lake | Rootwad Cube | 4 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.578300" lon="-78.974400"><name>MOSS10-12F</name><cmt>Harris Lake | Mossback Laydown | 12 ft</cmt><desc>Harris Lake | Mossback Laydown | 12 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.578300" lon="-78.973600"><name>MOSS11-11F</name><cmt>Harris Lake | Mossback Laydown | 11 ft</cmt><desc>Harris Lake | Mossback Laydown | 11 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.578200" lon="-78.973300"><name>MOSS12-8F</name><cmt>Harris Lake | Mossback Laydown | 8 ft</cmt><desc>Harris Lake | Mossback Laydown | 8 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.578200" lon="-78.972600"><name>MOSS13-6F</name><cmt>Harris Lake | Mossback Laydown | 6 ft</cmt><desc>Harris Lake | Mossback Laydown | 6 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.578100" lon="-78.974600"><name>SPDR62-3F</name><cmt>Harris Lake | Spider Block | 3 ft</cmt><desc>Harris Lake | Spider Block | 3 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.578000" lon="-78.975300"><name>SPDR63-5F</name><cmt>Harris Lake | Spider Block | 5 ft</cmt><desc>Harris Lake | Spider Block | 5 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.578000" lon="-78.975200"><name>SPDR64-3F</name><cmt>Harris Lake | Spider Block | 3 ft</cmt><desc>Harris Lake | Spider Block | 3 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.578000" lon="-78.974000"><name>SPDR65-4F</name><cmt>Harris Lake | Spider Block | 4 ft</cmt><desc>Harris Lake | Spider Block | 4 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.578000" lon="-78.973400"><name>SPDR66-4F</name><cmt>Harris Lake | Spider Block | 4 ft</cmt><desc>Harris Lake | Spider Block | 4 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.578000" lon="-78.973000"><name>SPDR67-3F</name><cmt>Harris Lake | Spider Block | 3 ft</cmt><desc>Harris Lake | Spider Block | 3 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.578000" lon="-78.972500"><name>SPDR68-3F</name><cmt>Harris Lake | Spider Block | 3 ft</cmt><desc>Harris Lake | Spider Block | 3 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.578000" lon="-78.957000"><name>PVC37</name><cmt>Harris Lake | PVC Tree</cmt><desc>Harris Lake | PVC Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.577900" lon="-78.973800"><name>SPDR69-3F</name><cmt>Harris Lake | Spider Block | 3 ft</cmt><desc>Harris Lake | Spider Block | 3 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.577600" lon="-78.972200"><name>BRSH32</name><cmt>Harris Lake | Cut and Cabled Tree</cmt><desc>Harris Lake | Cut and Cabled Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.576700" lon="-78.971800"><name>BRSH33</name><cmt>Harris Lake | Cut and Cabled Tree</cmt><desc>Harris Lake | Cut and Cabled Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.576200" lon="-78.960700"><name>BRSH34</name><cmt>Harris Lake | Cut and Cabled Tree</cmt><desc>Harris Lake | Cut and Cabled Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.575600" lon="-78.964300"><name>CUBE23</name><cmt>Harris Lake | Shelbyville Cube</cmt><desc>Harris Lake | Shelbyville Cube</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.575300" lon="-78.965100"><name>PVC38</name><cmt>Harris Lake | PVC Tree</cmt><desc>Harris Lake | PVC Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.573100" lon="-78.976700"><name>MOSS14</name><cmt>Harris Lake | Mossback</cmt><desc>Harris Lake | Mossback</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.570500" lon="-78.969300"><name>MOSS15</name><cmt>Harris Lake | Mossback</cmt><desc>Harris Lake | Mossback</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.570100" lon="-78.968100"><name>CUBE24</name><cmt>Harris Lake | Shelbyville Cube</cmt><desc>Harris Lake | Shelbyville Cube</desc><sym>Fishing Area</sym></wpt>
 </gpx>

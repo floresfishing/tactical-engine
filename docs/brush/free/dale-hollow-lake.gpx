@@ -1,9 +1,62 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Flores Fishing" xmlns="http://www.topografix.com/GPX/1/1">
-<metadata><name>Dale Hollow Lake free sample</name></metadata>
-<wpt lat="36.620637" lon="-85.259155"><name>PIPE2-22F</name><desc>Dale Hollow Lake | Gas Pipe Buckets and Trees</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="36.581647" lon="-85.365185"><name>PIPE12-22F</name><desc>Dale Hollow Lake | Gas Pipe Buckets and Trees</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="36.581637" lon="-85.387945"><name>PIPE13-22F</name><desc>Dale Hollow Lake | Gas Pipe Buckets and Trees</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="36.568207" lon="-85.419135"><name>PIPE18-22F</name><desc>Dale Hollow Lake | Gas Pipe Buckets and Trees</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="36.514346" lon="-85.395475"><name>PIPE56</name><desc>Dale Hollow Lake | CP</desc><sym>Fishing Area</sym></wpt>
+<metadata><name>Dale Hollow Lake</name></metadata>
+<wpt lat="36.624967" lon="-85.263075"><name>PIPE1-22F</name><cmt>Dale Hollow Lake | Gas Pipe Buckets and Trees | 22 ft</cmt><desc>Dale Hollow Lake | Gas Pipe Buckets and Trees | 22 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.620637" lon="-85.259155"><name>PIPE2-22F</name><cmt>Dale Hollow Lake | Gas Pipe Buckets and Trees | 22 ft</cmt><desc>Dale Hollow Lake | Gas Pipe Buckets and Trees | 22 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.620635" lon="-85.259170"><name>PIPE3</name><cmt>Dale Hollow Lake | CP</cmt><desc>Dale Hollow Lake | CP</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.606637" lon="-85.305645"><name>PIPE4-22F</name><cmt>Dale Hollow Lake | Gas Pipe Buckets and Trees | 22 ft</cmt><desc>Dale Hollow Lake | Gas Pipe Buckets and Trees | 22 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.606132" lon="-85.305452"><name>PIPE5</name><cmt>Dale Hollow Lake | CP | Lilydale</cmt><desc>Dale Hollow Lake | CP | Lilydale</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.590857" lon="-85.251425"><name>PIPE6-22F</name><cmt>Dale Hollow Lake | Gas Pipe Buckets and Trees | 22 ft</cmt><desc>Dale Hollow Lake | Gas Pipe Buckets and Trees | 22 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.590753" lon="-85.251435"><name>PIPE7</name><cmt>Dale Hollow Lake | CP | Jouett Creek</cmt><desc>Dale Hollow Lake | CP | Jouett Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.589736" lon="-85.346468"><name>PIPE8</name><cmt>Dale Hollow Lake | CP | Willow Grove</cmt><desc>Dale Hollow Lake | CP | Willow Grove</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.589697" lon="-85.346535"><name>PIPE9-22F</name><cmt>Dale Hollow Lake | Gas Pipe Buckets and Trees | 22 ft</cmt><desc>Dale Hollow Lake | Gas Pipe Buckets and Trees | 22 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.584097" lon="-85.368885"><name>PIPE10-22F</name><cmt>Dale Hollow Lake | Gas Pipe Buckets and Trees | 22 ft</cmt><desc>Dale Hollow Lake | Gas Pipe Buckets and Trees | 22 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.581674" lon="-85.387893"><name>PIPE11</name><cmt>Dale Hollow Lake | CP | Holly Creek</cmt><desc>Dale Hollow Lake | CP | Holly Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.581647" lon="-85.365185"><name>PIPE12-22F</name><cmt>Dale Hollow Lake | Gas Pipe Buckets and Trees | 22 ft</cmt><desc>Dale Hollow Lake | Gas Pipe Buckets and Trees | 22 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.581637" lon="-85.387945"><name>PIPE13-22F</name><cmt>Dale Hollow Lake | Gas Pipe Buckets and Trees | 22 ft</cmt><desc>Dale Hollow Lake | Gas Pipe Buckets and Trees | 22 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.581037" lon="-85.382415"><name>PIPE14-22F</name><cmt>Dale Hollow Lake | Gas Pipe Buckets and Trees | 22 ft</cmt><desc>Dale Hollow Lake | Gas Pipe Buckets and Trees | 22 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.580917" lon="-85.366885"><name>PIPE15-22F</name><cmt>Dale Hollow Lake | Gas Pipe Buckets and Trees | 22 ft</cmt><desc>Dale Hollow Lake | Gas Pipe Buckets and Trees | 22 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.575617" lon="-85.363725"><name>PIPE16-22F</name><cmt>Dale Hollow Lake | Gas Pipe Buckets and Trees | 22 ft</cmt><desc>Dale Hollow Lake | Gas Pipe Buckets and Trees | 22 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.568217" lon="-85.419075"><name>PIPE17-22F</name><cmt>Dale Hollow Lake | Gas Pipe Buckets and Trees | 22 ft</cmt><desc>Dale Hollow Lake | Gas Pipe Buckets and Trees | 22 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.568207" lon="-85.419135"><name>PIPE18-22F</name><cmt>Dale Hollow Lake | Gas Pipe Buckets and Trees | 22 ft</cmt><desc>Dale Hollow Lake | Gas Pipe Buckets and Trees | 22 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.567767" lon="-85.398645"><name>PIPE19-22F</name><cmt>Dale Hollow Lake | Gas Pipe Buckets and Trees | 22 ft</cmt><desc>Dale Hollow Lake | Gas Pipe Buckets and Trees | 22 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.567647" lon="-85.227585"><name>PIPE20-22F</name><cmt>Dale Hollow Lake | Gas Pipe Buckets and Trees | 22 ft</cmt><desc>Dale Hollow Lake | Gas Pipe Buckets and Trees | 22 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.567340" lon="-85.423877"><name>SPOT1-20F</name><cmt>Dale Hollow Lake | BB | 20 ft</cmt><desc>Dale Hollow Lake | BB | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.565787" lon="-85.381715"><name>PIPE21-22F</name><cmt>Dale Hollow Lake | Gas Pipe Buckets and Trees | 22 ft</cmt><desc>Dale Hollow Lake | Gas Pipe Buckets and Trees | 22 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.564997" lon="-85.438405"><name>PIPE22-22F</name><cmt>Dale Hollow Lake | Gas Pipe Buckets and Trees | 22 ft</cmt><desc>Dale Hollow Lake | Gas Pipe Buckets and Trees | 22 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.564547" lon="-85.380715"><name>PIPE23-22F</name><cmt>Dale Hollow Lake | Gas Pipe Buckets and Trees | 22 ft</cmt><desc>Dale Hollow Lake | Gas Pipe Buckets and Trees | 22 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.562917" lon="-85.280685"><name>PIPE24-22F</name><cmt>Dale Hollow Lake | Gas Pipe Buckets and Trees | 22 ft</cmt><desc>Dale Hollow Lake | Gas Pipe Buckets and Trees | 22 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.562875" lon="-85.280570"><name>PIPE25</name><cmt>Dale Hollow Lake | CP | Ashburn Creek</cmt><desc>Dale Hollow Lake | CP | Ashburn Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.560857" lon="-85.344495"><name>PIPE26-22F</name><cmt>Dale Hollow Lake | Gas Pipe Buckets and Trees | 22 ft</cmt><desc>Dale Hollow Lake | Gas Pipe Buckets and Trees | 22 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.560808" lon="-85.344609"><name>PIPE27</name><cmt>Dale Hollow Lake | CP | Iron Creek</cmt><desc>Dale Hollow Lake | CP | Iron Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.560207" lon="-85.270435"><name>PIPE28-22F</name><cmt>Dale Hollow Lake | Gas Pipe Buckets and Trees | 22 ft</cmt><desc>Dale Hollow Lake | Gas Pipe Buckets and Trees | 22 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.559073" lon="-85.427582"><name>PIPE29-22F</name><cmt>Dale Hollow Lake | Gas Pipe Buckets and Trees | 22 ft</cmt><desc>Dale Hollow Lake | Gas Pipe Buckets and Trees | 22 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.558818" lon="-85.430886"><name>PIPE30-22F</name><cmt>Dale Hollow Lake | Gas Pipe Buckets and Trees | 22 ft</cmt><desc>Dale Hollow Lake | Gas Pipe Buckets and Trees | 22 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.558636" lon="-85.428697"><name>PIPE31-22F</name><cmt>Dale Hollow Lake | Gas Pipe Buckets and Trees | 22 ft</cmt><desc>Dale Hollow Lake | Gas Pipe Buckets and Trees | 22 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.554798" lon="-85.207661"><name>PIPE32</name><cmt>Dale Hollow Lake | CP | Cove Creek</cmt><desc>Dale Hollow Lake | CP | Cove Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.554767" lon="-85.207375"><name>PIPE33-22F</name><cmt>Dale Hollow Lake | Gas Pipe Buckets and Trees | 22 ft</cmt><desc>Dale Hollow Lake | Gas Pipe Buckets and Trees | 22 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.552550" lon="-85.388613"><name>PIPE34-22F</name><cmt>Dale Hollow Lake | Gas Pipe Buckets and Trees | 22 ft</cmt><desc>Dale Hollow Lake | Gas Pipe Buckets and Trees | 22 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.552324" lon="-85.385160"><name>PIPE35-22F</name><cmt>Dale Hollow Lake | Gas Pipe Buckets and Trees | 22 ft</cmt><desc>Dale Hollow Lake | Gas Pipe Buckets and Trees | 22 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.552320" lon="-85.386791"><name>PIPE36-22F</name><cmt>Dale Hollow Lake | Gas Pipe Buckets and Trees | 22 ft</cmt><desc>Dale Hollow Lake | Gas Pipe Buckets and Trees | 22 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.551617" lon="-85.413255"><name>PIPE37-22F</name><cmt>Dale Hollow Lake | Gas Pipe Buckets and Trees | 22 ft</cmt><desc>Dale Hollow Lake | Gas Pipe Buckets and Trees | 22 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.550057" lon="-85.412175"><name>PIPE38-22F</name><cmt>Dale Hollow Lake | Gas Pipe Buckets and Trees | 22 ft</cmt><desc>Dale Hollow Lake | Gas Pipe Buckets and Trees | 22 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.546427" lon="-85.238205"><name>PIPE39-22F</name><cmt>Dale Hollow Lake | Gas Pipe Buckets and Trees | 22 ft</cmt><desc>Dale Hollow Lake | Gas Pipe Buckets and Trees | 22 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.546030" lon="-85.238312"><name>PIPE40</name><cmt>Dale Hollow Lake | CP | Barnes Creek</cmt><desc>Dale Hollow Lake | CP | Barnes Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.543055" lon="-85.396552"><name>PIPE41-22F</name><cmt>Dale Hollow Lake | Gas Pipe Buckets and Trees | 22 ft</cmt><desc>Dale Hollow Lake | Gas Pipe Buckets and Trees | 22 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.542728" lon="-85.393907"><name>PIPE42-22F</name><cmt>Dale Hollow Lake | Gas Pipe Buckets and Trees | 22 ft</cmt><desc>Dale Hollow Lake | Gas Pipe Buckets and Trees | 22 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.541071" lon="-85.395271"><name>PIPE43-22F</name><cmt>Dale Hollow Lake | Gas Pipe Buckets and Trees | 22 ft</cmt><desc>Dale Hollow Lake | Gas Pipe Buckets and Trees | 22 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.539202" lon="-85.393127"><name>PIPE44-22F</name><cmt>Dale Hollow Lake | Gas Pipe Buckets and Trees | 22 ft</cmt><desc>Dale Hollow Lake | Gas Pipe Buckets and Trees | 22 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.533967" lon="-85.446795"><name>PIPE45-22F</name><cmt>Dale Hollow Lake | Gas Pipe Buckets and Trees | 22 ft</cmt><desc>Dale Hollow Lake | Gas Pipe Buckets and Trees | 22 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.533947" lon="-85.444155"><name>PIPE46-22F</name><cmt>Dale Hollow Lake | Gas Pipe Buckets and Trees | 22 ft</cmt><desc>Dale Hollow Lake | Gas Pipe Buckets and Trees | 22 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.533057" lon="-85.394655"><name>PIPE47-22F</name><cmt>Dale Hollow Lake | Gas Pipe Buckets and Trees | 22 ft</cmt><desc>Dale Hollow Lake | Gas Pipe Buckets and Trees | 22 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.533047" lon="-85.394675"><name>PIPE48</name><cmt>Dale Hollow Lake | CP | Mitchell Creek</cmt><desc>Dale Hollow Lake | CP | Mitchell Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.529317" lon="-85.435295"><name>PIPE49-22F</name><cmt>Dale Hollow Lake | Gas Pipe Buckets and Trees | 22 ft</cmt><desc>Dale Hollow Lake | Gas Pipe Buckets and Trees | 22 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.521197" lon="-85.430265"><name>PIPE50-22F</name><cmt>Dale Hollow Lake | Gas Pipe Buckets and Trees | 22 ft</cmt><desc>Dale Hollow Lake | Gas Pipe Buckets and Trees | 22 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.520851" lon="-85.371785"><name>PIPE51</name><cmt>Dale Hollow Lake | CP | Mitchell Creek</cmt><desc>Dale Hollow Lake | CP | Mitchell Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.520737" lon="-85.371405"><name>PIPE52-22F</name><cmt>Dale Hollow Lake | Gas Pipe Buckets and Trees | 22 ft</cmt><desc>Dale Hollow Lake | Gas Pipe Buckets and Trees | 22 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.516507" lon="-85.446285"><name>PIPE53-22F</name><cmt>Dale Hollow Lake | Gas Pipe Buckets and Trees | 22 ft</cmt><desc>Dale Hollow Lake | Gas Pipe Buckets and Trees | 22 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.516470" lon="-85.446243"><name>PIPE54</name><cmt>Dale Hollow Lake | CP | Horse Creek</cmt><desc>Dale Hollow Lake | CP | Horse Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.516447" lon="-85.430745"><name>PIPE55-22F</name><cmt>Dale Hollow Lake | Gas Pipe Buckets and Trees | 22 ft</cmt><desc>Dale Hollow Lake | Gas Pipe Buckets and Trees | 22 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.514346" lon="-85.395475"><name>PIPE56</name><cmt>Dale Hollow Lake | CP | Mitchell Creek</cmt><desc>Dale Hollow Lake | CP | Mitchell Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.514277" lon="-85.395615"><name>PIPE57-22F</name><cmt>Dale Hollow Lake | Gas Pipe Buckets and Trees | 22 ft</cmt><desc>Dale Hollow Lake | Gas Pipe Buckets and Trees | 22 ft</desc><sym>Fishing Area</sym></wpt>
 </gpx>

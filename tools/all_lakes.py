@@ -8,7 +8,7 @@ rd=lambda p:open(D+p,encoding='utf8').read()
 def wr(p,s):open(D+p,'w',encoding='utf8').write(s)
 def put(p,after,name,new):
     s=re.sub(rf'<!--{name}-->.*?<!--/{name}-->','',rd(p),flags=re.S);assert s.count(after)==1,(p,after,s.count(after));wr(p,s.replace(after,after+f'<!--{name}-->{new}<!--/{name}-->'))
-CSS='''<style>.rn+.has{margin-top:20px}.rn{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2px 32px;margin:20px 0 0;max-width:860px}.rn>div{border-top:3px solid var(--sun);padding:12px 0 8px}.rn b{display:block;font:700 30px/1.1 BC,sans-serif}.rn span{color:var(--mid);font-size:15.5px}.rn .dy{grid-column:1/-1;border:0;padding:0}.rn .dy h3{margin:14px 0 0;font-size:18px}.rn .w{background:none}.rn .w b{font-size:12px;font-weight:700;font-family:inherit;line-height:1.25}.rn .w s{display:block;height:7px;margin:3px 0 4px;border-radius:2px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}.has{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}.has a{background:rgba(255,255,255,.1);color:#fff;text-decoration:none;font-weight:600;padding:11px 15px;border-radius:9px}</style>'''
+CSS='''<style>.rn+.has{margin-top:20px}.rn{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2px 32px;margin:20px 0 0;max-width:860px}.rn>div{border-top:3px solid var(--sun);padding:12px 0 8px}.rn b{display:block;font:700 30px/1.1 BC,sans-serif}.rn span{color:var(--mid);font-size:15.5px}.al{grid-column:1/-1;background:#b83a18;color:#fff;border-radius:10px;padding:14px 16px;margin:0 0 12px}.al p{margin:0 0 4px}.al p b,.rn .al b{display:inline;font:inherit;font-weight:700}.al a{color:#fff}.rn>.al{border:0;padding:14px 16px}.rn .ra{margin:2px 0 0;color:var(--mid);font-size:15.5px}.rn .dy{grid-column:1/-1;border:0;padding:0}.rn .dy h3{margin:14px 0 0;font-size:18px}.rn .w{background:none}.rn .w b{font-size:12px;font-weight:700;font-family:inherit;line-height:1.25}.rn .w s{display:block;height:7px;margin:3px 0 4px;border-radius:2px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}.has{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}.has a{background:rgba(255,255,255,.1);color:#fff;text-decoration:none;font-weight:600;padding:11px 15px;border-radius:9px}</style>'''
 FCSS='''<style>.fnd{max-width:620px;margin:18px 0 22px}.fnd label{display:block;font-weight:600;margin-bottom:8px}.fnd input{width:100%;box-sizing:border-box;font-size:20px;font-weight:600;line-height:1.2;font-family:inherit;color:#1a1206;background:#fdf6e6;border:0;border-radius:11px;padding:16px 17px}.fnd input::placeholder{color:#756f5c}.fnd a{display:block;padding:12px 2px;border-top:1px solid var(--line);text-decoration:none;color:var(--ink)}.fnd a:first-child{border:0;margin-top:6px}.fnd a b{display:block;font:700 23px/1.1 BC,sans-serif}.fnd small{display:block;color:var(--mid);font-size:15px;margin-top:3px}.fnd p{color:var(--mid);margin:10px 0 0}</style>'''
 def box(r,label,ph='Type a lake, like Hartwell'):return f'{FCSS}<div class="fnd" data-r="{r}"><label for="fl">{label}</label><input id="fl" type="search" placeholder="{ph}" autocomplete="off" enterkeyhint="go"><div aria-live="polite"></div></div><script src="{r}find.js" defer></script>'
 # the same lake under two names: what the brush page calls it, then what the temperature page calls it
@@ -21,7 +21,9 @@ def main():
     A=[];ks={}
     for k in K:
         nm=k['k'] if re.search(r'Lake|Reservoir|Creek\b.*\)',k['k']) else k['k']+' Lake';u=f"lakes/{k['s']}.html" if os.path.exists(D+f"lakes/{k['s']}.html") else f"app/?lake={k['s']}"
-        A.append([nm,'Kansas',u,'k']);ks[' '.join(norm(k['k']))]=k['s']
+        A.append([nm,'Kansas',u,'k'])
+    # Wilson is Wilson Lake, not Wilson State Lake. The plain name wins when two come out the same
+    for k in sorted(K,key=lambda k:len(k['k'])):ks.setdefault(' '.join(norm(k['k'])),k['s'])
     tb={}
     for k,v in P.items():
         if k.startswith('brush/'):
@@ -39,7 +41,7 @@ def main():
         us=next((u for u,(n,q) in UN.items() if n==v['n'] and q in v['s']),None)
         if us:links.append((f'../under/{us}.html',"What's under it"))
         has='<p class="has">'+''.join(f'<a href="{h}">{x}</a>' for h,x in links)+'</p>' if links else ''
-        blk=f'''{CSS}{has if kind=='temp' else ''}<h2>Right now</h2><div class="rn" id="rn" data-c="{e(C)}"><div class="wn"><b>Checking the wind</b><span>From the National Weather Service.</span></div><div class="sk"><b>Checking the sky</b><span>From the National Weather Service.</span></div>{'<div class="lv"><b>Checking the level</b><span>Live from USGS.</span></div>' if v['g'] else ''}<div class="dy"></div></div>{has if kind=='brush' else ''}<script src="../now.js" defer></script>'''
+        blk=f'''{CSS}{has if kind=='temp' else ''}<h2>Before you head out</h2><div class="rn" id="rn" data-c="{e(C)}"><div class="al" data-p="{v['p'][0]},{v['p'][1]}" hidden></div><div class="wn"><b>Checking the wind</b><span>From the National Weather Service.</span></div><div class="sk"><b>Checking the sky</b><span>From the National Weather Service.</span></div>{'<div class="lv"><b>Checking the level</b><span>Live from USGS.</span></div>' if v['g'] else ''}<div class="su" hidden><b></b><span></span></div><div class="dy"></div></div>{has if kind=='brush' else ''}<script src="../warn.js" defer></script><script src="../now.js" defer></script>'''
         if kind=='temp':put(p,re.search(r'<p class="lead">.*?</p>',t)[0],'now',blk)
         else:put(p,re.search(r"<p class=\"s\">Every dot is.*?</p>|<p class=\"lead\">.*?</p>",t[t.index('<h1'):] if 'Every dot is' not in t else t[t.index('Every dot is')-20:])[0],'now',blk)
         if d3:continue
@@ -53,12 +55,12 @@ window.LAKEFIND=v=>{const W=v.split(/\\s+/).filter(w=>w!=="lake"&&w!=="reservoir
 window.LAKEHAS=x=>{const f=x[3];if(f==="k")return"3D, depth map, live wind and level";const a=[f.includes("l")?"Live wind and level":"Live wind"];if(f.includes("b"))a.push("brush pile map");if(f.includes("u"))a.push("old town map");if(f.includes("t"))a.push("water temperature");return a.length<2?a[0]:a.slice(0,-1).join(", ")+(a.length>2?",":"")+" and "+a[a.length-1]};
 ''')
     h=rd('index.html');h=re.sub(r'<label class="pick">.*?</label>','',h,flags=re.S).replace('document.getElementById("go").onchange=e=>{if(e.target.value)location.href=e.target.value};','');wr('index.html',h)
-    lead=re.search(r'<p class="lead">.*?</p>',h)[0];put('index.html',lead,'all',box('',f'Find your lake. We have {N:,} across the country.'))
+    lead=re.search(r'<p class="lead">.*?</p>',h)[0];put('index.html',lead,'all',box('','Which lake?'))
     # the Kansas lake pages point at what else we have on them
-    for s0 in ks.values():
+    for s0 in (k['s'] for k in K):
         if not os.path.exists(D+f'lakes/{s0}.html'):continue
-        q=next((k for k,v in P.items() if k.startswith('temp/') and v['s']==['KS'] and ks.get(' '.join(norm(v['n'])))==s0),None);u=next((u for u,(n,st) in UN.items() if st=='KS' and ks.get(' '.join(norm(n)))==s0),None);x=([(f'../{q}.html','Water temperature')] if q else [])+([(f'../under/{u}.html',"What's under it")] if u else [])
-        t=rd(f'lakes/{s0}.html');put(f'lakes/{s0}.html',re.search(r'<p class="lead">.*?</p>',t,re.S)[0],'has',(CSS+'<p class="has">'+''.join(f'<a href="{h}">{y}</a>' for h,y in x)+'</p>') if x else '')
+        q=next((k for k,v in P.items() if k.startswith('temp/') and v['s']==['KS'] and ks.get(' '.join(norm(v['n'])))==s0),None);u=next((u for u,(n,st) in UN.items() if st=='KS' and ks.get(' '.join(norm(n)))==s0),None);c=next(k['c'] for k in K if k['s']==s0);w=f'<div class="al" data-p="{c[0]},{c[1]}" hidden></div><script src="../warn.js" defer></script>';x=([(f'../{q}.html','Water temperature')] if q else [])+([(f'../under/{u}.html',"What's under it")] if u else [])
+        t=rd(f'lakes/{s0}.html');put(f'lakes/{s0}.html',re.search(r'<p class="lead">.*?</p>',t,re.S)[0],'has',CSS+w+('<p class="has">'+''.join(f'<a href="{h}">{y}</a>' for h,y in x)+'</p>' if x else ''))
     w=re.search(r'<p class="why">.*?</p>',rd('lakes/index.html'),re.S)[0];put('lakes/index.html',w,'all',box('../',f'Find any of our {N:,} lakes'))
     print(N,'lakes in the search,',sum('l' in x[3] and x[3]!='k' for x in A),'outside the 3D ones with a live level,',n3,'pages point at a 3D lake')
 if __name__=='__main__':main()

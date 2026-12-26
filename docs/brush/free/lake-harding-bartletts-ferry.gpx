@@ -1,11 +1,78 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Flores Fishing" xmlns="http://www.topografix.com/GPX/1/1">
-<metadata><name>Lake Harding (Bartletts Ferry) free sample</name></metadata>
-<wpt lat="32.694972" lon="-85.145111"><name>BRSH6</name><desc>Lake Harding (Bartletts Ferry) | Trees</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="32.691849" lon="-85.147590"><name>PALT5-7F</name><desc>Lake Harding (Bartletts Ferry) | Pallets</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="32.683070" lon="-85.104929"><name>PALT7-9F</name><desc>Lake Harding (Bartletts Ferry) | Pallets</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="32.680528" lon="-85.085333"><name>BRSH31</name><desc>Lake Harding (Bartletts Ferry) | Trees</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="32.679861" lon="-85.093278"><name>SPOT11</name><desc>Lake Harding (Bartletts Ferry) | The state didn&#x27;t say</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="32.679694" lon="-85.093111"><name>BRSH40</name><desc>Lake Harding (Bartletts Ferry) | Trees</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="32.679500" lon="-85.092861"><name>SPOT12</name><desc>Lake Harding (Bartletts Ferry) | The state didn&#x27;t say</desc><sym>Fishing Area</sym></wpt>
+<metadata><name>Bartlett's Ferry</name></metadata>
+<wpt lat="32.707957" lon="-85.114562"><name>PALT1-10F</name><cmt>Bartlett's Ferry | Pallets | 10 ft | placed 2022</cmt><desc>Bartlett's Ferry | Pallets | 10 ft | placed 2022</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.705501" lon="-85.112317"><name>PALT2-10F</name><cmt>Bartlett's Ferry | Pallets | 10 ft | placed 2022</cmt><desc>Bartlett's Ferry | Pallets | 10 ft | placed 2022</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.705389" lon="-85.111982"><name>BRSH1-12F</name><cmt>Bartlett's Ferry | Trees | 12 ft | placed 2025 | refreshed existing structure</cmt><desc>Bartlett's Ferry | Trees | 12 ft | placed 2025 | refreshed existing structure</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.695306" lon="-85.145083"><name>SPOT1</name><cmt>Bartlett's Ferry | placed 2017 | Reef</cmt><desc>Bartlett's Ferry | placed 2017 | Reef</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.695167" lon="-85.145083"><name>BRSH2</name><cmt>Bartlett's Ferry | Trees | placed 2017 | Trophy Tree</cmt><desc>Bartlett's Ferry | Trees | placed 2017 | Trophy Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.695139" lon="-85.145222"><name>BRSH3</name><cmt>Bartlett's Ferry | Trees | placed 2017 | Root Wad</cmt><desc>Bartlett's Ferry | Trees | placed 2017 | Root Wad</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.695111" lon="-85.145194"><name>BRSH4</name><cmt>Bartlett's Ferry | Trees | placed 2017 | Root Wad</cmt><desc>Bartlett's Ferry | Trees | placed 2017 | Root Wad</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.695083" lon="-85.145167"><name>BRSH5</name><cmt>Bartlett's Ferry | Trees | placed 2017 | Root Wad</cmt><desc>Bartlett's Ferry | Trees | placed 2017 | Root Wad</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.694972" lon="-85.145111"><name>BRSH6</name><cmt>Bartlett's Ferry | Trees | placed 2017 | Trophy Tree</cmt><desc>Bartlett's Ferry | Trees | placed 2017 | Trophy Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.694944" lon="-85.145250"><name>BRSH7</name><cmt>Bartlett's Ferry | Trees | placed 2017 | Root Wad</cmt><desc>Bartlett's Ferry | Trees | placed 2017 | Root Wad</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.694806" lon="-85.145333"><name>BRSH8</name><cmt>Bartlett's Ferry | Trees | placed 2017 | Root Wad</cmt><desc>Bartlett's Ferry | Trees | placed 2017 | Root Wad</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.694806" lon="-85.145222"><name>SPOT2</name><cmt>Bartlett's Ferry | placed 2017 | Reef</cmt><desc>Bartlett's Ferry | placed 2017 | Reef</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.694769" lon="-85.118665"><name>PALT3-12F</name><cmt>Bartlett's Ferry | Pallets | 12 ft | placed 2023</cmt><desc>Bartlett's Ferry | Pallets | 12 ft | placed 2023</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.692444" lon="-85.112749"><name>PALT4-5F</name><cmt>Bartlett's Ferry | Pallets | 5 ft | placed 2021 | CRC helped</cmt><desc>Bartlett's Ferry | Pallets | 5 ft | placed 2021 | CRC helped</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.692333" lon="-85.112833"><name>BRSH9</name><cmt>Bartlett's Ferry | Trees | placed 2017 | Root Wad</cmt><desc>Bartlett's Ferry | Trees | placed 2017 | Root Wad</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.692278" lon="-85.112972"><name>BRSH10</name><cmt>Bartlett's Ferry | Trees | placed 2017 | Trophy Tree</cmt><desc>Bartlett's Ferry | Trees | placed 2017 | Trophy Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.692278" lon="-85.112667"><name>BRSH11</name><cmt>Bartlett's Ferry | Trees | placed 2017 | Root Wad</cmt><desc>Bartlett's Ferry | Trees | placed 2017 | Root Wad</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.692250" lon="-85.112833"><name>BRSH12</name><cmt>Bartlett's Ferry | Trees | placed 2017 | Root Wad</cmt><desc>Bartlett's Ferry | Trees | placed 2017 | Root Wad</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.692222" lon="-85.112694"><name>BRSH13</name><cmt>Bartlett's Ferry | Trees | placed 2017 | Root Wad</cmt><desc>Bartlett's Ferry | Trees | placed 2017 | Root Wad</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.692194" lon="-85.112889"><name>SPOT3</name><cmt>Bartlett's Ferry | placed 2017 | Reef</cmt><desc>Bartlett's Ferry | placed 2017 | Reef</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.692194" lon="-85.112778"><name>BRSH14</name><cmt>Bartlett's Ferry | Trees | placed 2017 | Root Wad</cmt><desc>Bartlett's Ferry | Trees | placed 2017 | Root Wad</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.692083" lon="-85.112722"><name>BRSH15</name><cmt>Bartlett's Ferry | Trees | placed 2017 | Trophy Tree</cmt><desc>Bartlett's Ferry | Trees | placed 2017 | Trophy Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.692000" lon="-85.112889"><name>SPOT4</name><cmt>Bartlett's Ferry | placed 2017 | Reef</cmt><desc>Bartlett's Ferry | placed 2017 | Reef</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.691904" lon="-85.147575"><name>BRSH16-12F</name><cmt>Bartlett's Ferry | Trees | 12 ft | placed 2025 | Refreshed existing structure withing casting distance to fishing pier</cmt><desc>Bartlett's Ferry | Trees | 12 ft | placed 2025 | Refreshed existing structure withing casting distance to fishing pier</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.691889" lon="-85.106139"><name>BRSH17</name><cmt>Bartlett's Ferry | Trees | placed 2017 | Root Wad</cmt><desc>Bartlett's Ferry | Trees | placed 2017 | Root Wad</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.691849" lon="-85.147590"><name>PALT5-7F</name><cmt>Bartlett's Ferry | Pallets | 7 ft | placed 2021 | RCR helped</cmt><desc>Bartlett's Ferry | Pallets | 7 ft | placed 2021 | RCR helped</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.691778" lon="-85.106278"><name>BRSH18</name><cmt>Bartlett's Ferry | Trees | placed 2017 | Root Wad</cmt><desc>Bartlett's Ferry | Trees | placed 2017 | Root Wad</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.691694" lon="-85.106556"><name>BRSH19</name><cmt>Bartlett's Ferry | Trees | placed 2017 | Root Wad</cmt><desc>Bartlett's Ferry | Trees | placed 2017 | Root Wad</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.691667" lon="-85.106500"><name>BRSH20</name><cmt>Bartlett's Ferry | Trees | placed 2017 | Trophy Tree</cmt><desc>Bartlett's Ferry | Trees | placed 2017 | Trophy Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.691667" lon="-85.106389"><name>BRSH21</name><cmt>Bartlett's Ferry | Trees | placed 2017 | Trophy Tree</cmt><desc>Bartlett's Ferry | Trees | placed 2017 | Trophy Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.691639" lon="-85.106250"><name>BRSH22</name><cmt>Bartlett's Ferry | Trees | placed 2017 | Root Wad</cmt><desc>Bartlett's Ferry | Trees | placed 2017 | Root Wad</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.691611" lon="-85.106056"><name>BRSH23</name><cmt>Bartlett's Ferry | Trees | placed 2017 | Root Wad</cmt><desc>Bartlett's Ferry | Trees | placed 2017 | Root Wad</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.691611" lon="-85.105861"><name>SPOT5</name><cmt>Bartlett's Ferry | placed 2017 | Reef</cmt><desc>Bartlett's Ferry | placed 2017 | Reef</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.691444" lon="-85.106028"><name>SPOT6</name><cmt>Bartlett's Ferry | placed 2017 | Reef</cmt><desc>Bartlett's Ferry | placed 2017 | Reef</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.688439" lon="-85.124625"><name>PALT6-12F</name><cmt>Bartlett's Ferry | Pallets | 12 ft | placed 2023</cmt><desc>Bartlett's Ferry | Pallets | 12 ft | placed 2023</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.683389" lon="-85.184917"><name>BRSH24</name><cmt>Bartlett's Ferry | Trees | placed 2017 | Root Wad</cmt><desc>Bartlett's Ferry | Trees | placed 2017 | Root Wad</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.683389" lon="-85.184778"><name>BRSH25</name><cmt>Bartlett's Ferry | Trees | placed 2017 | Root Wad</cmt><desc>Bartlett's Ferry | Trees | placed 2017 | Root Wad</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.683306" lon="-85.184917"><name>BRSH26</name><cmt>Bartlett's Ferry | Trees | placed 2017 | Root Wad</cmt><desc>Bartlett's Ferry | Trees | placed 2017 | Root Wad</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.683167" lon="-85.185250"><name>BRSH27</name><cmt>Bartlett's Ferry | Trees | placed 2017 | Root Wad</cmt><desc>Bartlett's Ferry | Trees | placed 2017 | Root Wad</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.683083" lon="-85.184806"><name>BRSH28</name><cmt>Bartlett's Ferry | Trees | placed 2017 | Trophy Tree</cmt><desc>Bartlett's Ferry | Trees | placed 2017 | Trophy Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.683070" lon="-85.104929"><name>PALT7-9F</name><cmt>Bartlett's Ferry | Pallets | 9 ft | placed 2022 | On hump near hazard buoys</cmt><desc>Bartlett's Ferry | Pallets | 9 ft | placed 2022 | On hump near hazard buoys</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.683000" lon="-85.184500"><name>SPOT7</name><cmt>Bartlett's Ferry | placed 2017 | Reef</cmt><desc>Bartlett's Ferry | placed 2017 | Reef</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.682917" lon="-85.184722"><name>BRSH29</name><cmt>Bartlett's Ferry | Trees | placed 2017 | Trophy Tree</cmt><desc>Bartlett's Ferry | Trees | placed 2017 | Trophy Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.682750" lon="-85.184750"><name>SPOT8</name><cmt>Bartlett's Ferry | placed 2017 | Reef</cmt><desc>Bartlett's Ferry | placed 2017 | Reef</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.682722" lon="-85.185028"><name>BRSH30</name><cmt>Bartlett's Ferry | Trees | placed 2017 | Root Wad</cmt><desc>Bartlett's Ferry | Trees | placed 2017 | Root Wad</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.680528" lon="-85.085333"><name>BRSH31</name><cmt>Bartlett's Ferry | Trees | placed 2017 | Root Wad</cmt><desc>Bartlett's Ferry | Trees | placed 2017 | Root Wad</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.680444" lon="-85.085306"><name>BRSH32</name><cmt>Bartlett's Ferry | Trees | placed 2017 | Trophy Tree</cmt><desc>Bartlett's Ferry | Trees | placed 2017 | Trophy Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.680417" lon="-85.085417"><name>BRSH33</name><cmt>Bartlett's Ferry | Trees | placed 2017 | Root Wad</cmt><desc>Bartlett's Ferry | Trees | placed 2017 | Root Wad</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.680306" lon="-85.085444"><name>BRSH34</name><cmt>Bartlett's Ferry | Trees | placed 2017 | Root Wad</cmt><desc>Bartlett's Ferry | Trees | placed 2017 | Root Wad</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.680194" lon="-85.085389"><name>SPOT9</name><cmt>Bartlett's Ferry | placed 2017 | Reef</cmt><desc>Bartlett's Ferry | placed 2017 | Reef</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.680194" lon="-85.085306"><name>BRSH35</name><cmt>Bartlett's Ferry | Trees | placed 2017 | Trophy Tree</cmt><desc>Bartlett's Ferry | Trees | placed 2017 | Trophy Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.680139" lon="-85.085500"><name>BRSH36</name><cmt>Bartlett's Ferry | Trees | placed 2017 | Root Wad</cmt><desc>Bartlett's Ferry | Trees | placed 2017 | Root Wad</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.680083" lon="-85.085611"><name>BRSH37</name><cmt>Bartlett's Ferry | Trees | placed 2017 | Root Wad</cmt><desc>Bartlett's Ferry | Trees | placed 2017 | Root Wad</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.680083" lon="-85.085278"><name>SPOT10</name><cmt>Bartlett's Ferry | placed 2017 | Reef</cmt><desc>Bartlett's Ferry | placed 2017 | Reef</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.680056" lon="-85.093556"><name>BRSH38</name><cmt>Bartlett's Ferry | Trees | placed 2017 | Root Wad</cmt><desc>Bartlett's Ferry | Trees | placed 2017 | Root Wad</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.679861" lon="-85.093278"><name>SPOT11</name><cmt>Bartlett's Ferry | placed 2017 | Reef</cmt><desc>Bartlett's Ferry | placed 2017 | Reef</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.679750" lon="-85.093278"><name>BRSH39</name><cmt>Bartlett's Ferry | Trees | placed 2017 | Root Wad</cmt><desc>Bartlett's Ferry | Trees | placed 2017 | Root Wad</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.679694" lon="-85.093111"><name>BRSH40</name><cmt>Bartlett's Ferry | Trees | placed 2017 | Trophy Tree</cmt><desc>Bartlett's Ferry | Trees | placed 2017 | Trophy Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.679611" lon="-85.093111"><name>BRSH41</name><cmt>Bartlett's Ferry | Trees | placed 2017 | Root Wad</cmt><desc>Bartlett's Ferry | Trees | placed 2017 | Root Wad</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.679500" lon="-85.093056"><name>BRSH42</name><cmt>Bartlett's Ferry | Trees | placed 2017 | Root Wad</cmt><desc>Bartlett's Ferry | Trees | placed 2017 | Root Wad</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.679500" lon="-85.092861"><name>SPOT12</name><cmt>Bartlett's Ferry | placed 2017 | Reef</cmt><desc>Bartlett's Ferry | placed 2017 | Reef</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.679333" lon="-85.092861"><name>BRSH43</name><cmt>Bartlett's Ferry | Trees | placed 2017 | Trophy Tree</cmt><desc>Bartlett's Ferry | Trees | placed 2017 | Trophy Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.679222" lon="-85.092806"><name>BRSH44</name><cmt>Bartlett's Ferry | Trees | placed 2017 | Root Wad</cmt><desc>Bartlett's Ferry | Trees | placed 2017 | Root Wad</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.670430" lon="-85.098552"><name>PALT8-14F</name><cmt>Bartlett's Ferry | Pallets | 14 ft | placed 2024</cmt><desc>Bartlett's Ferry | Pallets | 14 ft | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.669500" lon="-85.097300"><name>PALT9-12F</name><cmt>Bartlett's Ferry | Pallets | 12 ft | placed 2024</cmt><desc>Bartlett's Ferry | Pallets | 12 ft | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.657222" lon="-85.102667"><name>BRSH45</name><cmt>Bartlett's Ferry | Trees | placed 2017 | Trophy Tree</cmt><desc>Bartlett's Ferry | Trees | placed 2017 | Trophy Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.657139" lon="-85.102528"><name>BRSH46</name><cmt>Bartlett's Ferry | Trees | placed 2017 | Trophy Tree</cmt><desc>Bartlett's Ferry | Trees | placed 2017 | Trophy Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.657056" lon="-85.102333"><name>SPOT13</name><cmt>Bartlett's Ferry | placed 2017 | Reef</cmt><desc>Bartlett's Ferry | placed 2017 | Reef</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.657028" lon="-85.102472"><name>BRSH47</name><cmt>Bartlett's Ferry | Trees | placed 2017 | Root Wad</cmt><desc>Bartlett's Ferry | Trees | placed 2017 | Root Wad</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.657028" lon="-85.102389"><name>SPOT14</name><cmt>Bartlett's Ferry | placed 2017 | Reef</cmt><desc>Bartlett's Ferry | placed 2017 | Reef</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.657000" lon="-85.102444"><name>BRSH48</name><cmt>Bartlett's Ferry | Trees | placed 2017 | Root Wad</cmt><desc>Bartlett's Ferry | Trees | placed 2017 | Root Wad</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.656889" lon="-85.102361"><name>BRSH49</name><cmt>Bartlett's Ferry | Trees | placed 2017 | Root Wad</cmt><desc>Bartlett's Ferry | Trees | placed 2017 | Root Wad</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.656889" lon="-85.102333"><name>BRSH50</name><cmt>Bartlett's Ferry | Trees | placed 2017 | Root Wad</cmt><desc>Bartlett's Ferry | Trees | placed 2017 | Root Wad</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.656806" lon="-85.102333"><name>BRSH51</name><cmt>Bartlett's Ferry | Trees | placed 2017 | Root Wad</cmt><desc>Bartlett's Ferry | Trees | placed 2017 | Root Wad</desc><sym>Fishing Area</sym></wpt>
 </gpx>

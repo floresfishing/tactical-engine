@@ -1,7 +1,31 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Flores Fishing" xmlns="http://www.topografix.com/GPX/1/1">
-<metadata><name>Norris Lake free sample</name></metadata>
-<wpt lat="36.383877" lon="-83.561394"><name>XMAS7-20F</name><desc>Norris Lake | Christmas Tree</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="36.383404" lon="-83.564481"><name>XMAS10-20F</name><desc>Norris Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="36.380603" lon="-83.560954"><name>XMAS13-20F</name><desc>Norris Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<metadata><name>Norris Lake</name></metadata>
+<wpt lat="36.438617" lon="-83.980274"><name>XMAS1-20F</name><cmt>Norris Lake | Christmas Tree | 20 ft</cmt><desc>Norris Lake | Christmas Tree | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.438467" lon="-83.960264"><name>XMAS2-20F</name><cmt>Norris Lake | Christmas Tree | 20 ft</cmt><desc>Norris Lake | Christmas Tree | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.387167" lon="-83.550504"><name>XMAS3-20F</name><cmt>Norris Lake | Christmas Tree | 20 ft</cmt><desc>Norris Lake | Christmas Tree | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.385417" lon="-83.555344"><name>XMAS4-20F</name><cmt>Norris Lake | Christmas Tree | 20 ft</cmt><desc>Norris Lake | Christmas Tree | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.385199" lon="-83.556767"><name>XMAS5-20F</name><cmt>Norris Lake | Christmas Trees | 20 ft</cmt><desc>Norris Lake | Christmas Trees | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.385197" lon="-83.556764"><name>XMAS6-20F</name><cmt>Norris Lake | Christmas Tree | 20 ft</cmt><desc>Norris Lake | Christmas Tree | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.383877" lon="-83.561394"><name>XMAS7-20F</name><cmt>Norris Lake | Christmas Tree | 20 ft</cmt><desc>Norris Lake | Christmas Tree | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.383767" lon="-83.556474"><name>XMAS8-20F</name><cmt>Norris Lake | Christmas Tree | 20 ft</cmt><desc>Norris Lake | Christmas Tree | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.383407" lon="-83.564484"><name>XMAS9-20F</name><cmt>Norris Lake | Christmas Tree | 20 ft</cmt><desc>Norris Lake | Christmas Tree | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.383404" lon="-83.564481"><name>XMAS10-20F</name><cmt>Norris Lake | Christmas Trees | 20 ft</cmt><desc>Norris Lake | Christmas Trees | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.382367" lon="-83.558134"><name>XMAS11-20F</name><cmt>Norris Lake | Christmas Tree | 20 ft</cmt><desc>Norris Lake | Christmas Tree | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.380607" lon="-83.560954"><name>XMAS12-20F</name><cmt>Norris Lake | Christmas Tree | 20 ft</cmt><desc>Norris Lake | Christmas Tree | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.380603" lon="-83.560954"><name>XMAS13-20F</name><cmt>Norris Lake | Christmas Trees | 20 ft</cmt><desc>Norris Lake | Christmas Trees | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.380268" lon="-83.562798"><name>XMAS14-20F</name><cmt>Norris Lake | Christmas Trees | 20 ft</cmt><desc>Norris Lake | Christmas Trees | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.380267" lon="-83.562794"><name>XMAS15-20F</name><cmt>Norris Lake | Christmas Tree | 20 ft</cmt><desc>Norris Lake | Christmas Tree | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.378308" lon="-83.548797"><name>XMAS16-20F</name><cmt>Norris Lake | Christmas Trees | 20 ft</cmt><desc>Norris Lake | Christmas Trees | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.378307" lon="-83.548794"><name>XMAS17-20F</name><cmt>Norris Lake | Christmas Tree | 20 ft</cmt><desc>Norris Lake | Christmas Tree | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.378137" lon="-83.549824"><name>XMAS18-20F</name><cmt>Norris Lake | Christmas Tree | 20 ft</cmt><desc>Norris Lake | Christmas Tree | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.378133" lon="-83.549828"><name>XMAS19-20F</name><cmt>Norris Lake | Christmas Trees | 20 ft</cmt><desc>Norris Lake | Christmas Trees | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.377537" lon="-83.552984"><name>XMAS20-20F</name><cmt>Norris Lake | Christmas Tree | 20 ft</cmt><desc>Norris Lake | Christmas Tree | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.377507" lon="-83.552124"><name>XMAS21-20F</name><cmt>Norris Lake | Christmas Tree | 20 ft</cmt><desc>Norris Lake | Christmas Tree | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.374497" lon="-83.935264"><name>XMAS22-20F</name><cmt>Norris Lake | Christmas Tree | 20 ft</cmt><desc>Norris Lake | Christmas Tree | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.300607" lon="-83.909694"><name>BRSH1-20F</name><cmt>Norris Lake | Brush Line | 20 ft</cmt><desc>Norris Lake | Brush Line | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.300347" lon="-83.910214"><name>BRSH2-20F</name><cmt>Norris Lake | Brush Line | 20 ft</cmt><desc>Norris Lake | Brush Line | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.268497" lon="-83.963704"><name>ROCK1-20F</name><cmt>Norris Lake | Reef Balls | 20 ft</cmt><desc>Norris Lake | Reef Balls | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.267537" lon="-83.964694"><name>ROCK2-20F</name><cmt>Norris Lake | Reef Balls | 20 ft</cmt><desc>Norris Lake | Reef Balls | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.175907" lon="-83.545084"><name>ROCK3-20F</name><cmt>Norris Lake | Reef Balls | 20 ft</cmt><desc>Norris Lake | Reef Balls | 20 ft</desc><sym>Fishing Area</sym></wpt>
 </gpx>

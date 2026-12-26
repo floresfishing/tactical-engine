@@ -1,8 +1,44 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Flores Fishing" xmlns="http://www.topografix.com/GPX/1/1">
-<metadata><name>Benjy Kinman Lake free sample</name></metadata>
-<wpt lat="38.507758" lon="-85.005980"><name>ROCK5</name><desc>Benjy Kinman Lake | Rock Pile</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="38.507497" lon="-85.009742"><name>ROCK7</name><desc>Benjy Kinman Lake | Rock Pile</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="38.506964" lon="-85.004865"><name>ROCK8</name><desc>Benjy Kinman Lake | Rock Pile</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="38.504570" lon="-85.003280"><name>BRSH17</name><desc>Benjy Kinman Lake | Brush Pile</desc><sym>Fishing Area</sym></wpt>
+<metadata><name>Benjy Kinman Lake</name></metadata>
+<wpt lat="38.510467" lon="-85.007225"><name>ROCK1</name><cmt>Benjy Kinman Lake | Rock Pile | placed 2024</cmt><desc>Benjy Kinman Lake | Rock Pile | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.509860" lon="-85.009030"><name>BRSH1</name><cmt>Benjy Kinman Lake | Brush Pile | placed 2024</cmt><desc>Benjy Kinman Lake | Brush Pile | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.509460" lon="-85.007590"><name>ROCK2</name><cmt>Benjy Kinman Lake | Rock Pile | placed 2024</cmt><desc>Benjy Kinman Lake | Rock Pile | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.509170" lon="-85.006680"><name>BRSH2</name><cmt>Benjy Kinman Lake | Brush Pile | placed 2024</cmt><desc>Benjy Kinman Lake | Brush Pile | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.508840" lon="-85.008730"><name>BRSH3</name><cmt>Benjy Kinman Lake | Brush Pile | placed 2024</cmt><desc>Benjy Kinman Lake | Brush Pile | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.508580" lon="-85.010210"><name>BRSH4</name><cmt>Benjy Kinman Lake | Brush Pile | placed 2024</cmt><desc>Benjy Kinman Lake | Brush Pile | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.508460" lon="-85.011510"><name>BRSH5</name><cmt>Benjy Kinman Lake | Brush Pile | placed 2024</cmt><desc>Benjy Kinman Lake | Brush Pile | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.508088" lon="-84.999797"><name>ROCK3</name><cmt>Benjy Kinman Lake | Rock Pile | placed 2024</cmt><desc>Benjy Kinman Lake | Rock Pile | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.507940" lon="-85.009258"><name>BRSH6</name><cmt>Benjy Kinman Lake | Brush Pile | placed 2024</cmt><desc>Benjy Kinman Lake | Brush Pile | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.507890" lon="-85.000230"><name>BRSH7</name><cmt>Benjy Kinman Lake | Brush Pile | placed 2024</cmt><desc>Benjy Kinman Lake | Brush Pile | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.507810" lon="-85.007670"><name>ROCK4</name><cmt>Benjy Kinman Lake | Rock Pile | placed 2024</cmt><desc>Benjy Kinman Lake | Rock Pile | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.507758" lon="-85.005980"><name>ROCK5</name><cmt>Benjy Kinman Lake | Rock Pile | placed 2024</cmt><desc>Benjy Kinman Lake | Rock Pile | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.507720" lon="-85.000860"><name>BRSH8</name><cmt>Benjy Kinman Lake | Brush Pile | placed 2024</cmt><desc>Benjy Kinman Lake | Brush Pile | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.507640" lon="-85.010910"><name>ROCK6</name><cmt>Benjy Kinman Lake | Rock Pile | placed 2024</cmt><desc>Benjy Kinman Lake | Rock Pile | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.507497" lon="-85.009742"><name>ROCK7</name><cmt>Benjy Kinman Lake | Rock Pile | placed 2024</cmt><desc>Benjy Kinman Lake | Rock Pile | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.507350" lon="-85.012330"><name>BRSH9</name><cmt>Benjy Kinman Lake | Brush Pile | placed 2024</cmt><desc>Benjy Kinman Lake | Brush Pile | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.507340" lon="-85.005720"><name>BRSH10</name><cmt>Benjy Kinman Lake | Brush Pile | placed 2024</cmt><desc>Benjy Kinman Lake | Brush Pile | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.506964" lon="-85.004865"><name>ROCK8</name><cmt>Benjy Kinman Lake | Rock Pile | placed 2024</cmt><desc>Benjy Kinman Lake | Rock Pile | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.506687" lon="-85.001767"><name>ROCK9</name><cmt>Benjy Kinman Lake | Rock Pile | placed 2024</cmt><desc>Benjy Kinman Lake | Rock Pile | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.506648" lon="-84.999786"><name>ROCK10</name><cmt>Benjy Kinman Lake | Rock Pile | placed 2024</cmt><desc>Benjy Kinman Lake | Rock Pile | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.506550" lon="-85.007060"><name>ROCK11</name><cmt>Benjy Kinman Lake | Rock Pile | placed 2024</cmt><desc>Benjy Kinman Lake | Rock Pile | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.506520" lon="-85.008650"><name>BRSH11</name><cmt>Benjy Kinman Lake | Brush Pile | placed 2024</cmt><desc>Benjy Kinman Lake | Brush Pile | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.506410" lon="-85.004250"><name>BRSH12</name><cmt>Benjy Kinman Lake | Brush Pile | placed 2024</cmt><desc>Benjy Kinman Lake | Brush Pile | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.506389" lon="-85.008689"><name>ROCK12</name><cmt>Benjy Kinman Lake | Rock Pile | placed 2024</cmt><desc>Benjy Kinman Lake | Rock Pile | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.506293" lon="-85.000797"><name>ROCK13</name><cmt>Benjy Kinman Lake | Rock Pile | placed 2024</cmt><desc>Benjy Kinman Lake | Rock Pile | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.506040" lon="-85.001690"><name>BRSH13</name><cmt>Benjy Kinman Lake | Brush Pile | placed 2024</cmt><desc>Benjy Kinman Lake | Brush Pile | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.506021" lon="-85.007075"><name>ROCK14</name><cmt>Benjy Kinman Lake | Rock Pile | placed 2024</cmt><desc>Benjy Kinman Lake | Rock Pile | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.505876" lon="-85.005643"><name>ROCK15</name><cmt>Benjy Kinman Lake | Rock Pile | placed 2024</cmt><desc>Benjy Kinman Lake | Rock Pile | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.505830" lon="-85.002240"><name>BRSH14</name><cmt>Benjy Kinman Lake | Brush Pile | placed 2024</cmt><desc>Benjy Kinman Lake | Brush Pile | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.505717" lon="-85.006743"><name>BRSH15</name><cmt>Benjy Kinman Lake | Brush Pile | placed 2024</cmt><desc>Benjy Kinman Lake | Brush Pile | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.505512" lon="-85.002145"><name>ROCK16</name><cmt>Benjy Kinman Lake | Rock Pile | placed 2024</cmt><desc>Benjy Kinman Lake | Rock Pile | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.505290" lon="-85.002980"><name>BRSH16</name><cmt>Benjy Kinman Lake | Brush Pile | placed 2024</cmt><desc>Benjy Kinman Lake | Brush Pile | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.505090" lon="-85.000604"><name>ROCK17</name><cmt>Benjy Kinman Lake | Rock Pile | placed 2024</cmt><desc>Benjy Kinman Lake | Rock Pile | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.505080" lon="-85.003331"><name>ROCK18</name><cmt>Benjy Kinman Lake | Rock Pile | placed 2024</cmt><desc>Benjy Kinman Lake | Rock Pile | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.504570" lon="-85.003280"><name>BRSH17</name><cmt>Benjy Kinman Lake | Brush Pile | placed 2024</cmt><desc>Benjy Kinman Lake | Brush Pile | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.504360" lon="-85.003170"><name>BRSH18</name><cmt>Benjy Kinman Lake | Brush Pile | placed 2024</cmt><desc>Benjy Kinman Lake | Brush Pile | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.504050" lon="-85.000350"><name>BRSH19</name><cmt>Benjy Kinman Lake | Brush Pile | placed 2024</cmt><desc>Benjy Kinman Lake | Brush Pile | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.503330" lon="-85.002700"><name>BRSH20</name><cmt>Benjy Kinman Lake | Brush Pile | placed 2024</cmt><desc>Benjy Kinman Lake | Brush Pile | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.503190" lon="-84.999070"><name>BRSH21</name><cmt>Benjy Kinman Lake | Brush Pile | placed 2024</cmt><desc>Benjy Kinman Lake | Brush Pile | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.503000" lon="-84.999150"><name>BRSH22</name><cmt>Benjy Kinman Lake | Brush Pile | placed 2024</cmt><desc>Benjy Kinman Lake | Brush Pile | placed 2024</desc><sym>Fishing Area</sym></wpt>
 </gpx>

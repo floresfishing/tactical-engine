@@ -1,7 +1,29 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Flores Fishing" xmlns="http://www.topografix.com/GPX/1/1">
-<metadata><name>Boltz Lake free sample</name></metadata>
-<wpt lat="38.707675" lon="-84.615677"><name>BRSH1</name><desc>Boltz Lake | Brush Pile</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="38.699930" lon="-84.608120"><name>BRSH24</name><desc>Boltz Lake | Brush</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="38.698290" lon="-84.614805"><name>BRSH25</name><desc>Boltz Lake | Brush Pile</desc><sym>Fishing Area</sym></wpt>
+<metadata><name>Boltz Lake</name></metadata>
+<wpt lat="38.707675" lon="-84.615677"><name>BRSH1</name><cmt>Boltz Lake | Brush Pile | placed 2020</cmt><desc>Boltz Lake | Brush Pile | placed 2020</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.706937" lon="-84.619014"><name>BRSH2</name><cmt>Boltz Lake | Brush Pile | placed 2020</cmt><desc>Boltz Lake | Brush Pile | placed 2020</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.706842" lon="-84.619342"><name>BRSH3</name><cmt>Boltz Lake | Brush Pile | placed 2020</cmt><desc>Boltz Lake | Brush Pile | placed 2020</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.706739" lon="-84.619694"><name>BRSH4</name><cmt>Boltz Lake | Brush Pile | placed 2020</cmt><desc>Boltz Lake | Brush Pile | placed 2020</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.706606" lon="-84.620113"><name>BRSH5</name><cmt>Boltz Lake | Brush Pile | placed 2020</cmt><desc>Boltz Lake | Brush Pile | placed 2020</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.706550" lon="-84.618133"><name>BRSH6</name><cmt>Boltz Lake | Brush | placed 2020</cmt><desc>Boltz Lake | Brush | placed 2020</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.706000" lon="-84.620783"><name>BRSH7</name><cmt>Boltz Lake | Brush | placed 2020</cmt><desc>Boltz Lake | Brush | placed 2020</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.705850" lon="-84.617200"><name>BRSH8</name><cmt>Boltz Lake | Brush | placed 2020</cmt><desc>Boltz Lake | Brush | placed 2020</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.705564" lon="-84.619463"><name>BRSH9</name><cmt>Boltz Lake | Brush Pile | placed 2020</cmt><desc>Boltz Lake | Brush Pile | placed 2020</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.704966" lon="-84.622000"><name>BRSH10</name><cmt>Boltz Lake | Brush Pile | placed 2020</cmt><desc>Boltz Lake | Brush Pile | placed 2020</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.704108" lon="-84.612999"><name>BRSH11</name><cmt>Boltz Lake | Brush Pile | placed 2020</cmt><desc>Boltz Lake | Brush Pile | placed 2020</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.703620" lon="-84.615061"><name>BRSH12</name><cmt>Boltz Lake | Brush Pile | placed 2020</cmt><desc>Boltz Lake | Brush Pile | placed 2020</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.703533" lon="-84.611700"><name>BRSH13</name><cmt>Boltz Lake | Brush | placed 2020</cmt><desc>Boltz Lake | Brush | placed 2020</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.703217" lon="-84.613967"><name>BRSH14</name><cmt>Boltz Lake | Brush | placed 2020</cmt><desc>Boltz Lake | Brush | placed 2020</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.702800" lon="-84.610583"><name>BRSH15</name><cmt>Boltz Lake | Brush | placed 2020</cmt><desc>Boltz Lake | Brush | placed 2020</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.702553" lon="-84.603162"><name>BRSH16</name><cmt>Boltz Lake | Brush Pile | placed 2020</cmt><desc>Boltz Lake | Brush Pile | placed 2020</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.702383" lon="-84.608067"><name>BRSH17</name><cmt>Boltz Lake | Brush | placed 2020</cmt><desc>Boltz Lake | Brush | placed 2020</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.702313" lon="-84.608577"><name>BRSH18</name><cmt>Boltz Lake | Brush Pile | placed 2020</cmt><desc>Boltz Lake | Brush Pile | placed 2020</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.702291" lon="-84.607355"><name>BRSH19</name><cmt>Boltz Lake | Brush Pile | placed 2020</cmt><desc>Boltz Lake | Brush Pile | placed 2020</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.702105" lon="-84.615557"><name>BRSH20</name><cmt>Boltz Lake | Brush | placed 2020</cmt><desc>Boltz Lake | Brush | placed 2020</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.701725" lon="-84.610450"><name>BRSH21</name><cmt>Boltz Lake | Brush | placed 2020</cmt><desc>Boltz Lake | Brush | placed 2020</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.701389" lon="-84.608661"><name>BRSH22</name><cmt>Boltz Lake | Brush | placed 2020</cmt><desc>Boltz Lake | Brush | placed 2020</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.700020" lon="-84.614700"><name>BRSH23</name><cmt>Boltz Lake | Brush | placed 2020</cmt><desc>Boltz Lake | Brush | placed 2020</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.699930" lon="-84.608120"><name>BRSH24</name><cmt>Boltz Lake | Brush | placed 2020</cmt><desc>Boltz Lake | Brush | placed 2020</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.698290" lon="-84.614805"><name>BRSH25</name><cmt>Boltz Lake | Brush Pile | placed 2020</cmt><desc>Boltz Lake | Brush Pile | placed 2020</desc><sym>Fishing Area</sym></wpt>
 </gpx>

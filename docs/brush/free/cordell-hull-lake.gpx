@@ -1,8 +1,49 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Flores Fishing" xmlns="http://www.topografix.com/GPX/1/1">
-<metadata><name>Cordell Hull Lake free sample</name></metadata>
-<wpt lat="36.353727" lon="-85.771965"><name>STAK2-14F</name><desc>Cordell Hull Lake | Stake Bucket</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="36.310377" lon="-85.905355"><name>STAK5-14F</name><desc>Cordell Hull Lake | Stake Bucket</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="36.295727" lon="-85.909365"><name>PIPE18-10F</name><desc>Cordell Hull Lake | CP</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="36.292587" lon="-85.908075"><name>STAK6-14F</name><desc>Cordell Hull Lake | Stake Bucket</desc><sym>Fishing Area</sym></wpt>
+<metadata><name>Cordell Hull Lake</name></metadata>
+<wpt lat="36.396247" lon="-85.662365"><name>STAK1-14F</name><cmt>Cordell Hull Lake | Stake Bucket | 14 ft</cmt><desc>Cordell Hull Lake | Stake Bucket | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.396244" lon="-85.662421"><name>SPOT1</name><cmt>Cordell Hull Lake</cmt><desc>Cordell Hull Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.375491" lon="-85.641025"><name>PIPE1-10F</name><cmt>Cordell Hull Lake | CP | 10 ft</cmt><desc>Cordell Hull Lake | CP | 10 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.375214" lon="-85.641575"><name>PIPE2-10F</name><cmt>Cordell Hull Lake | CP | 10 ft</cmt><desc>Cordell Hull Lake | CP | 10 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.375183" lon="-85.641395"><name>PIPE3-10F</name><cmt>Cordell Hull Lake | CP | 10 ft</cmt><desc>Cordell Hull Lake | CP | 10 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.374971" lon="-85.641685"><name>PIPE4-10F</name><cmt>Cordell Hull Lake | CP | 10 ft</cmt><desc>Cordell Hull Lake | CP | 10 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.374147" lon="-85.641985"><name>PIPE5-10F</name><cmt>Cordell Hull Lake | CP | 10 ft</cmt><desc>Cordell Hull Lake | CP | 10 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.353727" lon="-85.771965"><name>STAK2-14F</name><cmt>Cordell Hull Lake | Stake Bucket | 14 ft</cmt><desc>Cordell Hull Lake | Stake Bucket | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.353622" lon="-85.772023"><name>SPOT2</name><cmt>Cordell Hull Lake</cmt><desc>Cordell Hull Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.331400" lon="-85.760939"><name>SPOT3</name><cmt>Cordell Hull Lake</cmt><desc>Cordell Hull Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.331297" lon="-85.761045"><name>STAK3-14F</name><cmt>Cordell Hull Lake | Stake Bucket | 14 ft</cmt><desc>Cordell Hull Lake | Stake Bucket | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.323077" lon="-85.785225"><name>PIPE6-10F</name><cmt>Cordell Hull Lake | CP | 10 ft</cmt><desc>Cordell Hull Lake | CP | 10 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.322267" lon="-85.781465"><name>STAK4-14F</name><cmt>Cordell Hull Lake | Stake Bucket | 14 ft</cmt><desc>Cordell Hull Lake | Stake Bucket | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.322078" lon="-85.781631"><name>SPOT4</name><cmt>Cordell Hull Lake</cmt><desc>Cordell Hull Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.321647" lon="-85.784275"><name>PIPE7-10F</name><cmt>Cordell Hull Lake | CP | 10 ft</cmt><desc>Cordell Hull Lake | CP | 10 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.319807" lon="-85.784115"><name>PIPE8-10F</name><cmt>Cordell Hull Lake | CP | 10 ft</cmt><desc>Cordell Hull Lake | CP | 10 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.317477" lon="-85.783675"><name>PIPE9-10F</name><cmt>Cordell Hull Lake | CP | 10 ft</cmt><desc>Cordell Hull Lake | CP | 10 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.316917" lon="-85.784055"><name>PIPE10-10F</name><cmt>Cordell Hull Lake | CP | 10 ft</cmt><desc>Cordell Hull Lake | CP | 10 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.310377" lon="-85.905355"><name>STAK5-14F</name><cmt>Cordell Hull Lake | Stake Bucket | 14 ft</cmt><desc>Cordell Hull Lake | Stake Bucket | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.310365" lon="-85.905385"><name>SPOT5</name><cmt>Cordell Hull Lake</cmt><desc>Cordell Hull Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.309907" lon="-85.908035"><name>PIPE11-14F</name><cmt>Cordell Hull Lake | CP | 14 ft</cmt><desc>Cordell Hull Lake | CP | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.308627" lon="-85.908415"><name>PIPE12-14F</name><cmt>Cordell Hull Lake | CP | 14 ft</cmt><desc>Cordell Hull Lake | CP | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.305677" lon="-85.904155"><name>PIPE13-14F</name><cmt>Cordell Hull Lake | CP | 14 ft</cmt><desc>Cordell Hull Lake | CP | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.303197" lon="-85.899115"><name>PIPE14-14F</name><cmt>Cordell Hull Lake | CP | 14 ft</cmt><desc>Cordell Hull Lake | CP | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.299787" lon="-85.911735"><name>PIPE15-10F</name><cmt>Cordell Hull Lake | CP | 10 ft</cmt><desc>Cordell Hull Lake | CP | 10 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.296997" lon="-85.907345"><name>PIPE16-10F</name><cmt>Cordell Hull Lake | CP | 10 ft</cmt><desc>Cordell Hull Lake | CP | 10 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.296297" lon="-85.911725"><name>PIPE17-10F</name><cmt>Cordell Hull Lake | CP | 10 ft</cmt><desc>Cordell Hull Lake | CP | 10 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.295727" lon="-85.909365"><name>PIPE18-10F</name><cmt>Cordell Hull Lake | CP | 10 ft</cmt><desc>Cordell Hull Lake | CP | 10 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.295177" lon="-85.907935"><name>PIPE19-14F</name><cmt>Cordell Hull Lake | CP | 14 ft</cmt><desc>Cordell Hull Lake | CP | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.293827" lon="-85.909095"><name>PIPE20-14F</name><cmt>Cordell Hull Lake | CP | 14 ft</cmt><desc>Cordell Hull Lake | CP | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.292587" lon="-85.908075"><name>STAK6-14F</name><cmt>Cordell Hull Lake | Stake Bucket | 14 ft</cmt><desc>Cordell Hull Lake | Stake Bucket | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.292533" lon="-85.908031"><name>SPOT6</name><cmt>Cordell Hull Lake</cmt><desc>Cordell Hull Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.290977" lon="-85.918995"><name>STAK7-14F</name><cmt>Cordell Hull Lake | Stake Bucket | 14 ft</cmt><desc>Cordell Hull Lake | Stake Bucket | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.276307" lon="-85.793425"><name>PIPE21-14F</name><cmt>Cordell Hull Lake | CP | 14 ft</cmt><desc>Cordell Hull Lake | CP | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.275667" lon="-85.783895"><name>PIPE22-14F</name><cmt>Cordell Hull Lake | CP | 14 ft</cmt><desc>Cordell Hull Lake | CP | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.274217" lon="-85.799018"><name>SPOT7</name><cmt>Cordell Hull Lake</cmt><desc>Cordell Hull Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.274177" lon="-85.799105"><name>STAK8-14F</name><cmt>Cordell Hull Lake | Stake Bucket | 14 ft</cmt><desc>Cordell Hull Lake | Stake Bucket | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.273207" lon="-85.799875"><name>PIPE23-14F</name><cmt>Cordell Hull Lake | CP | 14 ft</cmt><desc>Cordell Hull Lake | CP | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.271747" lon="-85.789425"><name>PIPE24-14F</name><cmt>Cordell Hull Lake | CP | 14 ft</cmt><desc>Cordell Hull Lake | CP | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.268348" lon="-85.785855"><name>SPOT8</name><cmt>Cordell Hull Lake</cmt><desc>Cordell Hull Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.268307" lon="-85.785825"><name>STAK9-14F</name><cmt>Cordell Hull Lake | Stake Bucket | 14 ft</cmt><desc>Cordell Hull Lake | Stake Bucket | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.260567" lon="-85.787155"><name>PIPE25-14F</name><cmt>Cordell Hull Lake | CP | 14 ft</cmt><desc>Cordell Hull Lake | CP | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.245817" lon="-85.800555"><name>STAK10-14F</name><cmt>Cordell Hull Lake | Stake Bucket | 14 ft</cmt><desc>Cordell Hull Lake | Stake Bucket | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.245567" lon="-85.800560"><name>SPOT9</name><cmt>Cordell Hull Lake</cmt><desc>Cordell Hull Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.242617" lon="-85.810665"><name>PIPE26-14F</name><cmt>Cordell Hull Lake | CP | 14 ft</cmt><desc>Cordell Hull Lake | CP | 14 ft</desc><sym>Fishing Area</sym></wpt>
 </gpx>

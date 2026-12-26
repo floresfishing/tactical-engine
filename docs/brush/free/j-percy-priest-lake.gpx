@@ -1,14 +1,166 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Flores Fishing" xmlns="http://www.topografix.com/GPX/1/1">
-<metadata><name>J. Percy Priest Lake free sample</name></metadata>
-<wpt lat="36.141372" lon="-86.542623"><name>SPOT12</name><desc>J. Percy Priest Lake | The state didn&#x27;t say</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="36.137825" lon="-86.555068"><name>STAK11</name><desc>J. Percy Priest Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="36.137607" lon="-86.544055"><name>PIPE1-15F</name><desc>J. Percy Priest Lake | CP</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="36.117386" lon="-86.616926"><name>STAK20</name><desc>J. Percy Priest Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="36.109667" lon="-86.617622"><name>SPOT28</name><desc>J. Percy Priest Lake | The state didn&#x27;t say</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="36.092550" lon="-86.599140"><name>PIPE2-15F</name><desc>J. Percy Priest Lake | pipe</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="36.086700" lon="-86.576670"><name>SPOT29-24F</name><desc>J. Percy Priest Lake | TN Tower</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="36.072800" lon="-86.536810"><name>SPOT35-22F</name><desc>J. Percy Priest Lake | TN Tower</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="36.029662" lon="-86.505906"><name>STAK79</name><desc>J. Percy Priest Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="36.027880" lon="-86.454370"><name>STAK84</name><desc>J. Percy Priest Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<metadata><name>J Percy Priest Lake</name></metadata>
+<wpt lat="36.162279" lon="-86.611066"><name>STAK1-5F</name><cmt>J Percy Priest Lake | Stake Bed | 5 ft</cmt><desc>J Percy Priest Lake | Stake Bed | 5 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.157652" lon="-86.615819"><name>SPOT1</name><cmt>J Percy Priest Lake</cmt><desc>J Percy Priest Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.157510" lon="-86.613320"><name>SPOT2-21F</name><cmt>J Percy Priest Lake | Tennessee Tower | 21 ft | Tower 2</cmt><desc>J Percy Priest Lake | Tennessee Tower | 21 ft | Tower 2</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.156310" lon="-86.610810"><name>SPOT3-21F</name><cmt>J Percy Priest Lake | Tennessee Tower | 21 ft | Tower 1</cmt><desc>J Percy Priest Lake | Tennessee Tower | 21 ft | Tower 1</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.154770" lon="-86.602960"><name>SPOT4-21F</name><cmt>J Percy Priest Lake | Tennessee Tower | 21 ft | Tower 4</cmt><desc>J Percy Priest Lake | Tennessee Tower | 21 ft | Tower 4</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.153785" lon="-86.609322"><name>STAK2</name><cmt>J Percy Priest Lake | Stake Bed</cmt><desc>J Percy Priest Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.153699" lon="-86.609861"><name>SPOT5</name><cmt>J Percy Priest Lake</cmt><desc>J Percy Priest Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.153258" lon="-86.620436"><name>SPOT6</name><cmt>J Percy Priest Lake</cmt><desc>J Percy Priest Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.152471" lon="-86.620346"><name>STAK3</name><cmt>J Percy Priest Lake | Stake Bed</cmt><desc>J Percy Priest Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.151470" lon="-86.608490"><name>SPOT7-21F</name><cmt>J Percy Priest Lake | Tennessee Tower | 21 ft | Tower 3</cmt><desc>J Percy Priest Lake | Tennessee Tower | 21 ft | Tower 3</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.149189" lon="-86.599682"><name>STAK4</name><cmt>J Percy Priest Lake | Stake Bed</cmt><desc>J Percy Priest Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.147877" lon="-86.604875"><name>SPOT8-21F</name><cmt>J Percy Priest Lake | Tennessee Tower | 21 ft | Tower 5</cmt><desc>J Percy Priest Lake | Tennessee Tower | 21 ft | Tower 5</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.146737" lon="-86.612115"><name>SPOT9-21F</name><cmt>J Percy Priest Lake | Tennessee Tower | 21 ft | Tower 8</cmt><desc>J Percy Priest Lake | Tennessee Tower | 21 ft | Tower 8</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.146187" lon="-86.599258"><name>STAK5</name><cmt>J Percy Priest Lake | Stake Bed</cmt><desc>J Percy Priest Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.145287" lon="-86.608822"><name>STAK6</name><cmt>J Percy Priest Lake | Stake Bed</cmt><desc>J Percy Priest Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.143181" lon="-86.618346"><name>STAK7</name><cmt>J Percy Priest Lake | Stake Bed</cmt><desc>J Percy Priest Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.143123" lon="-86.618182"><name>SPOT10</name><cmt>J Percy Priest Lake</cmt><desc>J Percy Priest Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.141447" lon="-86.615025"><name>SPOT11-21F</name><cmt>J Percy Priest Lake | Tennessee Tower | 21 ft | Tower 6</cmt><desc>J Percy Priest Lake | Tennessee Tower | 21 ft | Tower 6</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.141372" lon="-86.542623"><name>SPOT12</name><cmt>J Percy Priest Lake | Suggs Creek</cmt><desc>J Percy Priest Lake | Suggs Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.140737" lon="-86.541086"><name>STAK8</name><cmt>J Percy Priest Lake | Stake Bed | Suggs Creek</cmt><desc>J Percy Priest Lake | Stake Bed | Suggs Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.140649" lon="-86.617903"><name>STAK9</name><cmt>J Percy Priest Lake | Stake Bed</cmt><desc>J Percy Priest Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.139362" lon="-86.555825"><name>STAK10</name><cmt>J Percy Priest Lake | Stake Bed | Suggs Creek</cmt><desc>J Percy Priest Lake | Stake Bed | Suggs Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.139066" lon="-86.545909"><name>SPOT13</name><cmt>J Percy Priest Lake</cmt><desc>J Percy Priest Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.137825" lon="-86.555068"><name>STAK11</name><cmt>J Percy Priest Lake | Stake Bed | Suggs Creek</cmt><desc>J Percy Priest Lake | Stake Bed | Suggs Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.137695" lon="-86.555105"><name>STAK12</name><cmt>J Percy Priest Lake | Stake Bed | Suggs Creek</cmt><desc>J Percy Priest Lake | Stake Bed | Suggs Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.137607" lon="-86.544055"><name>PIPE1-15F</name><cmt>J Percy Priest Lake | CP | 15 ft | Suggs Creek</cmt><desc>J Percy Priest Lake | CP | 15 ft | Suggs Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.137022" lon="-86.555662"><name>STAK13</name><cmt>J Percy Priest Lake | Stake Bed | Suggs Creek</cmt><desc>J Percy Priest Lake | Stake Bed | Suggs Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.136804" lon="-86.617641"><name>STAK14</name><cmt>J Percy Priest Lake | Stake Bed</cmt><desc>J Percy Priest Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.135803" lon="-86.617829"><name>STAK15</name><cmt>J Percy Priest Lake | Stake Bed</cmt><desc>J Percy Priest Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.134304" lon="-86.582024"><name>STAK16</name><cmt>J Percy Priest Lake | Stake Bed</cmt><desc>J Percy Priest Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.131217" lon="-86.607035"><name>SPOT14-21F</name><cmt>J Percy Priest Lake | Tennessee Tower | 21 ft | Tower 11</cmt><desc>J Percy Priest Lake | Tennessee Tower | 21 ft | Tower 11</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.129726" lon="-86.590167"><name>STAK17</name><cmt>J Percy Priest Lake | Stake Bed</cmt><desc>J Percy Priest Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.129681" lon="-86.622381"><name>SPOT15</name><cmt>J Percy Priest Lake</cmt><desc>J Percy Priest Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.128560" lon="-86.603100"><name>SPOT16-21F</name><cmt>J Percy Priest Lake | Tennessee Tower | 21 ft | Tower 14</cmt><desc>J Percy Priest Lake | Tennessee Tower | 21 ft | Tower 14</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.128243" lon="-86.554164"><name>STAK18</name><cmt>J Percy Priest Lake | Stake Bed</cmt><desc>J Percy Priest Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.127170" lon="-86.610440"><name>SPOT17-21F</name><cmt>J Percy Priest Lake | Tennessee Tower | 21 ft | Tower 9</cmt><desc>J Percy Priest Lake | Tennessee Tower | 21 ft | Tower 9</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.126867" lon="-86.614105"><name>SPOT18-21F</name><cmt>J Percy Priest Lake | Tennessee Tower | 21 ft | Tower 10</cmt><desc>J Percy Priest Lake | Tennessee Tower | 21 ft | Tower 10</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.125210" lon="-86.624000"><name>SPOT19-21F</name><cmt>J Percy Priest Lake | Tennessee Tower | 21 ft | Tower 7</cmt><desc>J Percy Priest Lake | Tennessee Tower | 21 ft | Tower 7</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.124134" lon="-86.620281"><name>SPOT20</name><cmt>J Percy Priest Lake</cmt><desc>J Percy Priest Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.122913" lon="-86.555561"><name>SPOT21</name><cmt>J Percy Priest Lake</cmt><desc>J Percy Priest Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.121660" lon="-86.598560"><name>SPOT22-21F</name><cmt>J Percy Priest Lake | Tennessee Tower | 21 ft | Tower 16</cmt><desc>J Percy Priest Lake | Tennessee Tower | 21 ft | Tower 16</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.119660" lon="-86.599600"><name>SPOT23-21F</name><cmt>J Percy Priest Lake | Tennessee Tower | 21 ft | Tower 17</cmt><desc>J Percy Priest Lake | Tennessee Tower | 21 ft | Tower 17</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.118183" lon="-86.591490"><name>STAK19</name><cmt>J Percy Priest Lake | Stake Bed</cmt><desc>J Percy Priest Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.117386" lon="-86.616926"><name>STAK20</name><cmt>J Percy Priest Lake | Stake Bed</cmt><desc>J Percy Priest Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.117380" lon="-86.589530"><name>SPOT24-21F</name><cmt>J Percy Priest Lake | Tennessee Tower | 21 ft | Tower 18</cmt><desc>J Percy Priest Lake | Tennessee Tower | 21 ft | Tower 18</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.117272" lon="-86.617164"><name>STAK21</name><cmt>J Percy Priest Lake | Stake Bed</cmt><desc>J Percy Priest Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.116521" lon="-86.583118"><name>STAK22</name><cmt>J Percy Priest Lake | Stake Bed</cmt><desc>J Percy Priest Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.116347" lon="-86.563505"><name>XMAS1-20F</name><cmt>J Percy Priest Lake | Christmas Tree | 20 ft | Suggs Creek</cmt><desc>J Percy Priest Lake | Christmas Tree | 20 ft | Suggs Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.113520" lon="-86.580500"><name>SPOT25-21F</name><cmt>J Percy Priest Lake | Tennessee Tower | 21 ft | Tower 19</cmt><desc>J Percy Priest Lake | Tennessee Tower | 21 ft | Tower 19</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.112690" lon="-86.592790"><name>SPOT26-21F</name><cmt>J Percy Priest Lake | Tennessee Tower | 21 ft | Tower 21</cmt><desc>J Percy Priest Lake | Tennessee Tower | 21 ft | Tower 21</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.110800" lon="-86.582520"><name>SPOT27-21F</name><cmt>J Percy Priest Lake | Tennessee Tower | 21 ft | Tower 20</cmt><desc>J Percy Priest Lake | Tennessee Tower | 21 ft | Tower 20</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.110541" lon="-86.565578"><name>STAK23</name><cmt>J Percy Priest Lake | Stake Bed</cmt><desc>J Percy Priest Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.109667" lon="-86.617622"><name>SPOT28</name><cmt>J Percy Priest Lake</cmt><desc>J Percy Priest Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.109238" lon="-86.568289"><name>STAK24</name><cmt>J Percy Priest Lake | Stake Bed</cmt><desc>J Percy Priest Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.108321" lon="-86.566015"><name>STAK25</name><cmt>J Percy Priest Lake | Stake Bed</cmt><desc>J Percy Priest Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.102537" lon="-86.585588"><name>STAK26</name><cmt>J Percy Priest Lake | Stake Bed</cmt><desc>J Percy Priest Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.100153" lon="-86.578312"><name>STAK27</name><cmt>J Percy Priest Lake | Stake Bed</cmt><desc>J Percy Priest Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.098440" lon="-86.571437"><name>STAK28</name><cmt>J Percy Priest Lake | Stake Bed</cmt><desc>J Percy Priest Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.092550" lon="-86.599140"><name>PIPE2-15F</name><cmt>J Percy Priest Lake | pipe | 15 ft | Unmarked 35</cmt><desc>J Percy Priest Lake | pipe | 15 ft | Unmarked 35</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.090999" lon="-86.577743"><name>STAK29</name><cmt>J Percy Priest Lake | Stake Bed</cmt><desc>J Percy Priest Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.088620" lon="-86.544860"><name>PIPE3-15F</name><cmt>J Percy Priest Lake | pipe | 15 ft | Unmarked 34</cmt><desc>J Percy Priest Lake | pipe | 15 ft | Unmarked 34</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.086700" lon="-86.576670"><name>SPOT29-24F</name><cmt>J Percy Priest Lake | TN Tower | 24 ft | Tower 15</cmt><desc>J Percy Priest Lake | TN Tower | 24 ft | Tower 15</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.086396" lon="-86.540803"><name>SPOT30</name><cmt>J Percy Priest Lake</cmt><desc>J Percy Priest Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.084777" lon="-86.545524"><name>STAK30</name><cmt>J Percy Priest Lake | Stake Bed</cmt><desc>J Percy Priest Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.084466" lon="-86.572770"><name>SPOT31</name><cmt>J Percy Priest Lake</cmt><desc>J Percy Priest Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.083270" lon="-86.550210"><name>SPOT32-23F</name><cmt>J Percy Priest Lake | TN Tower | 23 ft | Tower 12</cmt><desc>J Percy Priest Lake | TN Tower | 23 ft | Tower 12</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.076027" lon="-86.534615"><name>XMAS2-20F</name><cmt>J Percy Priest Lake | Christmas Tree | 20 ft</cmt><desc>J Percy Priest Lake | Christmas Tree | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.075577" lon="-86.561858"><name>STAK31</name><cmt>J Percy Priest Lake | Stake Bed</cmt><desc>J Percy Priest Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.075240" lon="-86.564700"><name>SPOT33-22F</name><cmt>J Percy Priest Lake | TN Tower | 22 ft | Tower 13</cmt><desc>J Percy Priest Lake | TN Tower | 22 ft | Tower 13</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.074950" lon="-86.538444"><name>STAK32</name><cmt>J Percy Priest Lake | Stake Bed</cmt><desc>J Percy Priest Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.073587" lon="-86.549625"><name>SPOT34</name><cmt>J Percy Priest Lake</cmt><desc>J Percy Priest Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.072800" lon="-86.536810"><name>SPOT35-22F</name><cmt>J Percy Priest Lake | TN Tower | 22 ft | Tower 25</cmt><desc>J Percy Priest Lake | TN Tower | 22 ft | Tower 25</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.072783" lon="-86.553980"><name>STAK33</name><cmt>J Percy Priest Lake | Stake Bed</cmt><desc>J Percy Priest Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.071757" lon="-86.506705"><name>XMAS3-20F</name><cmt>J Percy Priest Lake | Christmas Tree | 20 ft</cmt><desc>J Percy Priest Lake | Christmas Tree | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.070519" lon="-86.519086"><name>STAK34</name><cmt>J Percy Priest Lake | Stake Bed</cmt><desc>J Percy Priest Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.070038" lon="-86.551752"><name>STAK35</name><cmt>J Percy Priest Lake | Stake Bed</cmt><desc>J Percy Priest Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.065731" lon="-86.498765"><name>STAK36</name><cmt>J Percy Priest Lake | Stake Bed</cmt><desc>J Percy Priest Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.063057" lon="-86.522311"><name>SPOT36</name><cmt>J Percy Priest Lake</cmt><desc>J Percy Priest Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.062875" lon="-86.529308"><name>STAK37</name><cmt>J Percy Priest Lake | Stake Bed</cmt><desc>J Percy Priest Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.061525" lon="-86.565234"><name>STAK38</name><cmt>J Percy Priest Lake | Stake Bed</cmt><desc>J Percy Priest Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.060738" lon="-86.527496"><name>STAK39</name><cmt>J Percy Priest Lake | Stake Bed</cmt><desc>J Percy Priest Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.060036" lon="-86.565892"><name>STAK40</name><cmt>J Percy Priest Lake | Stake Bed</cmt><desc>J Percy Priest Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.059347" lon="-86.520463"><name>SPOT37</name><cmt>J Percy Priest Lake</cmt><desc>J Percy Priest Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.058968" lon="-86.501421"><name>STAK41</name><cmt>J Percy Priest Lake | Stake Bed</cmt><desc>J Percy Priest Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.058880" lon="-86.556990"><name>PIPE4-14F</name><cmt>J Percy Priest Lake | pipe | 14 ft | Unmarked 36</cmt><desc>J Percy Priest Lake | pipe | 14 ft | Unmarked 36</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.058481" lon="-86.502857"><name>STAK42</name><cmt>J Percy Priest Lake | Stake Bed</cmt><desc>J Percy Priest Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.058044" lon="-86.506340"><name>STAK43</name><cmt>J Percy Priest Lake | Stake Bed</cmt><desc>J Percy Priest Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.057747" lon="-86.504367"><name>STAK44</name><cmt>J Percy Priest Lake | Stake Bed</cmt><desc>J Percy Priest Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.056996" lon="-86.503327"><name>STAK45</name><cmt>J Percy Priest Lake | Stake Bed</cmt><desc>J Percy Priest Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.054513" lon="-86.497368"><name>STAK46</name><cmt>J Percy Priest Lake | Stake Bed</cmt><desc>J Percy Priest Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.052517" lon="-86.497545"><name>XMAS4-20F</name><cmt>J Percy Priest Lake | Christmas Tree | 20 ft</cmt><desc>J Percy Priest Lake | Christmas Tree | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.050307" lon="-86.493980"><name>STAK47</name><cmt>J Percy Priest Lake | Stake Bed</cmt><desc>J Percy Priest Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.050107" lon="-86.502266"><name>STAK48</name><cmt>J Percy Priest Lake | Stake Bed</cmt><desc>J Percy Priest Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.050047" lon="-86.496188"><name>STAK49</name><cmt>J Percy Priest Lake | Stake Bed</cmt><desc>J Percy Priest Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.048889" lon="-86.563876"><name>SPOT38</name><cmt>J Percy Priest Lake</cmt><desc>J Percy Priest Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.048575" lon="-86.563644"><name>STAK50</name><cmt>J Percy Priest Lake | Stake Bed</cmt><desc>J Percy Priest Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.048465" lon="-86.440510"><name>STAK51</name><cmt>J Percy Priest Lake | Stake Bed | Spring Creek</cmt><desc>J Percy Priest Lake | Stake Bed | Spring Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.047496" lon="-86.442115"><name>STAK52</name><cmt>J Percy Priest Lake | Stake Bed | Spring Creek</cmt><desc>J Percy Priest Lake | Stake Bed | Spring Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.044927" lon="-86.501315"><name>PIPE5</name><cmt>J Percy Priest Lake | PVC Pipe</cmt><desc>J Percy Priest Lake | PVC Pipe</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.043427" lon="-86.500095"><name>XMAS5</name><cmt>J Percy Priest Lake | Christmas Tree</cmt><desc>J Percy Priest Lake | Christmas Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.042596" lon="-86.441157"><name>STAK53</name><cmt>J Percy Priest Lake | Stake Bed | Spring Creek</cmt><desc>J Percy Priest Lake | Stake Bed | Spring Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.040805" lon="-86.489385"><name>SPOT39</name><cmt>J Percy Priest Lake</cmt><desc>J Percy Priest Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.039881" lon="-86.442430"><name>STAK54</name><cmt>J Percy Priest Lake | Stake Bed | Spring Creek</cmt><desc>J Percy Priest Lake | Stake Bed | Spring Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.039233" lon="-86.443378"><name>STAK55</name><cmt>J Percy Priest Lake | Stake Bed | Spring Creek</cmt><desc>J Percy Priest Lake | Stake Bed | Spring Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.037225" lon="-86.480273"><name>STAK56</name><cmt>J Percy Priest Lake | Stake Bed</cmt><desc>J Percy Priest Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.036510" lon="-86.499964"><name>STAK57</name><cmt>J Percy Priest Lake | Stake Bed</cmt><desc>J Percy Priest Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.035860" lon="-86.480372"><name>STAK58</name><cmt>J Percy Priest Lake | Stake Bed</cmt><desc>J Percy Priest Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.035837" lon="-86.445776"><name>STAK59</name><cmt>J Percy Priest Lake | Stake Bed | Spring Creek</cmt><desc>J Percy Priest Lake | Stake Bed | Spring Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.035374" lon="-86.447875"><name>STAK60</name><cmt>J Percy Priest Lake | Stake Bed | Spring Creek</cmt><desc>J Percy Priest Lake | Stake Bed | Spring Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.034480" lon="-86.498166"><name>STAK61</name><cmt>J Percy Priest Lake | Stake Bed</cmt><desc>J Percy Priest Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.034297" lon="-86.449768"><name>STAK62</name><cmt>J Percy Priest Lake | Stake Bed | Spring Creek</cmt><desc>J Percy Priest Lake | Stake Bed | Spring Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.033860" lon="-86.493494"><name>STAK63</name><cmt>J Percy Priest Lake | Stake Bed</cmt><desc>J Percy Priest Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.033757" lon="-86.492492"><name>STAK64</name><cmt>J Percy Priest Lake | Stake Bed</cmt><desc>J Percy Priest Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.033738" lon="-86.496867"><name>STAK65</name><cmt>J Percy Priest Lake | Stake Bed</cmt><desc>J Percy Priest Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.033609" lon="-86.493721"><name>SPOT40</name><cmt>J Percy Priest Lake</cmt><desc>J Percy Priest Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.033559" lon="-86.497680"><name>STAK66</name><cmt>J Percy Priest Lake | Stake Bed</cmt><desc>J Percy Priest Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.033478" lon="-86.456907"><name>STAK67</name><cmt>J Percy Priest Lake | Stake Bed</cmt><desc>J Percy Priest Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.033137" lon="-86.493660"><name>SPOT41</name><cmt>J Percy Priest Lake</cmt><desc>J Percy Priest Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.032281" lon="-86.450131"><name>STAK68</name><cmt>J Percy Priest Lake | Stake Bed | Spring Creek</cmt><desc>J Percy Priest Lake | Stake Bed | Spring Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.032202" lon="-86.453995"><name>STAK69</name><cmt>J Percy Priest Lake | Stake Bed</cmt><desc>J Percy Priest Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.031586" lon="-86.451300"><name>STAK70</name><cmt>J Percy Priest Lake | Stake Bed | Spring Creek</cmt><desc>J Percy Priest Lake | Stake Bed | Spring Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.031539" lon="-86.497503"><name>STAK71</name><cmt>J Percy Priest Lake | Stake Bed</cmt><desc>J Percy Priest Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.031213" lon="-86.504792"><name>STAK72</name><cmt>J Percy Priest Lake | Stake Bed</cmt><desc>J Percy Priest Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.030824" lon="-86.454539"><name>STAK73</name><cmt>J Percy Priest Lake | Stake Bed</cmt><desc>J Percy Priest Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.030269" lon="-86.453731"><name>STAK74</name><cmt>J Percy Priest Lake | Stake Bed</cmt><desc>J Percy Priest Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.030254" lon="-86.468801"><name>STAK75</name><cmt>J Percy Priest Lake | Stake Bed</cmt><desc>J Percy Priest Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.029854" lon="-86.455185"><name>STAK76</name><cmt>J Percy Priest Lake | Stake Bed</cmt><desc>J Percy Priest Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.029843" lon="-86.455066"><name>STAK77</name><cmt>J Percy Priest Lake | Stake Bed</cmt><desc>J Percy Priest Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.029807" lon="-86.470763"><name>STAK78</name><cmt>J Percy Priest Lake | Stake Bed</cmt><desc>J Percy Priest Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.029662" lon="-86.505906"><name>STAK79</name><cmt>J Percy Priest Lake | Stake Bed</cmt><desc>J Percy Priest Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.029422" lon="-86.507303"><name>STAK80</name><cmt>J Percy Priest Lake | Stake Bed</cmt><desc>J Percy Priest Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.029403" lon="-86.452364"><name>STAK81</name><cmt>J Percy Priest Lake | Stake Bed</cmt><desc>J Percy Priest Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.029116" lon="-86.476882"><name>STAK82</name><cmt>J Percy Priest Lake | Stake Bed</cmt><desc>J Percy Priest Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.028749" lon="-86.453959"><name>STAK83</name><cmt>J Percy Priest Lake | Stake Bed</cmt><desc>J Percy Priest Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.027880" lon="-86.454370"><name>STAK84</name><cmt>J Percy Priest Lake | Stake Bed</cmt><desc>J Percy Priest Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.027335" lon="-86.455576"><name>SPOT42</name><cmt>J Percy Priest Lake</cmt><desc>J Percy Priest Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.027241" lon="-86.472645"><name>STAK85</name><cmt>J Percy Priest Lake | Stake Bed</cmt><desc>J Percy Priest Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.026500" lon="-86.506310"><name>STAK86</name><cmt>J Percy Priest Lake | Stake Bed</cmt><desc>J Percy Priest Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.025407" lon="-86.506554"><name>STAK87</name><cmt>J Percy Priest Lake | Stake Bed</cmt><desc>J Percy Priest Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.023452" lon="-86.465832"><name>STAK88-5F</name><cmt>J Percy Priest Lake | Stake Bed | 5 ft</cmt><desc>J Percy Priest Lake | Stake Bed | 5 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.023449" lon="-86.465845"><name>STAK89</name><cmt>J Percy Priest Lake | Stake Bed</cmt><desc>J Percy Priest Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.022866" lon="-86.509430"><name>STAK90</name><cmt>J Percy Priest Lake | Stake Bed</cmt><desc>J Percy Priest Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.022471" lon="-86.506057"><name>SPOT43</name><cmt>J Percy Priest Lake</cmt><desc>J Percy Priest Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.021996" lon="-86.501990"><name>STAK91</name><cmt>J Percy Priest Lake | Stake Bed</cmt><desc>J Percy Priest Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.021388" lon="-86.465912"><name>STAK92</name><cmt>J Percy Priest Lake | Stake Bed</cmt><desc>J Percy Priest Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.021364" lon="-86.465959"><name>STAK93-5F</name><cmt>J Percy Priest Lake | Stake Bed | 5 ft</cmt><desc>J Percy Priest Lake | Stake Bed | 5 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.020449" lon="-86.504571"><name>STAK94</name><cmt>J Percy Priest Lake | Stake Bed</cmt><desc>J Percy Priest Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.019915" lon="-86.440920"><name>STAK95</name><cmt>J Percy Priest Lake | Stake Bed | Fall Creek</cmt><desc>J Percy Priest Lake | Stake Bed | Fall Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.018950" lon="-86.442463"><name>STAK96</name><cmt>J Percy Priest Lake | Stake Bed | Fall Creek</cmt><desc>J Percy Priest Lake | Stake Bed | Fall Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.014391" lon="-86.473769"><name>STAK97</name><cmt>J Percy Priest Lake | Stake Bed</cmt><desc>J Percy Priest Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.007023" lon="-86.472914"><name>STAK98</name><cmt>J Percy Priest Lake | Stake Bed</cmt><desc>J Percy Priest Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.005946" lon="-86.472725"><name>STAK99</name><cmt>J Percy Priest Lake | Stake Bed</cmt><desc>J Percy Priest Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.004794" lon="-86.472545"><name>STAK100</name><cmt>J Percy Priest Lake | Stake Bed</cmt><desc>J Percy Priest Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.003815" lon="-86.472198"><name>STAK101</name><cmt>J Percy Priest Lake | Stake Bed</cmt><desc>J Percy Priest Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.001414" lon="-86.471626"><name>STAK102</name><cmt>J Percy Priest Lake | Stake Bed</cmt><desc>J Percy Priest Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.998671" lon="-86.470442"><name>STAK103</name><cmt>J Percy Priest Lake | Stake Bed</cmt><desc>J Percy Priest Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.998325" lon="-86.463095"><name>STAK104</name><cmt>J Percy Priest Lake | Stake Bed</cmt><desc>J Percy Priest Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.998216" lon="-86.463376"><name>STAK105</name><cmt>J Percy Priest Lake | Stake Bed</cmt><desc>J Percy Priest Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.996688" lon="-86.455870"><name>STAK106</name><cmt>J Percy Priest Lake | Stake Bed</cmt><desc>J Percy Priest Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.993734" lon="-86.458360"><name>STAK107</name><cmt>J Percy Priest Lake | Stake Bed</cmt><desc>J Percy Priest Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.989330" lon="-86.455125"><name>STAK108</name><cmt>J Percy Priest Lake | Stake Bed</cmt><desc>J Percy Priest Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.985361" lon="-86.459135"><name>STAK109</name><cmt>J Percy Priest Lake | Stake Bed</cmt><desc>J Percy Priest Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
 </gpx>

@@ -1,7 +1,39 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Flores Fishing" xmlns="http://www.topografix.com/GPX/1/1">
-<metadata><name>Elmer Davis Lake free sample</name></metadata>
-<wpt lat="38.508600" lon="-84.870140"><name>STAK1</name><desc>Elmer Davis Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="38.507990" lon="-84.870740"><name>STAK2</name><desc>Elmer Davis Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="38.500060" lon="-84.876270"><name>BRSH8</name><desc>Elmer Davis Lake | Brush Pile</desc><sym>Fishing Area</sym></wpt>
+<metadata><name>Elmer Davis Lake</name></metadata>
+<wpt lat="38.508600" lon="-84.870140"><name>STAK1</name><cmt>Elmer Davis Lake | Stake Bed | placed 2022</cmt><desc>Elmer Davis Lake | Stake Bed | placed 2022</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.507990" lon="-84.870740"><name>STAK2</name><cmt>Elmer Davis Lake | Stake Bed | placed 2022</cmt><desc>Elmer Davis Lake | Stake Bed | placed 2022</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.505861" lon="-84.872209"><name>BRSH1</name><cmt>Elmer Davis Lake | Brush Pile | placed 2022</cmt><desc>Elmer Davis Lake | Brush Pile | placed 2022</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.505600" lon="-84.872180"><name>BRSH2</name><cmt>Elmer Davis Lake | Brush Pile | placed 2022</cmt><desc>Elmer Davis Lake | Brush Pile | placed 2022</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.505018" lon="-84.871423"><name>BRSH3</name><cmt>Elmer Davis Lake | Brush Pile | placed 2022</cmt><desc>Elmer Davis Lake | Brush Pile | placed 2022</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.503450" lon="-84.884060"><name>STAK3</name><cmt>Elmer Davis Lake | Stake Bed | placed 2022</cmt><desc>Elmer Davis Lake | Stake Bed | placed 2022</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.503420" lon="-84.872920"><name>BRSH4</name><cmt>Elmer Davis Lake | Brush Pile | placed 2022</cmt><desc>Elmer Davis Lake | Brush Pile | placed 2022</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.502329" lon="-84.875081"><name>BRSH5</name><cmt>Elmer Davis Lake | Brush Pile | placed 2022</cmt><desc>Elmer Davis Lake | Brush Pile | placed 2022</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.501940" lon="-84.881120"><name>BRSH6</name><cmt>Elmer Davis Lake | Brush Pile | placed 2022</cmt><desc>Elmer Davis Lake | Brush Pile | placed 2022</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.500850" lon="-84.880280"><name>BRSH7</name><cmt>Elmer Davis Lake | Brush Pile | placed 2022</cmt><desc>Elmer Davis Lake | Brush Pile | placed 2022</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.500070" lon="-84.860570"><name>STAK4</name><cmt>Elmer Davis Lake | Stake Bed | placed 2022</cmt><desc>Elmer Davis Lake | Stake Bed | placed 2022</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.500060" lon="-84.876270"><name>BRSH8</name><cmt>Elmer Davis Lake | Brush Pile | placed 2022</cmt><desc>Elmer Davis Lake | Brush Pile | placed 2022</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.499830" lon="-84.880495"><name>BRSH9</name><cmt>Elmer Davis Lake | Brush Pile | placed 2022</cmt><desc>Elmer Davis Lake | Brush Pile | placed 2022</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.498843" lon="-84.876306"><name>PALT1</name><cmt>Elmer Davis Lake | Pallet Structures | placed 2022</cmt><desc>Elmer Davis Lake | Pallet Structures | placed 2022</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.498810" lon="-84.880520"><name>BRSH10</name><cmt>Elmer Davis Lake | Brush Pile | placed 2022</cmt><desc>Elmer Davis Lake | Brush Pile | placed 2022</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.498760" lon="-84.879098"><name>BRSH11</name><cmt>Elmer Davis Lake | Brush Pile | placed 2022</cmt><desc>Elmer Davis Lake | Brush Pile | placed 2022</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.498620" lon="-84.876480"><name>BRSH12</name><cmt>Elmer Davis Lake | Brush Pile | placed 2022</cmt><desc>Elmer Davis Lake | Brush Pile | placed 2022</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.498130" lon="-84.869450"><name>BRSH13</name><cmt>Elmer Davis Lake | Brush Pile | placed 2022</cmt><desc>Elmer Davis Lake | Brush Pile | placed 2022</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.498050" lon="-84.865100"><name>BRSH14</name><cmt>Elmer Davis Lake | Brush Pile | placed 2022</cmt><desc>Elmer Davis Lake | Brush Pile | placed 2022</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.497885" lon="-84.862765"><name>BRSH15</name><cmt>Elmer Davis Lake | Brush Pile | placed 2022</cmt><desc>Elmer Davis Lake | Brush Pile | placed 2022</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.497822" lon="-84.872770"><name>BRSH16</name><cmt>Elmer Davis Lake | Brush Pile | placed 2022</cmt><desc>Elmer Davis Lake | Brush Pile | placed 2022</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.497676" lon="-84.875243"><name>BRSH17</name><cmt>Elmer Davis Lake | Brush Pile | placed 2022</cmt><desc>Elmer Davis Lake | Brush Pile | placed 2022</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.497555" lon="-84.880674"><name>BRSH18</name><cmt>Elmer Davis Lake | Brush Pile | placed 2022</cmt><desc>Elmer Davis Lake | Brush Pile | placed 2022</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.497371" lon="-84.875445"><name>STAK5</name><cmt>Elmer Davis Lake | Stake Bed | placed 2022</cmt><desc>Elmer Davis Lake | Stake Bed | placed 2022</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.497320" lon="-84.882760"><name>BRSH19</name><cmt>Elmer Davis Lake | Brush Pile | placed 2022</cmt><desc>Elmer Davis Lake | Brush Pile | placed 2022</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.497260" lon="-84.866390"><name>BRSH20</name><cmt>Elmer Davis Lake | Brush Pile | placed 2022</cmt><desc>Elmer Davis Lake | Brush Pile | placed 2022</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.497230" lon="-84.870090"><name>PVC1</name><cmt>Elmer Davis Lake | PVC Structure | placed 2022</cmt><desc>Elmer Davis Lake | PVC Structure | placed 2022</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.497150" lon="-84.869570"><name>PVC2</name><cmt>Elmer Davis Lake | PVC Structure | placed 2022</cmt><desc>Elmer Davis Lake | PVC Structure | placed 2022</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.496720" lon="-84.869930"><name>PVC3</name><cmt>Elmer Davis Lake | PVC Structure | placed 2022</cmt><desc>Elmer Davis Lake | PVC Structure | placed 2022</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.496610" lon="-84.869770"><name>PVC4</name><cmt>Elmer Davis Lake | PVC Structure | placed 2022</cmt><desc>Elmer Davis Lake | PVC Structure | placed 2022</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.495830" lon="-84.880970"><name>BRSH21</name><cmt>Elmer Davis Lake | Brush Pile | placed 2022</cmt><desc>Elmer Davis Lake | Brush Pile | placed 2022</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.495295" lon="-84.882562"><name>BRSH22</name><cmt>Elmer Davis Lake | Brush Pile | placed 2022</cmt><desc>Elmer Davis Lake | Brush Pile | placed 2022</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.495290" lon="-84.879300"><name>STAK6</name><cmt>Elmer Davis Lake | Stake Bed | placed 2022</cmt><desc>Elmer Davis Lake | Stake Bed | placed 2022</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.495149" lon="-84.881898"><name>BRSH23</name><cmt>Elmer Davis Lake | Brush Pile | placed 2022</cmt><desc>Elmer Davis Lake | Brush Pile | placed 2022</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.495088" lon="-84.881134"><name>BRSH24</name><cmt>Elmer Davis Lake | Brush Pile | placed 2022</cmt><desc>Elmer Davis Lake | Brush Pile | placed 2022</desc><sym>Fishing Area</sym></wpt>
 </gpx>

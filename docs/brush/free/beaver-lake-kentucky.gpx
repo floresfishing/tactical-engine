@@ -1,7 +1,43 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Flores Fishing" xmlns="http://www.topografix.com/GPX/1/1">
-<metadata><name>Beaver Lake free sample</name></metadata>
-<wpt lat="37.967746" lon="-85.021601"><name>BRSH14</name><desc>Beaver Lake | Brush Pile</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="37.966435" lon="-85.020692"><name>PALT3</name><desc>Beaver Lake | Pallet Stack</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="37.965741" lon="-85.026805"><name>PVC3</name><desc>Beaver Lake | PVC Structures</desc><sym>Fishing Area</sym></wpt>
+<metadata><name>Beaver Lake</name></metadata>
+<wpt lat="37.976316" lon="-85.025114"><name>BRSH1</name><cmt>Beaver Lake | Brush Pile | placed 2023</cmt><desc>Beaver Lake | Brush Pile | placed 2023</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.975980" lon="-85.009570"><name>BRSH2</name><cmt>Beaver Lake | Brush Pile | placed 2023</cmt><desc>Beaver Lake | Brush Pile | placed 2023</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.974674" lon="-85.016002"><name>BRSH3</name><cmt>Beaver Lake | Brush Pile | placed 2023</cmt><desc>Beaver Lake | Brush Pile | placed 2023</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.973095" lon="-85.014724"><name>BRSH4</name><cmt>Beaver Lake | Brush Pile | placed 2023</cmt><desc>Beaver Lake | Brush Pile | placed 2023</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.972760" lon="-85.015672"><name>BRSH5</name><cmt>Beaver Lake | Brush Pile | placed 2023</cmt><desc>Beaver Lake | Brush Pile | placed 2023</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.972674" lon="-85.026436"><name>BRSH6</name><cmt>Beaver Lake | Brush Pile | placed 2023</cmt><desc>Beaver Lake | Brush Pile | placed 2023</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.972626" lon="-85.025575"><name>PALT1</name><cmt>Beaver Lake | Pallet Stack | placed 2023</cmt><desc>Beaver Lake | Pallet Stack | placed 2023</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.972210" lon="-85.015910"><name>ROCK1</name><cmt>Beaver Lake | Rock Pile | placed 2021</cmt><desc>Beaver Lake | Rock Pile | placed 2021</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.972190" lon="-85.025570"><name>ROCK2</name><cmt>Beaver Lake | Rock Pile | placed 2021</cmt><desc>Beaver Lake | Rock Pile | placed 2021</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.971828" lon="-85.019913"><name>XMAS1</name><cmt>Beaver Lake | Christmas Trees | placed 2023</cmt><desc>Beaver Lake | Christmas Trees | placed 2023</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.971266" lon="-85.016390"><name>BRSH7</name><cmt>Beaver Lake | Brush Pile | placed 2023</cmt><desc>Beaver Lake | Brush Pile | placed 2023</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.970810" lon="-85.019060"><name>ROCK3</name><cmt>Beaver Lake | Rock Pile | placed 2021</cmt><desc>Beaver Lake | Rock Pile | placed 2021</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.970652" lon="-85.019146"><name>BRSH8</name><cmt>Beaver Lake | Brush Pile | placed 2023</cmt><desc>Beaver Lake | Brush Pile | placed 2023</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.970373" lon="-85.028558"><name>BRSH9</name><cmt>Beaver Lake | Brush Pile | placed 2023</cmt><desc>Beaver Lake | Brush Pile | placed 2023</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.970195" lon="-85.028027"><name>BRSH10</name><cmt>Beaver Lake | Brush Pile | placed 2023</cmt><desc>Beaver Lake | Brush Pile | placed 2023</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.970079" lon="-85.020994"><name>PVC1</name><cmt>Beaver Lake | PVC Structures | placed 2017</cmt><desc>Beaver Lake | PVC Structures | placed 2017</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.969510" lon="-85.020452"><name>PVC2</name><cmt>Beaver Lake | Plastic Tree | placed 2017</cmt><desc>Beaver Lake | Plastic Tree | placed 2017</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.969470" lon="-85.019890"><name>ROCK4</name><cmt>Beaver Lake | Rock Pile | placed 2021</cmt><desc>Beaver Lake | Rock Pile | placed 2021</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.969441" lon="-85.025568"><name>BRSH11</name><cmt>Beaver Lake | Brush Pile | placed 2023</cmt><desc>Beaver Lake | Brush Pile | placed 2023</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.968747" lon="-85.014972"><name>XMAS2</name><cmt>Beaver Lake | Christmas Trees | placed 2023</cmt><desc>Beaver Lake | Christmas Trees | placed 2023</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.968730" lon="-85.026150"><name>ROCK5</name><cmt>Beaver Lake | Rock Pile | placed 2021</cmt><desc>Beaver Lake | Rock Pile | placed 2021</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.968641" lon="-85.020543"><name>BRSH12</name><cmt>Beaver Lake | Brush Pile | placed 2023</cmt><desc>Beaver Lake | Brush Pile | placed 2023</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.968618" lon="-85.024266"><name>XMAS3</name><cmt>Beaver Lake | Christmas Trees | placed 2023</cmt><desc>Beaver Lake | Christmas Trees | placed 2023</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.968185" lon="-85.019216"><name>BRSH13</name><cmt>Beaver Lake | Brush Pile | placed 2023</cmt><desc>Beaver Lake | Brush Pile | placed 2023</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.968120" lon="-85.021310"><name>PALT2</name><cmt>Beaver Lake | Pallet Stack | placed 2023</cmt><desc>Beaver Lake | Pallet Stack | placed 2023</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.967746" lon="-85.021601"><name>BRSH14</name><cmt>Beaver Lake | Brush Pile | placed 2023</cmt><desc>Beaver Lake | Brush Pile | placed 2023</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.966918" lon="-85.025189"><name>ROCK6</name><cmt>Beaver Lake | Rock Pile | placed 2021</cmt><desc>Beaver Lake | Rock Pile | placed 2021</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.966490" lon="-85.020720"><name>ROCK7</name><cmt>Beaver Lake | Rock Pile | placed 2021</cmt><desc>Beaver Lake | Rock Pile | placed 2021</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.966435" lon="-85.020692"><name>PALT3</name><cmt>Beaver Lake | Pallet Stack | placed 2023</cmt><desc>Beaver Lake | Pallet Stack | placed 2023</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.965741" lon="-85.026805"><name>PVC3</name><cmt>Beaver Lake | PVC Structures | placed 2017</cmt><desc>Beaver Lake | PVC Structures | placed 2017</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.965530" lon="-85.025102"><name>BRSH15</name><cmt>Beaver Lake | Brush Pile | placed 2023</cmt><desc>Beaver Lake | Brush Pile | placed 2023</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.965412" lon="-85.023443"><name>XMAS4</name><cmt>Beaver Lake | Christmas Trees | placed 2023</cmt><desc>Beaver Lake | Christmas Trees | placed 2023</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.965073" lon="-85.026363"><name>PVC4</name><cmt>Beaver Lake | PVC Structures | placed 2017</cmt><desc>Beaver Lake | PVC Structures | placed 2017</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.964960" lon="-85.020799"><name>ROCK8</name><cmt>Beaver Lake | Rock Pile | placed 2021</cmt><desc>Beaver Lake | Rock Pile | placed 2021</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.964885" lon="-85.020748"><name>PALT4</name><cmt>Beaver Lake | Pallet Stack | placed 2023</cmt><desc>Beaver Lake | Pallet Stack | placed 2023</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.964619" lon="-85.025009"><name>XMAS5</name><cmt>Beaver Lake | Christmas Trees | placed 2023</cmt><desc>Beaver Lake | Christmas Trees | placed 2023</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.964490" lon="-85.024770"><name>ROCK9</name><cmt>Beaver Lake | Rock Pile | placed 2021</cmt><desc>Beaver Lake | Rock Pile | placed 2021</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.964260" lon="-85.022650"><name>ROCK10</name><cmt>Beaver Lake | Rock Pile | placed 2021</cmt><desc>Beaver Lake | Rock Pile | placed 2021</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.964207" lon="-85.022635"><name>BRSH16</name><cmt>Beaver Lake | Brush Pile | placed 2023</cmt><desc>Beaver Lake | Brush Pile | placed 2023</desc><sym>Fishing Area</sym></wpt>
 </gpx>

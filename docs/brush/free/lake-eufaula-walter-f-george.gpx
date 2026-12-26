@@ -1,9 +1,55 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Flores Fishing" xmlns="http://www.topografix.com/GPX/1/1">
-<metadata><name>Lake Eufaula (Walter F. George) free sample</name></metadata>
-<wpt lat="31.968408" lon="-85.082478"><name>SPOT5</name><desc>Lake Eufaula (Walter F. George) | The state didn&#x27;t say</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="31.895669" lon="-85.129853"><name>SPOT12</name><desc>Lake Eufaula (Walter F. George) | The state didn&#x27;t say</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="31.813992" lon="-85.142319"><name>SPOT24</name><desc>Lake Eufaula (Walter F. George) | The state didn&#x27;t say</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="31.704164" lon="-85.129189"><name>SPOT34</name><desc>Lake Eufaula (Walter F. George) | The state didn&#x27;t say</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="31.641069" lon="-85.101239"><name>SPOT44</name><desc>Lake Eufaula (Walter F. George) | The state didn&#x27;t say</desc><sym>Fishing Area</sym></wpt>
+<metadata><name>Walter F George Lake</name></metadata>
+<wpt lat="32.084392" lon="-85.049539"><name>SPOT1</name><cmt>Walter F George Lake</cmt><desc>Walter F George Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.022447" lon="-85.053744"><name>SPOT2</name><cmt>Walter F George Lake</cmt><desc>Walter F George Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="31.984403" lon="-85.120017"><name>SPOT3</name><cmt>Walter F George Lake</cmt><desc>Walter F George Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="31.971383" lon="-85.105942"><name>SPOT4</name><cmt>Walter F George Lake</cmt><desc>Walter F George Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="31.968408" lon="-85.082478"><name>SPOT5</name><cmt>Walter F George Lake</cmt><desc>Walter F George Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="31.958736" lon="-85.086836"><name>SPOT6</name><cmt>Walter F George Lake</cmt><desc>Walter F George Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="31.929639" lon="-85.096486"><name>SPOT7</name><cmt>Walter F George Lake</cmt><desc>Walter F George Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="31.915125" lon="-85.117403"><name>SPOT8</name><cmt>Walter F George Lake</cmt><desc>Walter F George Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="31.909044" lon="-85.111242"><name>SPOT9</name><cmt>Walter F George Lake</cmt><desc>Walter F George Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="31.904517" lon="-85.107061"><name>SPOT10</name><cmt>Walter F George Lake</cmt><desc>Walter F George Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="31.898628" lon="-85.134064"><name>SPOT11</name><cmt>Walter F George Lake</cmt><desc>Walter F George Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="31.895669" lon="-85.129853"><name>SPOT12</name><cmt>Walter F George Lake</cmt><desc>Walter F George Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="31.891967" lon="-85.119136"><name>SPOT13</name><cmt>Walter F George Lake</cmt><desc>Walter F George Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="31.891608" lon="-85.121894"><name>SPOT14</name><cmt>Walter F George Lake</cmt><desc>Walter F George Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="31.890178" lon="-85.131039"><name>SPOT15</name><cmt>Walter F George Lake</cmt><desc>Walter F George Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="31.885228" lon="-85.117003"><name>SPOT16</name><cmt>Walter F George Lake</cmt><desc>Walter F George Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="31.883878" lon="-85.127678"><name>SPOT17</name><cmt>Walter F George Lake</cmt><desc>Walter F George Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="31.874597" lon="-85.132992"><name>SPOT18</name><cmt>Walter F George Lake</cmt><desc>Walter F George Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="31.874597" lon="-85.122283"><name>SPOT19</name><cmt>Walter F George Lake</cmt><desc>Walter F George Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="31.874597" lon="-85.114797"><name>SPOT20</name><cmt>Walter F George Lake</cmt><desc>Walter F George Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="31.870031" lon="-85.136872"><name>SPOT21</name><cmt>Walter F George Lake</cmt><desc>Walter F George Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="31.842606" lon="-85.147536"><name>SPOT22</name><cmt>Walter F George Lake</cmt><desc>Walter F George Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="31.830200" lon="-85.155967"><name>SPOT23</name><cmt>Walter F George Lake</cmt><desc>Walter F George Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="31.813992" lon="-85.142319"><name>SPOT24</name><cmt>Walter F George Lake</cmt><desc>Walter F George Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="31.802544" lon="-85.138261"><name>SPOT25</name><cmt>Walter F George Lake</cmt><desc>Walter F George Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="31.788625" lon="-85.144283"><name>SPOT26</name><cmt>Walter F George Lake</cmt><desc>Walter F George Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="31.782478" lon="-85.122886"><name>SPOT27</name><cmt>Walter F George Lake</cmt><desc>Walter F George Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="31.774403" lon="-85.127939"><name>SPOT28</name><cmt>Walter F George Lake</cmt><desc>Walter F George Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="31.768508" lon="-85.139375"><name>SPOT29</name><cmt>Walter F George Lake</cmt><desc>Walter F George Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="31.749431" lon="-85.102261"><name>SPOT30</name><cmt>Walter F George Lake</cmt><desc>Walter F George Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="31.738422" lon="-85.064119"><name>SPOT31</name><cmt>Walter F George Lake</cmt><desc>Walter F George Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="31.736158" lon="-85.124450"><name>SPOT32</name><cmt>Walter F George Lake</cmt><desc>Walter F George Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="31.729942" lon="-85.083894"><name>SPOT33</name><cmt>Walter F George Lake</cmt><desc>Walter F George Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="31.704164" lon="-85.129189"><name>SPOT34</name><cmt>Walter F George Lake</cmt><desc>Walter F George Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="31.699411" lon="-85.143317"><name>SPOT35</name><cmt>Walter F George Lake</cmt><desc>Walter F George Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="31.698689" lon="-85.128222"><name>SPOT36</name><cmt>Walter F George Lake</cmt><desc>Walter F George Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="31.685875" lon="-85.084458"><name>SPOT37</name><cmt>Walter F George Lake</cmt><desc>Walter F George Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="31.684181" lon="-85.087286"><name>SPOT38</name><cmt>Walter F George Lake</cmt><desc>Walter F George Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="31.675736" lon="-85.110522"><name>SPOT39</name><cmt>Walter F George Lake</cmt><desc>Walter F George Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="31.674108" lon="-85.108658"><name>SPOT40</name><cmt>Walter F George Lake</cmt><desc>Walter F George Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="31.665531" lon="-85.064686"><name>SPOT41</name><cmt>Walter F George Lake</cmt><desc>Walter F George Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="31.658472" lon="-85.072053"><name>SPOT42</name><cmt>Walter F George Lake</cmt><desc>Walter F George Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="31.643783" lon="-85.051975"><name>SPOT43</name><cmt>Walter F George Lake</cmt><desc>Walter F George Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="31.641069" lon="-85.101239"><name>SPOT44</name><cmt>Walter F George Lake</cmt><desc>Walter F George Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="31.639858" lon="-85.098117"><name>SPOT45</name><cmt>Walter F George Lake</cmt><desc>Walter F George Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="31.638678" lon="-85.050286"><name>SPOT46</name><cmt>Walter F George Lake</cmt><desc>Walter F George Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="31.638267" lon="-85.104639"><name>SPOT47</name><cmt>Walter F George Lake</cmt><desc>Walter F George Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="31.633333" lon="-85.053131"><name>SPOT48</name><cmt>Walter F George Lake</cmt><desc>Walter F George Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="31.631636" lon="-85.054200"><name>SPOT49</name><cmt>Walter F George Lake</cmt><desc>Walter F George Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="31.621731" lon="-85.091267"><name>SPOT50</name><cmt>Walter F George Lake</cmt><desc>Walter F George Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="31.619000" lon="-85.085961"><name>SPOT51</name><cmt>Walter F George Lake</cmt><desc>Walter F George Lake</desc><sym>Fishing Area</sym></wpt>
 </gpx>

@@ -1,8 +1,48 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Flores Fishing" xmlns="http://www.topografix.com/GPX/1/1">
-<metadata><name>Lake Mackintosh free sample</name></metadata>
-<wpt lat="36.049600" lon="-79.568000"><name>PVC6</name><desc>Lake Mackintosh | PVC Barrel</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="36.049100" lon="-79.566900"><name>PVC9</name><desc>Lake Mackintosh | PVC Barrel</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="36.042800" lon="-79.536200"><name>MOSS7</name><desc>Lake Mackintosh | Mossback</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="36.035500" lon="-79.525800"><name>MOSS10</name><desc>Lake Mackintosh | Mossback</desc><sym>Fishing Area</sym></wpt>
+<metadata><name>Lake Mackintosh</name></metadata>
+<wpt lat="36.056000" lon="-79.575300"><name>PVC1</name><cmt>Lake Mackintosh | PVC Barrel</cmt><desc>Lake Mackintosh | PVC Barrel</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.051700" lon="-79.570100"><name>PVC2</name><cmt>Lake Mackintosh | PVC Barrel</cmt><desc>Lake Mackintosh | PVC Barrel</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.050100" lon="-79.568500"><name>PVC3</name><cmt>Lake Mackintosh | PVC Barrel</cmt><desc>Lake Mackintosh | PVC Barrel</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.049800" lon="-79.568100"><name>PVC4</name><cmt>Lake Mackintosh | PVC Barrel</cmt><desc>Lake Mackintosh | PVC Barrel</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.049700" lon="-79.568000"><name>PVC5</name><cmt>Lake Mackintosh | PVC Barrel</cmt><desc>Lake Mackintosh | PVC Barrel</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.049600" lon="-79.568000"><name>PVC6</name><cmt>Lake Mackintosh | PVC Barrel</cmt><desc>Lake Mackintosh | PVC Barrel</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.049600" lon="-79.567900"><name>PVC7</name><cmt>Lake Mackintosh | PVC Barrel</cmt><desc>Lake Mackintosh | PVC Barrel</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.049500" lon="-79.567600"><name>PVC8</name><cmt>Lake Mackintosh | PVC Barrel</cmt><desc>Lake Mackintosh | PVC Barrel</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.049100" lon="-79.566900"><name>PVC9</name><cmt>Lake Mackintosh | PVC Barrel</cmt><desc>Lake Mackintosh | PVC Barrel</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.049100" lon="-79.565800"><name>PVC10</name><cmt>Lake Mackintosh | PVC Barrel</cmt><desc>Lake Mackintosh | PVC Barrel</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.048400" lon="-79.565200"><name>PVC11</name><cmt>Lake Mackintosh | PVC Barrel</cmt><desc>Lake Mackintosh | PVC Barrel</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.048300" lon="-79.566400"><name>PVC12</name><cmt>Lake Mackintosh | PVC Barrel</cmt><desc>Lake Mackintosh | PVC Barrel</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.047800" lon="-79.544100"><name>MOSS1</name><cmt>Lake Mackintosh | Mossback</cmt><desc>Lake Mackintosh | Mossback</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.047400" lon="-79.560700"><name>PVC13</name><cmt>Lake Mackintosh | PVC Barrel</cmt><desc>Lake Mackintosh | PVC Barrel</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.046900" lon="-79.543100"><name>MOSS2</name><cmt>Lake Mackintosh | Mossback</cmt><desc>Lake Mackintosh | Mossback</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.046900" lon="-79.543000"><name>MOSS3</name><cmt>Lake Mackintosh | Mossback</cmt><desc>Lake Mackintosh | Mossback</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.044905" lon="-79.562432"><name>SPOT1-17F</name><cmt>Lake Mackintosh | Other | 17 ft</cmt><desc>Lake Mackintosh | Other | 17 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.043400" lon="-79.536900"><name>MOSS4</name><cmt>Lake Mackintosh | Mossback</cmt><desc>Lake Mackintosh | Mossback</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.043000" lon="-79.537100"><name>MOSS5</name><cmt>Lake Mackintosh | Mossback</cmt><desc>Lake Mackintosh | Mossback</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.042900" lon="-79.533800"><name>MOSS6</name><cmt>Lake Mackintosh | Mossback</cmt><desc>Lake Mackintosh | Mossback</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.042800" lon="-79.536200"><name>MOSS7</name><cmt>Lake Mackintosh | Mossback</cmt><desc>Lake Mackintosh | Mossback</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.040664" lon="-79.515777"><name>SPOT2-7F</name><cmt>Lake Mackintosh | Other | 7 ft</cmt><desc>Lake Mackintosh | Other | 7 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.040630" lon="-79.514925"><name>SPOT3-8F</name><cmt>Lake Mackintosh | Other | 8 ft</cmt><desc>Lake Mackintosh | Other | 8 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.039966" lon="-79.515496"><name>SPOT4-9F</name><cmt>Lake Mackintosh | Other | 9 ft</cmt><desc>Lake Mackintosh | Other | 9 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.039844" lon="-79.515713"><name>SPOT5-15F</name><cmt>Lake Mackintosh | Other | 15 ft</cmt><desc>Lake Mackintosh | Other | 15 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.039514" lon="-79.515671"><name>SPOT6-8F</name><cmt>Lake Mackintosh | Other | 8 ft</cmt><desc>Lake Mackintosh | Other | 8 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.036400" lon="-79.525200"><name>PVC14-12F</name><cmt>Lake Mackintosh | PVC Tree | 12 ft</cmt><desc>Lake Mackintosh | PVC Tree | 12 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.036100" lon="-79.525200"><name>PVC15-12F</name><cmt>Lake Mackintosh | PVC Tree | 12 ft</cmt><desc>Lake Mackintosh | PVC Tree | 12 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.035600" lon="-79.525900"><name>MOSS8</name><cmt>Lake Mackintosh | Mossback</cmt><desc>Lake Mackintosh | Mossback</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.035600" lon="-79.525200"><name>MOSS9</name><cmt>Lake Mackintosh | Mossback</cmt><desc>Lake Mackintosh | Mossback</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.035500" lon="-79.525800"><name>MOSS10</name><cmt>Lake Mackintosh | Mossback</cmt><desc>Lake Mackintosh | Mossback</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.035000" lon="-79.525100"><name>MOSS11</name><cmt>Lake Mackintosh | Mossback</cmt><desc>Lake Mackintosh | Mossback</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.034800" lon="-79.525200"><name>MOSS12</name><cmt>Lake Mackintosh | Mossback</cmt><desc>Lake Mackintosh | Mossback</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.034700" lon="-79.525200"><name>MOSS13</name><cmt>Lake Mackintosh | Mossback</cmt><desc>Lake Mackintosh | Mossback</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.032923" lon="-79.510417"><name>SPOT7-10F</name><cmt>Lake Mackintosh | Other | 10 ft</cmt><desc>Lake Mackintosh | Other | 10 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.032866" lon="-79.510617"><name>SPOT8-13F</name><cmt>Lake Mackintosh | Other | 13 ft</cmt><desc>Lake Mackintosh | Other | 13 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.032678" lon="-79.505017"><name>SPOT9-10F</name><cmt>Lake Mackintosh | Other | 10 ft</cmt><desc>Lake Mackintosh | Other | 10 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.032670" lon="-79.505006"><name>SPOT10-8F</name><cmt>Lake Mackintosh | Other | 8 ft</cmt><desc>Lake Mackintosh | Other | 8 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.031257" lon="-79.511786"><name>SPOT11-8F</name><cmt>Lake Mackintosh | Other | 8 ft</cmt><desc>Lake Mackintosh | Other | 8 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.031255" lon="-79.511307"><name>SPOT12-10F</name><cmt>Lake Mackintosh | Other | 10 ft</cmt><desc>Lake Mackintosh | Other | 10 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.027847" lon="-79.518284"><name>SPOT13-10F</name><cmt>Lake Mackintosh | Other | 10 ft</cmt><desc>Lake Mackintosh | Other | 10 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.027837" lon="-79.518218"><name>SPOT14</name><cmt>Lake Mackintosh | Other</cmt><desc>Lake Mackintosh | Other</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.026741" lon="-79.517458"><name>SPOT15-7F</name><cmt>Lake Mackintosh | Other | 7 ft</cmt><desc>Lake Mackintosh | Other | 7 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.026557" lon="-79.517327"><name>SPOT16-8F</name><cmt>Lake Mackintosh | Other | 8 ft</cmt><desc>Lake Mackintosh | Other | 8 ft</desc><sym>Fishing Area</sym></wpt>
 </gpx>

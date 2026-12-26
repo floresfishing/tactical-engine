@@ -1,8 +1,45 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Flores Fishing" xmlns="http://www.topografix.com/GPX/1/1">
-<metadata><name>Randleman Lake free sample</name></metadata>
-<wpt lat="35.877780" lon="-79.834710"><name>SPOT6-12F</name><desc>Randleman Lake | Other</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="35.854387" lon="-79.851285"><name>BRSH14</name><desc>Randleman Lake | Cut and Cabled Tree</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="35.854382" lon="-79.851266"><name>BRSH15</name><desc>Randleman Lake | Cut and Cabled Tree</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="35.854380" lon="-79.851253"><name>BRSH16</name><desc>Randleman Lake | Cut and Cabled Tree</desc><sym>Fishing Area</sym></wpt>
+<metadata><name>Randleman Reservoir</name></metadata>
+<wpt lat="35.910494" lon="-79.857768"><name>BRSH1</name><cmt>Randleman Reservoir | Cut and Cabled Tree</cmt><desc>Randleman Reservoir | Cut and Cabled Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.910341" lon="-79.857710"><name>BRSH2</name><cmt>Randleman Reservoir | Cut and Cabled Tree</cmt><desc>Randleman Reservoir | Cut and Cabled Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.899626" lon="-79.842975"><name>BRSH3</name><cmt>Randleman Reservoir | Cut and Cabled Tree</cmt><desc>Randleman Reservoir | Cut and Cabled Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.894200" lon="-79.839500"><name>PVC1-14F</name><cmt>Randleman Reservoir | PVC Barrel | 14 ft</cmt><desc>Randleman Reservoir | PVC Barrel | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.889361" lon="-79.839532"><name>SPOT1-37F</name><cmt>Randleman Reservoir | Other | 37 ft</cmt><desc>Randleman Reservoir | Other | 37 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.887164" lon="-79.842536"><name>SPOT2-15F</name><cmt>Randleman Reservoir | Other | 15 ft</cmt><desc>Randleman Reservoir | Other | 15 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.885200" lon="-79.833800"><name>PVC2-10F</name><cmt>Randleman Reservoir | PVC Barrel | 10 ft</cmt><desc>Randleman Reservoir | PVC Barrel | 10 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.884774" lon="-79.829816"><name>BRSH4</name><cmt>Randleman Reservoir | Cut and Cabled Tree</cmt><desc>Randleman Reservoir | Cut and Cabled Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.881973" lon="-79.829235"><name>BRSH5</name><cmt>Randleman Reservoir | Cut and Cabled Tree</cmt><desc>Randleman Reservoir | Cut and Cabled Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.880000" lon="-79.831400"><name>PVC3-14F</name><cmt>Randleman Reservoir | PVC Barrel | 14 ft</cmt><desc>Randleman Reservoir | PVC Barrel | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.878220" lon="-79.833820"><name>SPOT3-11F</name><cmt>Randleman Reservoir | Other | 11 ft</cmt><desc>Randleman Reservoir | Other | 11 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.877926" lon="-79.834224"><name>SPOT4-12F</name><cmt>Randleman Reservoir | Other | 12 ft</cmt><desc>Randleman Reservoir | Other | 12 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.877830" lon="-79.834457"><name>SPOT5-15F</name><cmt>Randleman Reservoir | Other | 15 ft</cmt><desc>Randleman Reservoir | Other | 15 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.877780" lon="-79.834710"><name>SPOT6-12F</name><cmt>Randleman Reservoir | Other | 12 ft</cmt><desc>Randleman Reservoir | Other | 12 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.877710" lon="-79.835030"><name>SPOT7-17F</name><cmt>Randleman Reservoir | Other | 17 ft</cmt><desc>Randleman Reservoir | Other | 17 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.874548" lon="-79.828356"><name>PVC4-14F</name><cmt>Randleman Reservoir | PVC Barrel | 14 ft</cmt><desc>Randleman Reservoir | PVC Barrel | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.874300" lon="-79.875900"><name>PVC5-13F</name><cmt>Randleman Reservoir | PVC Barrel | 13 ft</cmt><desc>Randleman Reservoir | PVC Barrel | 13 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.869166" lon="-79.833346"><name>BRSH6</name><cmt>Randleman Reservoir | Cut and Cabled Tree</cmt><desc>Randleman Reservoir | Cut and Cabled Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.868714" lon="-79.833700"><name>BRSH7</name><cmt>Randleman Reservoir | Cut and Cabled Tree</cmt><desc>Randleman Reservoir | Cut and Cabled Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.866907" lon="-79.833805"><name>BRSH8</name><cmt>Randleman Reservoir | Cut and Cabled Tree</cmt><desc>Randleman Reservoir | Cut and Cabled Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.865698" lon="-79.863384"><name>SPOT8-9F</name><cmt>Randleman Reservoir | Other | 9 ft</cmt><desc>Randleman Reservoir | Other | 9 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.865608" lon="-79.863331"><name>SPOT9-11F</name><cmt>Randleman Reservoir | Other | 11 ft</cmt><desc>Randleman Reservoir | Other | 11 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.864524" lon="-79.866889"><name>BRSH9</name><cmt>Randleman Reservoir | Cut and Cabled Tree</cmt><desc>Randleman Reservoir | Cut and Cabled Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.864479" lon="-79.866950"><name>BRSH10</name><cmt>Randleman Reservoir | Cut and Cabled Tree</cmt><desc>Randleman Reservoir | Cut and Cabled Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.862195" lon="-79.862178"><name>BRSH11</name><cmt>Randleman Reservoir | Cut and Cabled Tree</cmt><desc>Randleman Reservoir | Cut and Cabled Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.858500" lon="-79.822700"><name>PVC6-9F</name><cmt>Randleman Reservoir | PVC Barrel | 9 ft</cmt><desc>Randleman Reservoir | PVC Barrel | 9 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.855900" lon="-79.807100"><name>PVC7-16F</name><cmt>Randleman Reservoir | PVC Barrel | 16 ft</cmt><desc>Randleman Reservoir | PVC Barrel | 16 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.854469" lon="-79.848400"><name>BRSH12</name><cmt>Randleman Reservoir | Cut and Cabled Tree</cmt><desc>Randleman Reservoir | Cut and Cabled Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.854394" lon="-79.851306"><name>BRSH13</name><cmt>Randleman Reservoir | Cut and Cabled Tree</cmt><desc>Randleman Reservoir | Cut and Cabled Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.854387" lon="-79.851285"><name>BRSH14</name><cmt>Randleman Reservoir | Cut and Cabled Tree</cmt><desc>Randleman Reservoir | Cut and Cabled Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.854382" lon="-79.851266"><name>BRSH15</name><cmt>Randleman Reservoir | Cut and Cabled Tree</cmt><desc>Randleman Reservoir | Cut and Cabled Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.854380" lon="-79.851253"><name>BRSH16</name><cmt>Randleman Reservoir | Cut and Cabled Tree</cmt><desc>Randleman Reservoir | Cut and Cabled Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.843636" lon="-79.808850"><name>SPOT10-23F</name><cmt>Randleman Reservoir | Other | 23 ft</cmt><desc>Randleman Reservoir | Other | 23 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.843400" lon="-79.807900"><name>PVC8-13F</name><cmt>Randleman Reservoir | PVC Barrel | 13 ft</cmt><desc>Randleman Reservoir | PVC Barrel | 13 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.840201" lon="-79.831837"><name>BRSH17</name><cmt>Randleman Reservoir | Cut and Cabled Tree</cmt><desc>Randleman Reservoir | Cut and Cabled Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.839900" lon="-79.816400"><name>PVC9-20F</name><cmt>Randleman Reservoir | PVC Barrel | 20 ft</cmt><desc>Randleman Reservoir | PVC Barrel | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.838500" lon="-79.820700"><name>PVC10-15F</name><cmt>Randleman Reservoir | PVC Barrel | 15 ft</cmt><desc>Randleman Reservoir | PVC Barrel | 15 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.836165" lon="-79.836972"><name>BRSH18</name><cmt>Randleman Reservoir | Cut and Cabled Tree</cmt><desc>Randleman Reservoir | Cut and Cabled Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.834300" lon="-79.819800"><name>PVC11-14F</name><cmt>Randleman Reservoir | PVC Barrel | 14 ft</cmt><desc>Randleman Reservoir | PVC Barrel | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.833317" lon="-79.823396"><name>BRSH19</name><cmt>Randleman Reservoir | Cut and Cabled Tree</cmt><desc>Randleman Reservoir | Cut and Cabled Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.832364" lon="-79.823485"><name>SPOT11-7F</name><cmt>Randleman Reservoir | Other | 7 ft</cmt><desc>Randleman Reservoir | Other | 7 ft</desc><sym>Fishing Area</sym></wpt>
 </gpx>

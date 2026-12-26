@@ -1,14 +1,157 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Flores Fishing" xmlns="http://www.topografix.com/GPX/1/1">
-<metadata><name>Barren River Lake free sample</name></metadata>
-<wpt lat="36.909444" lon="-86.085833"><name>STAK8</name><desc>Barren River Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="36.905000" lon="-86.099722"><name>STAK13</name><desc>Barren River Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="36.895278" lon="-86.121667"><name>BRSH21</name><desc>Barren River Lake | Brush Reef</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="36.894883" lon="-86.115283"><name>STAK18</name><desc>Barren River Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="36.884444" lon="-86.088611"><name>STAK28</name><desc>Barren River Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="36.879803" lon="-86.108686"><name>XMAS6</name><desc>Barren River Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="36.877670" lon="-86.077990"><name>BRSH36</name><desc>Barren River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="36.867500" lon="-86.056111"><name>STAK36</name><desc>Barren River Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="36.867222" lon="-86.056111"><name>BRSH71</name><desc>Barren River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="36.843950" lon="-86.072520"><name>MOSS7</name><desc>Barren River Lake | Mossback Structures</desc><sym>Fishing Area</sym></wpt>
+<metadata><name>Barren River Lake</name></metadata>
+<wpt lat="36.940697" lon="-86.031185"><name>BRSH1</name><cmt>Barren River Lake | Brush</cmt><desc>Barren River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.938846" lon="-86.033275"><name>PVC1</name><cmt>Barren River Lake | Plastic Trees</cmt><desc>Barren River Lake | Plastic Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.934150" lon="-86.028979"><name>BRSH2</name><cmt>Barren River Lake | Brush</cmt><desc>Barren River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.931059" lon="-86.053920"><name>BRSH3</name><cmt>Barren River Lake | Brush</cmt><desc>Barren River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.929228" lon="-86.039440"><name>BRSH4</name><cmt>Barren River Lake | Brush</cmt><desc>Barren River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.929218" lon="-86.034937"><name>ROCK1</name><cmt>Barren River Lake | Rock</cmt><desc>Barren River Lake | Rock</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.926101" lon="-86.047224"><name>STAK1</name><cmt>Barren River Lake | MEGA Stakebed</cmt><desc>Barren River Lake | MEGA Stakebed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.922595" lon="-86.037933"><name>BRSH5</name><cmt>Barren River Lake | Brush</cmt><desc>Barren River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.916367" lon="-86.074533"><name>STAK2</name><cmt>Barren River Lake | Stake Bed</cmt><desc>Barren River Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.916333" lon="-86.074767"><name>STAK3</name><cmt>Barren River Lake | Stake Bed</cmt><desc>Barren River Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.916111" lon="-86.075278"><name>STAK4</name><cmt>Barren River Lake | Stake Bed</cmt><desc>Barren River Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.916060" lon="-86.080212"><name>PVC2</name><cmt>Barren River Lake | Plastic Trees</cmt><desc>Barren River Lake | Plastic Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.914863" lon="-86.055226"><name>BRSH6</name><cmt>Barren River Lake | Brush</cmt><desc>Barren River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.914340" lon="-86.079457"><name>BRSH7</name><cmt>Barren River Lake | Brush</cmt><desc>Barren River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.914233" lon="-86.079400"><name>STAK5</name><cmt>Barren River Lake | Stake Bed</cmt><desc>Barren River Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.914167" lon="-86.079167"><name>STAK6</name><cmt>Barren River Lake | Stake Bed</cmt><desc>Barren River Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.912439" lon="-86.084169"><name>BRSH8</name><cmt>Barren River Lake | Brush</cmt><desc>Barren River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.910655" lon="-86.085504"><name>BRSH9</name><cmt>Barren River Lake | Brush</cmt><desc>Barren River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.910090" lon="-86.047255"><name>STAK7</name><cmt>Barren River Lake | MEGA Stakebed</cmt><desc>Barren River Lake | MEGA Stakebed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.909444" lon="-86.085833"><name>STAK8</name><cmt>Barren River Lake | Stake Bed</cmt><desc>Barren River Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.908186" lon="-86.070477"><name>ROCK2</name><cmt>Barren River Lake | Rock</cmt><desc>Barren River Lake | Rock</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.907917" lon="-86.082650"><name>STAK9</name><cmt>Barren River Lake | Stake Bed</cmt><desc>Barren River Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.907778" lon="-86.082222"><name>STAK10</name><cmt>Barren River Lake | Stake Bed</cmt><desc>Barren River Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.907250" lon="-86.057136"><name>BRSH10</name><cmt>Barren River Lake | Brush</cmt><desc>Barren River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.907024" lon="-86.079739"><name>BRSH11</name><cmt>Barren River Lake | Brush</cmt><desc>Barren River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.906867" lon="-86.097567"><name>STAK11</name><cmt>Barren River Lake | Stake Bed</cmt><desc>Barren River Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.906577" lon="-86.053250"><name>STAK12</name><cmt>Barren River Lake | MEGA Stakebed</cmt><desc>Barren River Lake | MEGA Stakebed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.905867" lon="-86.053383"><name>BRSH12</name><cmt>Barren River Lake | Brush</cmt><desc>Barren River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.905595" lon="-86.063217"><name>MOSS1</name><cmt>Barren River Lake | Mossback Structures</cmt><desc>Barren River Lake | Mossback Structures</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.905000" lon="-86.099722"><name>STAK13</name><cmt>Barren River Lake | Stake Bed</cmt><desc>Barren River Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.904839" lon="-86.086856"><name>MOSS2</name><cmt>Barren River Lake | Mossback Structures</cmt><desc>Barren River Lake | Mossback Structures</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.904722" lon="-86.091667"><name>STAK14</name><cmt>Barren River Lake | Stake Bed</cmt><desc>Barren River Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.904583" lon="-86.053517"><name>STAK15</name><cmt>Barren River Lake | Stake Bed</cmt><desc>Barren River Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.904200" lon="-86.053367"><name>BRSH13</name><cmt>Barren River Lake | Brush</cmt><desc>Barren River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.904017" lon="-86.054083"><name>BRSH14</name><cmt>Barren River Lake | Brush</cmt><desc>Barren River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.903860" lon="-86.075455"><name>BRSH15</name><cmt>Barren River Lake | Brush</cmt><desc>Barren River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.903769" lon="-86.054555"><name>BRSH16</name><cmt>Barren River Lake | Brush</cmt><desc>Barren River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.902093" lon="-86.083973"><name>BRSH17</name><cmt>Barren River Lake | Brush</cmt><desc>Barren River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.900278" lon="-86.117778"><name>STAK16</name><cmt>Barren River Lake | Stake Bed</cmt><desc>Barren River Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.899167" lon="-86.116944"><name>SPOT1</name><cmt>Barren River Lake | Hinge Cut</cmt><desc>Barren River Lake | Hinge Cut</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.896667" lon="-86.084771"><name>BRSH18</name><cmt>Barren River Lake | Brush</cmt><desc>Barren River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.896111" lon="-86.116944"><name>SPOT2</name><cmt>Barren River Lake | Hinge Cut</cmt><desc>Barren River Lake | Hinge Cut</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.895950" lon="-86.119367"><name>STAK17</name><cmt>Barren River Lake | Stake Bed</cmt><desc>Barren River Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.895556" lon="-86.123056"><name>BRSH19</name><cmt>Barren River Lake | Brush</cmt><desc>Barren River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.895556" lon="-86.121944"><name>BRSH20</name><cmt>Barren River Lake | Brush</cmt><desc>Barren River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.895433" lon="-86.116551"><name>ROCK3</name><cmt>Barren River Lake | Rock</cmt><desc>Barren River Lake | Rock</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.895278" lon="-86.121667"><name>BRSH21</name><cmt>Barren River Lake | Brush Reef</cmt><desc>Barren River Lake | Brush Reef</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.895063" lon="-86.120784"><name>BRSH22</name><cmt>Barren River Lake | Brush</cmt><desc>Barren River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.894883" lon="-86.115283"><name>STAK18</name><cmt>Barren River Lake | Stake Bed</cmt><desc>Barren River Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.894500" lon="-86.088317"><name>STAK19</name><cmt>Barren River Lake | Stake Bed</cmt><desc>Barren River Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.894450" lon="-86.108872"><name>BRSH23</name><cmt>Barren River Lake | Brush</cmt><desc>Barren River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.894167" lon="-86.115833"><name>BRSH24</name><cmt>Barren River Lake | Brush</cmt><desc>Barren River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.893333" lon="-86.091389"><name>BRSH25</name><cmt>Barren River Lake | Brush</cmt><desc>Barren River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.893311" lon="-86.108833"><name>BRSH26</name><cmt>Barren River Lake | Brush</cmt><desc>Barren River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.893269" lon="-86.093035"><name>BRSH27</name><cmt>Barren River Lake | Brush</cmt><desc>Barren River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.892767" lon="-86.113600"><name>STAK20</name><cmt>Barren River Lake | Stake Bed</cmt><desc>Barren River Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.892683" lon="-86.091933"><name>STAK21</name><cmt>Barren River Lake | Stake Bed</cmt><desc>Barren River Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.892333" lon="-86.108167"><name>BRSH28</name><cmt>Barren River Lake | Brush</cmt><desc>Barren River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.892220" lon="-86.108333"><name>BRSH29</name><cmt>Barren River Lake | Brush</cmt><desc>Barren River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.891960" lon="-86.093496"><name>BRSH30</name><cmt>Barren River Lake | Brush</cmt><desc>Barren River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.890983" lon="-86.092600"><name>STAK22</name><cmt>Barren River Lake | Stake Bed</cmt><desc>Barren River Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.890520" lon="-86.123880"><name>XMAS1</name><cmt>Barren River Lake | Christmas Trees</cmt><desc>Barren River Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.890340" lon="-86.122590"><name>XMAS2</name><cmt>Barren River Lake | Christmas Trees</cmt><desc>Barren River Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.889938" lon="-86.122699"><name>XMAS3</name><cmt>Barren River Lake | Christmas Trees</cmt><desc>Barren River Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.889933" lon="-86.069383"><name>BRSH31</name><cmt>Barren River Lake | Brush</cmt><desc>Barren River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.889900" lon="-86.069767"><name>BRSH32</name><cmt>Barren River Lake | Brush</cmt><desc>Barren River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.889267" lon="-86.069167"><name>STAK23</name><cmt>Barren River Lake | Stake Bed</cmt><desc>Barren River Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.888983" lon="-86.122950"><name>STAK24</name><cmt>Barren River Lake | Stake Bed</cmt><desc>Barren River Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.888967" lon="-86.098950"><name>STAK25</name><cmt>Barren River Lake | Stake Bed</cmt><desc>Barren River Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.888904" lon="-86.098876"><name>BRSH33</name><cmt>Barren River Lake | Brush</cmt><desc>Barren River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.888860" lon="-86.111145"><name>BRSH34</name><cmt>Barren River Lake | Brush</cmt><desc>Barren River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.888850" lon="-86.069017"><name>STAK26</name><cmt>Barren River Lake | Stake Bed</cmt><desc>Barren River Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.888167" lon="-86.122983"><name>STAK27</name><cmt>Barren River Lake | Stake Bed</cmt><desc>Barren River Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.884444" lon="-86.088611"><name>STAK28</name><cmt>Barren River Lake | Stake Bed</cmt><desc>Barren River Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.883889" lon="-86.069167"><name>STAK29</name><cmt>Barren River Lake | Stake Bed</cmt><desc>Barren River Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.880257" lon="-86.108522"><name>XMAS4</name><cmt>Barren River Lake | Christmas Trees</cmt><desc>Barren River Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.880057" lon="-86.108628"><name>XMAS5</name><cmt>Barren River Lake | Christmas Trees</cmt><desc>Barren River Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.879803" lon="-86.108686"><name>XMAS6</name><cmt>Barren River Lake | Christmas Trees</cmt><desc>Barren River Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.879717" lon="-86.108741"><name>XMAS7</name><cmt>Barren River Lake | Christmas Trees</cmt><desc>Barren River Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.879684" lon="-86.108816"><name>XMAS8</name><cmt>Barren River Lake | Christmas Trees</cmt><desc>Barren River Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.879595" lon="-86.108769"><name>XMAS9</name><cmt>Barren River Lake | Christmas Trees</cmt><desc>Barren River Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.879464" lon="-86.108783"><name>XMAS10</name><cmt>Barren River Lake | Christmas Trees</cmt><desc>Barren River Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.879444" lon="-86.108611"><name>BRSH35</name><cmt>Barren River Lake | Brush Reef</cmt><desc>Barren River Lake | Brush Reef</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.877670" lon="-86.077990"><name>BRSH36</name><cmt>Barren River Lake | Brush</cmt><desc>Barren River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.877500" lon="-86.063611"><name>STAK30</name><cmt>Barren River Lake | Stake Bed</cmt><desc>Barren River Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.877222" lon="-86.067778"><name>STAK31</name><cmt>Barren River Lake | Stake Bed</cmt><desc>Barren River Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.877117" lon="-86.062417"><name>BRSH37</name><cmt>Barren River Lake | Brush</cmt><desc>Barren River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.877083" lon="-86.062417"><name>BRSH38</name><cmt>Barren River Lake | Brush</cmt><desc>Barren River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.877083" lon="-86.062067"><name>BRSH39</name><cmt>Barren River Lake | Brush</cmt><desc>Barren River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.877050" lon="-86.062533"><name>BRSH40</name><cmt>Barren River Lake | Brush</cmt><desc>Barren River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.877040" lon="-86.041850"><name>BRSH41</name><cmt>Barren River Lake | Brush</cmt><desc>Barren River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.876983" lon="-86.062433"><name>BRSH42</name><cmt>Barren River Lake | Brush</cmt><desc>Barren River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.876783" lon="-86.062483"><name>BRSH43</name><cmt>Barren River Lake | Brush</cmt><desc>Barren River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.876667" lon="-86.062222"><name>STAK32</name><cmt>Barren River Lake | Stake Bed</cmt><desc>Barren River Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.876667" lon="-86.061944"><name>BRSH44</name><cmt>Barren River Lake | Brush</cmt><desc>Barren River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.876638" lon="-86.044820"><name>MOSS3</name><cmt>Barren River Lake | Mossback Structures</cmt><desc>Barren River Lake | Mossback Structures</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.876567" lon="-86.062567"><name>BRSH45</name><cmt>Barren River Lake | Brush</cmt><desc>Barren River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.876389" lon="-86.062500"><name>BRSH46</name><cmt>Barren River Lake | Brush</cmt><desc>Barren River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.876111" lon="-86.062778"><name>BRSH47</name><cmt>Barren River Lake | Brush</cmt><desc>Barren River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.876100" lon="-86.063017"><name>BRSH48</name><cmt>Barren River Lake | Brush</cmt><desc>Barren River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.875867" lon="-86.062733"><name>BRSH49</name><cmt>Barren River Lake | Brush</cmt><desc>Barren River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.875833" lon="-86.062500"><name>BRSH50</name><cmt>Barren River Lake | Brush</cmt><desc>Barren River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.875733" lon="-86.062733"><name>BRSH51</name><cmt>Barren River Lake | Brush</cmt><desc>Barren River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.875717" lon="-86.062750"><name>BRSH52</name><cmt>Barren River Lake | Brush</cmt><desc>Barren River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.875667" lon="-86.062767"><name>BRSH53</name><cmt>Barren River Lake | Brush</cmt><desc>Barren River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.875600" lon="-86.063117"><name>BRSH54</name><cmt>Barren River Lake | Brush</cmt><desc>Barren River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.875583" lon="-86.062817"><name>BRSH55</name><cmt>Barren River Lake | Brush</cmt><desc>Barren River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.875556" lon="-86.106944"><name>STAK33</name><cmt>Barren River Lake | Stake Bed</cmt><desc>Barren River Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.875556" lon="-86.062222"><name>BRSH56</name><cmt>Barren River Lake | Brush</cmt><desc>Barren River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.875517" lon="-86.062750"><name>BRSH57</name><cmt>Barren River Lake | Brush</cmt><desc>Barren River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.875470" lon="-86.076820"><name>MOSS4</name><cmt>Barren River Lake | Mossback Structures</cmt><desc>Barren River Lake | Mossback Structures</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.875267" lon="-86.063017"><name>BRSH58</name><cmt>Barren River Lake | Brush</cmt><desc>Barren River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.875233" lon="-86.062633"><name>BRSH59</name><cmt>Barren River Lake | Brush</cmt><desc>Barren River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.875167" lon="-86.062017"><name>BRSH60</name><cmt>Barren River Lake | Brush</cmt><desc>Barren River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.874722" lon="-86.062500"><name>BRSH61</name><cmt>Barren River Lake | Brush</cmt><desc>Barren River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.874690" lon="-86.045360"><name>BRSH62</name><cmt>Barren River Lake | Brush</cmt><desc>Barren River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.874550" lon="-86.062233"><name>BRSH63</name><cmt>Barren River Lake | Brush</cmt><desc>Barren River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.874520" lon="-86.062090"><name>PVC3</name><cmt>Barren River Lake | Plastic Trees</cmt><desc>Barren River Lake | Plastic Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.874417" lon="-86.062583"><name>BRSH64</name><cmt>Barren River Lake | Brush</cmt><desc>Barren River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.873567" lon="-86.062000"><name>BRSH65</name><cmt>Barren River Lake | Brush</cmt><desc>Barren River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.873056" lon="-86.064722"><name>BRSH66</name><cmt>Barren River Lake | Brush</cmt><desc>Barren River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.873040" lon="-86.061430"><name>PVC4</name><cmt>Barren River Lake | Plastic Trees</cmt><desc>Barren River Lake | Plastic Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.871910" lon="-86.056390"><name>MOSS5</name><cmt>Barren River Lake | Mossback Structures</cmt><desc>Barren River Lake | Mossback Structures</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.871510" lon="-86.054970"><name>BRSH67</name><cmt>Barren River Lake | Brush</cmt><desc>Barren River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.870680" lon="-86.042110"><name>PVC5</name><cmt>Barren River Lake | Plastic Trees</cmt><desc>Barren River Lake | Plastic Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.870050" lon="-86.062133"><name>STAK34</name><cmt>Barren River Lake | Stake Bed</cmt><desc>Barren River Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.869600" lon="-86.059210"><name>BRSH68</name><cmt>Barren River Lake | Brush</cmt><desc>Barren River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.868143" lon="-86.072109"><name>STAK35</name><cmt>Barren River Lake | MEGA Stakebed</cmt><desc>Barren River Lake | MEGA Stakebed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.867800" lon="-86.047540"><name>BRSH69</name><cmt>Barren River Lake | Brush</cmt><desc>Barren River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.867500" lon="-86.056111"><name>STAK36</name><cmt>Barren River Lake | Stake Bed</cmt><desc>Barren River Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.867500" lon="-86.048611"><name>STAK37</name><cmt>Barren River Lake | Stake Bed</cmt><desc>Barren River Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.867440" lon="-86.056030"><name>BRSH70</name><cmt>Barren River Lake | Brush</cmt><desc>Barren River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.867222" lon="-86.056111"><name>BRSH71</name><cmt>Barren River Lake | Brush</cmt><desc>Barren River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.867067" lon="-86.056267"><name>STAK38</name><cmt>Barren River Lake | Stake Bed</cmt><desc>Barren River Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.866944" lon="-86.056111"><name>STAK39</name><cmt>Barren River Lake | Stake Bed</cmt><desc>Barren River Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.863405" lon="-86.073394"><name>BRSH72</name><cmt>Barren River Lake | Brush</cmt><desc>Barren River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.861010" lon="-86.079880"><name>BRSH73</name><cmt>Barren River Lake | Brush</cmt><desc>Barren River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.858923" lon="-86.073936"><name>ROCK4</name><cmt>Barren River Lake | Rock</cmt><desc>Barren River Lake | Rock</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.858097" lon="-86.074560"><name>STAK40</name><cmt>Barren River Lake | MEGA Stakebed</cmt><desc>Barren River Lake | MEGA Stakebed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.856816" lon="-86.072794"><name>STAK41</name><cmt>Barren River Lake | Stake Bed</cmt><desc>Barren River Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.856656" lon="-86.073573"><name>STAK42</name><cmt>Barren River Lake | Stake Bed</cmt><desc>Barren River Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.853700" lon="-86.078970"><name>MOSS6</name><cmt>Barren River Lake | Mossback Structures</cmt><desc>Barren River Lake | Mossback Structures</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.852707" lon="-86.071681"><name>BRSH74</name><cmt>Barren River Lake | Brush</cmt><desc>Barren River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.851627" lon="-86.078395"><name>BRSH75</name><cmt>Barren River Lake | Brush</cmt><desc>Barren River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.845834" lon="-86.073871"><name>BRSH76</name><cmt>Barren River Lake | Brush</cmt><desc>Barren River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.843950" lon="-86.072520"><name>MOSS7</name><cmt>Barren River Lake | Mossback Structures</cmt><desc>Barren River Lake | Mossback Structures</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.842058" lon="-86.064296"><name>BRSH77</name><cmt>Barren River Lake | Brush</cmt><desc>Barren River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.841445" lon="-86.070747"><name>BRSH78</name><cmt>Barren River Lake | Brush</cmt><desc>Barren River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.836553" lon="-86.060214"><name>BRSH79</name><cmt>Barren River Lake | Brush</cmt><desc>Barren River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.806490" lon="-86.044720"><name>ROCK5</name><cmt>Barren River Lake | Brush/Rock</cmt><desc>Barren River Lake | Brush/Rock</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.805810" lon="-86.045290"><name>ROCK6</name><cmt>Barren River Lake | Brush/Rock</cmt><desc>Barren River Lake | Brush/Rock</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.804710" lon="-86.046978"><name>ROCK7</name><cmt>Barren River Lake | Brush/Rock</cmt><desc>Barren River Lake | Brush/Rock</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.804515" lon="-86.047051"><name>ROCK8</name><cmt>Barren River Lake | Brush/Rock</cmt><desc>Barren River Lake | Brush/Rock</desc><sym>Fishing Area</sym></wpt>
 </gpx>

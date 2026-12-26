@@ -1,7 +1,43 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Flores Fishing" xmlns="http://www.topografix.com/GPX/1/1">
-<metadata><name>Cargile Lake free sample</name></metadata>
-<wpt lat="35.275945" lon="-92.814948"><name>BRSH10</name><desc>Cargile Lake | Brushpiles</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="35.273866" lon="-92.817867"><name>BRSH20</name><desc>Cargile Lake | Brushpiles</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="35.271156" lon="-92.816731"><name>BRSH39</name><desc>Cargile Lake | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<metadata><name>Cargile Lake</name></metadata>
+<wpt lat="35.279156" lon="-92.814634"><name>BRSH1</name><cmt>Cargile Lake | Brushpiles</cmt><desc>Cargile Lake | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.279155" lon="-92.815607"><name>BRSH2</name><cmt>Cargile Lake | Brushpiles</cmt><desc>Cargile Lake | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.278706" lon="-92.815858"><name>BRSH3</name><cmt>Cargile Lake | Brushpiles</cmt><desc>Cargile Lake | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.278648" lon="-92.814297"><name>BRSH4</name><cmt>Cargile Lake | Brushpiles</cmt><desc>Cargile Lake | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.278390" lon="-92.815556"><name>BRSH5</name><cmt>Cargile Lake | Brushpiles</cmt><desc>Cargile Lake | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.278265" lon="-92.813862"><name>BRSH6</name><cmt>Cargile Lake | Brushpiles</cmt><desc>Cargile Lake | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.276876" lon="-92.816796"><name>BRSH7</name><cmt>Cargile Lake | Brushpiles</cmt><desc>Cargile Lake | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.276181" lon="-92.816047"><name>BRSH8</name><cmt>Cargile Lake | Brushpiles | placed 2014 | OldGPX=CAR 0022</cmt><desc>Cargile Lake | Brushpiles | placed 2014 | OldGPX=CAR 0022</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.276117" lon="-92.815377"><name>BRSH9</name><cmt>Cargile Lake | Brushpiles | placed 2014 | OldGPX=CAR 0023</cmt><desc>Cargile Lake | Brushpiles | placed 2014 | OldGPX=CAR 0023</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.275945" lon="-92.814948"><name>BRSH10</name><cmt>Cargile Lake | Brushpiles | placed 2014 | OldGPX=CAR 0024</cmt><desc>Cargile Lake | Brushpiles | placed 2014 | OldGPX=CAR 0024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.275690" lon="-92.813124"><name>BRSH11</name><cmt>Cargile Lake | Brushpiles | placed 2014 | OldGPX=CAR 0028</cmt><desc>Cargile Lake | Brushpiles | placed 2014 | OldGPX=CAR 0028</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.275410" lon="-92.813047"><name>BRSH12</name><cmt>Cargile Lake | Brushpiles | placed 2014 | OldGPX=CAR 0029</cmt><desc>Cargile Lake | Brushpiles | placed 2014 | OldGPX=CAR 0029</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.275392" lon="-92.812981"><name>BRSH13</name><cmt>Cargile Lake | Brushpiles | placed 2014 | OldGPX=CAR 0030</cmt><desc>Cargile Lake | Brushpiles | placed 2014 | OldGPX=CAR 0030</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.275386" lon="-92.814807"><name>BRSH14</name><cmt>Cargile Lake | Brushpiles | placed 2014 | OldGPX=CAR 0025</cmt><desc>Cargile Lake | Brushpiles | placed 2014 | OldGPX=CAR 0025</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.275302" lon="-92.813026"><name>BRSH15</name><cmt>Cargile Lake | Brushpiles | placed 2014 | OldGPX=CAR 0031</cmt><desc>Cargile Lake | Brushpiles | placed 2014 | OldGPX=CAR 0031</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.275195" lon="-92.814114"><name>BRSH16</name><cmt>Cargile Lake | Brushpiles | placed 2014 | OldGPX=CAR 0026</cmt><desc>Cargile Lake | Brushpiles | placed 2014 | OldGPX=CAR 0026</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.275114" lon="-92.814115"><name>BRSH17</name><cmt>Cargile Lake | Brushpiles | placed 2014 | OldGPX=CAR 0027</cmt><desc>Cargile Lake | Brushpiles | placed 2014 | OldGPX=CAR 0027</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.274578" lon="-92.817480"><name>BRSH18</name><cmt>Cargile Lake | Brushpiles | placed 2014 | OldGPX=CAR 0021</cmt><desc>Cargile Lake | Brushpiles | placed 2014 | OldGPX=CAR 0021</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.274254" lon="-92.817701"><name>BRSH19</name><cmt>Cargile Lake | Brushpiles | placed 2014 | OldGPX=CAR 0020</cmt><desc>Cargile Lake | Brushpiles | placed 2014 | OldGPX=CAR 0020</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.273866" lon="-92.817867"><name>BRSH20</name><cmt>Cargile Lake | Brushpiles | placed 2014 | OldGPX=CAR 0019</cmt><desc>Cargile Lake | Brushpiles | placed 2014 | OldGPX=CAR 0019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.273646" lon="-92.818618"><name>BRSH21</name><cmt>Cargile Lake | Brushpiles</cmt><desc>Cargile Lake | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.273389" lon="-92.818451"><name>BRSH22</name><cmt>Cargile Lake | Brushpiles | placed 2014 | OldGPX=CAR 0018</cmt><desc>Cargile Lake | Brushpiles | placed 2014 | OldGPX=CAR 0018</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.273193" lon="-92.819142"><name>BRSH23</name><cmt>Cargile Lake | Brushpiles</cmt><desc>Cargile Lake | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.273182" lon="-92.818638"><name>BRSH24</name><cmt>Cargile Lake | Brushpiles | placed 2014 | OldGPX=CAR 0017</cmt><desc>Cargile Lake | Brushpiles | placed 2014 | OldGPX=CAR 0017</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.272944" lon="-92.816044"><name>BRSH25</name><cmt>Cargile Lake | Brushpiles | placed 2014 | OldGPX=CAR 0032</cmt><desc>Cargile Lake | Brushpiles | placed 2014 | OldGPX=CAR 0032</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.272944" lon="-92.815923"><name>BRSH26</name><cmt>Cargile Lake | Brushpiles | placed 2014 | OldGPX=CAR 0033</cmt><desc>Cargile Lake | Brushpiles | placed 2014 | OldGPX=CAR 0033</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.272939" lon="-92.818837"><name>BRSH27</name><cmt>Cargile Lake | Brushpiles | placed 2014 | OldGPX=CAR 0016</cmt><desc>Cargile Lake | Brushpiles | placed 2014 | OldGPX=CAR 0016</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.272931" lon="-92.819122"><name>BRSH28</name><cmt>Cargile Lake | Brushpiles | placed 2014 | OldGPX=CAR 0015</cmt><desc>Cargile Lake | Brushpiles | placed 2014 | OldGPX=CAR 0015</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.272899" lon="-92.815835"><name>BRSH29</name><cmt>Cargile Lake | Brushpiles | placed 2014 | OldGPX=CAR 0034</cmt><desc>Cargile Lake | Brushpiles | placed 2014 | OldGPX=CAR 0034</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.272710" lon="-92.816132"><name>BRSH30</name><cmt>Cargile Lake | Brushpiles | placed 2014 | OldGPX=CAR 0036</cmt><desc>Cargile Lake | Brushpiles | placed 2014 | OldGPX=CAR 0036</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.272683" lon="-92.816308"><name>BRSH31</name><cmt>Cargile Lake | Brushpiles | placed 2014 | OldGPX=CAR 0035</cmt><desc>Cargile Lake | Brushpiles | placed 2014 | OldGPX=CAR 0035</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.272080" lon="-92.820127"><name>BRSH32</name><cmt>Cargile Lake | Brushpiles</cmt><desc>Cargile Lake | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.271759" lon="-92.819400"><name>BRSH33</name><cmt>Cargile Lake | Brushpiles | placed 2014 | OldGPX=CAR 0039</cmt><desc>Cargile Lake | Brushpiles | placed 2014 | OldGPX=CAR 0039</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.271741" lon="-92.819356"><name>BRSH34</name><cmt>Cargile Lake | Brushpiles | placed 2014 | OldGPX=CAR 0038</cmt><desc>Cargile Lake | Brushpiles | placed 2014 | OldGPX=CAR 0038</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.271695" lon="-92.819224"><name>BRSH35</name><cmt>Cargile Lake | Brushpiles | placed 2014 | OldGPX=CAR 0037</cmt><desc>Cargile Lake | Brushpiles | placed 2014 | OldGPX=CAR 0037</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.271496" lon="-92.819322"><name>BRSH36</name><cmt>Cargile Lake | Brushpiles</cmt><desc>Cargile Lake | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.271440" lon="-92.818999"><name>BRSH37</name><cmt>Cargile Lake | Brushpiles</cmt><desc>Cargile Lake | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.271437" lon="-92.817888"><name>BRSH38</name><cmt>Cargile Lake | Brushpiles</cmt><desc>Cargile Lake | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.271156" lon="-92.816731"><name>BRSH39</name><cmt>Cargile Lake | Brushpiles</cmt><desc>Cargile Lake | Brushpiles</desc><sym>Fishing Area</sym></wpt>
 </gpx>

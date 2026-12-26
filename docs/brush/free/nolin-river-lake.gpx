@@ -1,14 +1,306 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Flores Fishing" xmlns="http://www.topografix.com/GPX/1/1">
-<metadata><name>Nolin River Lake free sample</name></metadata>
-<wpt lat="37.364386" lon="-86.219277"><name>PVC1</name><desc>Nolin River Lake | Plastic</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="37.347700" lon="-86.122770"><name>PVC6</name><desc>Nolin River Lake | Plastic</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="37.345203" lon="-86.141028"><name>BRSH25</name><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="37.344929" lon="-86.144632"><name>BRSH28</name><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="37.343939" lon="-86.139174"><name>BRSH35</name><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="37.343480" lon="-86.153455"><name>BRSH40</name><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="37.332258" lon="-86.142316"><name>BRSH83</name><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="37.331562" lon="-86.139721"><name>BRSH87</name><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="37.322344" lon="-86.215450"><name>BRSH118</name><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="37.293981" lon="-86.216525"><name>SPDR7</name><desc>Nolin River Lake | Spider Hump</desc><sym>Fishing Area</sym></wpt>
+<metadata><name>Nolin River Lake</name></metadata>
+<wpt lat="37.365701" lon="-86.220316"><name>XMAS1</name><cmt>Nolin River Lake | Christmas Trees</cmt><desc>Nolin River Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.365585" lon="-86.220220"><name>XMAS2</name><cmt>Nolin River Lake | Christmas Trees</cmt><desc>Nolin River Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.365106" lon="-86.219449"><name>XMAS3</name><cmt>Nolin River Lake | Christmas Trees</cmt><desc>Nolin River Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.364884" lon="-86.219704"><name>XMAS4</name><cmt>Nolin River Lake | Christmas Trees</cmt><desc>Nolin River Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.364722" lon="-86.219247"><name>XMAS5</name><cmt>Nolin River Lake | Christmas Trees</cmt><desc>Nolin River Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.364705" lon="-86.219419"><name>XMAS6</name><cmt>Nolin River Lake | Christmas Trees</cmt><desc>Nolin River Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.364610" lon="-86.219519"><name>XMAS7</name><cmt>Nolin River Lake | Christmas Trees</cmt><desc>Nolin River Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.364571" lon="-86.218826"><name>ROCK1</name><cmt>Nolin River Lake | Reef Ball</cmt><desc>Nolin River Lake | Reef Ball</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.364554" lon="-86.219162"><name>XMAS8</name><cmt>Nolin River Lake | Christmas Trees</cmt><desc>Nolin River Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.364386" lon="-86.219277"><name>PVC1</name><cmt>Nolin River Lake | Plastic</cmt><desc>Nolin River Lake | Plastic</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.364364" lon="-86.219066"><name>ROCK2</name><cmt>Nolin River Lake | Reef Ball</cmt><desc>Nolin River Lake | Reef Ball</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.364334" lon="-86.219075"><name>PVC2</name><cmt>Nolin River Lake | Plastic</cmt><desc>Nolin River Lake | Plastic</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.364311" lon="-86.219137"><name>PVC3</name><cmt>Nolin River Lake | Plastic</cmt><desc>Nolin River Lake | Plastic</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.363501" lon="-86.171578"><name>XMAS9</name><cmt>Nolin River Lake | Christmas Trees</cmt><desc>Nolin River Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.350429" lon="-86.167001"><name>BRSH1</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.350335" lon="-86.162665"><name>BRSH2</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.350302" lon="-86.162810"><name>BRSH3</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.350129" lon="-86.163024"><name>BRSH4</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.350002" lon="-86.163293"><name>BRSH5</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.349919" lon="-86.166388"><name>BRSH6</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.349895" lon="-86.166999"><name>BRSH7</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.349784" lon="-86.163949"><name>BRSH8</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.349655" lon="-86.163891"><name>BRSH9</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.349491" lon="-86.152328"><name>XMAS10</name><cmt>Nolin River Lake | Christmas Trees</cmt><desc>Nolin River Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.349421" lon="-86.166093"><name>BRSH10</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.349415" lon="-86.152347"><name>XMAS11</name><cmt>Nolin River Lake | Christmas Trees</cmt><desc>Nolin River Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.349131" lon="-86.167217"><name>BRSH11</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.349116" lon="-86.157286"><name>BRSH12</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.349023" lon="-86.152935"><name>XMAS12</name><cmt>Nolin River Lake | Christmas Trees</cmt><desc>Nolin River Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.349001" lon="-86.153000"><name>XMAS13</name><cmt>Nolin River Lake | Christmas Trees</cmt><desc>Nolin River Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.348966" lon="-86.153363"><name>XMAS14</name><cmt>Nolin River Lake | Christmas Trees</cmt><desc>Nolin River Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.348950" lon="-86.153274"><name>XMAS15</name><cmt>Nolin River Lake | Christmas Trees</cmt><desc>Nolin River Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.348922" lon="-86.153143"><name>XMAS16</name><cmt>Nolin River Lake | Christmas Trees</cmt><desc>Nolin River Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.348916" lon="-86.153192"><name>XMAS17</name><cmt>Nolin River Lake | Christmas Trees</cmt><desc>Nolin River Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.348908" lon="-86.153252"><name>XMAS18</name><cmt>Nolin River Lake | Christmas Trees</cmt><desc>Nolin River Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.348544" lon="-86.167878"><name>BRSH13</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.348158" lon="-86.167790"><name>BRSH14</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.347910" lon="-86.157863"><name>BRSH15</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.347900" lon="-86.122760"><name>PVC4</name><cmt>Nolin River Lake | Plastic</cmt><desc>Nolin River Lake | Plastic</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.347810" lon="-86.122750"><name>PVC5</name><cmt>Nolin River Lake | Plastic</cmt><desc>Nolin River Lake | Plastic</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.347758" lon="-86.156045"><name>BRSH16</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.347700" lon="-86.122770"><name>PVC6</name><cmt>Nolin River Lake | Plastic</cmt><desc>Nolin River Lake | Plastic</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.347625" lon="-86.168104"><name>BRSH17</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.347547" lon="-86.144358"><name>BRSH18</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.347480" lon="-86.122830"><name>PVC7</name><cmt>Nolin River Lake | Plastic</cmt><desc>Nolin River Lake | Plastic</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.347371" lon="-86.122779"><name>PALT1</name><cmt>Nolin River Lake | Pallet Stack</cmt><desc>Nolin River Lake | Pallet Stack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.347340" lon="-86.122880"><name>PVC8</name><cmt>Nolin River Lake | Plastic</cmt><desc>Nolin River Lake | Plastic</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.347279" lon="-86.122857"><name>PALT2</name><cmt>Nolin River Lake | Pallet Stack</cmt><desc>Nolin River Lake | Pallet Stack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.347230" lon="-86.122910"><name>PVC9</name><cmt>Nolin River Lake | Plastic</cmt><desc>Nolin River Lake | Plastic</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.347200" lon="-86.122813"><name>BRSH19</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.347160" lon="-86.122910"><name>PVC10</name><cmt>Nolin River Lake | Plastic</cmt><desc>Nolin River Lake | Plastic</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.347090" lon="-86.122920"><name>PVC11</name><cmt>Nolin River Lake | Plastic</cmt><desc>Nolin River Lake | Plastic</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.346937" lon="-86.156369"><name>BRSH20</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.346850" lon="-86.122870"><name>PVC12</name><cmt>Nolin River Lake | Plastic</cmt><desc>Nolin River Lake | Plastic</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.346770" lon="-86.122860"><name>PVC13</name><cmt>Nolin River Lake | Plastic</cmt><desc>Nolin River Lake | Plastic</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.346680" lon="-86.122810"><name>PVC14</name><cmt>Nolin River Lake | Plastic</cmt><desc>Nolin River Lake | Plastic</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.346600" lon="-86.122740"><name>PVC15</name><cmt>Nolin River Lake | Plastic</cmt><desc>Nolin River Lake | Plastic</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.346530" lon="-86.122700"><name>PVC16</name><cmt>Nolin River Lake | Plastic</cmt><desc>Nolin River Lake | Plastic</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.346430" lon="-86.122590"><name>PVC17</name><cmt>Nolin River Lake | Plastic</cmt><desc>Nolin River Lake | Plastic</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.346143" lon="-86.142267"><name>BRSH21</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.345834" lon="-86.142200"><name>BRSH22</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.345446" lon="-86.142147"><name>BRSH23</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.345309" lon="-86.145489"><name>BRSH24</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.345203" lon="-86.141028"><name>BRSH25</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.344998" lon="-86.139301"><name>BRSH26</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.344972" lon="-86.144566"><name>BRSH27</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.344929" lon="-86.144632"><name>BRSH28</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.344623" lon="-86.139653"><name>BRSH29</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.344453" lon="-86.122915"><name>BRSH30</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.344261" lon="-86.139811"><name>BRSH31</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.344225" lon="-86.139716"><name>BRSH32</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.343983" lon="-86.138286"><name>BRSH33</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.343944" lon="-86.137781"><name>BRSH34</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.343939" lon="-86.139174"><name>BRSH35</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.343913" lon="-86.139352"><name>BRSH36</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.343843" lon="-86.139939"><name>BRSH37</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.343821" lon="-86.118141"><name>ROCK3</name><cmt>Nolin River Lake | Reef Ball</cmt><desc>Nolin River Lake | Reef Ball</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.343725" lon="-86.134523"><name>BRSH38</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.343644" lon="-86.116907"><name>BRSH39</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.343480" lon="-86.153455"><name>BRSH40</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.343424" lon="-86.152700"><name>BRSH41</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.343393" lon="-86.151565"><name>BRSH42</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.343340" lon="-86.151795"><name>BRSH43</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.343143" lon="-86.133295"><name>BRSH44</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.343141" lon="-86.117219"><name>BRSH45</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.343113" lon="-86.133463"><name>BRSH46</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.343036" lon="-86.133266"><name>BRSH47</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.343030" lon="-86.133134"><name>BRSH48</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.342903" lon="-86.132959"><name>BRSH49</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.342587" lon="-86.132421"><name>BRSH50</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.342517" lon="-86.132376"><name>BRSH51</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.342279" lon="-86.132087"><name>BRSH52</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.341545" lon="-86.134334"><name>XMAS19</name><cmt>Nolin River Lake | Christmas Trees</cmt><desc>Nolin River Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.341353" lon="-86.134181"><name>XMAS20</name><cmt>Nolin River Lake | Christmas Trees</cmt><desc>Nolin River Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.341017" lon="-86.118553"><name>BRSH53</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.340843" lon="-86.192779"><name>XMAS21</name><cmt>Nolin River Lake | Christmas Trees</cmt><desc>Nolin River Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.340644" lon="-86.133253"><name>BRSH54</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.340567" lon="-86.125121"><name>BRSH55</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.340423" lon="-86.119401"><name>BRSH56</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.340333" lon="-86.125127"><name>BRSH57</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.340292" lon="-86.133505"><name>BRSH58</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.340213" lon="-86.192543"><name>BRSH59</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.339369" lon="-86.118929"><name>BRSH60</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.339364" lon="-86.119108"><name>BRSH61</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.337930" lon="-86.123708"><name>BRSH62</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.337575" lon="-86.134544"><name>BRSH63</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.335224" lon="-86.175664"><name>BRSH64</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.334942" lon="-86.164653"><name>XMAS22</name><cmt>Nolin River Lake | Christmas Trees</cmt><desc>Nolin River Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.334341" lon="-86.149807"><name>BRSH65</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.334301" lon="-86.175471"><name>BRSH66</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.334246" lon="-86.166963"><name>XMAS23</name><cmt>Nolin River Lake | Christmas Trees</cmt><desc>Nolin River Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.334204" lon="-86.150724"><name>BRSH67</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.334055" lon="-86.150178"><name>BRSH68</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.333803" lon="-86.149756"><name>BRSH69</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.333759" lon="-86.162455"><name>BRSH70</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.333726" lon="-86.172096"><name>BRSH71</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.333621" lon="-86.162839"><name>BRSH72</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.333542" lon="-86.174520"><name>BRSH73</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.333522" lon="-86.162851"><name>BRSH74</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.333390" lon="-86.156420"><name>BRSH75</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.333070" lon="-86.163089"><name>BRSH76</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.332898" lon="-86.163125"><name>XMAS24</name><cmt>Nolin River Lake | Christmas Trees</cmt><desc>Nolin River Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.332687" lon="-86.144191"><name>BRSH77</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.332660" lon="-86.163437"><name>XMAS25</name><cmt>Nolin River Lake | Christmas Trees</cmt><desc>Nolin River Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.332493" lon="-86.152364"><name>BRSH78</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.332458" lon="-86.145041"><name>BRSH79</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.332436" lon="-86.152646"><name>BRSH80</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.332416" lon="-86.153548"><name>BRSH81</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.332392" lon="-86.152457"><name>BRSH82</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.332258" lon="-86.142316"><name>BRSH83</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.332148" lon="-86.141666"><name>BRSH84</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.332069" lon="-86.168359"><name>XMAS26</name><cmt>Nolin River Lake | Christmas Trees</cmt><desc>Nolin River Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.331823" lon="-86.140835"><name>BRSH85</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.331812" lon="-86.140574"><name>BRSH86</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.331562" lon="-86.139721"><name>BRSH87</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.331554" lon="-86.164353"><name>BRSH88</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.331443" lon="-86.148391"><name>BRSH89</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.331395" lon="-86.148261"><name>BRSH90</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.331207" lon="-86.140858"><name>BRSH91</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.331113" lon="-86.138441"><name>BRSH92</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.331065" lon="-86.138128"><name>BRSH93</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.330963" lon="-86.137723"><name>BRSH94</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.330896" lon="-86.137434"><name>BRSH95</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.330771" lon="-86.136710"><name>BRSH96</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.330763" lon="-86.139103"><name>BRSH97</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.330720" lon="-86.136403"><name>BRSH98</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.330501" lon="-86.134882"><name>BRSH99</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.329969" lon="-86.134117"><name>BRSH100</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.329902" lon="-86.135271"><name>BRSH101</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.328038" lon="-86.207470"><name>BRSH102</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.328011" lon="-86.207512"><name>BRSH103</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.327062" lon="-86.133477"><name>BRSH104</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.327019" lon="-86.133471"><name>BRSH105</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.326916" lon="-86.133492"><name>BRSH106</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.326766" lon="-86.133534"><name>BRSH107</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.326685" lon="-86.131525"><name>BRSH108</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.326595" lon="-86.130958"><name>BRSH109</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.325540" lon="-86.144299"><name>XMAS27</name><cmt>Nolin River Lake | Christmas Trees</cmt><desc>Nolin River Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.325358" lon="-86.144175"><name>XMAS28</name><cmt>Nolin River Lake | Christmas Trees</cmt><desc>Nolin River Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.325317" lon="-86.144449"><name>XMAS29</name><cmt>Nolin River Lake | Christmas Trees</cmt><desc>Nolin River Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.325274" lon="-86.212759"><name>XMAS30</name><cmt>Nolin River Lake | Christmas Trees</cmt><desc>Nolin River Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.325162" lon="-86.144395"><name>XMAS31</name><cmt>Nolin River Lake | Christmas Trees</cmt><desc>Nolin River Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.325062" lon="-86.144561"><name>XMAS32</name><cmt>Nolin River Lake | Christmas Trees</cmt><desc>Nolin River Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.325039" lon="-86.212350"><name>BRSH110</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.324987" lon="-86.144529"><name>XMAS33</name><cmt>Nolin River Lake | Christmas Trees</cmt><desc>Nolin River Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.324931" lon="-86.144630"><name>XMAS34</name><cmt>Nolin River Lake | Christmas Trees</cmt><desc>Nolin River Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.322708" lon="-86.130090"><name>BRSH111</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.322641" lon="-86.130108"><name>BRSH112</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.322503" lon="-86.216056"><name>BRSH113</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.322494" lon="-86.130197"><name>BRSH114</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.322422" lon="-86.216154"><name>BRSH115</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.322418" lon="-86.216083"><name>BRSH116</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.322389" lon="-86.216109"><name>BRSH117</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.322344" lon="-86.215450"><name>BRSH118</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.322327" lon="-86.216132"><name>BRSH119</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.322059" lon="-86.216244"><name>BRSH120</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.322010" lon="-86.216016"><name>BRSH121</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.320330" lon="-86.133361"><name>XMAS35</name><cmt>Nolin River Lake | Christmas Trees</cmt><desc>Nolin River Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.320328" lon="-86.133332"><name>XMAS36</name><cmt>Nolin River Lake | Christmas Trees</cmt><desc>Nolin River Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.320310" lon="-86.133332"><name>XMAS37</name><cmt>Nolin River Lake | Christmas Trees</cmt><desc>Nolin River Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.320305" lon="-86.133362"><name>XMAS38</name><cmt>Nolin River Lake | Christmas Trees</cmt><desc>Nolin River Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.320302" lon="-86.133428"><name>BRSH122</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.320294" lon="-86.133342"><name>XMAS39</name><cmt>Nolin River Lake | Christmas Trees</cmt><desc>Nolin River Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.320276" lon="-86.133432"><name>BRSH123</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.320276" lon="-86.133325"><name>XMAS40</name><cmt>Nolin River Lake | Christmas Trees</cmt><desc>Nolin River Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.320274" lon="-86.133399"><name>PALT3</name><cmt>Nolin River Lake | Pallet Stack</cmt><desc>Nolin River Lake | Pallet Stack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.320261" lon="-86.133332"><name>XMAS41</name><cmt>Nolin River Lake | Christmas Trees</cmt><desc>Nolin River Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.320240" lon="-86.133443"><name>BRSH124</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.320240" lon="-86.133336"><name>XMAS42</name><cmt>Nolin River Lake | Christmas Trees</cmt><desc>Nolin River Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.320221" lon="-86.133407"><name>PALT4</name><cmt>Nolin River Lake | Pallet Stack</cmt><desc>Nolin River Lake | Pallet Stack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.320188" lon="-86.133425"><name>PALT5</name><cmt>Nolin River Lake | Pallet Stack</cmt><desc>Nolin River Lake | Pallet Stack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.320182" lon="-86.133436"><name>PALT6</name><cmt>Nolin River Lake | Pallet Stack</cmt><desc>Nolin River Lake | Pallet Stack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.320169" lon="-86.133433"><name>PALT7</name><cmt>Nolin River Lake | Pallet Stack</cmt><desc>Nolin River Lake | Pallet Stack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.319713" lon="-86.133803"><name>PALT8</name><cmt>Nolin River Lake | Pallet Stack</cmt><desc>Nolin River Lake | Pallet Stack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.319678" lon="-86.133860"><name>PALT9</name><cmt>Nolin River Lake | Pallet Stack</cmt><desc>Nolin River Lake | Pallet Stack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.319644" lon="-86.133818"><name>PALT10</name><cmt>Nolin River Lake | Pallet Stack</cmt><desc>Nolin River Lake | Pallet Stack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.319629" lon="-86.133824"><name>PALT11</name><cmt>Nolin River Lake | Pallet Stack</cmt><desc>Nolin River Lake | Pallet Stack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.319617" lon="-86.133822"><name>PALT12</name><cmt>Nolin River Lake | Pallet Stack</cmt><desc>Nolin River Lake | Pallet Stack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.319587" lon="-86.133836"><name>PALT13</name><cmt>Nolin River Lake | Pallet Stack</cmt><desc>Nolin River Lake | Pallet Stack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.319581" lon="-86.133951"><name>PALT14</name><cmt>Nolin River Lake | Pallet Stack</cmt><desc>Nolin River Lake | Pallet Stack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.318161" lon="-86.216081"><name>BRSH125</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.317945" lon="-86.217548"><name>BRSH126</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.317890" lon="-86.217595"><name>BRSH127</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.316452" lon="-86.216108"><name>BRSH128</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.315114" lon="-86.214760"><name>BRSH129</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.313888" lon="-86.229260"><name>BRSH130</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.313772" lon="-86.229453"><name>BRSH131</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.313761" lon="-86.229279"><name>BRSH132</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.313753" lon="-86.229086"><name>BRSH133</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.313607" lon="-86.229129"><name>BRSH134</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.313581" lon="-86.229873"><name>PVC18</name><cmt>Nolin River Lake | Plastic</cmt><desc>Nolin River Lake | Plastic</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.313577" lon="-86.226716"><name>BRSH135</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.313564" lon="-86.229896"><name>PVC19</name><cmt>Nolin River Lake | Plastic</cmt><desc>Nolin River Lake | Plastic</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.313551" lon="-86.226685"><name>BRSH136</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.313538" lon="-86.229960"><name>PVC20</name><cmt>Nolin River Lake | Plastic</cmt><desc>Nolin River Lake | Plastic</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.313530" lon="-86.229903"><name>PVC21</name><cmt>Nolin River Lake | Plastic</cmt><desc>Nolin River Lake | Plastic</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.313528" lon="-86.229981"><name>PVC22</name><cmt>Nolin River Lake | Plastic</cmt><desc>Nolin River Lake | Plastic</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.313501" lon="-86.230031"><name>PVC23</name><cmt>Nolin River Lake | Plastic</cmt><desc>Nolin River Lake | Plastic</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.313499" lon="-86.229908"><name>PVC24</name><cmt>Nolin River Lake | Plastic</cmt><desc>Nolin River Lake | Plastic</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.313490" lon="-86.229990"><name>XMAS43</name><cmt>Nolin River Lake | Christmas Trees</cmt><desc>Nolin River Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.313484" lon="-86.226567"><name>BRSH137</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.313479" lon="-86.226789"><name>BRSH138</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.313470" lon="-86.226639"><name>BRSH139</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.313457" lon="-86.227010"><name>BRSH140</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.313450" lon="-86.230014"><name>PVC25</name><cmt>Nolin River Lake | Plastic</cmt><desc>Nolin River Lake | Plastic</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.313449" lon="-86.227135"><name>BRSH141</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.313439" lon="-86.226781"><name>BRSH142</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.313438" lon="-86.226919"><name>BRSH143</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.313433" lon="-86.226791"><name>BRSH144</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.313416" lon="-86.226847"><name>BRSH145</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.313409" lon="-86.226522"><name>BRSH146</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.313403" lon="-86.226971"><name>BRSH147</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.313400" lon="-86.226544"><name>BRSH148</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.313396" lon="-86.226494"><name>BRSH149</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.313391" lon="-86.227782"><name>BRSH150</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.313342" lon="-86.226185"><name>BRSH151</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.313307" lon="-86.228723"><name>BRSH152</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.313235" lon="-86.232740"><name>BRSH153</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.313210" lon="-86.228171"><name>BRSH154</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.313076" lon="-86.227280"><name>BRSH155</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.313061" lon="-86.228372"><name>BRSH156</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.312983" lon="-86.226133"><name>BRSH157</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.312116" lon="-86.134068"><name>XMAS44</name><cmt>Nolin River Lake | Christmas Trees</cmt><desc>Nolin River Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.311933" lon="-86.134079"><name>XMAS45</name><cmt>Nolin River Lake | Christmas Trees</cmt><desc>Nolin River Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.311866" lon="-86.133848"><name>XMAS46</name><cmt>Nolin River Lake | Christmas Trees</cmt><desc>Nolin River Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.311740" lon="-86.133761"><name>XMAS47</name><cmt>Nolin River Lake | Christmas Trees</cmt><desc>Nolin River Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.311704" lon="-86.134067"><name>XMAS48</name><cmt>Nolin River Lake | Christmas Trees</cmt><desc>Nolin River Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.311606" lon="-86.133637"><name>XMAS49</name><cmt>Nolin River Lake | Christmas Trees</cmt><desc>Nolin River Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.311479" lon="-86.133437"><name>XMAS50</name><cmt>Nolin River Lake | Christmas Trees</cmt><desc>Nolin River Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.311386" lon="-86.133240"><name>XMAS51</name><cmt>Nolin River Lake | Christmas Trees</cmt><desc>Nolin River Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.311350" lon="-86.134024"><name>XMAS52</name><cmt>Nolin River Lake | Christmas Trees</cmt><desc>Nolin River Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.311188" lon="-86.132704"><name>XMAS53</name><cmt>Nolin River Lake | Christmas Trees</cmt><desc>Nolin River Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.311144" lon="-86.132529"><name>XMAS54</name><cmt>Nolin River Lake | Christmas Trees</cmt><desc>Nolin River Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.311103" lon="-86.132393"><name>XMAS55</name><cmt>Nolin River Lake | Christmas Trees</cmt><desc>Nolin River Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.310910" lon="-86.132296"><name>PVC26</name><cmt>Nolin River Lake | Plastic</cmt><desc>Nolin River Lake | Plastic</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.310780" lon="-86.131803"><name>PVC27</name><cmt>Nolin River Lake | Plastic</cmt><desc>Nolin River Lake | Plastic</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.309967" lon="-86.231932"><name>PVC28</name><cmt>Nolin River Lake | Plastic</cmt><desc>Nolin River Lake | Plastic</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.309911" lon="-86.232123"><name>XMAS56</name><cmt>Nolin River Lake | Christmas Trees</cmt><desc>Nolin River Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.309860" lon="-86.232246"><name>PVC29</name><cmt>Nolin River Lake | Plastic</cmt><desc>Nolin River Lake | Plastic</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.309859" lon="-86.232177"><name>XMAS57</name><cmt>Nolin River Lake | Christmas Trees</cmt><desc>Nolin River Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.309763" lon="-86.232351"><name>BRSH158</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.309718" lon="-86.232160"><name>XMAS58</name><cmt>Nolin River Lake | Christmas Trees</cmt><desc>Nolin River Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.309573" lon="-86.232185"><name>XMAS59</name><cmt>Nolin River Lake | Christmas Trees</cmt><desc>Nolin River Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.309565" lon="-86.232095"><name>XMAS60</name><cmt>Nolin River Lake | Christmas Trees</cmt><desc>Nolin River Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.309497" lon="-86.232192"><name>PVC30</name><cmt>Nolin River Lake | Plastic</cmt><desc>Nolin River Lake | Plastic</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.309432" lon="-86.232033"><name>XMAS61</name><cmt>Nolin River Lake | Christmas Trees</cmt><desc>Nolin River Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.309379" lon="-86.231876"><name>XMAS62</name><cmt>Nolin River Lake | Christmas Trees</cmt><desc>Nolin River Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.309359" lon="-86.231962"><name>XMAS63</name><cmt>Nolin River Lake | Christmas Trees</cmt><desc>Nolin River Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.308943" lon="-86.231545"><name>XMAS64</name><cmt>Nolin River Lake | Christmas Trees</cmt><desc>Nolin River Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.308608" lon="-86.230887"><name>BRSH159</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.308606" lon="-86.230693"><name>BRSH160</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.308577" lon="-86.230795"><name>BRSH161</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.308262" lon="-86.230196"><name>BRSH162</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.308117" lon="-86.230175"><name>BRSH163</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.308071" lon="-86.229994"><name>BRSH164</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.308056" lon="-86.229821"><name>BRSH165</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.301987" lon="-86.216143"><name>BRSH166</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.299957" lon="-86.216793"><name>BRSH167</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.298289" lon="-86.214742"><name>BRSH168</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.297853" lon="-86.215218"><name>BRSH169</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.297614" lon="-86.215314"><name>ROCK4</name><cmt>Nolin River Lake | Reef Ball</cmt><desc>Nolin River Lake | Reef Ball</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.297361" lon="-86.215660"><name>BRSH170</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.294732" lon="-86.216298"><name>BRSH171</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.294540" lon="-86.216448"><name>BRSH172</name><cmt>Nolin River Lake | Brush</cmt><desc>Nolin River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.294320" lon="-86.216050"><name>SPDR1</name><cmt>Nolin River Lake | Spider Hump</cmt><desc>Nolin River Lake | Spider Hump</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.294316" lon="-86.216509"><name>ROCK5</name><cmt>Nolin River Lake | Rock</cmt><desc>Nolin River Lake | Rock</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.294260" lon="-86.216439"><name>SPDR2</name><cmt>Nolin River Lake | Spider Hump</cmt><desc>Nolin River Lake | Spider Hump</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.294134" lon="-86.216482"><name>SPDR3</name><cmt>Nolin River Lake | Spider Hump</cmt><desc>Nolin River Lake | Spider Hump</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.294078" lon="-86.216492"><name>SPDR4</name><cmt>Nolin River Lake | Spider Hump</cmt><desc>Nolin River Lake | Spider Hump</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.294023" lon="-86.216450"><name>SPDR5</name><cmt>Nolin River Lake | Spider Hump</cmt><desc>Nolin River Lake | Spider Hump</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.294020" lon="-86.216525"><name>SPDR6</name><cmt>Nolin River Lake | Spider Hump</cmt><desc>Nolin River Lake | Spider Hump</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.293981" lon="-86.216525"><name>SPDR7</name><cmt>Nolin River Lake | Spider Hump</cmt><desc>Nolin River Lake | Spider Hump</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.293891" lon="-86.216519"><name>SPDR8</name><cmt>Nolin River Lake | Spider Hump</cmt><desc>Nolin River Lake | Spider Hump</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.293822" lon="-86.216520"><name>SPDR9</name><cmt>Nolin River Lake | Spider Hump</cmt><desc>Nolin River Lake | Spider Hump</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.293689" lon="-86.222079"><name>ROCK6</name><cmt>Nolin River Lake | Reef Ball</cmt><desc>Nolin River Lake | Reef Ball</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.293509" lon="-86.216327"><name>XMAS65</name><cmt>Nolin River Lake | Christmas Trees</cmt><desc>Nolin River Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.293463" lon="-86.216286"><name>XMAS66</name><cmt>Nolin River Lake | Christmas Trees</cmt><desc>Nolin River Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.292766" lon="-86.216887"><name>XMAS67</name><cmt>Nolin River Lake | Christmas Trees</cmt><desc>Nolin River Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.292721" lon="-86.220040"><name>ROCK7</name><cmt>Nolin River Lake | Reef Ball</cmt><desc>Nolin River Lake | Reef Ball</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.292588" lon="-86.216927"><name>XMAS68</name><cmt>Nolin River Lake | Christmas Trees</cmt><desc>Nolin River Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.292454" lon="-86.216874"><name>XMAS69</name><cmt>Nolin River Lake | Christmas Trees</cmt><desc>Nolin River Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.292291" lon="-86.216755"><name>XMAS70</name><cmt>Nolin River Lake | Christmas Trees</cmt><desc>Nolin River Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
 </gpx>

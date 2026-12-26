@@ -1,7 +1,29 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Flores Fishing" xmlns="http://www.topografix.com/GPX/1/1">
-<metadata><name>Briggs Lake free sample</name></metadata>
-<wpt lat="36.889890" lon="-86.828450"><name>PALT3</name><desc>Briggs Lake | Pallet Stack</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="36.889620" lon="-86.829970"><name>BRSH3</name><desc>Briggs Lake | Brush</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="36.887890" lon="-86.832780"><name>XMAS3</name><desc>Briggs Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<metadata><name>Briggs Lake</name></metadata>
+<wpt lat="36.890480" lon="-86.828140"><name>BRSH1</name><cmt>Briggs Lake | Brush</cmt><desc>Briggs Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.890400" lon="-86.827320"><name>STAK1</name><cmt>Briggs Lake | Stake Bed</cmt><desc>Briggs Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.890110" lon="-86.828830"><name>BRSH2</name><cmt>Briggs Lake | Brush</cmt><desc>Briggs Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.890100" lon="-86.827870"><name>PALT1</name><cmt>Briggs Lake | Pallet Stack</cmt><desc>Briggs Lake | Pallet Stack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.890080" lon="-86.828260"><name>STAK2</name><cmt>Briggs Lake | Stake Bed</cmt><desc>Briggs Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.889950" lon="-86.828280"><name>PALT2</name><cmt>Briggs Lake | Pallet Stack</cmt><desc>Briggs Lake | Pallet Stack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.889890" lon="-86.828450"><name>PALT3</name><cmt>Briggs Lake | Pallet Stack</cmt><desc>Briggs Lake | Pallet Stack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.889620" lon="-86.829970"><name>BRSH3</name><cmt>Briggs Lake | Brush</cmt><desc>Briggs Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.889450" lon="-86.828670"><name>STAK3</name><cmt>Briggs Lake | Stake Bed</cmt><desc>Briggs Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.889240" lon="-86.829320"><name>BRSH4</name><cmt>Briggs Lake | Brush</cmt><desc>Briggs Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.889220" lon="-86.828510"><name>BRSH5</name><cmt>Briggs Lake | Brush</cmt><desc>Briggs Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.889200" lon="-86.829670"><name>BRSH6</name><cmt>Briggs Lake | Brush</cmt><desc>Briggs Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.889070" lon="-86.830840"><name>BRSH7</name><cmt>Briggs Lake | Brush</cmt><desc>Briggs Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.889000" lon="-86.831000"><name>BRSH8</name><cmt>Briggs Lake | Brush</cmt><desc>Briggs Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.888740" lon="-86.831750"><name>STAK4</name><cmt>Briggs Lake | Stake Bed</cmt><desc>Briggs Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.888450" lon="-86.830790"><name>BRSH9</name><cmt>Briggs Lake | Brush</cmt><desc>Briggs Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.888100" lon="-86.832840"><name>XMAS1</name><cmt>Briggs Lake | Christmas Trees</cmt><desc>Briggs Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.887960" lon="-86.832810"><name>XMAS2</name><cmt>Briggs Lake | Christmas Trees</cmt><desc>Briggs Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.887890" lon="-86.832780"><name>XMAS3</name><cmt>Briggs Lake | Christmas Trees</cmt><desc>Briggs Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.887880" lon="-86.831770"><name>BRSH10</name><cmt>Briggs Lake | Brush</cmt><desc>Briggs Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.887820" lon="-86.831860"><name>XMAS4</name><cmt>Briggs Lake | Christmas Trees</cmt><desc>Briggs Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.887770" lon="-86.831940"><name>XMAS5</name><cmt>Briggs Lake | Christmas Trees</cmt><desc>Briggs Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.887620" lon="-86.832320"><name>BRSH11</name><cmt>Briggs Lake | Brush</cmt><desc>Briggs Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.887620" lon="-86.832090"><name>BRSH12</name><cmt>Briggs Lake | Brush</cmt><desc>Briggs Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.887610" lon="-86.832180"><name>BRSH13</name><cmt>Briggs Lake | Brush</cmt><desc>Briggs Lake | Brush</desc><sym>Fishing Area</sym></wpt>
 </gpx>

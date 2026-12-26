@@ -1,12 +1,90 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Flores Fishing" xmlns="http://www.topografix.com/GPX/1/1">
-<metadata><name>Vincent Lake free sample</name></metadata>
-<wpt lat="36.061506" lon="-99.925609"><name>BRSH17</name><desc>Vincent Lake | Brush Pile</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="36.061040" lon="-99.922059"><name>BRSH22</name><desc>Vincent Lake | Brush Pile 2 Notched Trees</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="36.060106" lon="-99.922975"><name>BRSH38</name><desc>Vincent Lake | Brush Pile 2 Trees on Drop</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="36.059390" lon="-99.921359"><name>BRSH46</name><desc>Vincent Lake | Brush Pile 2 Trees on Flat</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="36.058423" lon="-99.918125"><name>BRSH55</name><desc>Vincent Lake | Brush Pile</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="36.057956" lon="-99.917292"><name>BRSH65</name><desc>Vincent Lake | Brush Pile Brush Pile-2 Big Trees</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="36.057923" lon="-99.923625"><name>BRSH67</name><desc>Vincent Lake | Brush Pile 2 Trees on Flat</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="36.057473" lon="-99.923275"><name>BRSH79</name><desc>Vincent Lake | Brush Pile</desc><sym>Fishing Area</sym></wpt>
+<metadata><name>Vincent Lake</name></metadata>
+<wpt lat="36.063723" lon="-99.925509"><name>BRSH1</name><cmt>Vincent Lake | Brush Pile | placed 2009</cmt><desc>Vincent Lake | Brush Pile | placed 2009</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.063590" lon="-99.925509"><name>BRSH2</name><cmt>Vincent Lake | Brush Pile | placed 2009</cmt><desc>Vincent Lake | Brush Pile | placed 2009</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.063490" lon="-99.925475"><name>BRSH3</name><cmt>Vincent Lake | Brush Pile | placed 2009</cmt><desc>Vincent Lake | Brush Pile | placed 2009</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.063190" lon="-99.925192"><name>BRSH4</name><cmt>Vincent Lake | Brush Pile 2 Notched Trees | placed 2009</cmt><desc>Vincent Lake | Brush Pile 2 Notched Trees | placed 2009</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.063056" lon="-99.925909"><name>BRSH5</name><cmt>Vincent Lake | Brush Pile | placed 2009</cmt><desc>Vincent Lake | Brush Pile | placed 2009</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.062940" lon="-99.925092"><name>BRSH6</name><cmt>Vincent Lake | Brush Pile 2 Notched Trees | placed 2009</cmt><desc>Vincent Lake | Brush Pile 2 Notched Trees | placed 2009</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.062523" lon="-99.925309"><name>BRSH7</name><cmt>Vincent Lake | Brush Pile | placed 2009</cmt><desc>Vincent Lake | Brush Pile | placed 2009</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.062423" lon="-99.925309"><name>BRSH8</name><cmt>Vincent Lake | Brush Pile | placed 2009</cmt><desc>Vincent Lake | Brush Pile | placed 2009</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.062390" lon="-99.924842"><name>BRSH9</name><cmt>Vincent Lake | Brush Pile | placed 2009</cmt><desc>Vincent Lake | Brush Pile | placed 2009</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.062306" lon="-99.924809"><name>BRSH10</name><cmt>Vincent Lake | Brush Pile | placed 2009</cmt><desc>Vincent Lake | Brush Pile | placed 2009</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.062290" lon="-99.925442"><name>BRSH11</name><cmt>Vincent Lake | Brush Pile 2 Trees Off Drop | placed 2009</cmt><desc>Vincent Lake | Brush Pile 2 Trees Off Drop | placed 2009</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.062273" lon="-99.924842"><name>BRSH12</name><cmt>Vincent Lake | Brush Pile | placed 2009</cmt><desc>Vincent Lake | Brush Pile | placed 2009</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.062240" lon="-99.924925"><name>BRSH13</name><cmt>Vincent Lake | Brush Pile | placed 2009</cmt><desc>Vincent Lake | Brush Pile | placed 2009</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.062173" lon="-99.924959"><name>BRSH14</name><cmt>Vincent Lake | Brush Pile | placed 2009</cmt><desc>Vincent Lake | Brush Pile | placed 2009</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.062140" lon="-99.925492"><name>BRSH15</name><cmt>Vincent Lake | Brush Pile | placed 2009</cmt><desc>Vincent Lake | Brush Pile | placed 2009</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.062006" lon="-99.925559"><name>BRSH16</name><cmt>Vincent Lake | Brush Pile | placed 2009</cmt><desc>Vincent Lake | Brush Pile | placed 2009</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.061506" lon="-99.925609"><name>BRSH17</name><cmt>Vincent Lake | Brush Pile | placed 2009</cmt><desc>Vincent Lake | Brush Pile | placed 2009</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.061323" lon="-99.925559"><name>BRSH18</name><cmt>Vincent Lake | Brush Pile 3 Trees Off Drop | placed 2009</cmt><desc>Vincent Lake | Brush Pile 3 Trees Off Drop | placed 2009</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.061173" lon="-99.922909"><name>BRSH19</name><cmt>Vincent Lake | Brush Pile | placed 2009</cmt><desc>Vincent Lake | Brush Pile | placed 2009</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.061123" lon="-99.921875"><name>BRSH20</name><cmt>Vincent Lake | Brush Pile | placed 2009</cmt><desc>Vincent Lake | Brush Pile | placed 2009</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.061073" lon="-99.922059"><name>BRSH21</name><cmt>Vincent Lake | Brush Pile | placed 2009</cmt><desc>Vincent Lake | Brush Pile | placed 2009</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.061040" lon="-99.922059"><name>BRSH22</name><cmt>Vincent Lake | Brush Pile 2 Notched Trees | placed 2009</cmt><desc>Vincent Lake | Brush Pile 2 Notched Trees | placed 2009</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.060989" lon="-99.925309"><name>BRSH23</name><cmt>Vincent Lake | Brush Pile | placed 2009</cmt><desc>Vincent Lake | Brush Pile | placed 2009</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.060940" lon="-99.924742"><name>BRSH24</name><cmt>Vincent Lake | Brush Pile | placed 2009</cmt><desc>Vincent Lake | Brush Pile | placed 2009</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.060940" lon="-99.922542"><name>BRSH25</name><cmt>Vincent Lake | Brush Pile | placed 2009</cmt><desc>Vincent Lake | Brush Pile | placed 2009</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.060840" lon="-99.922559"><name>BRSH26</name><cmt>Vincent Lake | Brush Pile | placed 2009</cmt><desc>Vincent Lake | Brush Pile | placed 2009</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.060790" lon="-99.923275"><name>BRSH27</name><cmt>Vincent Lake | Brush Pile 5 Trees on Flat | placed 2009</cmt><desc>Vincent Lake | Brush Pile 5 Trees on Flat | placed 2009</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.060723" lon="-99.922542"><name>BRSH28</name><cmt>Vincent Lake | Brush Pile | placed 2009</cmt><desc>Vincent Lake | Brush Pile | placed 2009</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.060723" lon="-99.922425"><name>BRSH29</name><cmt>Vincent Lake | Brush Pile | placed 2009</cmt><desc>Vincent Lake | Brush Pile | placed 2009</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.060706" lon="-99.923375"><name>BRSH30</name><cmt>Vincent Lake | Brush Pile 5 Trees on Flat | placed 2009</cmt><desc>Vincent Lake | Brush Pile 5 Trees on Flat | placed 2009</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.060673" lon="-99.922359"><name>BRSH31</name><cmt>Vincent Lake | Brush Pile | placed 2009</cmt><desc>Vincent Lake | Brush Pile | placed 2009</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.060556" lon="-99.924409"><name>BRSH32</name><cmt>Vincent Lake | Brush Pile Brush Pile-7 Trees | placed 2009</cmt><desc>Vincent Lake | Brush Pile Brush Pile-7 Trees | placed 2009</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.060456" lon="-99.923392"><name>BRSH33</name><cmt>Vincent Lake | Brush Pile 3 Trees on Flat | placed 2009</cmt><desc>Vincent Lake | Brush Pile 3 Trees on Flat | placed 2009</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.060406" lon="-99.923575"><name>BRSH34</name><cmt>Vincent Lake | Brush Pile | placed 2009</cmt><desc>Vincent Lake | Brush Pile | placed 2009</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.060356" lon="-99.922975"><name>BRSH35</name><cmt>Vincent Lake | Brush Pile | placed 2009</cmt><desc>Vincent Lake | Brush Pile | placed 2009</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.060306" lon="-99.921759"><name>BRSH36</name><cmt>Vincent Lake | Brush Pile | placed 2009</cmt><desc>Vincent Lake | Brush Pile | placed 2009</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.060156" lon="-99.922392"><name>BRSH37</name><cmt>Vincent Lake | Brush Pile 2 Trees on Point | placed 2009</cmt><desc>Vincent Lake | Brush Pile 2 Trees on Point | placed 2009</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.060106" lon="-99.922975"><name>BRSH38</name><cmt>Vincent Lake | Brush Pile 2 Trees on Drop | placed 2009</cmt><desc>Vincent Lake | Brush Pile 2 Trees on Drop | placed 2009</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.059973" lon="-99.922375"><name>BRSH39</name><cmt>Vincent Lake | Brush Pile | placed 2009</cmt><desc>Vincent Lake | Brush Pile | placed 2009</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.059940" lon="-99.922242"><name>BRSH40</name><cmt>Vincent Lake | Brush Pile | placed 2009</cmt><desc>Vincent Lake | Brush Pile | placed 2009</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.059823" lon="-99.922909"><name>BRSH41</name><cmt>Vincent Lake | Brush Pile | placed 2009</cmt><desc>Vincent Lake | Brush Pile | placed 2009</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.059823" lon="-99.922309"><name>BRSH42</name><cmt>Vincent Lake | Brush Pile | placed 2009</cmt><desc>Vincent Lake | Brush Pile | placed 2009</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.059573" lon="-99.922259"><name>BRSH43</name><cmt>Vincent Lake | Brush Pile | placed 2009</cmt><desc>Vincent Lake | Brush Pile | placed 2009</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.059473" lon="-99.922259"><name>BRSH44</name><cmt>Vincent Lake | Brush Pile | placed 2009</cmt><desc>Vincent Lake | Brush Pile | placed 2009</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.059390" lon="-99.922192"><name>BRSH45</name><cmt>Vincent Lake | Brush Pile 3 Trees on Flat | placed 2009</cmt><desc>Vincent Lake | Brush Pile 3 Trees on Flat | placed 2009</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.059390" lon="-99.921359"><name>BRSH46</name><cmt>Vincent Lake | Brush Pile 2 Trees on Flat | placed 2009</cmt><desc>Vincent Lake | Brush Pile 2 Trees on Flat | placed 2009</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.059340" lon="-99.922142"><name>BRSH47</name><cmt>Vincent Lake | Brush Pile | placed 2009</cmt><desc>Vincent Lake | Brush Pile | placed 2009</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.059340" lon="-99.922009"><name>BRSH48</name><cmt>Vincent Lake | Brush Pile | placed 2009</cmt><desc>Vincent Lake | Brush Pile | placed 2009</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.059240" lon="-99.921592"><name>BRSH49</name><cmt>Vincent Lake | Brush Pile | placed 2009</cmt><desc>Vincent Lake | Brush Pile | placed 2009</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.058906" lon="-99.922009"><name>BRSH50</name><cmt>Vincent Lake | Brush Pile 5 Trees on Drop | placed 2009</cmt><desc>Vincent Lake | Brush Pile 5 Trees on Drop | placed 2009</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.058806" lon="-99.921042"><name>BRSH51</name><cmt>Vincent Lake | Brush Pile | placed 2009</cmt><desc>Vincent Lake | Brush Pile | placed 2009</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.058706" lon="-99.925792"><name>BRSH52</name><cmt>Vincent Lake | Brush Pile | placed 2009</cmt><desc>Vincent Lake | Brush Pile | placed 2009</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.058506" lon="-99.924175"><name>BRSH53</name><cmt>Vincent Lake | Brush Pile 2 Trees Off Drop | placed 2009</cmt><desc>Vincent Lake | Brush Pile 2 Trees Off Drop | placed 2009</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.058423" lon="-99.924009"><name>BRSH54</name><cmt>Vincent Lake | Brush Pile | placed 2009</cmt><desc>Vincent Lake | Brush Pile | placed 2009</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.058423" lon="-99.918125"><name>BRSH55</name><cmt>Vincent Lake | Brush Pile | placed 2009</cmt><desc>Vincent Lake | Brush Pile | placed 2009</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.058373" lon="-99.920925"><name>BRSH56</name><cmt>Vincent Lake | Brush Pile 5 Trees in Gully | placed 2009</cmt><desc>Vincent Lake | Brush Pile 5 Trees in Gully | placed 2009</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.058323" lon="-99.920509"><name>BRSH57</name><cmt>Vincent Lake | Brush Pile 2 Trees in Gully | placed 2009</cmt><desc>Vincent Lake | Brush Pile 2 Trees in Gully | placed 2009</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.058290" lon="-99.920925"><name>BRSH58</name><cmt>Vincent Lake | Brush Pile 2 Trees on Point | placed 2009</cmt><desc>Vincent Lake | Brush Pile 2 Trees on Point | placed 2009</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.058273" lon="-99.923609"><name>BRSH59</name><cmt>Vincent Lake | Brush Pile | placed 2009</cmt><desc>Vincent Lake | Brush Pile | placed 2009</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.058206" lon="-99.923592"><name>BRSH60</name><cmt>Vincent Lake | Brush Pile 3 Trees on Flat | placed 2009</cmt><desc>Vincent Lake | Brush Pile 3 Trees on Flat | placed 2009</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.058056" lon="-99.916292"><name>BRSH61</name><cmt>Vincent Lake | Brush Pile 2 Trees on Flat | placed 2009</cmt><desc>Vincent Lake | Brush Pile 2 Trees on Flat | placed 2009</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.058006" lon="-99.920875"><name>BRSH62</name><cmt>Vincent Lake | Brush Pile | placed 2009</cmt><desc>Vincent Lake | Brush Pile | placed 2009</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.057973" lon="-99.923392"><name>BRSH63</name><cmt>Vincent Lake | Brush Pile 3 Trees on Flat | placed 2009</cmt><desc>Vincent Lake | Brush Pile 3 Trees on Flat | placed 2009</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.057973" lon="-99.916675"><name>BRSH64</name><cmt>Vincent Lake | Brush Pile | placed 2009</cmt><desc>Vincent Lake | Brush Pile | placed 2009</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.057956" lon="-99.917292"><name>BRSH65</name><cmt>Vincent Lake | Brush Pile Brush Pile-2 Big Trees | placed 2009</cmt><desc>Vincent Lake | Brush Pile Brush Pile-2 Big Trees | placed 2009</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.057939" lon="-99.918642"><name>BRSH66</name><cmt>Vincent Lake | Brush Pile Brush Pile-22 Trees | placed 2009</cmt><desc>Vincent Lake | Brush Pile Brush Pile-22 Trees | placed 2009</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.057923" lon="-99.923625"><name>BRSH67</name><cmt>Vincent Lake | Brush Pile 2 Trees on Flat | placed 2009</cmt><desc>Vincent Lake | Brush Pile 2 Trees on Flat | placed 2009</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.057906" lon="-99.920892"><name>BRSH68</name><cmt>Vincent Lake | Brush Pile | placed 2009</cmt><desc>Vincent Lake | Brush Pile | placed 2009</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.057906" lon="-99.919675"><name>BRSH69</name><cmt>Vincent Lake | Brush Pile Brush Pile-12 Trees | placed 2009</cmt><desc>Vincent Lake | Brush Pile Brush Pile-12 Trees | placed 2009</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.057840" lon="-99.919309"><name>BRSH70</name><cmt>Vincent Lake | Brush Pile | placed 2009</cmt><desc>Vincent Lake | Brush Pile | placed 2009</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.057840" lon="-99.917092"><name>BRSH71</name><cmt>Vincent Lake | Brush Pile | placed 2009</cmt><desc>Vincent Lake | Brush Pile | placed 2009</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.057756" lon="-99.916109"><name>BRSH72</name><cmt>Vincent Lake | Brush Pile 2 Trees on Flat | placed 2009</cmt><desc>Vincent Lake | Brush Pile 2 Trees on Flat | placed 2009</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.057690" lon="-99.916909"><name>BRSH73</name><cmt>Vincent Lake | Combination Single Tree-Old Car Body | placed 2009</cmt><desc>Vincent Lake | Combination Single Tree-Old Car Body | placed 2009</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.057689" lon="-99.923592"><name>BRSH74</name><cmt>Vincent Lake | Brush Pile 2 Trees on Flat | placed 2009</cmt><desc>Vincent Lake | Brush Pile 2 Trees on Flat | placed 2009</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.057673" lon="-99.923359"><name>BRSH75</name><cmt>Vincent Lake | Brush Pile 6 Trees on Flat | placed 2009</cmt><desc>Vincent Lake | Brush Pile 6 Trees on Flat | placed 2009</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.057556" lon="-99.920275"><name>BRSH76</name><cmt>Vincent Lake | Brush Pile Brush Pile-7 Trees | placed 2009</cmt><desc>Vincent Lake | Brush Pile Brush Pile-7 Trees | placed 2009</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.057506" lon="-99.923559"><name>BRSH77</name><cmt>Vincent Lake | Brush Pile 3 Trees on Flat | placed 2009</cmt><desc>Vincent Lake | Brush Pile 3 Trees on Flat | placed 2009</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.057506" lon="-99.916842"><name>BRSH78</name><cmt>Vincent Lake | Combination Single Tree-Old Car Body | placed 2009</cmt><desc>Vincent Lake | Combination Single Tree-Old Car Body | placed 2009</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.057473" lon="-99.923275"><name>BRSH79</name><cmt>Vincent Lake | Brush Pile | placed 2009</cmt><desc>Vincent Lake | Brush Pile | placed 2009</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.057356" lon="-99.920859"><name>BRSH80</name><cmt>Vincent Lake | Brush Pile | placed 2009</cmt><desc>Vincent Lake | Brush Pile | placed 2009</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.057339" lon="-99.923209"><name>BRSH81</name><cmt>Vincent Lake | Brush Pile | placed 2009</cmt><desc>Vincent Lake | Brush Pile | placed 2009</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.057206" lon="-99.916359"><name>BRSH82</name><cmt>Vincent Lake | Brush Pile | placed 2009</cmt><desc>Vincent Lake | Brush Pile | placed 2009</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.056239" lon="-99.922909"><name>BRSH83</name><cmt>Vincent Lake | Brush Pile | placed 2009</cmt><desc>Vincent Lake | Brush Pile | placed 2009</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.055306" lon="-99.920775"><name>BRSH84</name><cmt>Vincent Lake | Brush Pile | placed 2009</cmt><desc>Vincent Lake | Brush Pile | placed 2009</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.055173" lon="-99.920375"><name>BRSH85</name><cmt>Vincent Lake | Brush Pile | placed 2009</cmt><desc>Vincent Lake | Brush Pile | placed 2009</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.054056" lon="-99.918375"><name>ROCK1</name><cmt>Vincent Lake | Brush Pile 2 Trees at Riprap | placed 2009</cmt><desc>Vincent Lake | Brush Pile 2 Trees at Riprap | placed 2009</desc><sym>Fishing Area</sym></wpt>
 </gpx>

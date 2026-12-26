@@ -1,9 +1,55 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Flores Fishing" xmlns="http://www.topografix.com/GPX/1/1">
-<metadata><name>Taylorsville Lake free sample</name></metadata>
-<wpt lat="38.008860" lon="-85.262880"><name>BRSH15</name><desc>Taylorsville Lake | Brush Pile</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="38.004710" lon="-85.292710"><name>BRSH19</name><desc>Taylorsville Lake | Brush Pile</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="37.994730" lon="-85.290130"><name>BRSH28</name><desc>Taylorsville Lake | Brush Pile</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="37.994380" lon="-85.242180"><name>PVC3</name><desc>Taylorsville Lake | PVC Structure</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="37.973800" lon="-85.157000"><name>STAK1</name><desc>Taylorsville Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<metadata><name>Taylorsville Lake</name></metadata>
+<wpt lat="38.029918" lon="-85.276424"><name>BRSH1</name><cmt>Taylorsville Lake | Brush Pile | placed 2025</cmt><desc>Taylorsville Lake | Brush Pile | placed 2025</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.028671" lon="-85.273378"><name>BRSH2</name><cmt>Taylorsville Lake | Brush Pile | placed 2025</cmt><desc>Taylorsville Lake | Brush Pile | placed 2025</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.026392" lon="-85.272885"><name>BRSH3</name><cmt>Taylorsville Lake | Brush Pile | placed 2025</cmt><desc>Taylorsville Lake | Brush Pile | placed 2025</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.025359" lon="-85.273566"><name>BRSH4</name><cmt>Taylorsville Lake | Brush Pile | placed 2025</cmt><desc>Taylorsville Lake | Brush Pile | placed 2025</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.025256" lon="-85.283447"><name>BRSH5</name><cmt>Taylorsville Lake | Brush Pile | placed 2025</cmt><desc>Taylorsville Lake | Brush Pile | placed 2025</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.024617" lon="-85.278914"><name>BRSH6</name><cmt>Taylorsville Lake | Brush Pile | placed 2025</cmt><desc>Taylorsville Lake | Brush Pile | placed 2025</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.024438" lon="-85.280572"><name>BRSH7</name><cmt>Taylorsville Lake | Brush Pile | placed 2025</cmt><desc>Taylorsville Lake | Brush Pile | placed 2025</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.024253" lon="-85.273543"><name>BRSH8</name><cmt>Taylorsville Lake | Brush Pile | placed 2025</cmt><desc>Taylorsville Lake | Brush Pile | placed 2025</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.022580" lon="-85.283270"><name>BRSH9</name><cmt>Taylorsville Lake | Brush Pile | placed 2025</cmt><desc>Taylorsville Lake | Brush Pile | placed 2025</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.015260" lon="-85.262219"><name>BRSH10</name><cmt>Taylorsville Lake | Brush Pile | placed 2024</cmt><desc>Taylorsville Lake | Brush Pile | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.014000" lon="-85.259080"><name>BRSH11</name><cmt>Taylorsville Lake | Brush Pile | placed 2024</cmt><desc>Taylorsville Lake | Brush Pile | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.013510" lon="-85.260620"><name>BRSH12</name><cmt>Taylorsville Lake | Brush Pile | placed 2024</cmt><desc>Taylorsville Lake | Brush Pile | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.009398" lon="-85.287993"><name>BRSH13</name><cmt>Taylorsville Lake | Brush Pile | placed 2023</cmt><desc>Taylorsville Lake | Brush Pile | placed 2023</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.009044" lon="-85.288771"><name>BRSH14</name><cmt>Taylorsville Lake | Brush Pile | placed 2023</cmt><desc>Taylorsville Lake | Brush Pile | placed 2023</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.008860" lon="-85.262880"><name>BRSH15</name><cmt>Taylorsville Lake | Brush Pile | placed 2023</cmt><desc>Taylorsville Lake | Brush Pile | placed 2023</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.007680" lon="-85.257180"><name>BRSH16</name><cmt>Taylorsville Lake | Brush Pile | placed 2023</cmt><desc>Taylorsville Lake | Brush Pile | placed 2023</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.007500" lon="-85.290760"><name>BRSH17</name><cmt>Taylorsville Lake | Brush Pile | placed 2023</cmt><desc>Taylorsville Lake | Brush Pile | placed 2023</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.006728" lon="-85.291578"><name>BRSH18</name><cmt>Taylorsville Lake | Brush Pile | placed 2023</cmt><desc>Taylorsville Lake | Brush Pile | placed 2023</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.004710" lon="-85.292710"><name>BRSH19</name><cmt>Taylorsville Lake | Brush Pile | placed 2023</cmt><desc>Taylorsville Lake | Brush Pile | placed 2023</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.004160" lon="-85.296445"><name>BRSH20</name><cmt>Taylorsville Lake | Brush Pile | placed 2019</cmt><desc>Taylorsville Lake | Brush Pile | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.003364" lon="-85.298803"><name>PVC1</name><cmt>Taylorsville Lake | PVC Structure | placed 2019</cmt><desc>Taylorsville Lake | PVC Structure | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.003227" lon="-85.299442"><name>BRSH21</name><cmt>Taylorsville Lake | Brush Pile | placed 2019</cmt><desc>Taylorsville Lake | Brush Pile | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.000520" lon="-85.249550"><name>BRSH22</name><cmt>Taylorsville Lake | Brush Pile | placed 2023</cmt><desc>Taylorsville Lake | Brush Pile | placed 2023</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.999200" lon="-85.293930"><name>BRSH23</name><cmt>Taylorsville Lake | Brush Pile | placed 2023</cmt><desc>Taylorsville Lake | Brush Pile | placed 2023</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.998727" lon="-85.248242"><name>BRSH24</name><cmt>Taylorsville Lake | Brush Pile | placed 2020</cmt><desc>Taylorsville Lake | Brush Pile | placed 2020</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.997738" lon="-85.247342"><name>PVC2</name><cmt>Taylorsville Lake | PVC Structure | placed 2020</cmt><desc>Taylorsville Lake | PVC Structure | placed 2020</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.996650" lon="-85.296230"><name>BRSH25</name><cmt>Taylorsville Lake | Brush Pile | placed 2023</cmt><desc>Taylorsville Lake | Brush Pile | placed 2023</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.995870" lon="-85.284250"><name>BRSH26</name><cmt>Taylorsville Lake | Brush Pile | placed 2023</cmt><desc>Taylorsville Lake | Brush Pile | placed 2023</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.994950" lon="-85.295070"><name>PALT1</name><cmt>Taylorsville Lake | Pallet Structure | placed 2019</cmt><desc>Taylorsville Lake | Pallet Structure | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.994850" lon="-85.244060"><name>BRSH27</name><cmt>Taylorsville Lake | Brush Pile | placed 2023</cmt><desc>Taylorsville Lake | Brush Pile | placed 2023</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.994730" lon="-85.290130"><name>BRSH28</name><cmt>Taylorsville Lake | Brush Pile | placed 2023</cmt><desc>Taylorsville Lake | Brush Pile | placed 2023</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.994390" lon="-85.293700"><name>ROCK1</name><cmt>Taylorsville Lake | Rock Reef | placed 2019</cmt><desc>Taylorsville Lake | Rock Reef | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.994380" lon="-85.242180"><name>PVC3</name><cmt>Taylorsville Lake | PVC Structure | placed 2022</cmt><desc>Taylorsville Lake | PVC Structure | placed 2022</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.994100" lon="-85.281990"><name>BRSH29</name><cmt>Taylorsville Lake | Brush Pile | placed 2023</cmt><desc>Taylorsville Lake | Brush Pile | placed 2023</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.992800" lon="-85.285430"><name>PALT2</name><cmt>Taylorsville Lake | Pallet Structure | placed 2019</cmt><desc>Taylorsville Lake | Pallet Structure | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.992530" lon="-85.284930"><name>PALT3</name><cmt>Taylorsville Lake | Pallet Structure | placed 2019</cmt><desc>Taylorsville Lake | Pallet Structure | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.992370" lon="-85.293960"><name>BRSH30</name><cmt>Taylorsville Lake | Brush Pile | placed 2023</cmt><desc>Taylorsville Lake | Brush Pile | placed 2023</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.992310" lon="-85.279950"><name>BRSH31</name><cmt>Taylorsville Lake | Brush Pile | placed 2023</cmt><desc>Taylorsville Lake | Brush Pile | placed 2023</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.977410" lon="-85.201470"><name>BRSH32</name><cmt>Taylorsville Lake | Brush Pile | placed 2016</cmt><desc>Taylorsville Lake | Brush Pile | placed 2016</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.977150" lon="-85.184540"><name>BRSH33</name><cmt>Taylorsville Lake | Brush Pile | placed 2016</cmt><desc>Taylorsville Lake | Brush Pile | placed 2016</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.975800" lon="-85.195980"><name>BRSH34</name><cmt>Taylorsville Lake | Brush Pile | placed 2016</cmt><desc>Taylorsville Lake | Brush Pile | placed 2016</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.975290" lon="-85.198910"><name>BRSH35</name><cmt>Taylorsville Lake | Brush Pile | placed 2016</cmt><desc>Taylorsville Lake | Brush Pile | placed 2016</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.974930" lon="-85.187140"><name>BRSH36</name><cmt>Taylorsville Lake | Brush Pile | placed 2016</cmt><desc>Taylorsville Lake | Brush Pile | placed 2016</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.973800" lon="-85.157000"><name>STAK1</name><cmt>Taylorsville Lake | Stake Bed | placed 2022</cmt><desc>Taylorsville Lake | Stake Bed | placed 2022</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.973570" lon="-85.203690"><name>BRSH37</name><cmt>Taylorsville Lake | Brush Pile | placed 2016</cmt><desc>Taylorsville Lake | Brush Pile | placed 2016</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.973320" lon="-85.184500"><name>BRSH38</name><cmt>Taylorsville Lake | Brush Pile | placed 2016</cmt><desc>Taylorsville Lake | Brush Pile | placed 2016</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.970520" lon="-85.175160"><name>BRSH39</name><cmt>Taylorsville Lake | Brush Pile | placed 2016</cmt><desc>Taylorsville Lake | Brush Pile | placed 2016</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.969000" lon="-85.183200"><name>BRSH40</name><cmt>Taylorsville Lake | Brush Pile | placed 2016</cmt><desc>Taylorsville Lake | Brush Pile | placed 2016</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.968300" lon="-85.171790"><name>STAK2</name><cmt>Taylorsville Lake | Stake Bed | placed 2022</cmt><desc>Taylorsville Lake | Stake Bed | placed 2022</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.966320" lon="-85.178850"><name>BRSH41</name><cmt>Taylorsville Lake | Brush Pile | placed 2016</cmt><desc>Taylorsville Lake | Brush Pile | placed 2016</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.963180" lon="-85.137550"><name>STAK3</name><cmt>Taylorsville Lake | Stake Bed | placed 2022</cmt><desc>Taylorsville Lake | Stake Bed | placed 2022</desc><sym>Fishing Area</sym></wpt>
 </gpx>

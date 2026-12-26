@@ -1,14 +1,159 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Flores Fishing" xmlns="http://www.topografix.com/GPX/1/1">
-<metadata><name>Lake Sinclair free sample</name></metadata>
-<wpt lat="33.259580" lon="-83.225370"><name>CUBE4-15F</name><desc>Lake Sinclair | Honey hole</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="33.209560" lon="-83.213020"><name>SPOT10</name><desc>Lake Sinclair | The state didn&#x27;t say</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="33.200900" lon="-83.265170"><name>PVC14</name><desc>Lake Sinclair | Artificial jacks</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="33.193390" lon="-83.213850"><name>SPOT17</name><desc>Lake Sinclair | The state didn&#x27;t say</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="33.191730" lon="-83.292690"><name>CUBE11</name><desc>Lake Sinclair | Honey hole</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="33.185580" lon="-83.297170"><name>CUBE17</name><desc>Lake Sinclair | Honey hole</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="33.176110" lon="-83.213710"><name>SPOT25</name><desc>Lake Sinclair | The state didn&#x27;t say</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="33.167400" lon="-83.218800"><name>SPOT38</name><desc>Lake Sinclair | The state didn&#x27;t say</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="33.166190" lon="-83.217800"><name>SPOT44</name><desc>Lake Sinclair | The state didn&#x27;t say</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="33.161880" lon="-83.193900"><name>CUBE41-16F</name><desc>Lake Sinclair | Honey hole</desc><sym>Fishing Area</sym></wpt>
+<metadata><name>Sinclair Lake</name></metadata>
+<wpt lat="33.278230" lon="-83.231880"><name>CUBE1-16F</name><cmt>Sinclair Lake | Honey hole | 16 ft | placed 2015 | Honeyhole</cmt><desc>Sinclair Lake | Honey hole | 16 ft | placed 2015 | Honeyhole</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.267000" lon="-83.254420"><name>CUBE2-17F</name><cmt>Sinclair Lake | Honey hole | 17 ft | placed 2015 | Honeyhole</cmt><desc>Sinclair Lake | Honey hole | 17 ft | placed 2015 | Honeyhole</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.266680" lon="-83.222530"><name>CUBE3-15F</name><cmt>Sinclair Lake | Honey hole | 15 ft | placed 2015 | Honeyhole</cmt><desc>Sinclair Lake | Honey hole | 15 ft | placed 2015 | Honeyhole</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.259580" lon="-83.225370"><name>CUBE4-15F</name><cmt>Sinclair Lake | Honey hole | 15 ft | placed 2015 | Honeyhole</cmt><desc>Sinclair Lake | Honey hole | 15 ft | placed 2015 | Honeyhole</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.247520" lon="-83.253570"><name>PVC1-15F</name><cmt>Sinclair Lake | Artificial jacks | 15 ft | placed 2015 | A Jack</cmt><desc>Sinclair Lake | Artificial jacks | 15 ft | placed 2015 | A Jack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.239680" lon="-83.257150"><name>PVC2</name><cmt>Sinclair Lake | Artificial jacks | placed 2014 | A Jack</cmt><desc>Sinclair Lake | Artificial jacks | placed 2014 | A Jack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.239680" lon="-83.256700"><name>PVC3-18F</name><cmt>Sinclair Lake | Artificial jacks | 18 ft | placed 2007 | A Jack</cmt><desc>Sinclair Lake | Artificial jacks | 18 ft | placed 2007 | A Jack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.230020" lon="-83.262000"><name>PVC4</name><cmt>Sinclair Lake | Artificial jacks | placed 2014 | A Jack</cmt><desc>Sinclair Lake | Artificial jacks | placed 2014 | A Jack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.224830" lon="-83.286750"><name>PVC5</name><cmt>Sinclair Lake | Artificial jacks | placed 2012 | A Jack</cmt><desc>Sinclair Lake | Artificial jacks | placed 2012 | A Jack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.218030" lon="-83.250480"><name>PVC6</name><cmt>Sinclair Lake | Artificial jacks | placed 2014 | A Jack</cmt><desc>Sinclair Lake | Artificial jacks | placed 2014 | A Jack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.209970" lon="-83.256520"><name>PVC7</name><cmt>Sinclair Lake | Artificial jacks | placed 2014 | A Jack</cmt><desc>Sinclair Lake | Artificial jacks | placed 2014 | A Jack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.209710" lon="-83.213450"><name>SPOT1</name><cmt>Sinclair Lake | placed 2019</cmt><desc>Sinclair Lake | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.209660" lon="-83.213450"><name>SPOT2</name><cmt>Sinclair Lake | placed 2019</cmt><desc>Sinclair Lake | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.209640" lon="-83.213450"><name>SPOT3</name><cmt>Sinclair Lake | placed 2019</cmt><desc>Sinclair Lake | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.209630" lon="-83.213460"><name>SPOT4</name><cmt>Sinclair Lake | placed 2019</cmt><desc>Sinclair Lake | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.209620" lon="-83.213440"><name>SPOT5</name><cmt>Sinclair Lake | placed 2019</cmt><desc>Sinclair Lake | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.209610" lon="-83.213450"><name>SPOT6</name><cmt>Sinclair Lake | placed 2019</cmt><desc>Sinclair Lake | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.209590" lon="-83.213140"><name>SPOT7</name><cmt>Sinclair Lake | placed 2019</cmt><desc>Sinclair Lake | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.209580" lon="-83.213260"><name>SPOT8</name><cmt>Sinclair Lake | placed 2019</cmt><desc>Sinclair Lake | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.209560" lon="-83.213190"><name>SPOT9</name><cmt>Sinclair Lake | placed 2019</cmt><desc>Sinclair Lake | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.209560" lon="-83.213020"><name>SPOT10</name><cmt>Sinclair Lake | placed 2019</cmt><desc>Sinclair Lake | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.209530" lon="-83.213130"><name>SPOT11</name><cmt>Sinclair Lake | placed 2019</cmt><desc>Sinclair Lake | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.205980" lon="-83.206100"><name>CUBE5-12F</name><cmt>Sinclair Lake | Honey hole | 12 ft | placed 2015 | Honeyhole</cmt><desc>Sinclair Lake | Honey hole | 12 ft | placed 2015 | Honeyhole</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.205610" lon="-83.280580"><name>PVC8-18F</name><cmt>Sinclair Lake | Artificial jacks | 18 ft | placed 2012 | A Jack</cmt><desc>Sinclair Lake | Artificial jacks | 18 ft | placed 2012 | A Jack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.204750" lon="-83.278390"><name>PVC9</name><cmt>Sinclair Lake | Artificial jacks | placed 2012 | A Jack</cmt><desc>Sinclair Lake | Artificial jacks | placed 2012 | A Jack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.204180" lon="-83.260750"><name>PVC10</name><cmt>Sinclair Lake | Artificial jacks | placed 2014 | A Jack</cmt><desc>Sinclair Lake | Artificial jacks | placed 2014 | A Jack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.203830" lon="-83.279770"><name>PVC11</name><cmt>Sinclair Lake | Artificial jacks | placed 2006 | A Jack</cmt><desc>Sinclair Lake | Artificial jacks | placed 2006 | A Jack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.203820" lon="-83.280100"><name>PVC12</name><cmt>Sinclair Lake | Artificial jacks | placed 2006 | A Jack</cmt><desc>Sinclair Lake | Artificial jacks | placed 2006 | A Jack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.203770" lon="-83.280320"><name>PVC13</name><cmt>Sinclair Lake | Artificial jacks | placed 2006 | A Jack</cmt><desc>Sinclair Lake | Artificial jacks | placed 2006 | A Jack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.200900" lon="-83.265170"><name>PVC14</name><cmt>Sinclair Lake | Artificial jacks | placed 2014 | A Jack</cmt><desc>Sinclair Lake | Artificial jacks | placed 2014 | A Jack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.198340" lon="-83.288150"><name>CUBE6</name><cmt>Sinclair Lake | Honey hole | placed 2017 | Honeyhole</cmt><desc>Sinclair Lake | Honey hole | placed 2017 | Honeyhole</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.197070" lon="-83.294650"><name>CUBE7</name><cmt>Sinclair Lake | Honey hole | placed 2017 | Honeyhole</cmt><desc>Sinclair Lake | Honey hole | placed 2017 | Honeyhole</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.193630" lon="-83.214170"><name>SPOT12</name><cmt>Sinclair Lake | placed 2019</cmt><desc>Sinclair Lake | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.193480" lon="-83.214130"><name>SPOT13</name><cmt>Sinclair Lake | placed 2019</cmt><desc>Sinclair Lake | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.193480" lon="-83.213970"><name>SPOT14</name><cmt>Sinclair Lake | placed 2019</cmt><desc>Sinclair Lake | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.193450" lon="-83.213870"><name>SPOT15</name><cmt>Sinclair Lake | placed 2019</cmt><desc>Sinclair Lake | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.193430" lon="-83.214090"><name>SPOT16</name><cmt>Sinclair Lake | placed 2019</cmt><desc>Sinclair Lake | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.193390" lon="-83.213850"><name>SPOT17</name><cmt>Sinclair Lake | placed 2019</cmt><desc>Sinclair Lake | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.193370" lon="-83.213840"><name>SPOT18</name><cmt>Sinclair Lake | placed 2019</cmt><desc>Sinclair Lake | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.193370" lon="-83.213790"><name>SPOT19</name><cmt>Sinclair Lake | placed 2019</cmt><desc>Sinclair Lake | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.193330" lon="-83.207370"><name>CUBE8-10F</name><cmt>Sinclair Lake | Honey hole | 10 ft | placed 2015 | Honeyhole</cmt><desc>Sinclair Lake | Honey hole | 10 ft | placed 2015 | Honeyhole</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.193310" lon="-83.213670"><name>SPOT20</name><cmt>Sinclair Lake | placed 2019</cmt><desc>Sinclair Lake | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.193240" lon="-83.213650"><name>SPOT21</name><cmt>Sinclair Lake | placed 2019</cmt><desc>Sinclair Lake | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.193190" lon="-83.213890"><name>SPOT22</name><cmt>Sinclair Lake | placed 2019</cmt><desc>Sinclair Lake | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.192030" lon="-83.292110"><name>CUBE9</name><cmt>Sinclair Lake | Honey hole | placed 2017 | Honeyhole</cmt><desc>Sinclair Lake | Honey hole | placed 2017 | Honeyhole</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.191810" lon="-83.292240"><name>CUBE10</name><cmt>Sinclair Lake | Honey hole | placed 2017 | Honeyhole</cmt><desc>Sinclair Lake | Honey hole | placed 2017 | Honeyhole</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.191730" lon="-83.292690"><name>CUBE11</name><cmt>Sinclair Lake | Honey hole | placed 2017 | Honeyhole</cmt><desc>Sinclair Lake | Honey hole | placed 2017 | Honeyhole</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.191410" lon="-83.297000"><name>CUBE12</name><cmt>Sinclair Lake | Honey hole | placed 2017 | Honeyhole</cmt><desc>Sinclair Lake | Honey hole | placed 2017 | Honeyhole</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.191100" lon="-83.292980"><name>CUBE13</name><cmt>Sinclair Lake | Honey hole | placed 2017 | Honeyhole</cmt><desc>Sinclair Lake | Honey hole | placed 2017 | Honeyhole</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.191100" lon="-83.265030"><name>PVC15-20F</name><cmt>Sinclair Lake | Artificial jacks | 20 ft | placed 2007 | A Jack</cmt><desc>Sinclair Lake | Artificial jacks | 20 ft | placed 2007 | A Jack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.190750" lon="-83.277940"><name>CUBE14-13F</name><cmt>Sinclair Lake | Honey hole | 13 ft | placed 2012 | Honeyhole</cmt><desc>Sinclair Lake | Honey hole | 13 ft | placed 2012 | Honeyhole</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.190320" lon="-83.317130"><name>STAK1</name><cmt>Sinclair Lake | Stake bed | placed 2005 | Stake Bed</cmt><desc>Sinclair Lake | Stake bed | placed 2005 | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.190110" lon="-83.249720"><name>PVC16-17F</name><cmt>Sinclair Lake | Artificial jacks | 17 ft | placed 2014 | A Jack</cmt><desc>Sinclair Lake | Artificial jacks | 17 ft | placed 2014 | A Jack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.188070" lon="-83.264510"><name>SPOT23</name><cmt>Sinclair Lake | placed 2019</cmt><desc>Sinclair Lake | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.187900" lon="-83.288220"><name>CUBE15</name><cmt>Sinclair Lake | Honey hole | placed 2017 | Honeyhole</cmt><desc>Sinclair Lake | Honey hole | placed 2017 | Honeyhole</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.187050" lon="-83.203870"><name>CUBE16-10F</name><cmt>Sinclair Lake | Honey hole | 10 ft | placed 2015 | Honeyhole</cmt><desc>Sinclair Lake | Honey hole | 10 ft | placed 2015 | Honeyhole</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.185580" lon="-83.297170"><name>CUBE17</name><cmt>Sinclair Lake | Honey hole | placed 2016 | Honeyhole</cmt><desc>Sinclair Lake | Honey hole | placed 2016 | Honeyhole</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.185270" lon="-83.311170"><name>STAK2</name><cmt>Sinclair Lake | Stake bed | placed 2005 | Stake Bed</cmt><desc>Sinclair Lake | Stake bed | placed 2005 | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.185190" lon="-83.311940"><name>CUBE18-14F</name><cmt>Sinclair Lake | Honey hole | 14 ft | placed 2012 | Honeyhole</cmt><desc>Sinclair Lake | Honey hole | 14 ft | placed 2012 | Honeyhole</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.184890" lon="-83.318420"><name>CUBE19-15F</name><cmt>Sinclair Lake | Honey hole | 15 ft | placed 2012 | Honeyhole</cmt><desc>Sinclair Lake | Honey hole | 15 ft | placed 2012 | Honeyhole</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.183280" lon="-83.306310"><name>CUBE20-13F</name><cmt>Sinclair Lake | Honey hole | 13 ft | placed 2012 | Honeyhole</cmt><desc>Sinclair Lake | Honey hole | 13 ft | placed 2012 | Honeyhole</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.183220" lon="-83.246610"><name>PVC17-15F</name><cmt>Sinclair Lake | Artificial jacks | 15 ft | placed 2013 | A Jack</cmt><desc>Sinclair Lake | Artificial jacks | 15 ft | placed 2013 | A Jack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.182730" lon="-83.317100"><name>PVC18-27F</name><cmt>Sinclair Lake | Artificial jacks | 27 ft | placed 2007 | A Jack</cmt><desc>Sinclair Lake | Artificial jacks | 27 ft | placed 2007 | A Jack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.182720" lon="-83.310280"><name>CUBE21-12F</name><cmt>Sinclair Lake | Honey hole | 12 ft | placed 2012 | Honeyhole</cmt><desc>Sinclair Lake | Honey hole | 12 ft | placed 2012 | Honeyhole</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.182690" lon="-83.308030"><name>CUBE22-13F</name><cmt>Sinclair Lake | Honey hole | 13 ft | placed 2012 | Honeyhole</cmt><desc>Sinclair Lake | Honey hole | 13 ft | placed 2012 | Honeyhole</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.182470" lon="-83.296110"><name>CUBE23</name><cmt>Sinclair Lake | Honey hole | placed 2017 | Honeyhole</cmt><desc>Sinclair Lake | Honey hole | placed 2017 | Honeyhole</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.182200" lon="-83.209700"><name>CUBE24-15F</name><cmt>Sinclair Lake | Honey hole | 15 ft | placed 2015 | Honeyhole</cmt><desc>Sinclair Lake | Honey hole | 15 ft | placed 2015 | Honeyhole</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.180360" lon="-83.350170"><name>CUBE25</name><cmt>Sinclair Lake | Honey hole | placed 2016 | Honeyhole</cmt><desc>Sinclair Lake | Honey hole | placed 2016 | Honeyhole</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.180360" lon="-83.323310"><name>CUBE26-12F</name><cmt>Sinclair Lake | Honey hole | 12 ft | placed 2012 | Honeyhole</cmt><desc>Sinclair Lake | Honey hole | 12 ft | placed 2012 | Honeyhole</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.178000" lon="-83.358080"><name>CUBE27</name><cmt>Sinclair Lake | Honey hole | placed 2016 | Honeyhole</cmt><desc>Sinclair Lake | Honey hole | placed 2016 | Honeyhole</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.177860" lon="-83.354110"><name>CUBE28</name><cmt>Sinclair Lake | Honey hole | placed 2016 | Honeyhole</cmt><desc>Sinclair Lake | Honey hole | placed 2016 | Honeyhole</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.177520" lon="-83.360210"><name>SPOT24</name><cmt>Sinclair Lake | placed 2019</cmt><desc>Sinclair Lake | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.177170" lon="-83.361120"><name>PVC19-18F</name><cmt>Sinclair Lake | Artificial jacks | 18 ft | placed 2007 | A Jack</cmt><desc>Sinclair Lake | Artificial jacks | 18 ft | placed 2007 | A Jack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.176750" lon="-83.250000"><name>PVC20-17F</name><cmt>Sinclair Lake | Artificial jacks | 17 ft | placed 2013 | A Jack</cmt><desc>Sinclair Lake | Artificial jacks | 17 ft | placed 2013 | A Jack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.176370" lon="-83.305320"><name>CUBE29</name><cmt>Sinclair Lake | Honey hole | placed 2016 | Honeyhole</cmt><desc>Sinclair Lake | Honey hole | placed 2016 | Honeyhole</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.176110" lon="-83.213710"><name>SPOT25</name><cmt>Sinclair Lake | placed 2019</cmt><desc>Sinclair Lake | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.176100" lon="-83.213810"><name>SPOT26</name><cmt>Sinclair Lake | placed 2019</cmt><desc>Sinclair Lake | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.176100" lon="-83.213780"><name>SPOT27</name><cmt>Sinclair Lake | placed 2019</cmt><desc>Sinclair Lake | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.176090" lon="-83.213900"><name>SPOT28</name><cmt>Sinclair Lake | placed 2019</cmt><desc>Sinclair Lake | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.176090" lon="-83.213710"><name>SPOT29</name><cmt>Sinclair Lake | placed 2019</cmt><desc>Sinclair Lake | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.176060" lon="-83.213730"><name>SPOT30</name><cmt>Sinclair Lake | placed 2019</cmt><desc>Sinclair Lake | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.175900" lon="-83.213930"><name>SPOT31</name><cmt>Sinclair Lake | placed 2019</cmt><desc>Sinclair Lake | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.175780" lon="-83.251140"><name>PVC21-13F</name><cmt>Sinclair Lake | Artificial jacks | 13 ft | placed 2014 | A Jack</cmt><desc>Sinclair Lake | Artificial jacks | 13 ft | placed 2014 | A Jack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.175130" lon="-83.336550"><name>CUBE30</name><cmt>Sinclair Lake | Honey hole | placed 2016 | Honeyhole</cmt><desc>Sinclair Lake | Honey hole | placed 2016 | Honeyhole</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.173800" lon="-83.331520"><name>CUBE31</name><cmt>Sinclair Lake | Honey hole | placed 2016 | Honeyhole</cmt><desc>Sinclair Lake | Honey hole | placed 2016 | Honeyhole</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.172560" lon="-83.244170"><name>PVC22-17F</name><cmt>Sinclair Lake | Artificial jacks | 17 ft | placed 2013 | A Jack</cmt><desc>Sinclair Lake | Artificial jacks | 17 ft | placed 2013 | A Jack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.172270" lon="-83.330480"><name>CUBE32</name><cmt>Sinclair Lake | Honey hole | placed 2016 | Honeyhole</cmt><desc>Sinclair Lake | Honey hole | placed 2016 | Honeyhole</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.171800" lon="-83.210230"><name>CUBE33-21F</name><cmt>Sinclair Lake | Honey hole | 21 ft | placed 2015 | Honeyhole</cmt><desc>Sinclair Lake | Honey hole | 21 ft | placed 2015 | Honeyhole</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.171710" lon="-83.258540"><name>SPDR1-10F</name><cmt>Sinclair Lake | Porcupine Balls | 10 ft | placed 2019</cmt><desc>Sinclair Lake | Porcupine Balls | 10 ft | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.170810" lon="-83.340690"><name>PVC23-15F</name><cmt>Sinclair Lake | Artificial jacks | 15 ft | placed 2012 | A Jack</cmt><desc>Sinclair Lake | Artificial jacks | 15 ft | placed 2012 | A Jack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.170580" lon="-83.350560"><name>CUBE34</name><cmt>Sinclair Lake | Honey hole | placed 2016 | Honeyhole</cmt><desc>Sinclair Lake | Honey hole | placed 2016 | Honeyhole</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.170470" lon="-83.213470"><name>PVC24-10F</name><cmt>Sinclair Lake | Artificial jacks | 10 ft | placed 2008 | A Jack</cmt><desc>Sinclair Lake | Artificial jacks | 10 ft | placed 2008 | A Jack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.169470" lon="-83.329670"><name>CUBE35</name><cmt>Sinclair Lake | Honey hole | placed 2016 | Honeyhole</cmt><desc>Sinclair Lake | Honey hole | placed 2016 | Honeyhole</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.169390" lon="-83.329500"><name>PVC25-20F</name><cmt>Sinclair Lake | Artificial jacks | 20 ft | placed 2012 | A Jack</cmt><desc>Sinclair Lake | Artificial jacks | 20 ft | placed 2012 | A Jack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.169370" lon="-83.213080"><name>SPOT32</name><cmt>Sinclair Lake | placed 2019</cmt><desc>Sinclair Lake | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.169290" lon="-83.212970"><name>SPOT33</name><cmt>Sinclair Lake | placed 2019</cmt><desc>Sinclair Lake | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.169280" lon="-83.213000"><name>SPOT34</name><cmt>Sinclair Lake | placed 2019</cmt><desc>Sinclair Lake | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.169120" lon="-83.317400"><name>CUBE36</name><cmt>Sinclair Lake | Honey hole | placed 2016 | Honeyhole</cmt><desc>Sinclair Lake | Honey hole | placed 2016 | Honeyhole</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.168580" lon="-83.236250"><name>PVC26-17F</name><cmt>Sinclair Lake | Artificial jacks | 17 ft | placed 2013 | A Jack</cmt><desc>Sinclair Lake | Artificial jacks | 17 ft | placed 2013 | A Jack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.168390" lon="-83.228170"><name>CUBE37-26F</name><cmt>Sinclair Lake | Honey hole | 26 ft | placed 2012 | Honeyhole</cmt><desc>Sinclair Lake | Honey hole | 26 ft | placed 2012 | Honeyhole</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.168120" lon="-83.228250"><name>PVC27-25F</name><cmt>Sinclair Lake | Artificial jacks | 25 ft | placed 2010 | A Jack</cmt><desc>Sinclair Lake | Artificial jacks | 25 ft | placed 2010 | A Jack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.167500" lon="-83.218660"><name>SPOT35</name><cmt>Sinclair Lake | placed 2019</cmt><desc>Sinclair Lake | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.167470" lon="-83.218820"><name>SPOT36</name><cmt>Sinclair Lake | placed 2019</cmt><desc>Sinclair Lake | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.167410" lon="-83.218660"><name>SPOT37</name><cmt>Sinclair Lake | placed 2019</cmt><desc>Sinclair Lake | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.167400" lon="-83.218800"><name>SPOT38</name><cmt>Sinclair Lake | placed 2019</cmt><desc>Sinclair Lake | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.167400" lon="-83.218710"><name>SPOT39</name><cmt>Sinclair Lake | placed 2019</cmt><desc>Sinclair Lake | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.167300" lon="-83.218760"><name>SPOT40</name><cmt>Sinclair Lake | placed 2019</cmt><desc>Sinclair Lake | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.166880" lon="-83.218510"><name>SPOT41</name><cmt>Sinclair Lake | placed 2019</cmt><desc>Sinclair Lake | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.166880" lon="-83.218370"><name>SPOT42</name><cmt>Sinclair Lake | placed 2019</cmt><desc>Sinclair Lake | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.166770" lon="-83.218450"><name>SPOT43</name><cmt>Sinclair Lake | placed 2019</cmt><desc>Sinclair Lake | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.166190" lon="-83.217800"><name>SPOT44</name><cmt>Sinclair Lake | placed 2019</cmt><desc>Sinclair Lake | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.166170" lon="-83.217790"><name>SPOT45</name><cmt>Sinclair Lake | placed 2019</cmt><desc>Sinclair Lake | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.165690" lon="-83.224580"><name>CUBE38-24F</name><cmt>Sinclair Lake | Honey hole | 24 ft | placed 2012 | Honeyhole</cmt><desc>Sinclair Lake | Honey hole | 24 ft | placed 2012 | Honeyhole</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.165390" lon="-83.218420"><name>SPOT46</name><cmt>Sinclair Lake | placed 2019</cmt><desc>Sinclair Lake | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.165380" lon="-83.218440"><name>SPOT47</name><cmt>Sinclair Lake | placed 2019</cmt><desc>Sinclair Lake | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.165250" lon="-83.218320"><name>SPOT48</name><cmt>Sinclair Lake | placed 2019</cmt><desc>Sinclair Lake | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.164330" lon="-83.220190"><name>CUBE39-24F</name><cmt>Sinclair Lake | Honey hole | 24 ft | placed 2012 | Honeyhole</cmt><desc>Sinclair Lake | Honey hole | 24 ft | placed 2012 | Honeyhole</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.164190" lon="-83.242220"><name>PVC28-12F</name><cmt>Sinclair Lake | Artificial jacks | 12 ft | placed 2014 | A Jack</cmt><desc>Sinclair Lake | Artificial jacks | 12 ft | placed 2014 | A Jack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.163830" lon="-83.220070"><name>PVC29-19F</name><cmt>Sinclair Lake | Artificial jacks | 19 ft | placed 2010 | A Jack</cmt><desc>Sinclair Lake | Artificial jacks | 19 ft | placed 2010 | A Jack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.163200" lon="-83.216090"><name>SPOT49</name><cmt>Sinclair Lake | placed 2019</cmt><desc>Sinclair Lake | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.163190" lon="-83.216280"><name>SPOT50</name><cmt>Sinclair Lake | placed 2019</cmt><desc>Sinclair Lake | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.163190" lon="-83.216100"><name>SPOT51</name><cmt>Sinclair Lake | placed 2019</cmt><desc>Sinclair Lake | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.163170" lon="-83.216330"><name>SPOT52</name><cmt>Sinclair Lake | placed 2019</cmt><desc>Sinclair Lake | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.163170" lon="-83.216230"><name>SPOT53</name><cmt>Sinclair Lake | placed 2019</cmt><desc>Sinclair Lake | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.163170" lon="-83.216130"><name>SPOT54</name><cmt>Sinclair Lake | placed 2019</cmt><desc>Sinclair Lake | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.162630" lon="-83.324370"><name>CUBE40</name><cmt>Sinclair Lake | Honey hole | placed 2016 | Honeyhole</cmt><desc>Sinclair Lake | Honey hole | placed 2016 | Honeyhole</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.162420" lon="-83.191870"><name>SPDR2-15F</name><cmt>Sinclair Lake | Porcupine Balls | 15 ft | placed 2019</cmt><desc>Sinclair Lake | Porcupine Balls | 15 ft | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.161880" lon="-83.193900"><name>CUBE41-16F</name><cmt>Sinclair Lake | Honey hole | 16 ft | placed 2015 | Honeyhole</cmt><desc>Sinclair Lake | Honey hole | 16 ft | placed 2015 | Honeyhole</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.161110" lon="-83.230110"><name>CUBE42-24F</name><cmt>Sinclair Lake | Honey hole | 24 ft | placed 2012 | Honeyhole</cmt><desc>Sinclair Lake | Honey hole | 24 ft | placed 2012 | Honeyhole</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.160845" lon="-83.218042"><name>SPDR3-17F</name><cmt>Sinclair Lake | 8 Georgia Cubes and 59 porcupine balls | 17 ft | placed 2020 | Site 100 DT 1000th attractor!</cmt><desc>Sinclair Lake | 8 Georgia Cubes and 59 porcupine balls | 17 ft | placed 2020 | Site 100 DT 1000th attractor!</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.160470" lon="-83.216970"><name>CUBE43-16F</name><cmt>Sinclair Lake | Honey hole | 16 ft | placed 2015 | Honeyhole</cmt><desc>Sinclair Lake | Honey hole | 16 ft | placed 2015 | Honeyhole</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.160470" lon="-83.216870"><name>PVC30-17F</name><cmt>Sinclair Lake | Artificial jacks | 17 ft | placed 2008 | A Jack</cmt><desc>Sinclair Lake | Artificial jacks | 17 ft | placed 2008 | A Jack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.158610" lon="-83.235440"><name>PVC31-13F</name><cmt>Sinclair Lake | Artificial jacks | 13 ft | placed 2014 | A Jack</cmt><desc>Sinclair Lake | Artificial jacks | 13 ft | placed 2014 | A Jack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.158500" lon="-83.235420"><name>PVC32-13F</name><cmt>Sinclair Lake | Artificial jacks | 13 ft | placed 2014 | A Jack</cmt><desc>Sinclair Lake | Artificial jacks | 13 ft | placed 2014 | A Jack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.158420" lon="-83.235420"><name>PVC33-13F</name><cmt>Sinclair Lake | Artificial jacks | 13 ft | placed 2014 | A Jack</cmt><desc>Sinclair Lake | Artificial jacks | 13 ft | placed 2014 | A Jack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.157810" lon="-83.219860"><name>CUBE44-21F</name><cmt>Sinclair Lake | Honey hole | 21 ft | placed 2012 | Honeyhole</cmt><desc>Sinclair Lake | Honey hole | 21 ft | placed 2012 | Honeyhole</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.157580" lon="-83.227420"><name>CUBE45-26F</name><cmt>Sinclair Lake | Honey hole | 26 ft | placed 2012 | Honeyhole</cmt><desc>Sinclair Lake | Honey hole | 26 ft | placed 2012 | Honeyhole</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.156830" lon="-83.190780"><name>CUBE46-15F</name><cmt>Sinclair Lake | Honey hole | 15 ft | placed 2015 | Honeyhole</cmt><desc>Sinclair Lake | Honey hole | 15 ft | placed 2015 | Honeyhole</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.156670" lon="-83.218390"><name>CUBE47-22F</name><cmt>Sinclair Lake | Honey hole | 22 ft | placed 2012 | Honeyhole</cmt><desc>Sinclair Lake | Honey hole | 22 ft | placed 2012 | Honeyhole</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.156280" lon="-83.227270"><name>SPOT55</name><cmt>Sinclair Lake | placed 2019</cmt><desc>Sinclair Lake | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.154980" lon="-83.223530"><name>PVC34-32F</name><cmt>Sinclair Lake | Artificial jacks | 32 ft | placed 2007 | A Jack</cmt><desc>Sinclair Lake | Artificial jacks | 32 ft | placed 2007 | A Jack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.154810" lon="-83.178050"><name>SPDR4-13F</name><cmt>Sinclair Lake | Porcupine Balls | 13 ft | placed 2019</cmt><desc>Sinclair Lake | Porcupine Balls | 13 ft | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.154530" lon="-83.180380"><name>SPDR5-15F</name><cmt>Sinclair Lake | Porcupine Balls | 15 ft | placed 2019</cmt><desc>Sinclair Lake | Porcupine Balls | 15 ft | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.151500" lon="-83.230920"><name>PVC35-12F</name><cmt>Sinclair Lake | Artificial jacks | 12 ft | placed 2014 | A Jack</cmt><desc>Sinclair Lake | Artificial jacks | 12 ft | placed 2014 | A Jack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.151360" lon="-83.230920"><name>PVC36-15F</name><cmt>Sinclair Lake | Artificial jacks | 15 ft | placed 2014 | A Jack</cmt><desc>Sinclair Lake | Artificial jacks | 15 ft | placed 2014 | A Jack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.150780" lon="-83.246860"><name>SPDR6-13F</name><cmt>Sinclair Lake | Porcupine Balls | 13 ft | placed 2019</cmt><desc>Sinclair Lake | Porcupine Balls | 13 ft | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.148750" lon="-83.243510"><name>SPDR7-19F</name><cmt>Sinclair Lake | Porcupine Balls | 19 ft | placed 2019</cmt><desc>Sinclair Lake | Porcupine Balls | 19 ft | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.145880" lon="-83.227140"><name>SPDR8-13F</name><cmt>Sinclair Lake | Porcupine Balls | 13 ft | placed 2019</cmt><desc>Sinclair Lake | Porcupine Balls | 13 ft | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.145020" lon="-83.225850"><name>SPDR9-12F</name><cmt>Sinclair Lake | Porcupine Balls | 12 ft | placed 2019</cmt><desc>Sinclair Lake | Porcupine Balls | 12 ft | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.144460" lon="-83.236980"><name>SPDR10-12F</name><cmt>Sinclair Lake | Porcupine Balls | 12 ft | placed 2019</cmt><desc>Sinclair Lake | Porcupine Balls | 12 ft | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.142990" lon="-83.224050"><name>SPDR11-13F</name><cmt>Sinclair Lake | Porcupine Balls | 13 ft | placed 2019</cmt><desc>Sinclair Lake | Porcupine Balls | 13 ft | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.142750" lon="-83.192650"><name>SPDR12-16F</name><cmt>Sinclair Lake | Porcupine Balls | 16 ft | placed 2019</cmt><desc>Sinclair Lake | Porcupine Balls | 16 ft | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.141960" lon="-83.192920"><name>SPDR13-14F</name><cmt>Sinclair Lake | Porcupine Balls | 14 ft | placed 2019</cmt><desc>Sinclair Lake | Porcupine Balls | 14 ft | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.141860" lon="-83.191440"><name>SPDR14-17F</name><cmt>Sinclair Lake | Porcupine Balls | 17 ft | placed 2019</cmt><desc>Sinclair Lake | Porcupine Balls | 17 ft | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.141450" lon="-83.221640"><name>SPDR15-12F</name><cmt>Sinclair Lake | Porcupine Balls | 12 ft | placed 2019</cmt><desc>Sinclair Lake | Porcupine Balls | 12 ft | placed 2019</desc><sym>Fishing Area</sym></wpt>
 </gpx>

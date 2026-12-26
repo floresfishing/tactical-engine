@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Flores Fishing" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><name>Lake Wheeler</name></metadata>
+<wpt lat="35.700300" lon="-78.722300"><name>SPDR1</name><cmt>Lake Wheeler | Spider Block</cmt><desc>Lake Wheeler | Spider Block</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.697800" lon="-78.714800"><name>SPOT1</name><cmt>Lake Wheeler | Jacks</cmt><desc>Lake Wheeler | Jacks</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.694700" lon="-78.694500"><name>SPOT2</name><cmt>Lake Wheeler | Jacks</cmt><desc>Lake Wheeler | Jacks</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.694600" lon="-78.709100"><name>SPDR2</name><cmt>Lake Wheeler | Spider Block</cmt><desc>Lake Wheeler | Spider Block</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.694300" lon="-78.715600"><name>SPDR3</name><cmt>Lake Wheeler | Spider Block</cmt><desc>Lake Wheeler | Spider Block</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.694300" lon="-78.707200"><name>SPOT3</name><cmt>Lake Wheeler | Jacks</cmt><desc>Lake Wheeler | Jacks</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.693200" lon="-78.698300"><name>MOSS1</name><cmt>Lake Wheeler | Mossback</cmt><desc>Lake Wheeler | Mossback</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.693100" lon="-78.713000"><name>SPDR4</name><cmt>Lake Wheeler | Spider Block</cmt><desc>Lake Wheeler | Spider Block</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.693100" lon="-78.698700"><name>SPDR5</name><cmt>Lake Wheeler | Spider Block</cmt><desc>Lake Wheeler | Spider Block</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.693100" lon="-78.698500"><name>MOSS2</name><cmt>Lake Wheeler | Mossback</cmt><desc>Lake Wheeler | Mossback</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.693100" lon="-78.694500"><name>PVC1</name><cmt>Lake Wheeler | PVC Tree</cmt><desc>Lake Wheeler | PVC Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.689200" lon="-78.698700"><name>PVC2</name><cmt>Lake Wheeler | PVC Tree</cmt><desc>Lake Wheeler | PVC Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.688600" lon="-78.702800"><name>PVC3</name><cmt>Lake Wheeler | PVC Tree</cmt><desc>Lake Wheeler | PVC Tree</desc><sym>Fishing Area</sym></wpt>
+</gpx>

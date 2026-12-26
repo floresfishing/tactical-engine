@@ -1,8 +1,49 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Flores Fishing" xmlns="http://www.topografix.com/GPX/1/1">
-<metadata><name>Lake Halford free sample</name></metadata>
-<wpt lat="35.937027" lon="-88.462545"><name>STAK4-4F</name><desc>Lake Halford | stake bed</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="35.933057" lon="-88.459305"><name>STAK13-10F</name><desc>Lake Halford | stake bed</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="35.932187" lon="-88.461695"><name>SPDR3-18F</name><desc>Lake Halford | log structure and spider blocks</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="35.923347" lon="-88.473125"><name>STAK19-10F</name><desc>Lake Halford | stake bed</desc><sym>Fishing Area</sym></wpt>
+<metadata><name>Lake Halford</name></metadata>
+<wpt lat="35.947487" lon="-88.467705"><name>STAK1-10F</name><cmt>Lake Halford | stake bed | 10 ft</cmt><desc>Lake Halford | stake bed | 10 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.940697" lon="-88.470005"><name>SPDR1-20F</name><cmt>Lake Halford | log structure and spider blocks | 20 ft</cmt><desc>Lake Halford | log structure and spider blocks | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.940597" lon="-88.469955"><name>BRSH1-51F</name><cmt>Lake Halford | small trees in buckets | 51 ft</cmt><desc>Lake Halford | small trees in buckets | 51 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.939787" lon="-88.467405"><name>STAK2-10F</name><cmt>Lake Halford | stake bed | 10 ft</cmt><desc>Lake Halford | stake bed | 10 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.939247" lon="-88.468305"><name>STAK3-10F</name><cmt>Lake Halford | stake bed | 10 ft</cmt><desc>Lake Halford | stake bed | 10 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.937727" lon="-88.464405"><name>MOSS1-15F</name><cmt>Lake Halford | Mossback structure | 15 ft</cmt><desc>Lake Halford | Mossback structure | 15 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.937687" lon="-88.464725"><name>MOSS2-11F</name><cmt>Lake Halford | Mossback stump structures | 11 ft</cmt><desc>Lake Halford | Mossback stump structures | 11 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.937027" lon="-88.462545"><name>STAK4-4F</name><cmt>Lake Halford | stake bed | 4 ft</cmt><desc>Lake Halford | stake bed | 4 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.936997" lon="-88.462845"><name>PALT1-8F</name><cmt>Lake Halford | pallet bed | 8 ft</cmt><desc>Lake Halford | pallet bed | 8 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.936927" lon="-88.472575"><name>STAK5-4F</name><cmt>Lake Halford | stake bed | 4 ft</cmt><desc>Lake Halford | stake bed | 4 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.936497" lon="-88.474445"><name>SPDR2-20F</name><cmt>Lake Halford | spider block and brush pile | 20 ft</cmt><desc>Lake Halford | spider block and brush pile | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.934397" lon="-88.464235"><name>MOSS3-9F</name><cmt>Lake Halford | Mossback stump structures | 9 ft</cmt><desc>Lake Halford | Mossback stump structures | 9 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.934377" lon="-88.464365"><name>BRSH2-13F</name><cmt>Lake Halford | brush pile | 13 ft</cmt><desc>Lake Halford | brush pile | 13 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.934087" lon="-88.464175"><name>STAK6-4F</name><cmt>Lake Halford | stake bed | 4 ft</cmt><desc>Lake Halford | stake bed | 4 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.933947" lon="-88.464125"><name>STAK7-4F</name><cmt>Lake Halford | stake bed | 4 ft</cmt><desc>Lake Halford | stake bed | 4 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.933777" lon="-88.462365"><name>GRVL1-2F</name><cmt>Lake Halford | gravel mat | 2 ft</cmt><desc>Lake Halford | gravel mat | 2 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.933717" lon="-88.462525"><name>STAK8-6F</name><cmt>Lake Halford | stake bed and Mossback structures | 6 ft</cmt><desc>Lake Halford | stake bed and Mossback structures | 6 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.933717" lon="-88.462305"><name>STAK9-5F</name><cmt>Lake Halford | stake bed and Mossback structures | 5 ft</cmt><desc>Lake Halford | stake bed and Mossback structures | 5 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.933687" lon="-88.462705"><name>STAK10-6F</name><cmt>Lake Halford | stake bed and Mossback structures | 6 ft</cmt><desc>Lake Halford | stake bed and Mossback structures | 6 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.933577" lon="-88.461855"><name>STAK11-4F</name><cmt>Lake Halford | stake bed | 4 ft</cmt><desc>Lake Halford | stake bed | 4 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.933267" lon="-88.459665"><name>STAK12-10F</name><cmt>Lake Halford | stake bed | 10 ft</cmt><desc>Lake Halford | stake bed | 10 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.933057" lon="-88.459305"><name>STAK13-10F</name><cmt>Lake Halford | stake bed | 10 ft</cmt><desc>Lake Halford | stake bed | 10 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.932187" lon="-88.461695"><name>SPDR3-18F</name><cmt>Lake Halford | log structure and spider blocks | 18 ft</cmt><desc>Lake Halford | log structure and spider blocks | 18 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.930267" lon="-88.467605"><name>SPDR4-20F</name><cmt>Lake Halford | spider block | 20 ft</cmt><desc>Lake Halford | spider block | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.930217" lon="-88.467535"><name>PVC1-20F</name><cmt>Lake Halford | plastic tree | 20 ft</cmt><desc>Lake Halford | plastic tree | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.927987" lon="-88.469385"><name>STAK14-12F</name><cmt>Lake Halford | stake bed | 12 ft</cmt><desc>Lake Halford | stake bed | 12 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.927977" lon="-88.465015"><name>STAK15-20F</name><cmt>Lake Halford | stake bed | 20 ft</cmt><desc>Lake Halford | stake bed | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.927727" lon="-88.468555"><name>STAK16-20F</name><cmt>Lake Halford | stake bed | 20 ft</cmt><desc>Lake Halford | stake bed | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.925627" lon="-88.453195"><name>PVC2-14F</name><cmt>Lake Halford | plastic tree | 14 ft</cmt><desc>Lake Halford | plastic tree | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.924247" lon="-88.461345"><name>PVC3-14F</name><cmt>Lake Halford | plastic tree | 14 ft</cmt><desc>Lake Halford | plastic tree | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.923547" lon="-88.469605"><name>STAK17-10F</name><cmt>Lake Halford | stake bed | 10 ft</cmt><desc>Lake Halford | stake bed | 10 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.923447" lon="-88.473215"><name>STAK18-10F</name><cmt>Lake Halford | stake bed | 10 ft</cmt><desc>Lake Halford | stake bed | 10 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.923347" lon="-88.473125"><name>STAK19-10F</name><cmt>Lake Halford | stake bed | 10 ft</cmt><desc>Lake Halford | stake bed | 10 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.923047" lon="-88.460975"><name>SPDR5-11F</name><cmt>Lake Halford | spider block | 11 ft</cmt><desc>Lake Halford | spider block | 11 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.922957" lon="-88.472645"><name>STAK20-10F</name><cmt>Lake Halford | stake bed | 10 ft</cmt><desc>Lake Halford | stake bed | 10 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.922027" lon="-88.471795"><name>STAK21-18F</name><cmt>Lake Halford | stake bed | 18 ft</cmt><desc>Lake Halford | stake bed | 18 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.920587" lon="-88.471705"><name>STAK22-18F</name><cmt>Lake Halford | stake bed | 18 ft</cmt><desc>Lake Halford | stake bed | 18 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.920027" lon="-88.470615"><name>PVC4-8F</name><cmt>Lake Halford | plastic tree | 8 ft</cmt><desc>Lake Halford | plastic tree | 8 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.919117" lon="-88.450165"><name>PIPE1-14F</name><cmt>Lake Halford | gas pipe | 14 ft</cmt><desc>Lake Halford | gas pipe | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.918897" lon="-88.471155"><name>STAK23-4F</name><cmt>Lake Halford | stake bed | 4 ft</cmt><desc>Lake Halford | stake bed | 4 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.918847" lon="-88.471525"><name>STAK24-4F</name><cmt>Lake Halford | stake bed | 4 ft</cmt><desc>Lake Halford | stake bed | 4 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.918237" lon="-88.473925"><name>STAK25-4F</name><cmt>Lake Halford | stake bed | 4 ft</cmt><desc>Lake Halford | stake bed | 4 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.914257" lon="-88.454745"><name>PIPE2-14F</name><cmt>Lake Halford | gas pipe | 14 ft</cmt><desc>Lake Halford | gas pipe | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.911417" lon="-88.453935"><name>STAK26-12F</name><cmt>Lake Halford | stake bed | 12 ft</cmt><desc>Lake Halford | stake bed | 12 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.910457" lon="-88.460395"><name>STAK27-5F</name><cmt>Lake Halford | stake bed | 5 ft</cmt><desc>Lake Halford | stake bed | 5 ft</desc><sym>Fishing Area</sym></wpt>
 </gpx>

@@ -1,7 +1,38 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Flores Fishing" xmlns="http://www.topografix.com/GPX/1/1">
-<metadata><name>Laurel River Lake free sample</name></metadata>
-<wpt lat="36.985797" lon="-84.260361"><name>XMAS1</name><desc>Laurel River Lake | Christmas tree</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="36.983339" lon="-84.255491"><name>XMAS6</name><desc>Laurel River Lake | Christmas tree</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="36.976569" lon="-84.257834"><name>XMAS11</name><desc>Laurel River Lake | Christmas tree</desc><sym>Fishing Area</sym></wpt>
+<metadata><name>Laurel River Lake</name></metadata>
+<wpt lat="36.985797" lon="-84.260361"><name>XMAS1</name><cmt>Laurel River Lake | Christmas tree</cmt><desc>Laurel River Lake | Christmas tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.985113" lon="-84.265053"><name>XMAS2</name><cmt>Laurel River Lake | Christmas tree</cmt><desc>Laurel River Lake | Christmas tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.985036" lon="-84.262106"><name>XMAS3</name><cmt>Laurel River Lake | Christmas tree</cmt><desc>Laurel River Lake | Christmas tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.984556" lon="-84.255733"><name>XMAS4</name><cmt>Laurel River Lake | Christmas tree</cmt><desc>Laurel River Lake | Christmas tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.983997" lon="-84.263990"><name>XMAS5</name><cmt>Laurel River Lake | Christmas tree</cmt><desc>Laurel River Lake | Christmas tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.983339" lon="-84.255491"><name>XMAS6</name><cmt>Laurel River Lake | Christmas tree</cmt><desc>Laurel River Lake | Christmas tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.983209" lon="-84.260782"><name>XMAS7</name><cmt>Laurel River Lake | Christmas tree</cmt><desc>Laurel River Lake | Christmas tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.982377" lon="-84.259569"><name>XMAS8</name><cmt>Laurel River Lake | Christmas tree</cmt><desc>Laurel River Lake | Christmas tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.981572" lon="-84.259237"><name>XMAS9</name><cmt>Laurel River Lake | Christmas tree</cmt><desc>Laurel River Lake | Christmas tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.976783" lon="-84.257603"><name>XMAS10</name><cmt>Laurel River Lake | Christmas tree</cmt><desc>Laurel River Lake | Christmas tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.976569" lon="-84.257834"><name>XMAS11</name><cmt>Laurel River Lake | Christmas tree</cmt><desc>Laurel River Lake | Christmas tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.976431" lon="-84.257978"><name>XMAS12</name><cmt>Laurel River Lake | Christmas tree</cmt><desc>Laurel River Lake | Christmas tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.969917" lon="-84.144483"><name>SPOT1</name><cmt>Laurel River Lake | Point 34</cmt><desc>Laurel River Lake | Point 34</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.969523" lon="-84.132038"><name>SPOT2</name><cmt>Laurel River Lake | Point 27</cmt><desc>Laurel River Lake | Point 27</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.969421" lon="-84.131451"><name>SPOT3</name><cmt>Laurel River Lake | Point 28</cmt><desc>Laurel River Lake | Point 28</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.969411" lon="-84.133386"><name>SPOT4</name><cmt>Laurel River Lake | Point 26</cmt><desc>Laurel River Lake | Point 26</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.969224" lon="-84.129729"><name>SPOT5</name><cmt>Laurel River Lake | Point 25</cmt><desc>Laurel River Lake | Point 25</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.968717" lon="-84.130400"><name>SPOT6</name><cmt>Laurel River Lake | Point 33</cmt><desc>Laurel River Lake | Point 33</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.968150" lon="-84.133733"><name>SPOT7</name><cmt>Laurel River Lake | Point 29</cmt><desc>Laurel River Lake | Point 29</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.964133" lon="-84.267400"><name>XMAS13</name><cmt>Laurel River Lake | Christmas tree</cmt><desc>Laurel River Lake | Christmas tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.963950" lon="-84.267117"><name>XMAS14</name><cmt>Laurel River Lake | Christmas tree</cmt><desc>Laurel River Lake | Christmas tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.962433" lon="-84.152150"><name>SPOT8</name><cmt>Laurel River Lake | Point 32</cmt><desc>Laurel River Lake | Point 32</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.959533" lon="-84.263767"><name>XMAS15</name><cmt>Laurel River Lake | Christmas tree</cmt><desc>Laurel River Lake | Christmas tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.958633" lon="-84.134667"><name>SPOT9</name><cmt>Laurel River Lake | Point 31</cmt><desc>Laurel River Lake | Point 31</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.958303" lon="-84.262722"><name>XMAS16</name><cmt>Laurel River Lake | Christmas tree</cmt><desc>Laurel River Lake | Christmas tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.957417" lon="-84.263550"><name>XMAS17</name><cmt>Laurel River Lake | Christmas tree</cmt><desc>Laurel River Lake | Christmas tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.956950" lon="-84.145167"><name>SPOT10</name><cmt>Laurel River Lake | Point 30</cmt><desc>Laurel River Lake | Point 30</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.956900" lon="-84.263900"><name>XMAS18</name><cmt>Laurel River Lake | Christmas tree</cmt><desc>Laurel River Lake | Christmas tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.955033" lon="-84.208767"><name>XMAS19</name><cmt>Laurel River Lake | Christmas tree</cmt><desc>Laurel River Lake | Christmas tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.954300" lon="-84.209033"><name>XMAS20</name><cmt>Laurel River Lake | Christmas tree</cmt><desc>Laurel River Lake | Christmas tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.953700" lon="-84.208983"><name>XMAS21</name><cmt>Laurel River Lake | Christmas tree</cmt><desc>Laurel River Lake | Christmas tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.953283" lon="-84.208883"><name>XMAS22</name><cmt>Laurel River Lake | Christmas tree</cmt><desc>Laurel River Lake | Christmas tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.948697" lon="-84.212822"><name>XMAS23</name><cmt>Laurel River Lake | Christmas tree</cmt><desc>Laurel River Lake | Christmas tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.948136" lon="-84.212822"><name>XMAS24</name><cmt>Laurel River Lake | Christmas tree</cmt><desc>Laurel River Lake | Christmas tree</desc><sym>Fishing Area</sym></wpt>
 </gpx>

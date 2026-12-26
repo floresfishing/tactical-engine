@@ -1,12 +1,90 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Flores Fishing" xmlns="http://www.topografix.com/GPX/1/1">
-<metadata><name>A.J. Jolly Lake free sample</name></metadata>
-<wpt lat="38.888290" lon="-84.368160"><name>XMAS1</name><desc>A.J. Jolly Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="38.887310" lon="-84.369810"><name>XMAS22</name><desc>A.J. Jolly Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="38.887190" lon="-84.369700"><name>XMAS24</name><desc>A.J. Jolly Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="38.886590" lon="-84.369000"><name>XMAS34</name><desc>A.J. Jolly Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="38.886570" lon="-84.368810"><name>XMAS35</name><desc>A.J. Jolly Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="38.884210" lon="-84.366620"><name>PALT4</name><desc>A.J. Jolly Lake | Pallet Stack</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="38.876780" lon="-84.380230"><name>XMAS60</name><desc>A.J. Jolly Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="38.875814" lon="-84.382462"><name>XMAS67</name><desc>A.J. Jolly Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<metadata><name>A.J. Jolly Lake</name></metadata>
+<wpt lat="38.888290" lon="-84.368160"><name>XMAS1</name><cmt>A.J. Jolly Lake | Christmas Trees</cmt><desc>A.J. Jolly Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.888270" lon="-84.368240"><name>XMAS2</name><cmt>A.J. Jolly Lake | Christmas Trees</cmt><desc>A.J. Jolly Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.888190" lon="-84.368180"><name>XMAS3</name><cmt>A.J. Jolly Lake | Christmas Trees</cmt><desc>A.J. Jolly Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.888030" lon="-84.368180"><name>XMAS4</name><cmt>A.J. Jolly Lake | Christmas Trees</cmt><desc>A.J. Jolly Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.888000" lon="-84.368010"><name>XMAS5</name><cmt>A.J. Jolly Lake | Christmas Trees</cmt><desc>A.J. Jolly Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.887960" lon="-84.368200"><name>XMAS6</name><cmt>A.J. Jolly Lake | Christmas Trees</cmt><desc>A.J. Jolly Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.887960" lon="-84.368010"><name>XMAS7</name><cmt>A.J. Jolly Lake | Christmas Trees</cmt><desc>A.J. Jolly Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.887920" lon="-84.368150"><name>XMAS8</name><cmt>A.J. Jolly Lake | Christmas Trees</cmt><desc>A.J. Jolly Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.887870" lon="-84.368010"><name>XMAS9</name><cmt>A.J. Jolly Lake | Christmas Trees</cmt><desc>A.J. Jolly Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.887771" lon="-84.368563"><name>XMAS10</name><cmt>A.J. Jolly Lake | Christmas Trees</cmt><desc>A.J. Jolly Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.887750" lon="-84.368251"><name>PALT1</name><cmt>A.J. Jolly Lake | Pallet Stack</cmt><desc>A.J. Jolly Lake | Pallet Stack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.887720" lon="-84.369700"><name>XMAS11</name><cmt>A.J. Jolly Lake | Christmas Trees</cmt><desc>A.J. Jolly Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.887703" lon="-84.368611"><name>XMAS12</name><cmt>A.J. Jolly Lake | Christmas Trees</cmt><desc>A.J. Jolly Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.887670" lon="-84.369880"><name>XMAS13</name><cmt>A.J. Jolly Lake | Christmas Trees</cmt><desc>A.J. Jolly Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.887670" lon="-84.369780"><name>XMAS14</name><cmt>A.J. Jolly Lake | Christmas Trees</cmt><desc>A.J. Jolly Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.887668" lon="-84.368637"><name>XMAS15</name><cmt>A.J. Jolly Lake | Christmas Trees</cmt><desc>A.J. Jolly Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.887600" lon="-84.368275"><name>PALT2</name><cmt>A.J. Jolly Lake | Pallet Stack</cmt><desc>A.J. Jolly Lake | Pallet Stack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.887560" lon="-84.368420"><name>XMAS16</name><cmt>A.J. Jolly Lake | Christmas Trees</cmt><desc>A.J. Jolly Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.887520" lon="-84.368450"><name>XMAS17</name><cmt>A.J. Jolly Lake | Christmas Trees</cmt><desc>A.J. Jolly Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.887430" lon="-84.369130"><name>XMAS18</name><cmt>A.J. Jolly Lake | Christmas Trees</cmt><desc>A.J. Jolly Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.887410" lon="-84.369110"><name>XMAS19</name><cmt>A.J. Jolly Lake | Christmas Trees</cmt><desc>A.J. Jolly Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.887400" lon="-84.368490"><name>XMAS20</name><cmt>A.J. Jolly Lake | Christmas Trees</cmt><desc>A.J. Jolly Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.887350" lon="-84.369020"><name>XMAS21</name><cmt>A.J. Jolly Lake | Christmas Trees</cmt><desc>A.J. Jolly Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.887310" lon="-84.369810"><name>XMAS22</name><cmt>A.J. Jolly Lake | Christmas Trees</cmt><desc>A.J. Jolly Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.887308" lon="-84.368821"><name>PALT3</name><cmt>A.J. Jolly Lake | Pallet Stack</cmt><desc>A.J. Jolly Lake | Pallet Stack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.887190" lon="-84.369730"><name>XMAS23</name><cmt>A.J. Jolly Lake | Christmas Trees</cmt><desc>A.J. Jolly Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.887190" lon="-84.369700"><name>XMAS24</name><cmt>A.J. Jolly Lake | Christmas Trees</cmt><desc>A.J. Jolly Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.887050" lon="-84.369540"><name>XMAS25</name><cmt>A.J. Jolly Lake | Christmas Trees</cmt><desc>A.J. Jolly Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.887010" lon="-84.369480"><name>XMAS26</name><cmt>A.J. Jolly Lake | Christmas Trees</cmt><desc>A.J. Jolly Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.886940" lon="-84.369610"><name>XMAS27</name><cmt>A.J. Jolly Lake | Christmas Trees</cmt><desc>A.J. Jolly Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.886750" lon="-84.369050"><name>XMAS28</name><cmt>A.J. Jolly Lake | Christmas Trees</cmt><desc>A.J. Jolly Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.886720" lon="-84.369500"><name>XMAS29</name><cmt>A.J. Jolly Lake | Christmas Trees</cmt><desc>A.J. Jolly Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.886720" lon="-84.369470"><name>XMAS30</name><cmt>A.J. Jolly Lake | Christmas Trees</cmt><desc>A.J. Jolly Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.886720" lon="-84.369450"><name>XMAS31</name><cmt>A.J. Jolly Lake | Christmas Trees</cmt><desc>A.J. Jolly Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.886700" lon="-84.369000"><name>XMAS32</name><cmt>A.J. Jolly Lake | Christmas Trees</cmt><desc>A.J. Jolly Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.886640" lon="-84.368760"><name>XMAS33</name><cmt>A.J. Jolly Lake | Christmas Trees</cmt><desc>A.J. Jolly Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.886590" lon="-84.369000"><name>XMAS34</name><cmt>A.J. Jolly Lake | Christmas Trees</cmt><desc>A.J. Jolly Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.886570" lon="-84.368810"><name>XMAS35</name><cmt>A.J. Jolly Lake | Christmas Trees</cmt><desc>A.J. Jolly Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.886490" lon="-84.369290"><name>XMAS36</name><cmt>A.J. Jolly Lake | Christmas Trees</cmt><desc>A.J. Jolly Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.885960" lon="-84.369590"><name>XMAS37</name><cmt>A.J. Jolly Lake | Christmas Trees</cmt><desc>A.J. Jolly Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.885720" lon="-84.370400"><name>XMAS38</name><cmt>A.J. Jolly Lake | Christmas Trees</cmt><desc>A.J. Jolly Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.885560" lon="-84.370400"><name>XMAS39</name><cmt>A.J. Jolly Lake | Christmas Trees</cmt><desc>A.J. Jolly Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.885180" lon="-84.370380"><name>XMAS40</name><cmt>A.J. Jolly Lake | Christmas Trees</cmt><desc>A.J. Jolly Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.884674" lon="-84.365537"><name>XMAS41</name><cmt>A.J. Jolly Lake | Christmas Trees</cmt><desc>A.J. Jolly Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.884640" lon="-84.367740"><name>XMAS42</name><cmt>A.J. Jolly Lake | Christmas Trees</cmt><desc>A.J. Jolly Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.884400" lon="-84.371640"><name>XMAS43</name><cmt>A.J. Jolly Lake | Christmas Trees</cmt><desc>A.J. Jolly Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.884210" lon="-84.366620"><name>PALT4</name><cmt>A.J. Jolly Lake | Pallet Stack</cmt><desc>A.J. Jolly Lake | Pallet Stack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.884200" lon="-84.367470"><name>XMAS44</name><cmt>A.J. Jolly Lake | Christmas Trees</cmt><desc>A.J. Jolly Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.884120" lon="-84.367480"><name>XMAS45</name><cmt>A.J. Jolly Lake | Christmas Trees</cmt><desc>A.J. Jolly Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.884000" lon="-84.367390"><name>XMAS46</name><cmt>A.J. Jolly Lake | Christmas Trees</cmt><desc>A.J. Jolly Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.883980" lon="-84.368070"><name>XMAS47</name><cmt>A.J. Jolly Lake | Christmas Trees</cmt><desc>A.J. Jolly Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.883810" lon="-84.367420"><name>PALT5</name><cmt>A.J. Jolly Lake | Pallet Stack</cmt><desc>A.J. Jolly Lake | Pallet Stack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.883770" lon="-84.367350"><name>PALT6</name><cmt>A.J. Jolly Lake | Pallet Stack</cmt><desc>A.J. Jolly Lake | Pallet Stack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.883680" lon="-84.366980"><name>PALT7</name><cmt>A.J. Jolly Lake | Pallet Stack</cmt><desc>A.J. Jolly Lake | Pallet Stack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.883300" lon="-84.370500"><name>PALT8</name><cmt>A.J. Jolly Lake | Pallet Stack</cmt><desc>A.J. Jolly Lake | Pallet Stack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.883300" lon="-84.370080"><name>PALT9</name><cmt>A.J. Jolly Lake | Pallet Stack</cmt><desc>A.J. Jolly Lake | Pallet Stack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.883280" lon="-84.369840"><name>PALT10</name><cmt>A.J. Jolly Lake | Pallet Stack</cmt><desc>A.J. Jolly Lake | Pallet Stack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.883140" lon="-84.370800"><name>PALT11</name><cmt>A.J. Jolly Lake | Pallet Stack</cmt><desc>A.J. Jolly Lake | Pallet Stack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.882890" lon="-84.372930"><name>XMAS48</name><cmt>A.J. Jolly Lake | Christmas Trees</cmt><desc>A.J. Jolly Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.882660" lon="-84.372960"><name>PALT12</name><cmt>A.J. Jolly Lake | Pallet Stack</cmt><desc>A.J. Jolly Lake | Pallet Stack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.882560" lon="-84.373150"><name>PALT13</name><cmt>A.J. Jolly Lake | Pallet Stack</cmt><desc>A.J. Jolly Lake | Pallet Stack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.882076" lon="-84.375168"><name>XMAS49</name><cmt>A.J. Jolly Lake | Christmas Trees</cmt><desc>A.J. Jolly Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.880862" lon="-84.374152"><name>XMAS50</name><cmt>A.J. Jolly Lake | Christmas Trees</cmt><desc>A.J. Jolly Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.879994" lon="-84.374229"><name>XMAS51</name><cmt>A.J. Jolly Lake | Christmas Trees</cmt><desc>A.J. Jolly Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.879729" lon="-84.374773"><name>XMAS52</name><cmt>A.J. Jolly Lake | Christmas Trees</cmt><desc>A.J. Jolly Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.879581" lon="-84.374323"><name>XMAS53</name><cmt>A.J. Jolly Lake | Christmas Trees</cmt><desc>A.J. Jolly Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.879268" lon="-84.375110"><name>XMAS54</name><cmt>A.J. Jolly Lake | Christmas Trees</cmt><desc>A.J. Jolly Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.878247" lon="-84.375078"><name>XMAS55</name><cmt>A.J. Jolly Lake | Christmas Trees</cmt><desc>A.J. Jolly Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.877470" lon="-84.380560"><name>XMAS56</name><cmt>A.J. Jolly Lake | Christmas Trees</cmt><desc>A.J. Jolly Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.877414" lon="-84.384059"><name>XMAS57</name><cmt>A.J. Jolly Lake | Christmas Trees</cmt><desc>A.J. Jolly Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.877405" lon="-84.377961"><name>XMAS58</name><cmt>A.J. Jolly Lake | Christmas Trees</cmt><desc>A.J. Jolly Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.876905" lon="-84.374218"><name>XMAS59</name><cmt>A.J. Jolly Lake | Christmas Trees</cmt><desc>A.J. Jolly Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.876780" lon="-84.380230"><name>XMAS60</name><cmt>A.J. Jolly Lake | Christmas Trees</cmt><desc>A.J. Jolly Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.876757" lon="-84.379514"><name>XMAS61</name><cmt>A.J. Jolly Lake | Christmas Trees</cmt><desc>A.J. Jolly Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.876755" lon="-84.378420"><name>XMAS62</name><cmt>A.J. Jolly Lake | Christmas Trees</cmt><desc>A.J. Jolly Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.876619" lon="-84.380678"><name>XMAS63</name><cmt>A.J. Jolly Lake | Christmas Trees</cmt><desc>A.J. Jolly Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.876600" lon="-84.385730"><name>XMAS64</name><cmt>A.J. Jolly Lake | Christmas Trees</cmt><desc>A.J. Jolly Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.876430" lon="-84.383400"><name>XMAS65</name><cmt>A.J. Jolly Lake | Christmas Trees</cmt><desc>A.J. Jolly Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.876040" lon="-84.384850"><name>XMAS66</name><cmt>A.J. Jolly Lake | Christmas Trees</cmt><desc>A.J. Jolly Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.875814" lon="-84.382462"><name>XMAS67</name><cmt>A.J. Jolly Lake | Christmas Trees</cmt><desc>A.J. Jolly Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.875377" lon="-84.383309"><name>XMAS68</name><cmt>A.J. Jolly Lake | Christmas Trees</cmt><desc>A.J. Jolly Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.874890" lon="-84.385280"><name>XMAS69</name><cmt>A.J. Jolly Lake | Christmas Trees</cmt><desc>A.J. Jolly Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.874880" lon="-84.385600"><name>XMAS70</name><cmt>A.J. Jolly Lake | Christmas Trees</cmt><desc>A.J. Jolly Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.874860" lon="-84.385510"><name>XMAS71</name><cmt>A.J. Jolly Lake | Christmas Trees</cmt><desc>A.J. Jolly Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.874830" lon="-84.385330"><name>XMAS72</name><cmt>A.J. Jolly Lake | Christmas Trees</cmt><desc>A.J. Jolly Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.874242" lon="-84.381889"><name>XMAS73</name><cmt>A.J. Jolly Lake | Christmas Trees</cmt><desc>A.J. Jolly Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
 </gpx>

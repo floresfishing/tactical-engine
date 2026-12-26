@@ -1,8 +1,50 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Flores Fishing" xmlns="http://www.topografix.com/GPX/1/1">
-<metadata><name>Hiwassee Lake free sample</name></metadata>
-<wpt lat="35.103300" lon="-84.138900"><name>BRSH25</name><desc>Hiwassee Lake | Brush Line</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="35.091600" lon="-84.147900"><name>BRSH32</name><desc>Hiwassee Lake | Brush Line</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="35.089700" lon="-84.151100"><name>BRSH35</name><desc>Hiwassee Lake | Brush Line</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="35.079300" lon="-84.111900"><name>BRSH38</name><desc>Hiwassee Lake | Brush Line, Cut and Cabled Tree</desc><sym>Fishing Area</sym></wpt>
+<metadata><name>Hiwassee Reservoir</name></metadata>
+<wpt lat="35.176500" lon="-84.197100"><name>BRSH1</name><cmt>Hiwassee Reservoir | Brush Line</cmt><desc>Hiwassee Reservoir | Brush Line</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.176400" lon="-84.196900"><name>BRSH2</name><cmt>Hiwassee Reservoir | Brush Line</cmt><desc>Hiwassee Reservoir | Brush Line</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.174800" lon="-84.193400"><name>BRSH3</name><cmt>Hiwassee Reservoir | Brush Line</cmt><desc>Hiwassee Reservoir | Brush Line</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.174700" lon="-84.192200"><name>BRSH4</name><cmt>Hiwassee Reservoir | Brush Line</cmt><desc>Hiwassee Reservoir | Brush Line</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.173400" lon="-84.191700"><name>BRSH5</name><cmt>Hiwassee Reservoir | Brush Line</cmt><desc>Hiwassee Reservoir | Brush Line</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.171900" lon="-84.190900"><name>BRSH6</name><cmt>Hiwassee Reservoir | Brush Line</cmt><desc>Hiwassee Reservoir | Brush Line</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.171600" lon="-84.187700"><name>BRSH7</name><cmt>Hiwassee Reservoir | Brush Line</cmt><desc>Hiwassee Reservoir | Brush Line</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.171400" lon="-84.190000"><name>BRSH8</name><cmt>Hiwassee Reservoir | Brush Line</cmt><desc>Hiwassee Reservoir | Brush Line</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.170800" lon="-84.185600"><name>BRSH9</name><cmt>Hiwassee Reservoir | Brush Line</cmt><desc>Hiwassee Reservoir | Brush Line</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.166500" lon="-84.184800"><name>BRSH10</name><cmt>Hiwassee Reservoir | Brush Line</cmt><desc>Hiwassee Reservoir | Brush Line</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.163400" lon="-84.153800"><name>BRSH11</name><cmt>Hiwassee Reservoir | Brush Line</cmt><desc>Hiwassee Reservoir | Brush Line</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.162800" lon="-84.154300"><name>BRSH12</name><cmt>Hiwassee Reservoir | Brush Line</cmt><desc>Hiwassee Reservoir | Brush Line</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.158900" lon="-84.152200"><name>BRSH13</name><cmt>Hiwassee Reservoir | Brush Line</cmt><desc>Hiwassee Reservoir | Brush Line</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.158700" lon="-84.153300"><name>BRSH14</name><cmt>Hiwassee Reservoir | Brush Line</cmt><desc>Hiwassee Reservoir | Brush Line</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.158400" lon="-84.158400"><name>BRSH15</name><cmt>Hiwassee Reservoir | Brush Line</cmt><desc>Hiwassee Reservoir | Brush Line</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.157900" lon="-84.148500"><name>SPDR1</name><cmt>Hiwassee Reservoir | Porcupine</cmt><desc>Hiwassee Reservoir | Porcupine</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.156800" lon="-84.153500"><name>BRSH16</name><cmt>Hiwassee Reservoir | Brush Line</cmt><desc>Hiwassee Reservoir | Brush Line</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.155000" lon="-84.152800"><name>BRSH17</name><cmt>Hiwassee Reservoir | Brush Line</cmt><desc>Hiwassee Reservoir | Brush Line</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.136100" lon="-84.175000"><name>BRSH18</name><cmt>Hiwassee Reservoir | Brush Line</cmt><desc>Hiwassee Reservoir | Brush Line</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.133100" lon="-84.175900"><name>BRSH19</name><cmt>Hiwassee Reservoir | Brush Line</cmt><desc>Hiwassee Reservoir | Brush Line</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.112200" lon="-84.150600"><name>BRSH20</name><cmt>Hiwassee Reservoir | Brush Line</cmt><desc>Hiwassee Reservoir | Brush Line</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.111930" lon="-84.150884"><name>BRSH21</name><cmt>Hiwassee Reservoir | Brush Line</cmt><desc>Hiwassee Reservoir | Brush Line</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.110800" lon="-84.149700"><name>BRSH22</name><cmt>Hiwassee Reservoir | Brush Line</cmt><desc>Hiwassee Reservoir | Brush Line</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.106548" lon="-84.145327"><name>BRSH23</name><cmt>Hiwassee Reservoir | Brush Line</cmt><desc>Hiwassee Reservoir | Brush Line</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.103800" lon="-84.106400"><name>CUBE1</name><cmt>Hiwassee Reservoir | Brush Line, Honey Hole</cmt><desc>Hiwassee Reservoir | Brush Line, Honey Hole</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.103600" lon="-84.107200"><name>BRSH24</name><cmt>Hiwassee Reservoir | Brush Line</cmt><desc>Hiwassee Reservoir | Brush Line</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.103300" lon="-84.138900"><name>BRSH25</name><cmt>Hiwassee Reservoir | Brush Line</cmt><desc>Hiwassee Reservoir | Brush Line</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.103100" lon="-84.143800"><name>BRSH26</name><cmt>Hiwassee Reservoir | Brush Line</cmt><desc>Hiwassee Reservoir | Brush Line</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.101100" lon="-84.139100"><name>BRSH27</name><cmt>Hiwassee Reservoir | Brush Line</cmt><desc>Hiwassee Reservoir | Brush Line</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.099600" lon="-84.145400"><name>BRSH28</name><cmt>Hiwassee Reservoir | Brush Line</cmt><desc>Hiwassee Reservoir | Brush Line</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.095600" lon="-84.107500"><name>BRSH29</name><cmt>Hiwassee Reservoir | Brush Line</cmt><desc>Hiwassee Reservoir | Brush Line</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.094900" lon="-84.149400"><name>BRSH30</name><cmt>Hiwassee Reservoir | Brush Line</cmt><desc>Hiwassee Reservoir | Brush Line</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.094200" lon="-84.101400"><name>BRSH31</name><cmt>Hiwassee Reservoir | Cut and Cabled Tree</cmt><desc>Hiwassee Reservoir | Cut and Cabled Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.091600" lon="-84.147900"><name>BRSH32</name><cmt>Hiwassee Reservoir | Brush Line</cmt><desc>Hiwassee Reservoir | Brush Line</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.091500" lon="-84.103800"><name>SPDR2</name><cmt>Hiwassee Reservoir | Porcupine</cmt><desc>Hiwassee Reservoir | Porcupine</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.090400" lon="-84.143800"><name>BRSH33</name><cmt>Hiwassee Reservoir | Brush Line</cmt><desc>Hiwassee Reservoir | Brush Line</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.089900" lon="-84.151400"><name>BRSH34</name><cmt>Hiwassee Reservoir | Brush Line</cmt><desc>Hiwassee Reservoir | Brush Line</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.089700" lon="-84.151100"><name>BRSH35</name><cmt>Hiwassee Reservoir | Brush Line</cmt><desc>Hiwassee Reservoir | Brush Line</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.089400" lon="-84.099300"><name>CUBE2</name><cmt>Hiwassee Reservoir | Brush Line, Honey Hole</cmt><desc>Hiwassee Reservoir | Brush Line, Honey Hole</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.085800" lon="-84.103900"><name>BRSH36</name><cmt>Hiwassee Reservoir | Brush Line</cmt><desc>Hiwassee Reservoir | Brush Line</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.085300" lon="-84.101700"><name>BRSH37</name><cmt>Hiwassee Reservoir | Cut and Cabled Tree</cmt><desc>Hiwassee Reservoir | Cut and Cabled Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.083000" lon="-84.095800"><name>SPDR3</name><cmt>Hiwassee Reservoir | Cut and Cabled Tree, Porcupine</cmt><desc>Hiwassee Reservoir | Cut and Cabled Tree, Porcupine</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.082100" lon="-84.103400"><name>SPDR4</name><cmt>Hiwassee Reservoir | Brush Line, Cut and Cabled Tree, Porcupine</cmt><desc>Hiwassee Reservoir | Brush Line, Cut and Cabled Tree, Porcupine</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.079300" lon="-84.111900"><name>BRSH38</name><cmt>Hiwassee Reservoir | Brush Line, Cut and Cabled Tree</cmt><desc>Hiwassee Reservoir | Brush Line, Cut and Cabled Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.079100" lon="-84.110900"><name>CUBE3</name><cmt>Hiwassee Reservoir | Brush Line, Cut and Cabled Tree, Honey Hole</cmt><desc>Hiwassee Reservoir | Brush Line, Cut and Cabled Tree, Honey Hole</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.074800" lon="-84.174100"><name>BRSH39</name><cmt>Hiwassee Reservoir | Brush Line</cmt><desc>Hiwassee Reservoir | Brush Line</desc><sym>Fishing Area</sym></wpt>
 </gpx>

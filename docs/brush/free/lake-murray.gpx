@@ -1,7 +1,30 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Flores Fishing" xmlns="http://www.topografix.com/GPX/1/1">
-<metadata><name>Lake Murray free sample</name></metadata>
-<wpt lat="34.093898" lon="-81.329172"><name>XMAS5</name><desc>Lake Murray | christmas trees</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="34.092615" lon="-81.429672"><name>MOSS1</name><desc>Lake Murray | Mossback</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="34.050037" lon="-81.430703"><name>XMAS22</name><desc>Lake Murray | christmas trees</desc><sym>Fishing Area</sym></wpt>
+<metadata><name>Lake Murray</name></metadata>
+<wpt lat="34.135737" lon="-81.448103"><name>XMAS1</name><cmt>Lake Murray | christmas trees | Fish Attractor #19 Lake Murray</cmt><desc>Lake Murray | christmas trees | Fish Attractor #19 Lake Murray</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.113377" lon="-81.346503"><name>XMAS2</name><cmt>Lake Murray | christmas trees | Fish Attractor #24 Lake Murray</cmt><desc>Lake Murray | christmas trees | Fish Attractor #24 Lake Murray</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.099237" lon="-81.573226"><name>XMAS3</name><cmt>Lake Murray | christmas trees | Fish Attractor #13 Lake Murray</cmt><desc>Lake Murray | christmas trees | Fish Attractor #13 Lake Murray</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.095707" lon="-81.328160"><name>XMAS4</name><cmt>Lake Murray | christmas trees | Fish Attractor #8 Lake Murray</cmt><desc>Lake Murray | christmas trees | Fish Attractor #8 Lake Murray</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.093898" lon="-81.329172"><name>XMAS5</name><cmt>Lake Murray | christmas trees | Fish Attractor #7 Lake Murray</cmt><desc>Lake Murray | christmas trees | Fish Attractor #7 Lake Murray</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.092615" lon="-81.429672"><name>MOSS1</name><cmt>Lake Murray | Mossback | Fish Attractor #25 Lake Murray</cmt><desc>Lake Murray | Mossback | Fish Attractor #25 Lake Murray</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.090703" lon="-81.415399"><name>XMAS6</name><cmt>Lake Murray | christmas trees | Fish Attractor #15 Lake Murray</cmt><desc>Lake Murray | christmas trees | Fish Attractor #15 Lake Murray</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.088723" lon="-81.405870"><name>XMAS7</name><cmt>Lake Murray | christmas trees | Fish Attractor #18 Lake Murray</cmt><desc>Lake Murray | christmas trees | Fish Attractor #18 Lake Murray</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.086776" lon="-81.411540"><name>XMAS8</name><cmt>Lake Murray | christmas trees | Fish Attractor #16 Lake Murray</cmt><desc>Lake Murray | christmas trees | Fish Attractor #16 Lake Murray</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.085686" lon="-81.514447"><name>XMAS9</name><cmt>Lake Murray | christmas trees | Fish Attractor #14 Lake Murray</cmt><desc>Lake Murray | christmas trees | Fish Attractor #14 Lake Murray</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.084608" lon="-81.407906"><name>BAMB1</name><cmt>Lake Murray | Reef balls, bamboo, and trees | Fish Attractor #26 Lake Murray</cmt><desc>Lake Murray | Reef balls, bamboo, and trees | Fish Attractor #26 Lake Murray</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.081452" lon="-81.404720"><name>MOSS2</name><cmt>Lake Murray | Mossback | Fish Attractor #20 Lake Murray</cmt><desc>Lake Murray | Mossback | Fish Attractor #20 Lake Murray</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.081296" lon="-81.562330"><name>XMAS10</name><cmt>Lake Murray | christmas trees | Fish Attractor #12 Lake Murray</cmt><desc>Lake Murray | christmas trees | Fish Attractor #12 Lake Murray</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.080978" lon="-81.401279"><name>MOSS3</name><cmt>Lake Murray | Mossback | Fish Attractor #21 Lake Murray</cmt><desc>Lake Murray | Mossback | Fish Attractor #21 Lake Murray</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.080662" lon="-81.393480"><name>XMAS11</name><cmt>Lake Murray | christmas trees | Fish Attractor #17 Lake Murray</cmt><desc>Lake Murray | christmas trees | Fish Attractor #17 Lake Murray</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.079566" lon="-81.524017"><name>XMAS12</name><cmt>Lake Murray | christmas trees | Fish Attractor #10 Lake Murray</cmt><desc>Lake Murray | christmas trees | Fish Attractor #10 Lake Murray</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.078806" lon="-81.521177"><name>XMAS13</name><cmt>Lake Murray | christmas trees | Fish Attractor #9 Lake Murray</cmt><desc>Lake Murray | christmas trees | Fish Attractor #9 Lake Murray</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.074613" lon="-81.538795"><name>XMAS14</name><cmt>Lake Murray | christmas trees | Fish Attractor #22 Lake Murray</cmt><desc>Lake Murray | christmas trees | Fish Attractor #22 Lake Murray</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.070170" lon="-81.257847"><name>XMAS15</name><cmt>Lake Murray | christmas trees | Fish Attractor #5 Lake Murray</cmt><desc>Lake Murray | christmas trees | Fish Attractor #5 Lake Murray</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.069163" lon="-81.259349"><name>XMAS16</name><cmt>Lake Murray | christmas trees | Fish Attractor #6 Lake Murray</cmt><desc>Lake Murray | christmas trees | Fish Attractor #6 Lake Murray</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.066687" lon="-81.588303"><name>XMAS17</name><cmt>Lake Murray | christmas trees | Fish Attractor #11 Lake Murray</cmt><desc>Lake Murray | christmas trees | Fish Attractor #11 Lake Murray</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.066081" lon="-81.223322"><name>XMAS18</name><cmt>Lake Murray | christmas trees | Fish Attractor #4 Lake Murray</cmt><desc>Lake Murray | christmas trees | Fish Attractor #4 Lake Murray</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.065028" lon="-81.223008"><name>XMAS19</name><cmt>Lake Murray | christmas trees | Fish Attractor #3 Lake Murray</cmt><desc>Lake Murray | christmas trees | Fish Attractor #3 Lake Murray</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.064129" lon="-81.222576"><name>XMAS20</name><cmt>Lake Murray | christmas trees | Fish Attractor #2 Lake Murray</cmt><desc>Lake Murray | christmas trees | Fish Attractor #2 Lake Murray</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.063634" lon="-81.222431"><name>XMAS21</name><cmt>Lake Murray | christmas trees | Fish Attractor #1 Lake Murray</cmt><desc>Lake Murray | christmas trees | Fish Attractor #1 Lake Murray</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="34.050037" lon="-81.430703"><name>XMAS22</name><cmt>Lake Murray | christmas trees | Fish Attractor #23 Lake Murray</cmt><desc>Lake Murray | christmas trees | Fish Attractor #23 Lake Murray</desc><sym>Fishing Area</sym></wpt>
 </gpx>

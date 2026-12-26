@@ -1,7 +1,43 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Flores Fishing" xmlns="http://www.topografix.com/GPX/1/1">
-<metadata><name>Clarks Hill Lake free sample</name></metadata>
-<wpt lat="33.858833" lon="-82.395933"><name>SPOT12</name><desc>Clarks Hill Lake | The state didn&#x27;t say</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="33.683000" lon="-82.264333"><name>SPOT34</name><desc>Clarks Hill Lake | The state didn&#x27;t say</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="33.653150" lon="-82.416500"><name>SPOT39</name><desc>Clarks Hill Lake | The state didn&#x27;t say</desc><sym>Fishing Area</sym></wpt>
+<metadata><name>Clarks Hill Lake</name></metadata>
+<wpt lat="34.006667" lon="-82.562833"><name>SPOT1</name><cmt>Clarks Hill Lake</cmt><desc>Clarks Hill Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.983283" lon="-82.580450"><name>SPOT2</name><cmt>Clarks Hill Lake</cmt><desc>Clarks Hill Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.957667" lon="-82.531333"><name>SPOT3</name><cmt>Clarks Hill Lake</cmt><desc>Clarks Hill Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.950267" lon="-82.575600"><name>SPOT4</name><cmt>Clarks Hill Lake</cmt><desc>Clarks Hill Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.914850" lon="-82.534517"><name>SPOT5</name><cmt>Clarks Hill Lake</cmt><desc>Clarks Hill Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.911833" lon="-82.479333"><name>SPOT6</name><cmt>Clarks Hill Lake</cmt><desc>Clarks Hill Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.891667" lon="-82.442867"><name>SPOT7</name><cmt>Clarks Hill Lake</cmt><desc>Clarks Hill Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.886633" lon="-82.486267"><name>SPOT8</name><cmt>Clarks Hill Lake</cmt><desc>Clarks Hill Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.886500" lon="-82.443167"><name>SPOT9</name><cmt>Clarks Hill Lake</cmt><desc>Clarks Hill Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.872833" lon="-82.352333"><name>SPOT10</name><cmt>Clarks Hill Lake</cmt><desc>Clarks Hill Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.870667" lon="-82.395333"><name>SPOT11</name><cmt>Clarks Hill Lake</cmt><desc>Clarks Hill Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.858833" lon="-82.395933"><name>SPOT12</name><cmt>Clarks Hill Lake</cmt><desc>Clarks Hill Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.857367" lon="-82.404900"><name>SPOT13</name><cmt>Clarks Hill Lake</cmt><desc>Clarks Hill Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.853617" lon="-82.379267"><name>SPOT14</name><cmt>Clarks Hill Lake</cmt><desc>Clarks Hill Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.852117" lon="-82.389600"><name>SPOT15</name><cmt>Clarks Hill Lake</cmt><desc>Clarks Hill Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.842500" lon="-82.346533"><name>SPOT16</name><cmt>Clarks Hill Lake</cmt><desc>Clarks Hill Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.837317" lon="-82.427583"><name>SPOT17</name><cmt>Clarks Hill Lake</cmt><desc>Clarks Hill Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.831683" lon="-82.384000"><name>SPOT18</name><cmt>Clarks Hill Lake</cmt><desc>Clarks Hill Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.827667" lon="-82.311833"><name>SPOT19</name><cmt>Clarks Hill Lake</cmt><desc>Clarks Hill Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.817833" lon="-82.353983"><name>SPOT20</name><cmt>Clarks Hill Lake</cmt><desc>Clarks Hill Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.778667" lon="-82.312483"><name>SPOT21</name><cmt>Clarks Hill Lake</cmt><desc>Clarks Hill Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.774500" lon="-82.243833"><name>SPOT22</name><cmt>Clarks Hill Lake</cmt><desc>Clarks Hill Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.768667" lon="-82.285883"><name>SPOT23</name><cmt>Clarks Hill Lake</cmt><desc>Clarks Hill Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.767733" lon="-82.257500"><name>SPOT24</name><cmt>Clarks Hill Lake</cmt><desc>Clarks Hill Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.761850" lon="-82.269967"><name>SPOT25</name><cmt>Clarks Hill Lake</cmt><desc>Clarks Hill Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.734233" lon="-82.267433"><name>SPOT26</name><cmt>Clarks Hill Lake</cmt><desc>Clarks Hill Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.726667" lon="-82.227167"><name>SPOT27</name><cmt>Clarks Hill Lake</cmt><desc>Clarks Hill Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.709450" lon="-82.326583"><name>SPOT28</name><cmt>Clarks Hill Lake</cmt><desc>Clarks Hill Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.697850" lon="-82.327700"><name>SPOT29</name><cmt>Clarks Hill Lake</cmt><desc>Clarks Hill Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.697700" lon="-82.374817"><name>SPOT30</name><cmt>Clarks Hill Lake</cmt><desc>Clarks Hill Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.696867" lon="-82.266700"><name>SPOT31</name><cmt>Clarks Hill Lake</cmt><desc>Clarks Hill Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.693117" lon="-82.321650"><name>SPOT32</name><cmt>Clarks Hill Lake</cmt><desc>Clarks Hill Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.690333" lon="-82.207833"><name>SPOT33</name><cmt>Clarks Hill Lake</cmt><desc>Clarks Hill Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.683000" lon="-82.264333"><name>SPOT34</name><cmt>Clarks Hill Lake</cmt><desc>Clarks Hill Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.677750" lon="-82.444000"><name>SPOT35</name><cmt>Clarks Hill Lake</cmt><desc>Clarks Hill Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.675983" lon="-82.184183"><name>SPOT36</name><cmt>Clarks Hill Lake</cmt><desc>Clarks Hill Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.655267" lon="-82.366867"><name>SPOT37</name><cmt>Clarks Hill Lake</cmt><desc>Clarks Hill Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.653667" lon="-82.483433"><name>SPOT38</name><cmt>Clarks Hill Lake</cmt><desc>Clarks Hill Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.653150" lon="-82.416500"><name>SPOT39</name><cmt>Clarks Hill Lake</cmt><desc>Clarks Hill Lake</desc><sym>Fishing Area</sym></wpt>
 </gpx>

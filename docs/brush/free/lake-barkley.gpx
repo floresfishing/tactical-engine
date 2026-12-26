@@ -1,14 +1,309 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Flores Fishing" xmlns="http://www.topografix.com/GPX/1/1">
-<metadata><name>Lake Barkley free sample</name></metadata>
-<wpt lat="37.032587" lon="-88.087125"><name>STAK32</name><desc>Lake Barkley | stakebed</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="36.989114" lon="-88.145485"><name>BRSH24</name><desc>Lake Barkley | brush</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="36.984307" lon="-88.073285"><name>STAK57</name><desc>Lake Barkley | stakebed</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="36.899205" lon="-87.975397"><name>STAK102</name><desc>Lake Barkley | stakebed</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="36.885724" lon="-88.012496"><name>BRSH44</name><desc>Lake Barkley | brush</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="36.877495" lon="-88.018943"><name>STAK116</name><desc>Lake Barkley | stakebed</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="36.861507" lon="-88.013565"><name>BRSH51</name><desc>Lake Barkley | bouy/brush</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="36.850369" lon="-88.005146"><name>STAK129</name><desc>Lake Barkley | stakebed</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="36.795049" lon="-88.000811"><name>STAK153</name><desc>Lake Barkley | stakebed</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="36.744454" lon="-87.926904"><name>STAK177</name><desc>Lake Barkley | stakebed</desc><sym>Fishing Area</sym></wpt>
+<metadata><name>Lake Barkley</name></metadata>
+<wpt lat="37.075467" lon="-88.097625"><name>STAK1</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.075207" lon="-88.097535"><name>STAK2</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.068817" lon="-88.090805"><name>STAK3</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.068517" lon="-88.090715"><name>STAK4</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.067648" lon="-88.092248"><name>STAK5</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.066159" lon="-88.091463"><name>STAK6</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.064617" lon="-88.088645"><name>STAK7</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.064430" lon="-88.093200"><name>BRSH1</name><cmt>Lake Barkley | brush | placed 2024</cmt><desc>Lake Barkley | brush | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.064427" lon="-88.088665"><name>STAK8</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.064310" lon="-88.097140"><name>BRSH2</name><cmt>Lake Barkley | brush | placed 2024</cmt><desc>Lake Barkley | brush | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.064010" lon="-88.089788"><name>STAK9</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.063780" lon="-88.091298"><name>BRSH3</name><cmt>Lake Barkley | bouy/brush | placed 2024</cmt><desc>Lake Barkley | bouy/brush | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.063550" lon="-88.098310"><name>BRSH4</name><cmt>Lake Barkley | brush | placed 2024</cmt><desc>Lake Barkley | brush | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.063448" lon="-88.093216"><name>STAK10</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.063187" lon="-88.093335"><name>STAK11</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.062907" lon="-88.091245"><name>STAK12</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.062460" lon="-88.098950"><name>BRSH5</name><cmt>Lake Barkley | brush | placed 2024</cmt><desc>Lake Barkley | brush | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.059667" lon="-88.099250"><name>BRSH6</name><cmt>Lake Barkley | bouy/brush | placed 2024</cmt><desc>Lake Barkley | bouy/brush | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.050671" lon="-88.147103"><name>BRSH7</name><cmt>Lake Barkley | brush | placed 2024</cmt><desc>Lake Barkley | brush | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.050603" lon="-88.146799"><name>BRSH8</name><cmt>Lake Barkley | bouy/brush | placed 2024</cmt><desc>Lake Barkley | bouy/brush | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.047397" lon="-88.137265"><name>STAK13</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.047287" lon="-88.136515"><name>STAK14</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.043618" lon="-88.139409"><name>BRSH9</name><cmt>Lake Barkley | bouy/brush | placed 2024</cmt><desc>Lake Barkley | bouy/brush | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.040346" lon="-88.098623"><name>STAK15</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.040080" lon="-88.098798"><name>STAK16</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.040017" lon="-88.098795"><name>STAK17</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.038464" lon="-88.096776"><name>STAK18</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.038078" lon="-88.096626"><name>STAK19</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.037702" lon="-88.150581"><name>STAK20</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.037597" lon="-88.096485"><name>STAK21</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.037547" lon="-88.096765"><name>STAK22</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.037385" lon="-88.150581"><name>STAK23</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.037264" lon="-88.150804"><name>STAK24</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.037187" lon="-88.150765"><name>STAK25</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.034717" lon="-88.083605"><name>STAK26</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.034617" lon="-88.083755"><name>STAK27</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.032920" lon="-88.012100"><name>STAK28</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.032857" lon="-88.012335"><name>STAK29</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.032737" lon="-88.087205"><name>STAK30</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.032737" lon="-88.012005"><name>STAK31</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.032587" lon="-88.087125"><name>STAK32</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.032517" lon="-88.087325"><name>STAK33</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.032328" lon="-88.086106"><name>STAK34</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.031851" lon="-88.051386"><name>STAK35</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.031563" lon="-88.051567"><name>STAK36</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.027236" lon="-88.198294"><name>STAK37</name><cmt>Lake Barkley | stakebed | placed 2021</cmt><desc>Lake Barkley | stakebed | placed 2021</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.027086" lon="-88.198219"><name>STAK38</name><cmt>Lake Barkley | stakebed | placed 2021</cmt><desc>Lake Barkley | stakebed | placed 2021</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.026972" lon="-88.035296"><name>STAK39</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.026937" lon="-88.003765"><name>STAK40</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.026757" lon="-88.004235"><name>STAK41</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.026400" lon="-88.198800"><name>BRSH10</name><cmt>Lake Barkley | bouy/brush | placed 2024</cmt><desc>Lake Barkley | bouy/brush | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.026397" lon="-88.113945"><name>STAK42</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.026247" lon="-88.113525"><name>STAK43</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.025817" lon="-88.199583"><name>BRSH11</name><cmt>Lake Barkley | brush | placed 2024</cmt><desc>Lake Barkley | brush | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.025567" lon="-88.200933"><name>BRSH12</name><cmt>Lake Barkley | brush | placed 2024</cmt><desc>Lake Barkley | brush | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.022040" lon="-88.039580"><name>BRSH13</name><cmt>Lake Barkley | brush | placed 2024</cmt><desc>Lake Barkley | brush | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.020031" lon="-88.035804"><name>BRSH14</name><cmt>Lake Barkley | bouy/brush | placed 2024</cmt><desc>Lake Barkley | bouy/brush | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.019897" lon="-88.002945"><name>BRSH15</name><cmt>Lake Barkley | bouy/brush | placed 2024</cmt><desc>Lake Barkley | bouy/brush | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.016650" lon="-88.037320"><name>BRSH16</name><cmt>Lake Barkley | brush | placed 2024</cmt><desc>Lake Barkley | brush | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.015347" lon="-88.231317"><name>BRSH17</name><cmt>Lake Barkley | brush | placed 2025</cmt><desc>Lake Barkley | brush | placed 2025</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.014656" lon="-88.230981"><name>BRSH18</name><cmt>Lake Barkley | bouy/brush | placed 2025</cmt><desc>Lake Barkley | bouy/brush | placed 2025</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.014465" lon="-88.001259"><name>STAK44</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.014360" lon="-88.009640"><name>BRSH19</name><cmt>Lake Barkley | brush | placed 2024</cmt><desc>Lake Barkley | brush | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.014187" lon="-88.018365"><name>BRSH20</name><cmt>Lake Barkley | bouy/brush | placed 2024</cmt><desc>Lake Barkley | bouy/brush | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.013986" lon="-88.230614"><name>BRSH21</name><cmt>Lake Barkley | brush | placed 2025</cmt><desc>Lake Barkley | brush | placed 2025</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.011667" lon="-88.114675"><name>STAK45</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.011587" lon="-88.114315"><name>STAK46</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.011063" lon="-88.006547"><name>BRSH22</name><cmt>Lake Barkley | bouy/brush | placed 2024</cmt><desc>Lake Barkley | bouy/brush | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.007901" lon="-88.003793"><name>STAK47</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.007668" lon="-88.003914"><name>STAK48</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.007237" lon="-88.002895"><name>STAK49</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.006837" lon="-88.003225"><name>STAK50</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.005687" lon="-88.116555"><name>STAK51</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.005507" lon="-88.116595"><name>STAK52</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.989586" lon="-88.147792"><name>BRSH23</name><cmt>Lake Barkley | brush | placed 2024</cmt><desc>Lake Barkley | brush | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.989114" lon="-88.145485"><name>BRSH24</name><cmt>Lake Barkley | brush | placed 2024</cmt><desc>Lake Barkley | brush | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.989067" lon="-88.196700"><name>BRSH25</name><cmt>Lake Barkley | brush | placed 2024</cmt><desc>Lake Barkley | brush | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.988250" lon="-88.155411"><name>BRSH26</name><cmt>Lake Barkley | brush | placed 2024</cmt><desc>Lake Barkley | brush | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.987110" lon="-88.197680"><name>BRSH27</name><cmt>Lake Barkley | brush | placed 2024</cmt><desc>Lake Barkley | brush | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.986510" lon="-88.198080"><name>BRSH28</name><cmt>Lake Barkley | brush | placed 2024</cmt><desc>Lake Barkley | brush | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.985955" lon="-88.064618"><name>STAK53</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.985940" lon="-88.198570"><name>BRSH29</name><cmt>Lake Barkley | brush | placed 2024</cmt><desc>Lake Barkley | brush | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.984672" lon="-88.150790"><name>BRSH30</name><cmt>Lake Barkley | bouy/brush | placed 2024</cmt><desc>Lake Barkley | bouy/brush | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.984591" lon="-88.149108"><name>XMAS1</name><cmt>Lake Barkley | Christmas trees | placed 2024</cmt><desc>Lake Barkley | Christmas trees | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.984527" lon="-88.073745"><name>STAK54</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.984447" lon="-88.199635"><name>BRSH31</name><cmt>Lake Barkley | bouy/brush | placed 2024</cmt><desc>Lake Barkley | bouy/brush | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.984417" lon="-88.073655"><name>STAK55</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.984317" lon="-88.073275"><name>STAK56</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.984307" lon="-88.073285"><name>STAK57</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.984284" lon="-88.148788"><name>XMAS2</name><cmt>Lake Barkley | Christmas trees | placed 2024</cmt><desc>Lake Barkley | Christmas trees | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.983672" lon="-88.200080"><name>STAK58</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.983535" lon="-88.200229"><name>STAK59</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.983374" lon="-88.149296"><name>XMAS3</name><cmt>Lake Barkley | Christmas trees | placed 2024</cmt><desc>Lake Barkley | Christmas trees | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.982418" lon="-88.162211"><name>XMAS4</name><cmt>Lake Barkley | Christmas trees | placed 2024</cmt><desc>Lake Barkley | Christmas trees | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.982387" lon="-88.163455"><name>STAK60</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.982187" lon="-88.162765"><name>STAK61</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.982128" lon="-88.150813"><name>BRSH32</name><cmt>Lake Barkley | brush | placed 2024</cmt><desc>Lake Barkley | brush | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.981757" lon="-88.162745"><name>STAK62</name><cmt>Lake Barkley | stakebed | placed 2021</cmt><desc>Lake Barkley | stakebed | placed 2021</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.980897" lon="-88.196085"><name>BRSH33</name><cmt>Lake Barkley | bouy/brush | placed 2024</cmt><desc>Lake Barkley | bouy/brush | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.980706" lon="-88.156054"><name>XMAS5</name><cmt>Lake Barkley | Christmas trees | placed 2025</cmt><desc>Lake Barkley | Christmas trees | placed 2025</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.980400" lon="-88.148103"><name>BRSH34</name><cmt>Lake Barkley | brush | placed 2024</cmt><desc>Lake Barkley | brush | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.979593" lon="-88.195392"><name>STAK63</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.978937" lon="-88.195575"><name>STAK64</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.978800" lon="-88.195351"><name>STAK65</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.978797" lon="-88.195885"><name>STAK66</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.977204" lon="-88.176642"><name>XMAS6</name><cmt>Lake Barkley | Christmas trees | placed 2025</cmt><desc>Lake Barkley | Christmas trees | placed 2025</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.976500" lon="-88.152429"><name>XMAS7</name><cmt>Lake Barkley | Christmas trees | placed 2025</cmt><desc>Lake Barkley | Christmas trees | placed 2025</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.975597" lon="-88.147803"><name>STAK67</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.974807" lon="-88.170275"><name>XMAS8</name><cmt>Lake Barkley | Christmas trees | placed 2025</cmt><desc>Lake Barkley | Christmas trees | placed 2025</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.974437" lon="-88.147235"><name>STAK68</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.974332" lon="-88.000847"><name>STAK69</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.974197" lon="-88.147275"><name>STAK70</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.974127" lon="-88.147735"><name>STAK71</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.973977" lon="-88.147565"><name>STAK72</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.973810" lon="-88.001345"><name>STAK73</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.973470" lon="-88.001546"><name>STAK74</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.972745" lon="-88.170514"><name>XMAS9</name><cmt>Lake Barkley | Christmas trees | placed 2019</cmt><desc>Lake Barkley | Christmas trees | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.972209" lon="-88.173747"><name>PVC1</name><cmt>Lake Barkley | plastic | placed 2020</cmt><desc>Lake Barkley | plastic | placed 2020</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.972203" lon="-88.172862"><name>PVC2</name><cmt>Lake Barkley | plastic | placed 2020</cmt><desc>Lake Barkley | plastic | placed 2020</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.972153" lon="-88.171796"><name>PVC3</name><cmt>Lake Barkley | plastic | placed 2020</cmt><desc>Lake Barkley | plastic | placed 2020</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.971767" lon="-88.014117"><name>BRSH35</name><cmt>Lake Barkley | brush | placed 2024</cmt><desc>Lake Barkley | brush | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.970399" lon="-88.016285"><name>BRSH36</name><cmt>Lake Barkley | brush | placed 2024</cmt><desc>Lake Barkley | brush | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.962927" lon="-88.003985"><name>STAK75</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.962927" lon="-88.003645"><name>STAK76</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.962867" lon="-88.003835"><name>STAK77</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.957577" lon="-87.997675"><name>STAK78</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.957433" lon="-88.037850"><name>BRSH37</name><cmt>Lake Barkley | brush | placed 2024</cmt><desc>Lake Barkley | brush | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.957074" lon="-88.005187"><name>BRSH38</name><cmt>Lake Barkley | bouy/brush | placed 2024</cmt><desc>Lake Barkley | bouy/brush | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.956787" lon="-88.053365"><name>STAK79</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.956687" lon="-88.053575"><name>STAK80</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.956647" lon="-88.054035"><name>STAK81</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.956647" lon="-88.053815"><name>STAK82</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.956567" lon="-88.054235"><name>STAK83</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.956467" lon="-88.054415"><name>STAK84</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.955647" lon="-88.043823"><name>BRSH39</name><cmt>Lake Barkley | bouy/brush | placed 2024</cmt><desc>Lake Barkley | bouy/brush | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.954300" lon="-88.011500"><name>BRSH40</name><cmt>Lake Barkley | brush | placed 2024</cmt><desc>Lake Barkley | brush | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.954096" lon="-88.011337"><name>BRSH41</name><cmt>Lake Barkley | brush | placed 2024</cmt><desc>Lake Barkley | brush | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.953845" lon="-88.010885"><name>BRSH42</name><cmt>Lake Barkley | brush | placed 2024</cmt><desc>Lake Barkley | brush | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.953657" lon="-88.010631"><name>BRSH43</name><cmt>Lake Barkley | brush | placed 2024</cmt><desc>Lake Barkley | brush | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.948801" lon="-88.000549"><name>STAK85</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.948083" lon="-88.000412"><name>STAK86</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.948067" lon="-87.999495"><name>STAK87</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.947876" lon="-87.999497"><name>STAK88</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.919760" lon="-87.979360"><name>STAK89</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.919700" lon="-87.980160"><name>STAK90</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.919640" lon="-87.979740"><name>STAK91</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.915967" lon="-87.989905"><name>PVC4</name><cmt>Lake Barkley | bouy/plastic | placed 2018</cmt><desc>Lake Barkley | bouy/plastic | placed 2018</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.915357" lon="-87.984175"><name>PVC5</name><cmt>Lake Barkley | bouy/plastic | placed 2018</cmt><desc>Lake Barkley | bouy/plastic | placed 2018</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.914710" lon="-87.980920"><name>STAK92</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.914110" lon="-87.980280"><name>STAK93</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.910320" lon="-87.983243"><name>STAK94</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.910029" lon="-87.983212"><name>STAK95</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.902080" lon="-87.975730"><name>STAK96</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.901960" lon="-87.975650"><name>STAK97</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.901724" lon="-87.976100"><name>STAK98</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.901206" lon="-87.976377"><name>STAK99</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.901170" lon="-87.982050"><name>STAK100</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.900400" lon="-87.982681"><name>STAK101</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.899205" lon="-87.975397"><name>STAK102</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.899030" lon="-87.975030"><name>STAK103</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.898550" lon="-87.974620"><name>STAK104</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.885724" lon="-88.012496"><name>BRSH44</name><cmt>Lake Barkley | brush | placed 2024</cmt><desc>Lake Barkley | brush | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.884380" lon="-88.018849"><name>XMAS10</name><cmt>Lake Barkley | Christmas trees | placed 2025</cmt><desc>Lake Barkley | Christmas trees | placed 2025</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.883823" lon="-88.012964"><name>BRSH45</name><cmt>Lake Barkley | bouy/brush | placed 2024</cmt><desc>Lake Barkley | bouy/brush | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.883111" lon="-88.010380"><name>BRSH46</name><cmt>Lake Barkley | brush | placed 2024</cmt><desc>Lake Barkley | brush | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.881637" lon="-88.021355"><name>STAK105</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.881483" lon="-88.021400"><name>STAK106</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.881477" lon="-88.021105"><name>STAK107</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.881455" lon="-88.020460"><name>STAK108</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.881317" lon="-88.020955"><name>STAK109</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.880637" lon="-88.008941"><name>BRSH47</name><cmt>Lake Barkley | brush | placed 2024</cmt><desc>Lake Barkley | brush | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.879570" lon="-88.014843"><name>STAK110</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.879377" lon="-87.932995"><name>STAK111</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.879137" lon="-88.010631"><name>BRSH48</name><cmt>Lake Barkley | brush | placed 2024</cmt><desc>Lake Barkley | brush | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.879097" lon="-87.932655"><name>STAK112</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.879017" lon="-87.932715"><name>STAK113</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.878817" lon="-87.932695"><name>STAK114</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.877659" lon="-88.019273"><name>STAK115</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.877495" lon="-88.018943"><name>STAK116</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.877475" lon="-88.019131"><name>STAK117</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.877351" lon="-88.019231"><name>STAK118</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.877309" lon="-88.018890"><name>STAK119</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.877264" lon="-88.019083"><name>STAK120</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.877007" lon="-88.021477"><name>STAK121</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.876173" lon="-88.013413"><name>STAK122</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.866585" lon="-88.006631"><name>XMAS11</name><cmt>Lake Barkley | Christmas trees | placed 2025</cmt><desc>Lake Barkley | Christmas trees | placed 2025</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.866411" lon="-87.954819"><name>STAK123</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.862917" lon="-87.885225"><name>STAK124</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.862880" lon="-88.005510"><name>BRSH49</name><cmt>Lake Barkley | brush | placed 2024</cmt><desc>Lake Barkley | brush | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.862850" lon="-88.011059"><name>XMAS12</name><cmt>Lake Barkley | Christmas trees | placed 2024</cmt><desc>Lake Barkley | Christmas trees | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.862697" lon="-87.885495"><name>STAK125</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.862687" lon="-88.008900"><name>XMAS13</name><cmt>Lake Barkley | Christmas trees | placed 2024</cmt><desc>Lake Barkley | Christmas trees | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.862427" lon="-87.885035"><name>STAK126</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.862234" lon="-88.014043"><name>PVC6</name><cmt>Lake Barkley | bouy/plastic | placed 2018</cmt><desc>Lake Barkley | bouy/plastic | placed 2018</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.861960" lon="-88.011140"><name>BRSH50</name><cmt>Lake Barkley | brush | placed 2024</cmt><desc>Lake Barkley | brush | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.861507" lon="-88.013565"><name>BRSH51</name><cmt>Lake Barkley | bouy/brush | placed 2025</cmt><desc>Lake Barkley | bouy/brush | placed 2025</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.860431" lon="-88.023863"><name>BRSH52</name><cmt>Lake Barkley | brush | placed 2024</cmt><desc>Lake Barkley | brush | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.860037" lon="-88.023053"><name>PVC7</name><cmt>Lake Barkley | bouy/plastic | placed 2018</cmt><desc>Lake Barkley | bouy/plastic | placed 2018</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.859770" lon="-87.994900"><name>BRSH53</name><cmt>Lake Barkley | brush | placed 2024</cmt><desc>Lake Barkley | brush | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.858991" lon="-88.015929"><name>BRSH54</name><cmt>Lake Barkley | brush | placed 2024</cmt><desc>Lake Barkley | brush | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.858860" lon="-87.998630"><name>BRSH55</name><cmt>Lake Barkley | brush | placed 2024</cmt><desc>Lake Barkley | brush | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.858620" lon="-87.920810"><name>BRSH56</name><cmt>Lake Barkley | brush | placed 2018</cmt><desc>Lake Barkley | brush | placed 2018</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.858212" lon="-87.904444"><name>BRSH57</name><cmt>Lake Barkley | bouy/brush | placed 2024</cmt><desc>Lake Barkley | bouy/brush | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.858060" lon="-87.998370"><name>BRSH58</name><cmt>Lake Barkley | brush | placed 2024</cmt><desc>Lake Barkley | brush | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.858020" lon="-88.018502"><name>BRSH59</name><cmt>Lake Barkley | brush | placed 2024</cmt><desc>Lake Barkley | brush | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.857876" lon="-88.020852"><name>BRSH60</name><cmt>Lake Barkley | brush | placed 2024</cmt><desc>Lake Barkley | brush | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.857453" lon="-88.009110"><name>XMAS14</name><cmt>Lake Barkley | Christmas trees | placed 2024</cmt><desc>Lake Barkley | Christmas trees | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.856830" lon="-87.998890"><name>BRSH61</name><cmt>Lake Barkley | brush | placed 2024</cmt><desc>Lake Barkley | brush | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.853997" lon="-88.000440"><name>BRSH62</name><cmt>Lake Barkley | bouy/brush | placed 2024</cmt><desc>Lake Barkley | bouy/brush | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.853437" lon="-87.952001"><name>BRSH63</name><cmt>Lake Barkley | bouy/brush | placed 2024</cmt><desc>Lake Barkley | bouy/brush | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.851757" lon="-87.997570"><name>XMAS15</name><cmt>Lake Barkley | Christmas trees | placed 2024</cmt><desc>Lake Barkley | Christmas trees | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.850676" lon="-88.004966"><name>STAK127</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.850640" lon="-87.928670"><name>BRSH64</name><cmt>Lake Barkley | bouy/brush | placed 2024</cmt><desc>Lake Barkley | bouy/brush | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.850380" lon="-88.004579"><name>STAK128</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.850369" lon="-88.005146"><name>STAK129</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.849850" lon="-88.004468"><name>STAK130</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.849840" lon="-88.004988"><name>STAK131</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.849656" lon="-88.004652"><name>STAK132</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.849245" lon="-87.928935"><name>STAK133</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.848869" lon="-87.927828"><name>STAK134</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.848787" lon="-87.927525"><name>STAK135</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.848080" lon="-87.938767"><name>STAK136</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.847558" lon="-87.938821"><name>STAK137</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.847377" lon="-87.938875"><name>STAK138</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.847221" lon="-87.939507"><name>STAK139</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.846935" lon="-87.939161"><name>STAK140</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.836126" lon="-87.937703"><name>STAK141</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.835866" lon="-87.937907"><name>STAK142</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.835667" lon="-87.937095"><name>STAK143</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.807967" lon="-87.962895"><name>BRSH65</name><cmt>Lake Barkley | bouy/brush | placed 2024</cmt><desc>Lake Barkley | bouy/brush | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.802267" lon="-87.948155"><name>STAK144</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.801767" lon="-87.949065"><name>STAK145</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.801125" lon="-87.950150"><name>STAK146</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.800945" lon="-87.950382"><name>STAK147</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.800860" lon="-87.950585"><name>STAK148</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.800826" lon="-87.950934"><name>STAK149</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.800758" lon="-87.951215"><name>STAK150</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.797027" lon="-87.999036"><name>STAK151</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.796035" lon="-87.998310"><name>XMAS16</name><cmt>Lake Barkley | Christmas trees | placed 2024</cmt><desc>Lake Barkley | Christmas trees | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.795510" lon="-87.997773"><name>STAK152</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.795049" lon="-88.000811"><name>STAK153</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.794983" lon="-88.000422"><name>STAK154</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.794862" lon="-88.000371"><name>STAK155</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.794292" lon="-87.998597"><name>BRSH66</name><cmt>Lake Barkley | bouy/brush | placed 2024</cmt><desc>Lake Barkley | bouy/brush | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.792527" lon="-87.999725"><name>STAK156</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.792477" lon="-88.000535"><name>STAK157</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.792477" lon="-87.999935"><name>STAK158</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.792467" lon="-88.000175"><name>STAK159</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.792437" lon="-88.000760"><name>STAK160</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.792417" lon="-88.001105"><name>STAK161</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.792202" lon="-87.999704"><name>XMAS17</name><cmt>Lake Barkley | Christmas trees | placed 2024</cmt><desc>Lake Barkley | Christmas trees | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.791919" lon="-87.998994"><name>XMAS18</name><cmt>Lake Barkley | Christmas trees | placed 2024</cmt><desc>Lake Barkley | Christmas trees | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.791077" lon="-87.956705"><name>STAK162</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.790807" lon="-87.956785"><name>STAK163</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.790567" lon="-87.956895"><name>STAK164</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.789667" lon="-87.963483"><name>BRSH67</name><cmt>Lake Barkley | bouy/brush | placed 2024</cmt><desc>Lake Barkley | bouy/brush | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.749337" lon="-87.931535"><name>STAK165</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.749195" lon="-87.931742"><name>STAK166</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.748057" lon="-87.953395"><name>STAK167</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.748027" lon="-87.953405"><name>STAK168</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.747997" lon="-87.944205"><name>STAK169</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.747867" lon="-87.944205"><name>STAK170</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.747288" lon="-87.944080"><name>STAK171</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.746634" lon="-87.920902"><name>STAK172</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.746429" lon="-87.920090"><name>STAK173</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.746321" lon="-87.921902"><name>STAK174</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.745998" lon="-87.922330"><name>STAK175</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.745788" lon="-87.922793"><name>STAK176</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.744454" lon="-87.926904"><name>STAK177</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.744448" lon="-87.927139"><name>STAK178</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.744407" lon="-87.939665"><name>BRSH68</name><cmt>Lake Barkley | bouy/brush | placed 2024</cmt><desc>Lake Barkley | bouy/brush | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.742789" lon="-87.958481"><name>STAK179</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.742187" lon="-87.944655"><name>BRSH69</name><cmt>Lake Barkley | bouy/brush | placed 2024</cmt><desc>Lake Barkley | bouy/brush | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.739345" lon="-87.941610"><name>STAK180</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.722953" lon="-87.986372"><name>STAK181</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.721896" lon="-87.988154"><name>STAK182</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.721675" lon="-87.988223"><name>STAK183</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.721573" lon="-87.986822"><name>STAK184</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.721494" lon="-87.987856"><name>STAK185</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.721454" lon="-87.988207"><name>STAK186</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.721195" lon="-87.988114"><name>STAK187</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.719860" lon="-87.980571"><name>BRSH70</name><cmt>Lake Barkley | brush | placed 2024</cmt><desc>Lake Barkley | brush | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.715252" lon="-87.980693"><name>BRSH71</name><cmt>Lake Barkley | bouy/brush | placed 2024</cmt><desc>Lake Barkley | bouy/brush | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.704353" lon="-87.973344"><name>STAK188</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.704224" lon="-87.973801"><name>STAK189</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.704149" lon="-87.974407"><name>STAK190</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.704050" lon="-87.973088"><name>STAK191</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.703969" lon="-87.973773"><name>STAK192</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.703813" lon="-87.974397"><name>STAK193</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.703648" lon="-87.974252"><name>STAK194</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.703316" lon="-87.973927"><name>STAK195</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.690792" lon="-87.892971"><name>STAK196</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.690620" lon="-87.893400"><name>STAK197</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.690540" lon="-87.893239"><name>STAK198</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.690477" lon="-87.893655"><name>STAK199</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.689066" lon="-87.895667"><name>STAK200</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.688795" lon="-87.895568"><name>STAK201</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.688430" lon="-87.895240"><name>STAK202</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.685737" lon="-87.958179"><name>STAK203</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.685623" lon="-87.958500"><name>STAK204</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.685360" lon="-87.959106"><name>STAK205</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.685213" lon="-87.959107"><name>STAK206</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.685081" lon="-87.958823"><name>STAK207</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.684947" lon="-87.958946"><name>STAK208</name><cmt>Lake Barkley | stakebed | placed 2024</cmt><desc>Lake Barkley | stakebed | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.684923" lon="-87.900815"><name>BRSH72</name><cmt>Lake Barkley | bouy/brush | placed 2024</cmt><desc>Lake Barkley | bouy/brush | placed 2024</desc><sym>Fishing Area</sym></wpt>
 </gpx>

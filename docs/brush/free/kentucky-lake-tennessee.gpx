@@ -1,14 +1,181 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Flores Fishing" xmlns="http://www.topografix.com/GPX/1/1">
-<metadata><name>Kentucky Lake free sample</name></metadata>
-<wpt lat="36.417107" lon="-88.121855"><name>STAK17</name><desc>Kentucky Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="36.390673" lon="-88.094755"><name>STAK19</name><desc>Kentucky Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="36.359557" lon="-88.136472"><name>STAK32</name><desc>Kentucky Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="36.323257" lon="-88.118355"><name>XMAS7-15F</name><desc>Kentucky Lake | Christmas Tree</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="36.189857" lon="-87.952705"><name>STAK58</name><desc>Kentucky Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="36.185940" lon="-87.960222"><name>STAK60</name><desc>Kentucky Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="35.915740" lon="-87.932072"><name>STAK102</name><desc>Kentucky Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="35.831540" lon="-87.980422"><name>STAK113</name><desc>Kentucky Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="35.773557" lon="-87.973055"><name>STAK116</name><desc>Kentucky Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="35.773373" lon="-87.973989"><name>XMAS27-15F</name><desc>Kentucky Lake | Christmas Tree</desc><sym>Fishing Area</sym></wpt>
+<metadata><name>Kentucky Lake</name></metadata>
+<wpt lat="36.528924" lon="-88.007222"><name>STAK1</name><cmt>Kentucky Lake | Stake Bed | Panther Creek</cmt><desc>Kentucky Lake | Stake Bed | Panther Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.523274" lon="-88.012272"><name>XMAS1-15F</name><cmt>Kentucky Lake | Christmas Tree | 15 ft | Panther Bay</cmt><desc>Kentucky Lake | Christmas Tree | 15 ft | Panther Bay</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.522557" lon="-88.008372"><name>STAK2</name><cmt>Kentucky Lake | Stake Bed | Panther Creek</cmt><desc>Kentucky Lake | Stake Bed | Panther Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.520157" lon="-88.001422"><name>STAK3</name><cmt>Kentucky Lake | Stake Bed | Panther Creek</cmt><desc>Kentucky Lake | Stake Bed | Panther Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.519974" lon="-88.024455"><name>STAK4</name><cmt>Kentucky Lake | Stake Bed | Panther Creek</cmt><desc>Kentucky Lake | Stake Bed | Panther Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.519590" lon="-88.019055"><name>STAK5</name><cmt>Kentucky Lake | Stake Bed | Panther Creek</cmt><desc>Kentucky Lake | Stake Bed | Panther Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.519274" lon="-88.022505"><name>STAK6</name><cmt>Kentucky Lake | Stake Bed | Panther Creek</cmt><desc>Kentucky Lake | Stake Bed | Panther Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.518874" lon="-88.015605"><name>STAK7</name><cmt>Kentucky Lake | Stake Bed | Panther Creek</cmt><desc>Kentucky Lake | Stake Bed | Panther Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.518757" lon="-88.017705"><name>STAK8</name><cmt>Kentucky Lake | Stake Bed | Panther Creek</cmt><desc>Kentucky Lake | Stake Bed | Panther Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.518290" lon="-88.016955"><name>STAK9</name><cmt>Kentucky Lake | Stake Bed | Panther Creek</cmt><desc>Kentucky Lake | Stake Bed | Panther Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.518024" lon="-88.015255"><name>STAK10</name><cmt>Kentucky Lake | Stake Bed | Panther Creek</cmt><desc>Kentucky Lake | Stake Bed | Panther Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.481540" lon="-88.038672"><name>STAK11</name><cmt>Kentucky Lake | Stake Bed | Piney</cmt><desc>Kentucky Lake | Stake Bed | Piney</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.480524" lon="-88.041205"><name>XMAS2-15F</name><cmt>Kentucky Lake | Christmas Tree | 15 ft | Piney's</cmt><desc>Kentucky Lake | Christmas Tree | 15 ft | Piney's</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.480424" lon="-88.041722"><name>STAK12</name><cmt>Kentucky Lake | Stake Bed | Piney</cmt><desc>Kentucky Lake | Stake Bed | Piney</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.479340" lon="-88.039022"><name>STAK13</name><cmt>Kentucky Lake | Stake Bed | Piney</cmt><desc>Kentucky Lake | Stake Bed | Piney</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.428157" lon="-88.101172"><name>STAK14</name><cmt>Kentucky Lake | Stake Bed | Eagle Creek North</cmt><desc>Kentucky Lake | Stake Bed | Eagle Creek North</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.423257" lon="-88.117689"><name>STAK15</name><cmt>Kentucky Lake | Stake Bed | Eagle Creek North</cmt><desc>Kentucky Lake | Stake Bed | Eagle Creek North</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.419173" lon="-88.118839"><name>STAK16</name><cmt>Kentucky Lake | Stake Bed | Eagle Creek North</cmt><desc>Kentucky Lake | Stake Bed | Eagle Creek North</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.417107" lon="-88.121855"><name>STAK17</name><cmt>Kentucky Lake | Stake Bed | Eagle Creek North</cmt><desc>Kentucky Lake | Stake Bed | Eagle Creek North</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.416123" lon="-88.092439"><name>XMAS3-15F</name><cmt>Kentucky Lake | Christmas Tree | 15 ft | Little Eagle</cmt><desc>Kentucky Lake | Christmas Tree | 15 ft | Little Eagle</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.396190" lon="-88.104105"><name>STAK18</name><cmt>Kentucky Lake | Stake Bed | Little Sulphur</cmt><desc>Kentucky Lake | Stake Bed | Little Sulphur</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.395040" lon="-88.099172"><name>XMAS4-15F</name><cmt>Kentucky Lake | Christmas Tree | 15 ft | Little Sulphur</cmt><desc>Kentucky Lake | Christmas Tree | 15 ft | Little Sulphur</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.390673" lon="-88.094755"><name>STAK19</name><cmt>Kentucky Lake | Stake Bed | Little Sulphur</cmt><desc>Kentucky Lake | Stake Bed | Little Sulphur</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.376023" lon="-87.966322"><name>STAK20</name><cmt>Kentucky Lake | Stake Bed | Leatherwood Creek</cmt><desc>Kentucky Lake | Stake Bed | Leatherwood Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.374423" lon="-87.973455"><name>STAK21</name><cmt>Kentucky Lake | Stake Bed | Leatherwood Creek</cmt><desc>Kentucky Lake | Stake Bed | Leatherwood Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.373757" lon="-87.975539"><name>STAK22</name><cmt>Kentucky Lake | Stake Bed | Leatherwood Creek</cmt><desc>Kentucky Lake | Stake Bed | Leatherwood Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.370590" lon="-87.978955"><name>STAK23</name><cmt>Kentucky Lake | Stake Bed | Leatherwood Creek</cmt><desc>Kentucky Lake | Stake Bed | Leatherwood Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.370173" lon="-87.980039"><name>STAK24</name><cmt>Kentucky Lake | Stake Bed | Leatherwood Creek</cmt><desc>Kentucky Lake | Stake Bed | Leatherwood Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.369373" lon="-88.124005"><name>PALT1</name><cmt>Kentucky Lake | Pallet Bed | Mansard Island</cmt><desc>Kentucky Lake | Pallet Bed | Mansard Island</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.368073" lon="-87.984889"><name>STAK25</name><cmt>Kentucky Lake | Stake Bed | Leatherwood Creek</cmt><desc>Kentucky Lake | Stake Bed | Leatherwood Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.367373" lon="-88.119855"><name>STAK26</name><cmt>Kentucky Lake | Stake Bed | Mansard Island</cmt><desc>Kentucky Lake | Stake Bed | Mansard Island</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.367190" lon="-87.984655"><name>STAK27</name><cmt>Kentucky Lake | Stake Bed | Leatherwood Creek</cmt><desc>Kentucky Lake | Stake Bed | Leatherwood Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.366323" lon="-88.125172"><name>STAK28</name><cmt>Kentucky Lake | Stake Bed | Mansard Island</cmt><desc>Kentucky Lake | Stake Bed | Mansard Island</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.366290" lon="-87.983905"><name>STAK29</name><cmt>Kentucky Lake | Stake Bed | Leatherwood Creek</cmt><desc>Kentucky Lake | Stake Bed | Leatherwood Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.365673" lon="-88.119555"><name>XMAS5-15F</name><cmt>Kentucky Lake | Christmas Tree | 15 ft | Mansard</cmt><desc>Kentucky Lake | Christmas Tree | 15 ft | Mansard</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.360740" lon="-88.137222"><name>STAK30</name><cmt>Kentucky Lake | Stake Bed | Swamp Creek</cmt><desc>Kentucky Lake | Stake Bed | Swamp Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.360657" lon="-88.136139"><name>STAK31</name><cmt>Kentucky Lake | Stake Bed | Swamp Creek</cmt><desc>Kentucky Lake | Stake Bed | Swamp Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.359557" lon="-88.136472"><name>STAK32</name><cmt>Kentucky Lake | Stake Bed | Swamp Creek</cmt><desc>Kentucky Lake | Stake Bed | Swamp Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.353857" lon="-88.121305"><name>XMAS6-15F</name><cmt>Kentucky Lake | Christmas Tree | 15 ft | Swamp</cmt><desc>Kentucky Lake | Christmas Tree | 15 ft | Swamp</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.329090" lon="-88.130139"><name>STAK33</name><cmt>Kentucky Lake | Stake Bed | West Sandy</cmt><desc>Kentucky Lake | Stake Bed | West Sandy</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.329007" lon="-88.006305"><name>SPOT1</name><cmt>Kentucky Lake | Lick Creek</cmt><desc>Kentucky Lake | Lick Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.325423" lon="-88.135405"><name>STAK34</name><cmt>Kentucky Lake | Stake Bed | West Sandy</cmt><desc>Kentucky Lake | Stake Bed | West Sandy</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.325207" lon="-88.140439"><name>STAK35</name><cmt>Kentucky Lake | Stake Bed | West Sandy</cmt><desc>Kentucky Lake | Stake Bed | West Sandy</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.323257" lon="-88.118355"><name>XMAS7-15F</name><cmt>Kentucky Lake | Christmas Tree | 15 ft | West Sandy</cmt><desc>Kentucky Lake | Christmas Tree | 15 ft | West Sandy</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.322623" lon="-88.109372"><name>XMAS8-15F</name><cmt>Kentucky Lake | Christmas Tree | 15 ft | West Sandy</cmt><desc>Kentucky Lake | Christmas Tree | 15 ft | West Sandy</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.322073" lon="-88.119289"><name>STAK36</name><cmt>Kentucky Lake | Stake Bed | West Sandy</cmt><desc>Kentucky Lake | Stake Bed | West Sandy</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.321757" lon="-88.125589"><name>STAK37</name><cmt>Kentucky Lake | Stake Bed | West Sandy</cmt><desc>Kentucky Lake | Stake Bed | West Sandy</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.321273" lon="-88.124622"><name>STAK38</name><cmt>Kentucky Lake | Stake Bed | West Sandy</cmt><desc>Kentucky Lake | Stake Bed | West Sandy</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.318790" lon="-88.139422"><name>STAK39</name><cmt>Kentucky Lake | Stake Bed | West Sandy</cmt><desc>Kentucky Lake | Stake Bed | West Sandy</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.316690" lon="-88.137339"><name>XMAS9-15F</name><cmt>Kentucky Lake | Christmas Tree | 15 ft | West Sandy</cmt><desc>Kentucky Lake | Christmas Tree | 15 ft | West Sandy</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.316207" lon="-88.128622"><name>STAK40</name><cmt>Kentucky Lake | Stake Bed | West Sandy</cmt><desc>Kentucky Lake | Stake Bed | West Sandy</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.312973" lon="-88.143322"><name>STAK41</name><cmt>Kentucky Lake | Stake Bed | West Sandy</cmt><desc>Kentucky Lake | Stake Bed | West Sandy</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.311873" lon="-88.142172"><name>STAK42</name><cmt>Kentucky Lake | Stake Bed | West Sandy</cmt><desc>Kentucky Lake | Stake Bed | West Sandy</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.310757" lon="-88.143255"><name>STAK43</name><cmt>Kentucky Lake | Stake Bed | West Sandy</cmt><desc>Kentucky Lake | Stake Bed | West Sandy</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.309457" lon="-88.143905"><name>STAK44</name><cmt>Kentucky Lake | Stake Bed | West Sandy</cmt><desc>Kentucky Lake | Stake Bed | West Sandy</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.308173" lon="-88.143722"><name>XMAS10-15F</name><cmt>Kentucky Lake | Christmas Tree | 15 ft | West Sandy</cmt><desc>Kentucky Lake | Christmas Tree | 15 ft | West Sandy</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.306857" lon="-87.927305"><name>STAK45</name><cmt>Kentucky Lake | Stake Bed | Cane Creek</cmt><desc>Kentucky Lake | Stake Bed | Cane Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.306390" lon="-88.145789"><name>STAK46</name><cmt>Kentucky Lake | Stake Bed | West Sandy</cmt><desc>Kentucky Lake | Stake Bed | West Sandy</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.305157" lon="-87.926872"><name>STAK47</name><cmt>Kentucky Lake | Stake Bed | Cane Creek</cmt><desc>Kentucky Lake | Stake Bed | Cane Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.304823" lon="-87.925372"><name>STAK48</name><cmt>Kentucky Lake | Stake Bed | Cane Creek</cmt><desc>Kentucky Lake | Stake Bed | Cane Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.304573" lon="-88.143722"><name>XMAS11-15F</name><cmt>Kentucky Lake | Christmas Tree | 15 ft | West Sandy</cmt><desc>Kentucky Lake | Christmas Tree | 15 ft | West Sandy</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.303973" lon="-88.137422"><name>STAK49</name><cmt>Kentucky Lake | Stake Bed | West Sandy</cmt><desc>Kentucky Lake | Stake Bed | West Sandy</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.303190" lon="-88.138122"><name>STAK50</name><cmt>Kentucky Lake | Stake Bed | West Sandy</cmt><desc>Kentucky Lake | Stake Bed | West Sandy</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.302723" lon="-87.942072"><name>XMAS12-15F</name><cmt>Kentucky Lake | Christmas Tree | 15 ft | Cane Creek</cmt><desc>Kentucky Lake | Christmas Tree | 15 ft | Cane Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.300990" lon="-87.927305"><name>STAK51</name><cmt>Kentucky Lake | Stake Bed | Cane Creek</cmt><desc>Kentucky Lake | Stake Bed | Cane Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.299040" lon="-87.935655"><name>STAK52</name><cmt>Kentucky Lake | Stake Bed | Cane Creek</cmt><desc>Kentucky Lake | Stake Bed | Cane Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.280857" lon="-87.969822"><name>STAK53</name><cmt>Kentucky Lake | Stake Bed | Bass Bay</cmt><desc>Kentucky Lake | Stake Bed | Bass Bay</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.280607" lon="-87.971039"><name>STAK54</name><cmt>Kentucky Lake | Stake Bed | Bass Bay</cmt><desc>Kentucky Lake | Stake Bed | Bass Bay</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.280307" lon="-87.967122"><name>STAK55</name><cmt>Kentucky Lake | Stake Bed | Bass Bay</cmt><desc>Kentucky Lake | Stake Bed | Bass Bay</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.280273" lon="-87.968339"><name>STAK56</name><cmt>Kentucky Lake | Stake Bed | Bass Bay</cmt><desc>Kentucky Lake | Stake Bed | Bass Bay</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.279223" lon="-87.968055"><name>XMAS13-15F</name><cmt>Kentucky Lake | Christmas Tree | 15 ft | Bass Bay</cmt><desc>Kentucky Lake | Christmas Tree | 15 ft | Bass Bay</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.190207" lon="-87.951772"><name>STAK57</name><cmt>Kentucky Lake | Stake Bed | Sulphur Creek</cmt><desc>Kentucky Lake | Stake Bed | Sulphur Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.189857" lon="-87.952705"><name>STAK58</name><cmt>Kentucky Lake | Stake Bed | Sulphur Creek</cmt><desc>Kentucky Lake | Stake Bed | Sulphur Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.186907" lon="-87.960055"><name>STAK59</name><cmt>Kentucky Lake | Stake Bed | Sulphur Creek</cmt><desc>Kentucky Lake | Stake Bed | Sulphur Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.185940" lon="-87.960222"><name>STAK60</name><cmt>Kentucky Lake | Stake Bed | Sulphur Creek</cmt><desc>Kentucky Lake | Stake Bed | Sulphur Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.183490" lon="-87.955089"><name>STAK61</name><cmt>Kentucky Lake | Stake Bed | Sulphur Creek</cmt><desc>Kentucky Lake | Stake Bed | Sulphur Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.183307" lon="-87.953305"><name>STAK62</name><cmt>Kentucky Lake | Stake Bed | Sulphur Creek</cmt><desc>Kentucky Lake | Stake Bed | Sulphur Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.183240" lon="-87.952505"><name>STAK63</name><cmt>Kentucky Lake | Stake Bed | Sulphur Creek</cmt><desc>Kentucky Lake | Stake Bed | Sulphur Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.183190" lon="-87.951422"><name>STAK64</name><cmt>Kentucky Lake | Stake Bed | Sulphur Creek</cmt><desc>Kentucky Lake | Stake Bed | Sulphur Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.183123" lon="-87.950305"><name>STAK65</name><cmt>Kentucky Lake | Stake Bed | Sulphur Creek</cmt><desc>Kentucky Lake | Stake Bed | Sulphur Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.183107" lon="-87.959239"><name>STAK66</name><cmt>Kentucky Lake | Stake Bed | Sulphur Creek</cmt><desc>Kentucky Lake | Stake Bed | Sulphur Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.173757" lon="-87.890555"><name>STAK67</name><cmt>Kentucky Lake | Stake Bed | Big Richland Creek</cmt><desc>Kentucky Lake | Stake Bed | Big Richland Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.169823" lon="-87.889189"><name>STAK68</name><cmt>Kentucky Lake | Stake Bed | Big Richland Creek</cmt><desc>Kentucky Lake | Stake Bed | Big Richland Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.169257" lon="-87.891455"><name>STAK69</name><cmt>Kentucky Lake | Stake Bed | Big Richland Creek</cmt><desc>Kentucky Lake | Stake Bed | Big Richland Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.168740" lon="-87.893072"><name>STAK70</name><cmt>Kentucky Lake | Stake Bed | Big Richland Creek</cmt><desc>Kentucky Lake | Stake Bed | Big Richland Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.168557" lon="-87.903705"><name>XMAS14-15F</name><cmt>Kentucky Lake | Christmas Tree | 15 ft | Richland Creek</cmt><desc>Kentucky Lake | Christmas Tree | 15 ft | Richland Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.162523" lon="-87.903589"><name>XMAS15-15F</name><cmt>Kentucky Lake | Christmas Tree | 15 ft | Richland Creek</cmt><desc>Kentucky Lake | Christmas Tree | 15 ft | Richland Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.162240" lon="-87.904439"><name>STAK71</name><cmt>Kentucky Lake | Stake Bed | Little Richland Creek</cmt><desc>Kentucky Lake | Stake Bed | Little Richland Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.161207" lon="-87.896405"><name>STAK72</name><cmt>Kentucky Lake | Stake Bed | Little Richland Creek</cmt><desc>Kentucky Lake | Stake Bed | Little Richland Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.160273" lon="-87.897539"><name>STAK73</name><cmt>Kentucky Lake | Stake Bed | Little Richland Creek</cmt><desc>Kentucky Lake | Stake Bed | Little Richland Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.159690" lon="-87.900589"><name>STAK74</name><cmt>Kentucky Lake | Stake Bed | Little Richland Creek</cmt><desc>Kentucky Lake | Stake Bed | Little Richland Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.158640" lon="-87.938355"><name>XMAS16-15F</name><cmt>Kentucky Lake | Christmas Tree | 15 ft | Harmon Creek</cmt><desc>Kentucky Lake | Christmas Tree | 15 ft | Harmon Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.157823" lon="-87.937039"><name>XMAS17-15F</name><cmt>Kentucky Lake | Christmas Tree | 15 ft | Harmon Creek</cmt><desc>Kentucky Lake | Christmas Tree | 15 ft | Harmon Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.155440" lon="-87.944389"><name>PALT2</name><cmt>Kentucky Lake | Pallet Bed | Harmon Creek</cmt><desc>Kentucky Lake | Pallet Bed | Harmon Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.154190" lon="-87.945355"><name>PALT3</name><cmt>Kentucky Lake | Pallet Bed | Harmon Creek</cmt><desc>Kentucky Lake | Pallet Bed | Harmon Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.152690" lon="-87.945405"><name>PALT4</name><cmt>Kentucky Lake | Pallet Bed | Harmon Creek</cmt><desc>Kentucky Lake | Pallet Bed | Harmon Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.151840" lon="-87.945222"><name>PALT5</name><cmt>Kentucky Lake | Pallet Bed | Harmon Creek</cmt><desc>Kentucky Lake | Pallet Bed | Harmon Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.150990" lon="-87.946322"><name>PALT6</name><cmt>Kentucky Lake | Pallet Bed | Harmon Creek</cmt><desc>Kentucky Lake | Pallet Bed | Harmon Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.149890" lon="-87.945189"><name>PALT7</name><cmt>Kentucky Lake | Pallet Bed | Harmon Creek</cmt><desc>Kentucky Lake | Pallet Bed | Harmon Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.068440" lon="-87.955555"><name>XMAS18-15F</name><cmt>Kentucky Lake | Christmas Tree | 15 ft | Trace Creek</cmt><desc>Kentucky Lake | Christmas Tree | 15 ft | Trace Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.068223" lon="-87.954272"><name>XMAS19-15F</name><cmt>Kentucky Lake | Christmas Tree | 15 ft | Trace Creek</cmt><desc>Kentucky Lake | Christmas Tree | 15 ft | Trace Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.066890" lon="-87.959789"><name>STAK75</name><cmt>Kentucky Lake | Stake Bed | Trace Creek</cmt><desc>Kentucky Lake | Stake Bed | Trace Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.062273" lon="-87.963022"><name>STAK76</name><cmt>Kentucky Lake | Stake Bed | Trace Creek</cmt><desc>Kentucky Lake | Stake Bed | Trace Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.062123" lon="-87.960772"><name>STAK77</name><cmt>Kentucky Lake | Stake Bed | Trace Creek</cmt><desc>Kentucky Lake | Stake Bed | Trace Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.061657" lon="-87.959105"><name>STAK78</name><cmt>Kentucky Lake | Stake Bed | Trace Creek</cmt><desc>Kentucky Lake | Stake Bed | Trace Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.061423" lon="-87.952905"><name>STAK79</name><cmt>Kentucky Lake | Stake Bed | Trace Creek</cmt><desc>Kentucky Lake | Stake Bed | Trace Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.061307" lon="-87.955639"><name>STAK80</name><cmt>Kentucky Lake | Stake Bed | Trace Creek</cmt><desc>Kentucky Lake | Stake Bed | Trace Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.061257" lon="-88.018055"><name>STAK81</name><cmt>Kentucky Lake | Stake Bed | Beaver Dam Creek</cmt><desc>Kentucky Lake | Stake Bed | Beaver Dam Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.056540" lon="-88.013772"><name>STAK82</name><cmt>Kentucky Lake | Stake Bed | Beaver Dam Creek</cmt><desc>Kentucky Lake | Stake Bed | Beaver Dam Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.053073" lon="-88.008222"><name>STAK83</name><cmt>Kentucky Lake | Stake Bed | Beaver Dam Creek</cmt><desc>Kentucky Lake | Stake Bed | Beaver Dam Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.051173" lon="-88.009922"><name>XMAS20-15F</name><cmt>Kentucky Lake | Christmas Tree | 15 ft | Beaverdam Creek</cmt><desc>Kentucky Lake | Christmas Tree | 15 ft | Beaverdam Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.050623" lon="-88.010322"><name>XMAS21-15F</name><cmt>Kentucky Lake | Christmas Tree | 15 ft | Beaverdam Creek</cmt><desc>Kentucky Lake | Christmas Tree | 15 ft | Beaverdam Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.042023" lon="-88.014455"><name>STAK84</name><cmt>Kentucky Lake | Stake Bed | Cypress Creek</cmt><desc>Kentucky Lake | Stake Bed | Cypress Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.016390" lon="-87.993805"><name>STAK85</name><cmt>Kentucky Lake | Stake Bed | Indian Creek</cmt><desc>Kentucky Lake | Stake Bed | Indian Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.015940" lon="-87.993189"><name>STAK86</name><cmt>Kentucky Lake | Stake Bed | Indian Creek</cmt><desc>Kentucky Lake | Stake Bed | Indian Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.015540" lon="-87.993805"><name>STAK87</name><cmt>Kentucky Lake | Stake Bed | Indian Creek</cmt><desc>Kentucky Lake | Stake Bed | Indian Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.014807" lon="-87.989572"><name>STAK88</name><cmt>Kentucky Lake | Stake Bed | Indian Creek</cmt><desc>Kentucky Lake | Stake Bed | Indian Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.014473" lon="-87.991372"><name>STAK89</name><cmt>Kentucky Lake | Stake Bed | Indian Creek</cmt><desc>Kentucky Lake | Stake Bed | Indian Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.014040" lon="-87.989822"><name>STAK90</name><cmt>Kentucky Lake | Stake Bed | Indian Creek</cmt><desc>Kentucky Lake | Stake Bed | Indian Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.009990" lon="-87.987539"><name>STAK91</name><cmt>Kentucky Lake | Stake Bed | Indian Creek</cmt><desc>Kentucky Lake | Stake Bed | Indian Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.979090" lon="-88.038689"><name>XMAS22-15F</name><cmt>Kentucky Lake | Christmas Tree | 15 ft | Birdsong Creek</cmt><desc>Kentucky Lake | Christmas Tree | 15 ft | Birdsong Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.971473" lon="-88.053055"><name>STAK92</name><cmt>Kentucky Lake | Stake Bed | Birdsong Creek</cmt><desc>Kentucky Lake | Stake Bed | Birdsong Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.970323" lon="-88.054755"><name>XMAS23-15F</name><cmt>Kentucky Lake | Christmas Tree | 15 ft | Birdsong Creek</cmt><desc>Kentucky Lake | Christmas Tree | 15 ft | Birdsong Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.969240" lon="-88.051422"><name>STAK93</name><cmt>Kentucky Lake | Stake Bed | Birdsong Creek</cmt><desc>Kentucky Lake | Stake Bed | Birdsong Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.969090" lon="-88.054089"><name>XMAS24-15F</name><cmt>Kentucky Lake | Christmas Tree | 15 ft | Birdsong Creek</cmt><desc>Kentucky Lake | Christmas Tree | 15 ft | Birdsong Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.968773" lon="-88.057489"><name>STAK94</name><cmt>Kentucky Lake | Stake Bed | Birdsong Creek</cmt><desc>Kentucky Lake | Stake Bed | Birdsong Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.968307" lon="-88.050322"><name>STAK95</name><cmt>Kentucky Lake | Stake Bed | Birdsong Creek</cmt><desc>Kentucky Lake | Stake Bed | Birdsong Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.967040" lon="-88.059489"><name>STAK96</name><cmt>Kentucky Lake | Stake Bed | Birdsong Creek</cmt><desc>Kentucky Lake | Stake Bed | Birdsong Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.966907" lon="-88.052955"><name>STAK97</name><cmt>Kentucky Lake | Stake Bed | Birdsong Creek</cmt><desc>Kentucky Lake | Stake Bed | Birdsong Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.921473" lon="-87.952139"><name>STAK98</name><cmt>Kentucky Lake | Stake Bed | Eagle Creek South</cmt><desc>Kentucky Lake | Stake Bed | Eagle Creek South</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.919940" lon="-87.954272"><name>STAK99</name><cmt>Kentucky Lake | Stake Bed | Eagle Creek South</cmt><desc>Kentucky Lake | Stake Bed | Eagle Creek South</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.917723" lon="-87.953622"><name>STAK100</name><cmt>Kentucky Lake | Stake Bed | Eagle Creek South</cmt><desc>Kentucky Lake | Stake Bed | Eagle Creek South</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.917090" lon="-87.936605"><name>STAK101</name><cmt>Kentucky Lake | Stake Bed | Eagle Creek South</cmt><desc>Kentucky Lake | Stake Bed | Eagle Creek South</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.915740" lon="-87.932072"><name>STAK102</name><cmt>Kentucky Lake | Stake Bed | Eagle Creek South</cmt><desc>Kentucky Lake | Stake Bed | Eagle Creek South</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.875440" lon="-87.932922"><name>STAK103</name><cmt>Kentucky Lake | Stake Bed | Blue Creek</cmt><desc>Kentucky Lake | Stake Bed | Blue Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.875390" lon="-87.929955"><name>STAK104</name><cmt>Kentucky Lake | Stake Bed | Blue Creek</cmt><desc>Kentucky Lake | Stake Bed | Blue Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.872657" lon="-87.924889"><name>STAK105</name><cmt>Kentucky Lake | Stake Bed | Blue Creek</cmt><desc>Kentucky Lake | Stake Bed | Blue Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.871523" lon="-87.931489"><name>STAK106</name><cmt>Kentucky Lake | Stake Bed | Blue Creek</cmt><desc>Kentucky Lake | Stake Bed | Blue Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.871357" lon="-87.926989"><name>XMAS25-15F</name><cmt>Kentucky Lake | Christmas Tree | 15 ft | Blue Creek</cmt><desc>Kentucky Lake | Christmas Tree | 15 ft | Blue Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.871073" lon="-87.929239"><name>STAK107</name><cmt>Kentucky Lake | Stake Bed | Blue Creek</cmt><desc>Kentucky Lake | Stake Bed | Blue Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.869490" lon="-87.928139"><name>STAK108</name><cmt>Kentucky Lake | Stake Bed | Blue Creek</cmt><desc>Kentucky Lake | Stake Bed | Blue Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.868923" lon="-87.929205"><name>STAK109</name><cmt>Kentucky Lake | Stake Bed | Blue Creek</cmt><desc>Kentucky Lake | Stake Bed | Blue Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.867407" lon="-87.926139"><name>STAK110</name><cmt>Kentucky Lake | Stake Bed | Blue Creek</cmt><desc>Kentucky Lake | Stake Bed | Blue Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.867090" lon="-87.927539"><name>STAK111</name><cmt>Kentucky Lake | Stake Bed | Blue Creek</cmt><desc>Kentucky Lake | Stake Bed | Blue Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.833690" lon="-87.979039"><name>STAK112</name><cmt>Kentucky Lake | Stake Bed | Morgan Creek</cmt><desc>Kentucky Lake | Stake Bed | Morgan Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.831540" lon="-87.980422"><name>STAK113</name><cmt>Kentucky Lake | Stake Bed | Morgan Creek</cmt><desc>Kentucky Lake | Stake Bed | Morgan Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.830957" lon="-87.978455"><name>STAK114</name><cmt>Kentucky Lake | Stake Bed | Morgan Creek</cmt><desc>Kentucky Lake | Stake Bed | Morgan Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.830840" lon="-87.980255"><name>STAK115</name><cmt>Kentucky Lake | Stake Bed | Morgan Creek</cmt><desc>Kentucky Lake | Stake Bed | Morgan Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.775023" lon="-87.976022"><name>XMAS26-15F</name><cmt>Kentucky Lake | Christmas Tree | 15 ft | Roan Creek</cmt><desc>Kentucky Lake | Christmas Tree | 15 ft | Roan Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.773557" lon="-87.973055"><name>STAK116</name><cmt>Kentucky Lake | Stake Bed | Roan Creek</cmt><desc>Kentucky Lake | Stake Bed | Roan Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.773507" lon="-87.974789"><name>STAK117</name><cmt>Kentucky Lake | Stake Bed | Roan Creek</cmt><desc>Kentucky Lake | Stake Bed | Roan Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.773373" lon="-87.973989"><name>XMAS27-15F</name><cmt>Kentucky Lake | Christmas Tree | 15 ft | Roan Creek</cmt><desc>Kentucky Lake | Christmas Tree | 15 ft | Roan Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.773040" lon="-87.975439"><name>STAK118</name><cmt>Kentucky Lake | Stake Bed | Roan Creek</cmt><desc>Kentucky Lake | Stake Bed | Roan Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.760440" lon="-87.981955"><name>STAK119</name><cmt>Kentucky Lake | Stake Bed | Toms Creek</cmt><desc>Kentucky Lake | Stake Bed | Toms Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.758823" lon="-87.978872"><name>STAK120</name><cmt>Kentucky Lake | Stake Bed | Toms Creek</cmt><desc>Kentucky Lake | Stake Bed | Toms Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.757540" lon="-87.978355"><name>STAK121</name><cmt>Kentucky Lake | Stake Bed | Toms Creek</cmt><desc>Kentucky Lake | Stake Bed | Toms Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.756290" lon="-87.983422"><name>STAK122</name><cmt>Kentucky Lake | Stake Bed | Toms Creek</cmt><desc>Kentucky Lake | Stake Bed | Toms Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.755873" lon="-87.978022"><name>STAK123</name><cmt>Kentucky Lake | Stake Bed | Toms Creek</cmt><desc>Kentucky Lake | Stake Bed | Toms Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.727257" lon="-88.046655"><name>STAK124</name><cmt>Kentucky Lake | Stake Bed | Lick Creek</cmt><desc>Kentucky Lake | Stake Bed | Lick Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.726940" lon="-88.040689"><name>STAK125</name><cmt>Kentucky Lake | Stake Bed | Lick Creek</cmt><desc>Kentucky Lake | Stake Bed | Lick Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.726473" lon="-88.048639"><name>XMAS28-15F</name><cmt>Kentucky Lake | Christmas Tree | 15 ft | Lick Creek</cmt><desc>Kentucky Lake | Christmas Tree | 15 ft | Lick Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.725607" lon="-88.040005"><name>STAK126</name><cmt>Kentucky Lake | Stake Bed | Lick Creek</cmt><desc>Kentucky Lake | Stake Bed | Lick Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.725073" lon="-88.052355"><name>STAK127</name><cmt>Kentucky Lake | Stake Bed | Lick Creek</cmt><desc>Kentucky Lake | Stake Bed | Lick Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.724407" lon="-88.040722"><name>STAK128</name><cmt>Kentucky Lake | Stake Bed | Lick Creek</cmt><desc>Kentucky Lake | Stake Bed | Lick Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.700807" lon="-88.044205"><name>SPOT2</name><cmt>Kentucky Lake | Cub Creek</cmt><desc>Kentucky Lake | Cub Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.652773" lon="-88.011905"><name>STAK129</name><cmt>Kentucky Lake | Stake Bed | Spring Creek</cmt><desc>Kentucky Lake | Stake Bed | Spring Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.652390" lon="-88.014989"><name>STAK130</name><cmt>Kentucky Lake | Stake Bed | Spring Creek</cmt><desc>Kentucky Lake | Stake Bed | Spring Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.652190" lon="-88.014455"><name>STAK131</name><cmt>Kentucky Lake | Stake Bed | Spring Creek</cmt><desc>Kentucky Lake | Stake Bed | Spring Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.651907" lon="-88.017705"><name>STAK132</name><cmt>Kentucky Lake | Stake Bed | Spring Creek</cmt><desc>Kentucky Lake | Stake Bed | Spring Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.651690" lon="-88.010705"><name>STAK133</name><cmt>Kentucky Lake | Stake Bed | Spring Creek</cmt><desc>Kentucky Lake | Stake Bed | Spring Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.650790" lon="-88.016605"><name>STAK134</name><cmt>Kentucky Lake | Stake Bed | Spring Creek</cmt><desc>Kentucky Lake | Stake Bed | Spring Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.650257" lon="-88.017755"><name>STAK135</name><cmt>Kentucky Lake | Stake Bed | Spring Creek</cmt><desc>Kentucky Lake | Stake Bed | Spring Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.650173" lon="-88.013955"><name>STAK136</name><cmt>Kentucky Lake | Stake Bed | Spring Creek</cmt><desc>Kentucky Lake | Stake Bed | Spring Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.609090" lon="-88.049855"><name>STAK137</name><cmt>Kentucky Lake | Stake Bed | Beech River</cmt><desc>Kentucky Lake | Stake Bed | Beech River</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.609040" lon="-88.059505"><name>STAK138</name><cmt>Kentucky Lake | Stake Bed | Beech River</cmt><desc>Kentucky Lake | Stake Bed | Beech River</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.608190" lon="-88.051122"><name>STAK139</name><cmt>Kentucky Lake | Stake Bed | Beech River</cmt><desc>Kentucky Lake | Stake Bed | Beech River</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.607840" lon="-88.059489"><name>STAK140</name><cmt>Kentucky Lake | Stake Bed | Beech River</cmt><desc>Kentucky Lake | Stake Bed | Beech River</desc><sym>Fishing Area</sym></wpt>
 </gpx>

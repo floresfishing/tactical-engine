@@ -1,12 +1,89 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Flores Fishing" xmlns="http://www.topografix.com/GPX/1/1">
-<metadata><name>Cave Run Lake free sample</name></metadata>
-<wpt lat="38.101250" lon="-83.512150"><name>BRSH4</name><desc>Cave Run Lake | Brush</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="38.097470" lon="-83.507000"><name>BRSH8</name><desc>Cave Run Lake | Brush</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="38.087340" lon="-83.458560"><name>BRSH24</name><desc>Cave Run Lake | Brush</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="38.085330" lon="-83.453730"><name>PVC6</name><desc>Cave Run Lake | Plastic Trees</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="38.082010" lon="-83.495700"><name>BRSH30</name><desc>Cave Run Lake | Brush</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="38.071680" lon="-83.469550"><name>BRSH37</name><desc>Cave Run Lake | Brush</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="38.070030" lon="-83.505720"><name>PVC8</name><desc>Cave Run Lake | Plastic Trees</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="38.050200" lon="-83.401630"><name>BRSH41</name><desc>Cave Run Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<metadata><name>Cave Run Lake</name></metadata>
+<wpt lat="38.122080" lon="-83.525690"><name>BRSH1</name><cmt>Cave Run Lake | Brush</cmt><desc>Cave Run Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.120650" lon="-83.531650"><name>STMP1</name><cmt>Cave Run Lake | Stumps</cmt><desc>Cave Run Lake | Stumps</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.115320" lon="-83.515950"><name>PVC1</name><cmt>Cave Run Lake | Plastic Trees</cmt><desc>Cave Run Lake | Plastic Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.113800" lon="-83.530530"><name>SPOT1</name><cmt>Cave Run Lake | Reef end</cmt><desc>Cave Run Lake | Reef end</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.113630" lon="-83.530170"><name>STMP2</name><cmt>Cave Run Lake | Stumps</cmt><desc>Cave Run Lake | Stumps</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.112850" lon="-83.529030"><name>STMP3</name><cmt>Cave Run Lake | Stumps</cmt><desc>Cave Run Lake | Stumps</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.112580" lon="-83.528630"><name>STMP4</name><cmt>Cave Run Lake | Stumps</cmt><desc>Cave Run Lake | Stumps</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.107890" lon="-83.526800"><name>BRSH2</name><cmt>Cave Run Lake | Brush</cmt><desc>Cave Run Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.105230" lon="-83.528370"><name>SPOT2</name><cmt>Cave Run Lake | Reef begin</cmt><desc>Cave Run Lake | Reef begin</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.104480" lon="-83.529850"><name>STAK1</name><cmt>Cave Run Lake | Stake Buckets</cmt><desc>Cave Run Lake | Stake Buckets</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.102750" lon="-83.512670"><name>BRSH3</name><cmt>Cave Run Lake | Brush</cmt><desc>Cave Run Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.101250" lon="-83.512150"><name>BRSH4</name><cmt>Cave Run Lake | Brush</cmt><desc>Cave Run Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.099020" lon="-83.501750"><name>PVC2</name><cmt>Cave Run Lake | Plastic Trees</cmt><desc>Cave Run Lake | Plastic Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.098350" lon="-83.519370"><name>SPOT3</name><cmt>Cave Run Lake | Reef end</cmt><desc>Cave Run Lake | Reef end</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.098220" lon="-83.500440"><name>BRSH5</name><cmt>Cave Run Lake | Brush</cmt><desc>Cave Run Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.098150" lon="-83.512770"><name>BRSH6</name><cmt>Cave Run Lake | Brush</cmt><desc>Cave Run Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.098120" lon="-83.498620"><name>BRSH7</name><cmt>Cave Run Lake | Brush</cmt><desc>Cave Run Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.097500" lon="-83.539620"><name>STAK2</name><cmt>Cave Run Lake | Stake Buckets</cmt><desc>Cave Run Lake | Stake Buckets</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.097470" lon="-83.507000"><name>BRSH8</name><cmt>Cave Run Lake | Brush</cmt><desc>Cave Run Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.096770" lon="-83.521260"><name>SPOT4</name><cmt>Cave Run Lake | Reef begin</cmt><desc>Cave Run Lake | Reef begin</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.096250" lon="-83.521520"><name>PVC3</name><cmt>Cave Run Lake | Plastic Trees</cmt><desc>Cave Run Lake | Plastic Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.094950" lon="-83.459270"><name>BRSH9</name><cmt>Cave Run Lake | Brush</cmt><desc>Cave Run Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.094050" lon="-83.458700"><name>BRSH10</name><cmt>Cave Run Lake | Brush</cmt><desc>Cave Run Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.093920" lon="-83.457610"><name>SPOT5</name><cmt>Cave Run Lake | Reef end</cmt><desc>Cave Run Lake | Reef end</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.093570" lon="-83.459720"><name>BRSH11</name><cmt>Cave Run Lake | Brush</cmt><desc>Cave Run Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.093060" lon="-83.457960"><name>SPOT6</name><cmt>Cave Run Lake | Reef begin</cmt><desc>Cave Run Lake | Reef begin</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.092430" lon="-83.458330"><name>BRSH12</name><cmt>Cave Run Lake | Brush</cmt><desc>Cave Run Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.092170" lon="-83.459030"><name>BRSH13</name><cmt>Cave Run Lake | Brush</cmt><desc>Cave Run Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.091480" lon="-83.540630"><name>STAK3</name><cmt>Cave Run Lake | Stake Buckets</cmt><desc>Cave Run Lake | Stake Buckets</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.090820" lon="-83.496170"><name>BRSH14</name><cmt>Cave Run Lake | Brush</cmt><desc>Cave Run Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.090530" lon="-83.500590"><name>BRSH15</name><cmt>Cave Run Lake | Brush</cmt><desc>Cave Run Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.089930" lon="-83.491880"><name>BRSH16</name><cmt>Cave Run Lake | Brush</cmt><desc>Cave Run Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.089750" lon="-83.459090"><name>PVC4</name><cmt>Cave Run Lake | Plastic Trees</cmt><desc>Cave Run Lake | Plastic Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.089700" lon="-83.488470"><name>BRSH17</name><cmt>Cave Run Lake | Brush</cmt><desc>Cave Run Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.089610" lon="-83.460750"><name>BRSH18</name><cmt>Cave Run Lake | Brush</cmt><desc>Cave Run Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.089600" lon="-83.505100"><name>BRSH19</name><cmt>Cave Run Lake | Brush</cmt><desc>Cave Run Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.089260" lon="-83.489920"><name>PALT1</name><cmt>Cave Run Lake | Pallet Stack</cmt><desc>Cave Run Lake | Pallet Stack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.087970" lon="-83.475450"><name>BRSH20</name><cmt>Cave Run Lake | Brush</cmt><desc>Cave Run Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.087850" lon="-83.483270"><name>BRSH21</name><cmt>Cave Run Lake | Brush</cmt><desc>Cave Run Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.087790" lon="-83.466510"><name>BRSH22</name><cmt>Cave Run Lake | Brush</cmt><desc>Cave Run Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.087370" lon="-83.515400"><name>BRSH23</name><cmt>Cave Run Lake | Brush</cmt><desc>Cave Run Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.087340" lon="-83.458560"><name>BRSH24</name><cmt>Cave Run Lake | Brush</cmt><desc>Cave Run Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.086550" lon="-83.475740"><name>STAK4</name><cmt>Cave Run Lake | Stake Buckets</cmt><desc>Cave Run Lake | Stake Buckets</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.086480" lon="-83.461130"><name>PVC5</name><cmt>Cave Run Lake | Plastic Trees</cmt><desc>Cave Run Lake | Plastic Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.085520" lon="-83.528450"><name>BRSH25</name><cmt>Cave Run Lake | Brush</cmt><desc>Cave Run Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.085330" lon="-83.453730"><name>PVC6</name><cmt>Cave Run Lake | Plastic Trees</cmt><desc>Cave Run Lake | Plastic Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.085270" lon="-83.451680"><name>PVC7</name><cmt>Cave Run Lake | Plastic Trees</cmt><desc>Cave Run Lake | Plastic Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.084320" lon="-83.462830"><name>STAK5</name><cmt>Cave Run Lake | Stake Buckets</cmt><desc>Cave Run Lake | Stake Buckets</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.084060" lon="-83.449580"><name>BRSH26</name><cmt>Cave Run Lake | Brush</cmt><desc>Cave Run Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.084000" lon="-83.524400"><name>BRSH27</name><cmt>Cave Run Lake | Brush</cmt><desc>Cave Run Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.083550" lon="-83.523550"><name>BRSH28</name><cmt>Cave Run Lake | Brush</cmt><desc>Cave Run Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.083290" lon="-83.456850"><name>BRSH29</name><cmt>Cave Run Lake | Brush</cmt><desc>Cave Run Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.082010" lon="-83.495700"><name>BRSH30</name><cmt>Cave Run Lake | Brush</cmt><desc>Cave Run Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.081630" lon="-83.497110"><name>BRSH31</name><cmt>Cave Run Lake | Brush</cmt><desc>Cave Run Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.078590" lon="-83.500900"><name>BRSH32</name><cmt>Cave Run Lake | Brush</cmt><desc>Cave Run Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.075660" lon="-83.484580"><name>BRSH33</name><cmt>Cave Run Lake | Brush</cmt><desc>Cave Run Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.075240" lon="-83.479980"><name>BRSH34</name><cmt>Cave Run Lake | Brush</cmt><desc>Cave Run Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.074870" lon="-83.475700"><name>BRSH35</name><cmt>Cave Run Lake | Brush</cmt><desc>Cave Run Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.073930" lon="-83.474580"><name>BRSH36</name><cmt>Cave Run Lake | Brush</cmt><desc>Cave Run Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.073150" lon="-83.501920"><name>PALT2</name><cmt>Cave Run Lake | Pallet Stack</cmt><desc>Cave Run Lake | Pallet Stack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.071680" lon="-83.469550"><name>BRSH37</name><cmt>Cave Run Lake | Brush</cmt><desc>Cave Run Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.070030" lon="-83.505720"><name>PVC8</name><cmt>Cave Run Lake | Plastic Trees</cmt><desc>Cave Run Lake | Plastic Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.068250" lon="-83.463250"><name>SPOT7</name><cmt>Cave Run Lake | Reef end</cmt><desc>Cave Run Lake | Reef end</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.061820" lon="-83.464420"><name>SPOT8</name><cmt>Cave Run Lake | Reef begin</cmt><desc>Cave Run Lake | Reef begin</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.060020" lon="-83.475180"><name>BRSH38</name><cmt>Cave Run Lake | Brush</cmt><desc>Cave Run Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.059430" lon="-83.466830"><name>ROCK1</name><cmt>Cave Run Lake | Rock Reef</cmt><desc>Cave Run Lake | Rock Reef</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.059400" lon="-83.468130"><name>PALT3</name><cmt>Cave Run Lake | Pallet Stack</cmt><desc>Cave Run Lake | Pallet Stack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.058530" lon="-83.487300"><name>BRSH39</name><cmt>Cave Run Lake | Brush</cmt><desc>Cave Run Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.053690" lon="-83.500420"><name>PVC9</name><cmt>Cave Run Lake | Plastic Trees</cmt><desc>Cave Run Lake | Plastic Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.051400" lon="-83.500240"><name>BRSH40</name><cmt>Cave Run Lake | Brush</cmt><desc>Cave Run Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.050470" lon="-83.500820"><name>MOSS1</name><cmt>Cave Run Lake | Mossback Structures</cmt><desc>Cave Run Lake | Mossback Structures</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.050200" lon="-83.401630"><name>BRSH41</name><cmt>Cave Run Lake | Brush</cmt><desc>Cave Run Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.049880" lon="-83.500230"><name>MOSS2</name><cmt>Cave Run Lake | Mossback Structures</cmt><desc>Cave Run Lake | Mossback Structures</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.049870" lon="-83.501750"><name>BRSH42</name><cmt>Cave Run Lake | Brush</cmt><desc>Cave Run Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.048800" lon="-83.490700"><name>BRSH43</name><cmt>Cave Run Lake | Brush</cmt><desc>Cave Run Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.047530" lon="-83.425950"><name>BRSH44</name><cmt>Cave Run Lake | Brush</cmt><desc>Cave Run Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.046800" lon="-83.427950"><name>PVC10</name><cmt>Cave Run Lake | Plastic Trees</cmt><desc>Cave Run Lake | Plastic Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.045750" lon="-83.426520"><name>BRSH45</name><cmt>Cave Run Lake | Brush</cmt><desc>Cave Run Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.045250" lon="-83.508700"><name>BRSH46</name><cmt>Cave Run Lake | Brush</cmt><desc>Cave Run Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.045150" lon="-83.502250"><name>BRSH47</name><cmt>Cave Run Lake | Brush</cmt><desc>Cave Run Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.044620" lon="-83.429520"><name>BRSH48</name><cmt>Cave Run Lake | Brush</cmt><desc>Cave Run Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.044550" lon="-83.412130"><name>BRSH49</name><cmt>Cave Run Lake | Brush</cmt><desc>Cave Run Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.044430" lon="-83.429150"><name>BRSH50</name><cmt>Cave Run Lake | Brush</cmt><desc>Cave Run Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.043320" lon="-83.437400"><name>BRSH51</name><cmt>Cave Run Lake | Brush</cmt><desc>Cave Run Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="38.039320" lon="-83.432300"><name>BRSH52</name><cmt>Cave Run Lake | Brush</cmt><desc>Cave Run Lake | Brush</desc><sym>Fishing Area</sym></wpt>
 </gpx>

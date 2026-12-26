@@ -1,14 +1,133 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Flores Fishing" xmlns="http://www.topografix.com/GPX/1/1">
-<metadata><name>Flat Creek Public Fishing Area free sample</name></metadata>
-<wpt lat="32.410556" lon="-83.776124"><name>SPOT3</name><desc>Flat Creek Public Fishing Area | The state didn&#x27;t say</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="32.409510" lon="-83.772670"><name>PVC3</name><desc>Flat Creek Public Fishing Area | PVC tree</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="32.409333" lon="-83.776000"><name>SPOT11</name><desc>Flat Creek Public Fishing Area | The state didn&#x27;t say</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="32.409255" lon="-83.775828"><name>BRSH6</name><desc>Flat Creek Public Fishing Area | Trees</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="32.408676" lon="-83.775084"><name>ROCK10</name><desc>Flat Creek Public Fishing Area | Boulders</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="32.405850" lon="-83.775360"><name>PALT10</name><desc>Flat Creek Public Fishing Area | Pallets</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="32.405385" lon="-83.777434"><name>SPOT22</name><desc>Flat Creek Public Fishing Area | The state didn&#x27;t say</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="32.403548" lon="-83.778529"><name>SPOT32</name><desc>Flat Creek Public Fishing Area | The state didn&#x27;t say</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="32.403470" lon="-83.778528"><name>SPOT34</name><desc>Flat Creek Public Fishing Area | The state didn&#x27;t say</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="32.403260" lon="-83.777600"><name>PVC15</name><desc>Flat Creek Public Fishing Area | PVC tree</desc><sym>Fishing Area</sym></wpt>
+<metadata><name>Flat Creek</name></metadata>
+<wpt lat="32.541300" lon="-83.872800"><name>PVC1-10F</name><cmt>Flat Creek | PVC tree | 10 ft | placed 2020</cmt><desc>Flat Creek | PVC tree | 10 ft | placed 2020</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.410870" lon="-83.772090"><name>SPOT1</name><cmt>Flat Creek | placed 2019</cmt><desc>Flat Creek | placed 2019</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.410820" lon="-83.773350"><name>CUBE1</name><cmt>Flat Creek | Honey hole | placed 2016 | Honey Hole</cmt><desc>Flat Creek | Honey hole | placed 2016 | Honey Hole</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.410686" lon="-83.775384"><name>ROCK1</name><cmt>Flat Creek | Boulders | Boulder Pile</cmt><desc>Flat Creek | Boulders | Boulder Pile</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.410626" lon="-83.772934"><name>SPOT2</name><cmt>Flat Creek</cmt><desc>Flat Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.410606" lon="-83.775054"><name>ROCK2</name><cmt>Flat Creek | Boulders | Boulder Pile</cmt><desc>Flat Creek | Boulders | Boulder Pile</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.410556" lon="-83.776124"><name>SPOT3</name><cmt>Flat Creek | placed 2023</cmt><desc>Flat Creek | placed 2023</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.410430" lon="-83.775540"><name>BRSH1</name><cmt>Flat Creek | Trees | placed 2016 | Brush Pile</cmt><desc>Flat Creek | Trees | placed 2016 | Brush Pile</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.410350" lon="-83.771770"><name>PVC2</name><cmt>Flat Creek | PVC tree | placed 2016 | Pipe Trees</cmt><desc>Flat Creek | PVC tree | placed 2016 | Pipe Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.410230" lon="-83.772120"><name>CUBE2</name><cmt>Flat Creek | Honey hole | placed 2016 | Honey Hole</cmt><desc>Flat Creek | Honey hole | placed 2016 | Honey Hole</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.410132" lon="-83.775747"><name>SPOT4</name><cmt>Flat Creek | placed 2025</cmt><desc>Flat Creek | placed 2025</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.410020" lon="-83.775070"><name>PALT1</name><cmt>Flat Creek | Pallets | placed 2016 | Pallets</cmt><desc>Flat Creek | Pallets | placed 2016 | Pallets</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.409752" lon="-83.775715"><name>SPOT5</name><cmt>Flat Creek | placed 2025</cmt><desc>Flat Creek | placed 2025</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.409686" lon="-83.774804"><name>ROCK3</name><cmt>Flat Creek | Boulders | Boulder Pile</cmt><desc>Flat Creek | Boulders | Boulder Pile</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.409634" lon="-83.775782"><name>SPOT6</name><cmt>Flat Creek | placed 2025</cmt><desc>Flat Creek | placed 2025</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.409541" lon="-83.775819"><name>BRSH2</name><cmt>Flat Creek | Trees | placed 2025</cmt><desc>Flat Creek | Trees | placed 2025</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.409529" lon="-83.775782"><name>SPOT7</name><cmt>Flat Creek | placed 2025</cmt><desc>Flat Creek | placed 2025</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.409510" lon="-83.772670"><name>PVC3</name><cmt>Flat Creek | PVC tree | placed 2016 | Pipe Trees</cmt><desc>Flat Creek | PVC tree | placed 2016 | Pipe Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.409507" lon="-83.776279"><name>SPOT8</name><cmt>Flat Creek | placed 2022</cmt><desc>Flat Creek | placed 2022</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.409487" lon="-83.775788"><name>ROCK4</name><cmt>Flat Creek | Rip rap | placed 2025</cmt><desc>Flat Creek | Rip rap | placed 2025</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.409470" lon="-83.775785"><name>SPOT9</name><cmt>Flat Creek | placed 2025</cmt><desc>Flat Creek | placed 2025</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.409453" lon="-83.775809"><name>BRSH3</name><cmt>Flat Creek | Trees | placed 2025</cmt><desc>Flat Creek | Trees | placed 2025</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.409441" lon="-83.775770"><name>ROCK5</name><cmt>Flat Creek | Rip rap | placed 2025</cmt><desc>Flat Creek | Rip rap | placed 2025</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.409420" lon="-83.775420"><name>BRSH4</name><cmt>Flat Creek | Trees | placed 2016 | Brush Pile</cmt><desc>Flat Creek | Trees | placed 2016 | Brush Pile</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.409399" lon="-83.775822"><name>SPOT10</name><cmt>Flat Creek | placed 2025</cmt><desc>Flat Creek | placed 2025</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.409377" lon="-83.775794"><name>BRSH5</name><cmt>Flat Creek | Trees | placed 2025</cmt><desc>Flat Creek | Trees | placed 2025</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.409360" lon="-83.774900"><name>PALT2</name><cmt>Flat Creek | Pallets | placed 2016 | Pallets</cmt><desc>Flat Creek | Pallets | placed 2016 | Pallets</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.409333" lon="-83.776000"><name>SPOT11</name><cmt>Flat Creek | placed 2025</cmt><desc>Flat Creek | placed 2025</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.409326" lon="-83.774734"><name>ROCK6</name><cmt>Flat Creek | Boulders | Boulder Pile</cmt><desc>Flat Creek | Boulders | Boulder Pile</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.409260" lon="-83.775360"><name>PALT3</name><cmt>Flat Creek | Pallets | placed 2016 | Pallets</cmt><desc>Flat Creek | Pallets | placed 2016 | Pallets</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.409255" lon="-83.775828"><name>BRSH6</name><cmt>Flat Creek | Trees | placed 2025</cmt><desc>Flat Creek | Trees | placed 2025</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.409210" lon="-83.775200"><name>BRSH7</name><cmt>Flat Creek | Trees | placed 2016 | Brush Pile</cmt><desc>Flat Creek | Trees | placed 2016 | Brush Pile</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.409017" lon="-83.776124"><name>SPOT12</name><cmt>Flat Creek | placed 2022</cmt><desc>Flat Creek | placed 2022</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.408998" lon="-83.775951"><name>SPOT13</name><cmt>Flat Creek | placed 2025</cmt><desc>Flat Creek | placed 2025</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.408976" lon="-83.774904"><name>ROCK7</name><cmt>Flat Creek | Boulders | Boulder Pile</cmt><desc>Flat Creek | Boulders | Boulder Pile</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.408970" lon="-83.773030"><name>PALT4</name><cmt>Flat Creek | Pallets | placed 2017 | Pallets</cmt><desc>Flat Creek | Pallets | placed 2017 | Pallets</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.408920" lon="-83.775672"><name>GRVL1</name><cmt>Flat Creek | Gravel | placed 2016 | Gravel Beds</cmt><desc>Flat Creek | Gravel | placed 2016 | Gravel Beds</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.408890" lon="-83.775150"><name>PALT5</name><cmt>Flat Creek | Pallets | placed 2016 | Pallets</cmt><desc>Flat Creek | Pallets | placed 2016 | Pallets</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.408730" lon="-83.775580"><name>BRSH8</name><cmt>Flat Creek | Trees | placed 2016 | Brush Pile</cmt><desc>Flat Creek | Trees | placed 2016 | Brush Pile</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.408707" lon="-83.775916"><name>ROCK8</name><cmt>Flat Creek | Concrete | placed 2025 | Low tide table</cmt><desc>Flat Creek | Concrete | placed 2025 | Low tide table</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.408686" lon="-83.775004"><name>ROCK9</name><cmt>Flat Creek | Boulders | Boulder Pile</cmt><desc>Flat Creek | Boulders | Boulder Pile</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.408683" lon="-83.775677"><name>GRVL2</name><cmt>Flat Creek | Gravel | placed 2016 | Gravel Beds</cmt><desc>Flat Creek | Gravel | placed 2016 | Gravel Beds</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.408676" lon="-83.775084"><name>ROCK10</name><cmt>Flat Creek | Boulders | Boulder Pile</cmt><desc>Flat Creek | Boulders | Boulder Pile</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.408389" lon="-83.775908"><name>SPOT14</name><cmt>Flat Creek | placed 2025 | 12 Eel grass and 5 fragrant water lily</cmt><desc>Flat Creek | placed 2025 | 12 Eel grass and 5 fragrant water lily</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.408379" lon="-83.775909"><name>BRSH9</name><cmt>Flat Creek | Trees | placed 2025</cmt><desc>Flat Creek | Trees | placed 2025</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.408326" lon="-83.775274"><name>ROCK11</name><cmt>Flat Creek | Boulders | Boulder Pile</cmt><desc>Flat Creek | Boulders | Boulder Pile</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.408220" lon="-83.775530"><name>PVC4</name><cmt>Flat Creek | PVC tree | placed 2016 | Pipe Trees</cmt><desc>Flat Creek | PVC tree | placed 2016 | Pipe Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.408017" lon="-83.775711"><name>SPOT15</name><cmt>Flat Creek | placed 2025</cmt><desc>Flat Creek | placed 2025</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.407990" lon="-83.775540"><name>PALT6</name><cmt>Flat Creek | Pallets | placed 2016 | Pallets</cmt><desc>Flat Creek | Pallets | placed 2016 | Pallets</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.407941" lon="-83.775761"><name>SPOT16</name><cmt>Flat Creek | placed 2025</cmt><desc>Flat Creek | placed 2025</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.407748" lon="-83.775874"><name>SPOT17</name><cmt>Flat Creek | placed 2025</cmt><desc>Flat Creek | placed 2025</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.407736" lon="-83.773582"><name>PVC5</name><cmt>Flat Creek | PVC tree | placed 2025</cmt><desc>Flat Creek | PVC tree | placed 2025</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.407698" lon="-83.776015"><name>SPDR1-8F</name><cmt>Flat Creek | Porcupine attractors | 8 ft | placed 2023</cmt><desc>Flat Creek | Porcupine attractors | 8 ft | placed 2023</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.407670" lon="-83.775750"><name>BRSH10</name><cmt>Flat Creek | Trees | placed 2016 | Brush Pile</cmt><desc>Flat Creek | Trees | placed 2016 | Brush Pile</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.407643" lon="-83.776057"><name>SPDR2-8F</name><cmt>Flat Creek | Porcupine attractors | 8 ft | placed 2023</cmt><desc>Flat Creek | Porcupine attractors | 8 ft | placed 2023</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.407633" lon="-83.776572"><name>SPOT18</name><cmt>Flat Creek | placed 2022</cmt><desc>Flat Creek | placed 2022</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.407633" lon="-83.775967"><name>PVC6-10F</name><cmt>Flat Creek | PVC tree | 10 ft | placed 2020</cmt><desc>Flat Creek | PVC tree | 10 ft | placed 2020</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.407613" lon="-83.776148"><name>SPOT19</name><cmt>Flat Creek | placed 2025</cmt><desc>Flat Creek | placed 2025</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.407610" lon="-83.775610"><name>PALT7</name><cmt>Flat Creek | Pallets | placed 2017 | Pallets</cmt><desc>Flat Creek | Pallets | placed 2017 | Pallets</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.407606" lon="-83.776004"><name>ROCK12</name><cmt>Flat Creek | Boulders | Boulder Pile</cmt><desc>Flat Creek | Boulders | Boulder Pile</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.407540" lon="-83.775790"><name>CUBE3</name><cmt>Flat Creek | Honey hole | placed 2016 | Honey Hole</cmt><desc>Flat Creek | Honey hole | placed 2016 | Honey Hole</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.407480" lon="-83.775850"><name>PVC7-8F</name><cmt>Flat Creek | Bucket with PVC tubing | 8 ft | placed 2019 | STEM19-Go Fish Edu.</cmt><desc>Flat Creek | Bucket with PVC tubing | 8 ft | placed 2019 | STEM19-Go Fish Edu.</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.407409" lon="-83.775919"><name>PVC8-8F</name><cmt>Flat Creek | Bucket with PVC tubing | 8 ft | placed 2019 | STEM19-Go Fish Edu.</cmt><desc>Flat Creek | Bucket with PVC tubing | 8 ft | placed 2019 | STEM19-Go Fish Edu.</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.407390" lon="-83.775770"><name>PALT8</name><cmt>Flat Creek | Pallets | placed 2017 | Pallets</cmt><desc>Flat Creek | Pallets | placed 2017 | Pallets</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.407230" lon="-83.774590"><name>PALT9</name><cmt>Flat Creek | Pallets | placed 2017 | Pallets</cmt><desc>Flat Creek | Pallets | placed 2017 | Pallets</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.407110" lon="-83.776100"><name>BRSH11</name><cmt>Flat Creek | Trees | placed 2016 | Brush Pile</cmt><desc>Flat Creek | Trees | placed 2016 | Brush Pile</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.407054" lon="-83.776168"><name>SPDR3-8F</name><cmt>Flat Creek | Porcupine attractors | 8 ft | placed 2023</cmt><desc>Flat Creek | Porcupine attractors | 8 ft | placed 2023</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.406952" lon="-83.776328"><name>SPDR4-8F</name><cmt>Flat Creek | Porcupine attractors | 8 ft | placed 2023</cmt><desc>Flat Creek | Porcupine attractors | 8 ft | placed 2023</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.406825" lon="-83.776384"><name>SPDR5-8F</name><cmt>Flat Creek | Porcupine attractors | 8 ft | placed 2023</cmt><desc>Flat Creek | Porcupine attractors | 8 ft | placed 2023</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.406723" lon="-83.776676"><name>SPDR6-8F</name><cmt>Flat Creek | Porcupine attractors | 8 ft | placed 2023</cmt><desc>Flat Creek | Porcupine attractors | 8 ft | placed 2023</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.406653" lon="-83.776849"><name>SPDR7-8F</name><cmt>Flat Creek | Porcupine attractors | 8 ft | placed 2023</cmt><desc>Flat Creek | Porcupine attractors | 8 ft | placed 2023</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.406602" lon="-83.776886"><name>SPDR8-8F</name><cmt>Flat Creek | Porcupine attractors | 8 ft | placed 2023</cmt><desc>Flat Creek | Porcupine attractors | 8 ft | placed 2023</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.406230" lon="-83.775120"><name>BRSH12</name><cmt>Flat Creek | Trees | placed 2016 | Brush Pile</cmt><desc>Flat Creek | Trees | placed 2016 | Brush Pile</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.406143" lon="-83.777376"><name>BRSH13</name><cmt>Flat Creek | Trees | placed 2025</cmt><desc>Flat Creek | Trees | placed 2025</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.406117" lon="-83.774833"><name>PVC9-12F</name><cmt>Flat Creek | PVC tree | 12 ft | placed 2020</cmt><desc>Flat Creek | PVC tree | 12 ft | placed 2020</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.406108" lon="-83.774639"><name>GRVL3</name><cmt>Flat Creek | Gravel | placed 2016 | Gravel Beds</cmt><desc>Flat Creek | Gravel | placed 2016 | Gravel Beds</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.405940" lon="-83.774700"><name>PVC10</name><cmt>Flat Creek | PVC tree | placed 2016 | Pipe Trees</cmt><desc>Flat Creek | PVC tree | placed 2016 | Pipe Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.405904" lon="-83.777457"><name>BRSH14</name><cmt>Flat Creek | Trees | placed 2025</cmt><desc>Flat Creek | Trees | placed 2025</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.405850" lon="-83.775360"><name>PALT10</name><cmt>Flat Creek | Pallets | placed 2016 | Pallets</cmt><desc>Flat Creek | Pallets | placed 2016 | Pallets</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.405834" lon="-83.777429"><name>BRSH15</name><cmt>Flat Creek | Trees | placed 2025</cmt><desc>Flat Creek | Trees | placed 2025</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.405830" lon="-83.775440"><name>PALT11</name><cmt>Flat Creek | Pallets | placed 2017 | Pallets</cmt><desc>Flat Creek | Pallets | placed 2017 | Pallets</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.405700" lon="-83.774790"><name>PVC11</name><cmt>Flat Creek | PVC tree | placed 2016 | Pipe Trees</cmt><desc>Flat Creek | PVC tree | placed 2016 | Pipe Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.405570" lon="-83.777550"><name>BRSH16</name><cmt>Flat Creek | Trees | placed 2016 | Brush Pile</cmt><desc>Flat Creek | Trees | placed 2016 | Brush Pile</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.405530" lon="-83.775410"><name>BRSH17</name><cmt>Flat Creek | Trees | placed 2016 | Brush Pile</cmt><desc>Flat Creek | Trees | placed 2016 | Brush Pile</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.405504" lon="-83.777354"><name>SPOT20</name><cmt>Flat Creek | placed 2026 | In excluder</cmt><desc>Flat Creek | placed 2026 | In excluder</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.405474" lon="-83.777613"><name>SPOT21</name><cmt>Flat Creek | placed 2022</cmt><desc>Flat Creek | placed 2022</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.405385" lon="-83.777434"><name>SPOT22</name><cmt>Flat Creek | placed 2023</cmt><desc>Flat Creek | placed 2023</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.405358" lon="-83.777718"><name>SPOT23</name><cmt>Flat Creek | placed 2022</cmt><desc>Flat Creek | placed 2022</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.405261" lon="-83.777671"><name>SPOT24</name><cmt>Flat Creek | placed 2022</cmt><desc>Flat Creek | placed 2022</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.405258" lon="-83.777661"><name>SPOT25</name><cmt>Flat Creek | placed 2022</cmt><desc>Flat Creek | placed 2022</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.405240" lon="-83.777440"><name>BRSH18</name><cmt>Flat Creek | Trees | placed 2016 | Brush Pile</cmt><desc>Flat Creek | Trees | placed 2016 | Brush Pile</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.405214" lon="-83.775901"><name>SPOT26</name><cmt>Flat Creek | placed 2025</cmt><desc>Flat Creek | placed 2025</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.405120" lon="-83.774550"><name>BRSH19</name><cmt>Flat Creek | Trees | placed 2016 | Brush Pile</cmt><desc>Flat Creek | Trees | placed 2016 | Brush Pile</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.405080" lon="-83.777570"><name>PVC12</name><cmt>Flat Creek | PVC tree | placed 2016 | Pipe Trees</cmt><desc>Flat Creek | PVC tree | placed 2016 | Pipe Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.404952" lon="-83.776126"><name>SPOT27</name><cmt>Flat Creek | placed 2025</cmt><desc>Flat Creek | placed 2025</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.404950" lon="-83.777610"><name>PVC13</name><cmt>Flat Creek | PVC tree | placed 2016 | Pipe Trees</cmt><desc>Flat Creek | PVC tree | placed 2016 | Pipe Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.404907" lon="-83.777651"><name>SPOT28</name><cmt>Flat Creek | placed 2022</cmt><desc>Flat Creek | placed 2022</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.404522" lon="-83.776081"><name>SPOT29</name><cmt>Flat Creek | placed 2025</cmt><desc>Flat Creek | placed 2025</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.404396" lon="-83.775836"><name>SPOT30</name><cmt>Flat Creek | placed 2026</cmt><desc>Flat Creek | placed 2026</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.403788" lon="-83.775799"><name>SPOT31</name><cmt>Flat Creek | placed 2025 | 6 Eel Grass and 6 Maidencane</cmt><desc>Flat Creek | placed 2025 | 6 Eel Grass and 6 Maidencane</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.403670" lon="-83.777475"><name>SPDR9-8F</name><cmt>Flat Creek | Porcupine attractors | 8 ft | placed 2023</cmt><desc>Flat Creek | Porcupine attractors | 8 ft | placed 2023</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.403550" lon="-83.776460"><name>BRSH20</name><cmt>Flat Creek | Trees | placed 2016 | Brush Pile</cmt><desc>Flat Creek | Trees | placed 2016 | Brush Pile</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.403548" lon="-83.778529"><name>SPOT32</name><cmt>Flat Creek | placed 2022</cmt><desc>Flat Creek | placed 2022</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.403534" lon="-83.777952"><name>SPOT33</name><cmt>Flat Creek | placed 2025</cmt><desc>Flat Creek | placed 2025</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.403513" lon="-83.778127"><name>BRSH21</name><cmt>Flat Creek | Trees | placed 2025</cmt><desc>Flat Creek | Trees | placed 2025</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.403470" lon="-83.778528"><name>SPOT34</name><cmt>Flat Creek | placed 2023</cmt><desc>Flat Creek | placed 2023</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.403460" lon="-83.778520"><name>SPOT35</name><cmt>Flat Creek | placed 2023</cmt><desc>Flat Creek | placed 2023</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.403457" lon="-83.778107"><name>SPOT36</name><cmt>Flat Creek | placed 2025</cmt><desc>Flat Creek | placed 2025</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.403446" lon="-83.776006"><name>SPOT37</name><cmt>Flat Creek | placed 2025</cmt><desc>Flat Creek | placed 2025</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.403439" lon="-83.778743"><name>SPOT38</name><cmt>Flat Creek | placed 2023</cmt><desc>Flat Creek | placed 2023</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.403423" lon="-83.778238"><name>SPOT39</name><cmt>Flat Creek | placed 2022</cmt><desc>Flat Creek | placed 2022</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.403417" lon="-83.778463"><name>BRSH22</name><cmt>Flat Creek | Trees | placed 2025</cmt><desc>Flat Creek | Trees | placed 2025</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.403373" lon="-83.778627"><name>PVC14</name><cmt>Flat Creek | PVC pyramid | placed 2025</cmt><desc>Flat Creek | PVC pyramid | placed 2025</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.403363" lon="-83.778513"><name>BRSH23</name><cmt>Flat Creek | Trees | placed 2025</cmt><desc>Flat Creek | Trees | placed 2025</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.403352" lon="-83.778611"><name>BRSH24</name><cmt>Flat Creek | Trees | placed 2025</cmt><desc>Flat Creek | Trees | placed 2025</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.403330" lon="-83.776720"><name>BRSH25</name><cmt>Flat Creek | Trees | placed 2016 | Brush Pile</cmt><desc>Flat Creek | Trees | placed 2016 | Brush Pile</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.403321" lon="-83.779065"><name>SPOT40</name><cmt>Flat Creek | placed 2022</cmt><desc>Flat Creek | placed 2022</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.403316" lon="-83.778237"><name>SPOT41</name><cmt>Flat Creek | placed 2025</cmt><desc>Flat Creek | placed 2025</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.403270" lon="-83.778340"><name>BRSH26</name><cmt>Flat Creek | Trees | placed 2016 | Brush Pile</cmt><desc>Flat Creek | Trees | placed 2016 | Brush Pile</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.403260" lon="-83.777600"><name>PVC15</name><cmt>Flat Creek | PVC tree | placed 2016 | Pipe Trees</cmt><desc>Flat Creek | PVC tree | placed 2016 | Pipe Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.403196" lon="-83.778972"><name>SPOT42</name><cmt>Flat Creek | placed 2022</cmt><desc>Flat Creek | placed 2022</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.403186" lon="-83.779135"><name>SPOT43</name><cmt>Flat Creek | placed 2022</cmt><desc>Flat Creek | placed 2022</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.403130" lon="-83.777110"><name>BRSH27</name><cmt>Flat Creek | Trees | placed 2016 | Brush Pile</cmt><desc>Flat Creek | Trees | placed 2016 | Brush Pile</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.403108" lon="-83.778284"><name>SPOT44</name><cmt>Flat Creek | placed 2026</cmt><desc>Flat Creek | placed 2026</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.403047" lon="-83.776515"><name>SPOT45</name><cmt>Flat Creek | placed 2025</cmt><desc>Flat Creek | placed 2025</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.402850" lon="-83.777890"><name>PVC16</name><cmt>Flat Creek | PVC tree | placed 2016 | Pipe Trees</cmt><desc>Flat Creek | PVC tree | placed 2016 | Pipe Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.402840" lon="-83.776750"><name>BRSH28</name><cmt>Flat Creek | Trees | placed 2016 | Brush Pile</cmt><desc>Flat Creek | Trees | placed 2016 | Brush Pile</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.402743" lon="-83.776678"><name>SPOT46</name><cmt>Flat Creek | placed 2025</cmt><desc>Flat Creek | placed 2025</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.402725" lon="-83.776501"><name>SPOT47</name><cmt>Flat Creek | placed 2025</cmt><desc>Flat Creek | placed 2025</desc><sym>Fishing Area</sym></wpt>
 </gpx>

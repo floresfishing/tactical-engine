@@ -1,7 +1,41 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Flores Fishing" xmlns="http://www.topografix.com/GPX/1/1">
-<metadata><name>Fontana Lake free sample</name></metadata>
-<wpt lat="35.439700" lon="-83.772900"><name>BRSH4</name><desc>Fontana Lake | Brush Line</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="35.435900" lon="-83.708900"><name>SPDR6</name><desc>Fontana Lake | Porcupine</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="35.426200" lon="-83.601100"><name>SPDR13</name><desc>Fontana Lake | Porcupine</desc><sym>Fishing Area</sym></wpt>
+<metadata><name>Fontana Reservoir</name></metadata>
+<wpt lat="35.447700" lon="-83.792900"><name>CUBE1</name><cmt>Fontana Reservoir | Brush Line, Honey Hole</cmt><desc>Fontana Reservoir | Brush Line, Honey Hole</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.440800" lon="-83.731600"><name>SPDR1</name><cmt>Fontana Reservoir | Porcupine</cmt><desc>Fontana Reservoir | Porcupine</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.440600" lon="-83.739300"><name>SPDR2</name><cmt>Fontana Reservoir | Porcupine</cmt><desc>Fontana Reservoir | Porcupine</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.440400" lon="-83.731900"><name>BRSH1</name><cmt>Fontana Reservoir | Brush Line</cmt><desc>Fontana Reservoir | Brush Line</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.440200" lon="-83.731500"><name>BRSH2</name><cmt>Fontana Reservoir | Brush Line</cmt><desc>Fontana Reservoir | Brush Line</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.439800" lon="-83.743800"><name>BRSH3</name><cmt>Fontana Reservoir | Brush Line</cmt><desc>Fontana Reservoir | Brush Line</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.439700" lon="-83.774900"><name>CUBE2</name><cmt>Fontana Reservoir | Brush Line, Honey Hole</cmt><desc>Fontana Reservoir | Brush Line, Honey Hole</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.439700" lon="-83.772900"><name>BRSH4</name><cmt>Fontana Reservoir | Brush Line</cmt><desc>Fontana Reservoir | Brush Line</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.439600" lon="-83.748800"><name>BRSH5</name><cmt>Fontana Reservoir | Brush Line</cmt><desc>Fontana Reservoir | Brush Line</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.438900" lon="-83.759400"><name>BRSH6</name><cmt>Fontana Reservoir | Brush Line</cmt><desc>Fontana Reservoir | Brush Line</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.438900" lon="-83.748300"><name>BRSH7</name><cmt>Fontana Reservoir | Brush Line</cmt><desc>Fontana Reservoir | Brush Line</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.438800" lon="-83.749100"><name>SPDR3</name><cmt>Fontana Reservoir | Porcupine</cmt><desc>Fontana Reservoir | Porcupine</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.438500" lon="-83.755200"><name>BRSH8</name><cmt>Fontana Reservoir | Brush Line</cmt><desc>Fontana Reservoir | Brush Line</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.437500" lon="-83.759900"><name>BRSH9</name><cmt>Fontana Reservoir | Brush Line</cmt><desc>Fontana Reservoir | Brush Line</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.437300" lon="-83.759300"><name>BRSH10</name><cmt>Fontana Reservoir | Brush Line</cmt><desc>Fontana Reservoir | Brush Line</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.436800" lon="-83.707500"><name>SPDR4</name><cmt>Fontana Reservoir | Porcupine</cmt><desc>Fontana Reservoir | Porcupine</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.436000" lon="-83.698600"><name>SPDR5</name><cmt>Fontana Reservoir | Porcupine</cmt><desc>Fontana Reservoir | Porcupine</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.435900" lon="-83.708900"><name>SPDR6</name><cmt>Fontana Reservoir | Porcupine</cmt><desc>Fontana Reservoir | Porcupine</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.433900" lon="-83.710400"><name>SPDR7</name><cmt>Fontana Reservoir | Porcupine</cmt><desc>Fontana Reservoir | Porcupine</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.432100" lon="-83.712100"><name>SPDR8</name><cmt>Fontana Reservoir | Porcupine</cmt><desc>Fontana Reservoir | Porcupine</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.430400" lon="-83.686100"><name>SPDR9</name><cmt>Fontana Reservoir | Porcupine</cmt><desc>Fontana Reservoir | Porcupine</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.427500" lon="-83.590900"><name>SPDR10</name><cmt>Fontana Reservoir | Porcupine</cmt><desc>Fontana Reservoir | Porcupine</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.426900" lon="-83.602200"><name>SPDR11</name><cmt>Fontana Reservoir | Porcupine</cmt><desc>Fontana Reservoir | Porcupine</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.426500" lon="-83.601400"><name>SPDR12</name><cmt>Fontana Reservoir | Porcupine</cmt><desc>Fontana Reservoir | Porcupine</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.426200" lon="-83.601100"><name>SPDR13</name><cmt>Fontana Reservoir | Porcupine</cmt><desc>Fontana Reservoir | Porcupine</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.425700" lon="-83.605200"><name>SPDR14</name><cmt>Fontana Reservoir | Porcupine</cmt><desc>Fontana Reservoir | Porcupine</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.425200" lon="-83.606200"><name>SPDR15</name><cmt>Fontana Reservoir | Porcupine</cmt><desc>Fontana Reservoir | Porcupine</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.424800" lon="-83.607600"><name>SPDR16</name><cmt>Fontana Reservoir | Porcupine</cmt><desc>Fontana Reservoir | Porcupine</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.423700" lon="-83.605500"><name>SPDR17</name><cmt>Fontana Reservoir | Porcupine</cmt><desc>Fontana Reservoir | Porcupine</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.422800" lon="-83.605300"><name>SPDR18</name><cmt>Fontana Reservoir | Porcupine</cmt><desc>Fontana Reservoir | Porcupine</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.421100" lon="-83.605500"><name>SPDR19</name><cmt>Fontana Reservoir | Porcupine</cmt><desc>Fontana Reservoir | Porcupine</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.419800" lon="-83.604700"><name>SPDR20</name><cmt>Fontana Reservoir | Porcupine</cmt><desc>Fontana Reservoir | Porcupine</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.418700" lon="-83.603300"><name>SPDR21</name><cmt>Fontana Reservoir | Porcupine</cmt><desc>Fontana Reservoir | Porcupine</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.418100" lon="-83.602800"><name>SPDR22</name><cmt>Fontana Reservoir | Porcupine</cmt><desc>Fontana Reservoir | Porcupine</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.417700" lon="-83.602400"><name>SPDR23</name><cmt>Fontana Reservoir | Porcupine</cmt><desc>Fontana Reservoir | Porcupine</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.415200" lon="-83.597900"><name>SPDR24</name><cmt>Fontana Reservoir | Porcupine</cmt><desc>Fontana Reservoir | Porcupine</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.414600" lon="-83.597200"><name>SPDR25</name><cmt>Fontana Reservoir | Porcupine</cmt><desc>Fontana Reservoir | Porcupine</desc><sym>Fishing Area</sym></wpt>
 </gpx>

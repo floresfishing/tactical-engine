@@ -1,14 +1,255 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Flores Fishing" xmlns="http://www.topografix.com/GPX/1/1">
-<metadata><name>Tims Ford Lake free sample</name></metadata>
-<wpt lat="35.281880" lon="-86.295180"><name>PALT1</name><desc>Tims Ford Lake | Pallet Bed</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="35.260997" lon="-86.255996"><name>STAK2</name><desc>Tims Ford Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="35.247457" lon="-86.303837"><name>GRVL13</name><desc>Tims Ford Lake | Spawning Bench</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="35.232912" lon="-86.275728"><name>GRVL33</name><desc>Tims Ford Lake | Spawning Bench</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="35.230592" lon="-86.277775"><name>GRVL37</name><desc>Tims Ford Lake | Spawning Bench</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="35.208630" lon="-86.193117"><name>GRVL41</name><desc>Tims Ford Lake | Spawning Bench</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="35.205100" lon="-86.124596"><name>CUBE6</name><desc>Tims Ford Lake | Mossback Conservation Cubes</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="35.201499" lon="-86.138202"><name>XMAS40</name><desc>Tims Ford Lake | Christmas Tree</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="35.200252" lon="-86.195633"><name>GRVL45</name><desc>Tims Ford Lake | Spawning Bench</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="35.199709" lon="-86.135495"><name>BRSH15</name><desc>Tims Ford Lake | Cypress Tree</desc><sym>Fishing Area</sym></wpt>
+<metadata><name>Tims Ford Lake</name></metadata>
+<wpt lat="35.281880" lon="-86.295180"><name>PALT1</name><cmt>Tims Ford Lake | Pallet Bed</cmt><desc>Tims Ford Lake | Pallet Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.279990" lon="-86.293955"><name>XMAS1-15F</name><cmt>Tims Ford Lake | Christmas Tree | 15 ft | Hurricane Creek</cmt><desc>Tims Ford Lake | Christmas Tree | 15 ft | Hurricane Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.279691" lon="-86.294544"><name>PIPE1</name><cmt>Tims Ford Lake | Corrugated Pipe</cmt><desc>Tims Ford Lake | Corrugated Pipe</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.279530" lon="-86.294723"><name>XMAS2</name><cmt>Tims Ford Lake | Christmas Tree</cmt><desc>Tims Ford Lake | Christmas Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.276626" lon="-86.278011"><name>GRVL1</name><cmt>Tims Ford Lake | Spawning Bench</cmt><desc>Tims Ford Lake | Spawning Bench</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.271836" lon="-86.276509"><name>PIPE2</name><cmt>Tims Ford Lake | Corrugated Pipe</cmt><desc>Tims Ford Lake | Corrugated Pipe</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.271690" lon="-86.276737"><name>XMAS3</name><cmt>Tims Ford Lake | Christmas Tree</cmt><desc>Tims Ford Lake | Christmas Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.271607" lon="-86.277072"><name>XMAS4-20F</name><cmt>Tims Ford Lake | Christmas Tree | 20 ft | Hurricane Creek</cmt><desc>Tims Ford Lake | Christmas Tree | 20 ft | Hurricane Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.267147" lon="-86.275057"><name>PALT2</name><cmt>Tims Ford Lake | Pallet Bed</cmt><desc>Tims Ford Lake | Pallet Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.266832" lon="-86.271158"><name>GRVL2</name><cmt>Tims Ford Lake | Spawning Bench</cmt><desc>Tims Ford Lake | Spawning Bench</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.266788" lon="-86.274372"><name>GRVL3</name><cmt>Tims Ford Lake | Spawning Bench</cmt><desc>Tims Ford Lake | Spawning Bench</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.266767" lon="-86.274412"><name>PIPE3</name><cmt>Tims Ford Lake | Gas Pipe Structure</cmt><desc>Tims Ford Lake | Gas Pipe Structure</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.266130" lon="-86.244144"><name>GRVL4</name><cmt>Tims Ford Lake | Spawning Bench</cmt><desc>Tims Ford Lake | Spawning Bench</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.265981" lon="-86.244362"><name>PIPE4</name><cmt>Tims Ford Lake | Corrugated Pipe</cmt><desc>Tims Ford Lake | Corrugated Pipe</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.265536" lon="-86.249243"><name>PIPE5</name><cmt>Tims Ford Lake | Corrugated Pipe</cmt><desc>Tims Ford Lake | Corrugated Pipe</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.265167" lon="-86.244688"><name>STAK1</name><cmt>Tims Ford Lake | Stake Bed</cmt><desc>Tims Ford Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.265113" lon="-86.247524"><name>GRVL5</name><cmt>Tims Ford Lake | Spawning Bench</cmt><desc>Tims Ford Lake | Spawning Bench</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.265016" lon="-86.247588"><name>PALT3</name><cmt>Tims Ford Lake | Pallet Bed</cmt><desc>Tims Ford Lake | Pallet Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.264790" lon="-86.248671"><name>PIPE6-15F</name><cmt>Tims Ford Lake | Corrugated Pipe | 15 ft | Fall Lick Creek</cmt><desc>Tims Ford Lake | Corrugated Pipe | 15 ft | Fall Lick Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.264394" lon="-86.245596"><name>PALT4</name><cmt>Tims Ford Lake | Pallet Bed</cmt><desc>Tims Ford Lake | Pallet Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.262896" lon="-86.256688"><name>PALT5</name><cmt>Tims Ford Lake | Pallet Bed</cmt><desc>Tims Ford Lake | Pallet Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.261043" lon="-86.249428"><name>PALT6</name><cmt>Tims Ford Lake | Pallet Bed</cmt><desc>Tims Ford Lake | Pallet Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.260997" lon="-86.255996"><name>STAK2</name><cmt>Tims Ford Lake | Stake Bed</cmt><desc>Tims Ford Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.260840" lon="-86.117705"><name>PIPE7-10F</name><cmt>Tims Ford Lake | PVC Pipe | 10 ft</cmt><desc>Tims Ford Lake | PVC Pipe | 10 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.260706" lon="-86.117415"><name>XMAS5</name><cmt>Tims Ford Lake | Christmas Tree</cmt><desc>Tims Ford Lake | Christmas Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.260665" lon="-86.117162"><name>XMAS6</name><cmt>Tims Ford Lake | Christmas Tree</cmt><desc>Tims Ford Lake | Christmas Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.260186" lon="-86.304492"><name>STAK3</name><cmt>Tims Ford Lake | Stake Bed</cmt><desc>Tims Ford Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.260094" lon="-86.304778"><name>XMAS7</name><cmt>Tims Ford Lake | Christmas Tree</cmt><desc>Tims Ford Lake | Christmas Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.259772" lon="-86.115841"><name>STAK4</name><cmt>Tims Ford Lake | Stake Bed</cmt><desc>Tims Ford Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.259647" lon="-86.304338"><name>PALT7</name><cmt>Tims Ford Lake | Pallet Bed</cmt><desc>Tims Ford Lake | Pallet Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.257523" lon="-86.115255"><name>STAK5-10F</name><cmt>Tims Ford Lake | Stake Bed | 10 ft</cmt><desc>Tims Ford Lake | Stake Bed | 10 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.256767" lon="-86.135613"><name>BAMB1</name><cmt>Tims Ford Lake | Bamboo Structures</cmt><desc>Tims Ford Lake | Bamboo Structures</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.256757" lon="-86.307505"><name>XMAS8-20F</name><cmt>Tims Ford Lake | Christmas Tree | 20 ft | Lost Creek</cmt><desc>Tims Ford Lake | Christmas Tree | 20 ft | Lost Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.256671" lon="-86.307820"><name>PIPE8</name><cmt>Tims Ford Lake | Corrugated Pipe</cmt><desc>Tims Ford Lake | Corrugated Pipe</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.256616" lon="-86.307821"><name>XMAS9</name><cmt>Tims Ford Lake | Christmas Tree</cmt><desc>Tims Ford Lake | Christmas Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.255863" lon="-86.307942"><name>GRVL6</name><cmt>Tims Ford Lake | Spawning Bench</cmt><desc>Tims Ford Lake | Spawning Bench</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.255612" lon="-86.302285"><name>GRVL7</name><cmt>Tims Ford Lake | Spawning Bench</cmt><desc>Tims Ford Lake | Spawning Bench</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.253922" lon="-86.141444"><name>PIPE9</name><cmt>Tims Ford Lake | Corrugated Pipe</cmt><desc>Tims Ford Lake | Corrugated Pipe</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.253751" lon="-86.304763"><name>CUBE1</name><cmt>Tims Ford Lake | Mossback Conservation Cubes</cmt><desc>Tims Ford Lake | Mossback Conservation Cubes</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.253697" lon="-86.199064"><name>CUBE2</name><cmt>Tims Ford Lake | Mossback Conservation Cubes</cmt><desc>Tims Ford Lake | Mossback Conservation Cubes</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.253350" lon="-86.141369"><name>PVC1</name><cmt>Tims Ford Lake | PVC Structure</cmt><desc>Tims Ford Lake | PVC Structure</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.253141" lon="-86.208196"><name>BAMB2</name><cmt>Tims Ford Lake | Bamboo Structures</cmt><desc>Tims Ford Lake | Bamboo Structures</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.252930" lon="-86.206767"><name>BAMB3</name><cmt>Tims Ford Lake | Bamboo Structures</cmt><desc>Tims Ford Lake | Bamboo Structures</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.251873" lon="-86.263905"><name>XMAS10-10F</name><cmt>Tims Ford Lake | Christmas Tree | 10 ft</cmt><desc>Tims Ford Lake | Christmas Tree | 10 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.251460" lon="-86.303714"><name>GRVL8</name><cmt>Tims Ford Lake | Spawning Bench</cmt><desc>Tims Ford Lake | Spawning Bench</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.251433" lon="-86.264039"><name>XMAS11</name><cmt>Tims Ford Lake | Christmas Tree</cmt><desc>Tims Ford Lake | Christmas Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.251398" lon="-86.264051"><name>PIPE10</name><cmt>Tims Ford Lake | Corrugated Pipe</cmt><desc>Tims Ford Lake | Corrugated Pipe</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.250802" lon="-86.200060"><name>CUBE3</name><cmt>Tims Ford Lake | Mossback Conservation Cubes</cmt><desc>Tims Ford Lake | Mossback Conservation Cubes</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.250776" lon="-86.298627"><name>GRVL9</name><cmt>Tims Ford Lake | Spawning Bench</cmt><desc>Tims Ford Lake | Spawning Bench</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.249989" lon="-86.204324"><name>PIPE11</name><cmt>Tims Ford Lake | Gas Pipe Structure</cmt><desc>Tims Ford Lake | Gas Pipe Structure</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.249417" lon="-86.281319"><name>CUBE4</name><cmt>Tims Ford Lake | Mossback Conservation Cubes</cmt><desc>Tims Ford Lake | Mossback Conservation Cubes</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.248925" lon="-86.301566"><name>GRVL10</name><cmt>Tims Ford Lake | Spawning Bench</cmt><desc>Tims Ford Lake | Spawning Bench</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.248879" lon="-86.281626"><name>GRVL11</name><cmt>Tims Ford Lake | Spawning Bench</cmt><desc>Tims Ford Lake | Spawning Bench</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.248579" lon="-86.205298"><name>GRVL12</name><cmt>Tims Ford Lake | Spawning Bench</cmt><desc>Tims Ford Lake | Spawning Bench</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.248404" lon="-86.202745"><name>BAMB4</name><cmt>Tims Ford Lake | Bamboo Structures</cmt><desc>Tims Ford Lake | Bamboo Structures</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.247752" lon="-86.306217"><name>XMAS12</name><cmt>Tims Ford Lake | Christmas Tree</cmt><desc>Tims Ford Lake | Christmas Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.247709" lon="-86.202879"><name>BAMB5</name><cmt>Tims Ford Lake | Bamboo Structures</cmt><desc>Tims Ford Lake | Bamboo Structures</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.247673" lon="-86.305722"><name>XMAS13-20F</name><cmt>Tims Ford Lake | Christmas Tree | 20 ft | Lost Creek</cmt><desc>Tims Ford Lake | Christmas Tree | 20 ft | Lost Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.247457" lon="-86.303837"><name>GRVL13</name><cmt>Tims Ford Lake | Spawning Bench</cmt><desc>Tims Ford Lake | Spawning Bench</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.247407" lon="-86.303425"><name>GRVL14</name><cmt>Tims Ford Lake | Spawning Bench</cmt><desc>Tims Ford Lake | Spawning Bench</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.247110" lon="-86.303627"><name>PALT8</name><cmt>Tims Ford Lake | Pallet Bed</cmt><desc>Tims Ford Lake | Pallet Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.246228" lon="-86.303942"><name>GRVL15</name><cmt>Tims Ford Lake | Spawning Bench</cmt><desc>Tims Ford Lake | Spawning Bench</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.245969" lon="-86.282971"><name>GRVL16</name><cmt>Tims Ford Lake | Spawning Bench</cmt><desc>Tims Ford Lake | Spawning Bench</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.245761" lon="-86.128916"><name>BAMB6</name><cmt>Tims Ford Lake | Bamboo Structures</cmt><desc>Tims Ford Lake | Bamboo Structures</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.245756" lon="-86.299845"><name>PALT9</name><cmt>Tims Ford Lake | Pallet Bed</cmt><desc>Tims Ford Lake | Pallet Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.245185" lon="-86.303521"><name>GRVL17</name><cmt>Tims Ford Lake | Spawning Bench</cmt><desc>Tims Ford Lake | Spawning Bench</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.245076" lon="-86.303625"><name>PALT10</name><cmt>Tims Ford Lake | Pallet Bed</cmt><desc>Tims Ford Lake | Pallet Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.245038" lon="-86.137316"><name>BRSH1</name><cmt>Tims Ford Lake | Cypress Tree</cmt><desc>Tims Ford Lake | Cypress Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.244853" lon="-86.299167"><name>GRVL18</name><cmt>Tims Ford Lake | Spawning Bench</cmt><desc>Tims Ford Lake | Spawning Bench</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.243887" lon="-86.200759"><name>GRVL19</name><cmt>Tims Ford Lake | Spawning Bench</cmt><desc>Tims Ford Lake | Spawning Bench</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.243407" lon="-86.129571"><name>XMAS14-21F</name><cmt>Tims Ford Lake | Christmas Tree | 21 ft</cmt><desc>Tims Ford Lake | Christmas Tree | 21 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.243311" lon="-86.129319"><name>XMAS15</name><cmt>Tims Ford Lake | Christmas Tree</cmt><desc>Tims Ford Lake | Christmas Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.242596" lon="-86.291583"><name>CEDR1</name><cmt>Tims Ford Lake | Cedar Tree</cmt><desc>Tims Ford Lake | Cedar Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.240921" lon="-86.298363"><name>GRVL20</name><cmt>Tims Ford Lake | Spawning Bench</cmt><desc>Tims Ford Lake | Spawning Bench</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.240611" lon="-86.187848"><name>GRVL21</name><cmt>Tims Ford Lake | Spawning Bench</cmt><desc>Tims Ford Lake | Spawning Bench</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.239935" lon="-86.187619"><name>GRVL22</name><cmt>Tims Ford Lake | Spawning Bench</cmt><desc>Tims Ford Lake | Spawning Bench</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.239455" lon="-86.190311"><name>GRVL23</name><cmt>Tims Ford Lake | Spawning Bench</cmt><desc>Tims Ford Lake | Spawning Bench</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.238859" lon="-86.297056"><name>PALT11</name><cmt>Tims Ford Lake | Pallet Bed</cmt><desc>Tims Ford Lake | Pallet Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.238718" lon="-86.296899"><name>GRVL24</name><cmt>Tims Ford Lake | Spawning Bench</cmt><desc>Tims Ford Lake | Spawning Bench</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.237153" lon="-86.273580"><name>GRVL25</name><cmt>Tims Ford Lake | Spawning Bench</cmt><desc>Tims Ford Lake | Spawning Bench</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.236909" lon="-86.192012"><name>GRVL26</name><cmt>Tims Ford Lake | Spawning Bench</cmt><desc>Tims Ford Lake | Spawning Bench</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.236802" lon="-86.282114"><name>GRVL27</name><cmt>Tims Ford Lake | Spawning Bench</cmt><desc>Tims Ford Lake | Spawning Bench</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.236311" lon="-86.291027"><name>GRVL28</name><cmt>Tims Ford Lake | Spawning Bench</cmt><desc>Tims Ford Lake | Spawning Bench</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.235861" lon="-86.193716"><name>GRVL29</name><cmt>Tims Ford Lake | Spawning Bench</cmt><desc>Tims Ford Lake | Spawning Bench</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.235180" lon="-86.268073"><name>CUBE5</name><cmt>Tims Ford Lake | Mossback Conservation Cubes</cmt><desc>Tims Ford Lake | Mossback Conservation Cubes</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.234807" lon="-86.279767"><name>GRVL30</name><cmt>Tims Ford Lake | Spawning Bench</cmt><desc>Tims Ford Lake | Spawning Bench</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.234311" lon="-86.141528"><name>BRSH2</name><cmt>Tims Ford Lake | Cypress Tree</cmt><desc>Tims Ford Lake | Cypress Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.233741" lon="-86.196781"><name>GRVL31</name><cmt>Tims Ford Lake | Spawning Bench</cmt><desc>Tims Ford Lake | Spawning Bench</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.233692" lon="-86.276779"><name>GRVL32</name><cmt>Tims Ford Lake | Spawning Bench</cmt><desc>Tims Ford Lake | Spawning Bench</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.232912" lon="-86.275728"><name>GRVL33</name><cmt>Tims Ford Lake | Spawning Bench</cmt><desc>Tims Ford Lake | Spawning Bench</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.232184" lon="-86.273107"><name>GRVL34</name><cmt>Tims Ford Lake | Spawning Bench</cmt><desc>Tims Ford Lake | Spawning Bench</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.231483" lon="-86.131679"><name>GRVL35</name><cmt>Tims Ford Lake | Spawning Bench</cmt><desc>Tims Ford Lake | Spawning Bench</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.230941" lon="-86.202812"><name>GRVL36</name><cmt>Tims Ford Lake | Spawning Bench</cmt><desc>Tims Ford Lake | Spawning Bench</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.230592" lon="-86.277775"><name>GRVL37</name><cmt>Tims Ford Lake | Spawning Bench</cmt><desc>Tims Ford Lake | Spawning Bench</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.230043" lon="-86.196261"><name>GRVL38</name><cmt>Tims Ford Lake | Spawning Bench</cmt><desc>Tims Ford Lake | Spawning Bench</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.229718" lon="-86.288799"><name>PIPE12</name><cmt>Tims Ford Lake | Corrugated Pipe</cmt><desc>Tims Ford Lake | Corrugated Pipe</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.229636" lon="-86.197459"><name>BAMB7</name><cmt>Tims Ford Lake | Bamboo Structures</cmt><desc>Tims Ford Lake | Bamboo Structures</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.229590" lon="-86.288464"><name>XMAS16</name><cmt>Tims Ford Lake | Christmas Tree</cmt><desc>Tims Ford Lake | Christmas Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.229557" lon="-86.288622"><name>XMAS17-15F</name><cmt>Tims Ford Lake | Christmas Tree | 15 ft | Anderson Branch</cmt><desc>Tims Ford Lake | Christmas Tree | 15 ft | Anderson Branch</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.229157" lon="-86.196360"><name>GRVL39</name><cmt>Tims Ford Lake | Spawning Bench</cmt><desc>Tims Ford Lake | Spawning Bench</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.228755" lon="-86.135032"><name>BRSH3</name><cmt>Tims Ford Lake | Cypress Tree</cmt><desc>Tims Ford Lake | Cypress Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.228382" lon="-86.273913"><name>GRVL40</name><cmt>Tims Ford Lake | Spawning Bench</cmt><desc>Tims Ford Lake | Spawning Bench</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.224432" lon="-86.150711"><name>BRSH4</name><cmt>Tims Ford Lake | Cypress Tree</cmt><desc>Tims Ford Lake | Cypress Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.220954" lon="-86.240040"><name>XMAS18</name><cmt>Tims Ford Lake | Christmas Tree</cmt><desc>Tims Ford Lake | Christmas Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.220940" lon="-86.239605"><name>XMAS19-21F</name><cmt>Tims Ford Lake | Christmas Tree | 21 ft | Anderson Branch</cmt><desc>Tims Ford Lake | Christmas Tree | 21 ft | Anderson Branch</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.219071" lon="-86.247529"><name>BAMB8</name><cmt>Tims Ford Lake | Bamboo Structures</cmt><desc>Tims Ford Lake | Bamboo Structures</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.218067" lon="-86.246509"><name>XMAS20</name><cmt>Tims Ford Lake | Christmas Tree</cmt><desc>Tims Ford Lake | Christmas Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.217423" lon="-86.160021"><name>XMAS21-21F</name><cmt>Tims Ford Lake | Christmas Tree | 21 ft</cmt><desc>Tims Ford Lake | Christmas Tree | 21 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.217357" lon="-86.249688"><name>XMAS22-20F</name><cmt>Tims Ford Lake | Christmas Tree | 20 ft</cmt><desc>Tims Ford Lake | Christmas Tree | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.217326" lon="-86.160120"><name>PIPE13</name><cmt>Tims Ford Lake | Corrugated Pipe</cmt><desc>Tims Ford Lake | Corrugated Pipe</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.217249" lon="-86.159797"><name>XMAS23</name><cmt>Tims Ford Lake | Christmas Tree</cmt><desc>Tims Ford Lake | Christmas Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.217039" lon="-86.249181"><name>XMAS24</name><cmt>Tims Ford Lake | Christmas Tree</cmt><desc>Tims Ford Lake | Christmas Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.216958" lon="-86.246699"><name>XMAS25</name><cmt>Tims Ford Lake | Christmas Tree</cmt><desc>Tims Ford Lake | Christmas Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.216776" lon="-86.249510"><name>XMAS26</name><cmt>Tims Ford Lake | Christmas Tree</cmt><desc>Tims Ford Lake | Christmas Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.215981" lon="-86.248706"><name>XMAS27</name><cmt>Tims Ford Lake | Christmas Tree</cmt><desc>Tims Ford Lake | Christmas Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.215959" lon="-86.248550"><name>BAMB9</name><cmt>Tims Ford Lake | Bamboo Structures</cmt><desc>Tims Ford Lake | Bamboo Structures</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.215234" lon="-86.246211"><name>XMAS28</name><cmt>Tims Ford Lake | Christmas Tree</cmt><desc>Tims Ford Lake | Christmas Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.213990" lon="-86.248051"><name>XMAS29</name><cmt>Tims Ford Lake | Christmas Tree</cmt><desc>Tims Ford Lake | Christmas Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.213578" lon="-86.245838"><name>XMAS30</name><cmt>Tims Ford Lake | Christmas Tree</cmt><desc>Tims Ford Lake | Christmas Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.213325" lon="-86.244361"><name>XMAS31</name><cmt>Tims Ford Lake | Christmas Tree</cmt><desc>Tims Ford Lake | Christmas Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.212256" lon="-86.247579"><name>XMAS32</name><cmt>Tims Ford Lake | Christmas Tree</cmt><desc>Tims Ford Lake | Christmas Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.210845" lon="-86.247985"><name>BAMB10</name><cmt>Tims Ford Lake | Bamboo Structures</cmt><desc>Tims Ford Lake | Bamboo Structures</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.210673" lon="-86.247821"><name>XMAS33-20F</name><cmt>Tims Ford Lake | Christmas Tree | 20 ft</cmt><desc>Tims Ford Lake | Christmas Tree | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.210600" lon="-86.247836"><name>XMAS34</name><cmt>Tims Ford Lake | Christmas Tree</cmt><desc>Tims Ford Lake | Christmas Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.209277" lon="-86.194508"><name>PALT12</name><cmt>Tims Ford Lake | Pallet Bed</cmt><desc>Tims Ford Lake | Pallet Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.209217" lon="-86.194422"><name>STAK6</name><cmt>Tims Ford Lake | Stake Bed</cmt><desc>Tims Ford Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.208630" lon="-86.193117"><name>GRVL41</name><cmt>Tims Ford Lake | Spawning Bench</cmt><desc>Tims Ford Lake | Spawning Bench</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.208317" lon="-86.185798"><name>STAK7</name><cmt>Tims Ford Lake | Stake Bed</cmt><desc>Tims Ford Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.208161" lon="-86.185897"><name>STAK8</name><cmt>Tims Ford Lake | Stake Bed</cmt><desc>Tims Ford Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.208092" lon="-86.165070"><name>BRSH5</name><cmt>Tims Ford Lake | Cypress Tree</cmt><desc>Tims Ford Lake | Cypress Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.208067" lon="-86.185507"><name>PIPE14</name><cmt>Tims Ford Lake | Corrugated Pipe</cmt><desc>Tims Ford Lake | Corrugated Pipe</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.207967" lon="-86.186499"><name>PIPE15</name><cmt>Tims Ford Lake | Corrugated Pipe</cmt><desc>Tims Ford Lake | Corrugated Pipe</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.207595" lon="-86.188070"><name>STAK9</name><cmt>Tims Ford Lake | Stake Bed</cmt><desc>Tims Ford Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.207384" lon="-86.202533"><name>GRVL42</name><cmt>Tims Ford Lake | Spawning Bench</cmt><desc>Tims Ford Lake | Spawning Bench</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.207122" lon="-86.185552"><name>BAMB11</name><cmt>Tims Ford Lake | Bamboo Structures</cmt><desc>Tims Ford Lake | Bamboo Structures</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.206260" lon="-86.192749"><name>BAMB12</name><cmt>Tims Ford Lake | Bamboo Structures</cmt><desc>Tims Ford Lake | Bamboo Structures</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.206158" lon="-86.151199"><name>BAMB13</name><cmt>Tims Ford Lake | Bamboo Structures</cmt><desc>Tims Ford Lake | Bamboo Structures</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.205885" lon="-86.192761"><name>STAK10</name><cmt>Tims Ford Lake | Stake Bed</cmt><desc>Tims Ford Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.205858" lon="-86.158316"><name>BRSH6</name><cmt>Tims Ford Lake | Cypress Tree</cmt><desc>Tims Ford Lake | Cypress Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.205327" lon="-86.158848"><name>BRSH7</name><cmt>Tims Ford Lake | Cypress Tree</cmt><desc>Tims Ford Lake | Cypress Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.205322" lon="-86.151898"><name>XMAS35</name><cmt>Tims Ford Lake | Christmas Tree</cmt><desc>Tims Ford Lake | Christmas Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.205221" lon="-86.160357"><name>PIPE16</name><cmt>Tims Ford Lake | Gas Pipe Structure</cmt><desc>Tims Ford Lake | Gas Pipe Structure</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.205221" lon="-86.159959"><name>BRSH8</name><cmt>Tims Ford Lake | Cypress Tree</cmt><desc>Tims Ford Lake | Cypress Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.205184" lon="-86.153656"><name>PIPE17</name><cmt>Tims Ford Lake | Gas Pipe Structure</cmt><desc>Tims Ford Lake | Gas Pipe Structure</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.205113" lon="-86.151864"><name>PIPE18</name><cmt>Tims Ford Lake | Corrugated Pipe</cmt><desc>Tims Ford Lake | Corrugated Pipe</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.205100" lon="-86.124596"><name>CUBE6</name><cmt>Tims Ford Lake | Mossback Conservation Cubes</cmt><desc>Tims Ford Lake | Mossback Conservation Cubes</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.204962" lon="-86.124789"><name>PIPE19</name><cmt>Tims Ford Lake | Corrugated Pipe</cmt><desc>Tims Ford Lake | Corrugated Pipe</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.204961" lon="-86.151960"><name>PIPE20</name><cmt>Tims Ford Lake | Corrugated Pipe</cmt><desc>Tims Ford Lake | Corrugated Pipe</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.204890" lon="-86.153838"><name>XMAS36-10F</name><cmt>Tims Ford Lake | Christmas Tree | 10 ft</cmt><desc>Tims Ford Lake | Christmas Tree | 10 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.204788" lon="-86.123705"><name>BAMB14</name><cmt>Tims Ford Lake | Bamboo Structures</cmt><desc>Tims Ford Lake | Bamboo Structures</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.204708" lon="-86.159528"><name>PALT13</name><cmt>Tims Ford Lake | Pallet Bed</cmt><desc>Tims Ford Lake | Pallet Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.204687" lon="-86.125607"><name>STAK11</name><cmt>Tims Ford Lake | Stake Bed</cmt><desc>Tims Ford Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.204466" lon="-86.141502"><name>XMAS37</name><cmt>Tims Ford Lake | Christmas Tree</cmt><desc>Tims Ford Lake | Christmas Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.204458" lon="-86.165534"><name>PIPE21</name><cmt>Tims Ford Lake | Gas Pipe Structure</cmt><desc>Tims Ford Lake | Gas Pipe Structure</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.203909" lon="-86.164869"><name>PALT14</name><cmt>Tims Ford Lake | Pallet Bed</cmt><desc>Tims Ford Lake | Pallet Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.203658" lon="-86.144311"><name>STAK12</name><cmt>Tims Ford Lake | Stake Bed</cmt><desc>Tims Ford Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.203651" lon="-86.144402"><name>XMAS38</name><cmt>Tims Ford Lake | Christmas Tree</cmt><desc>Tims Ford Lake | Christmas Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.203448" lon="-86.144075"><name>STAK13</name><cmt>Tims Ford Lake | Stake Bed</cmt><desc>Tims Ford Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.203230" lon="-86.138683"><name>STAK14</name><cmt>Tims Ford Lake | Stake Bed</cmt><desc>Tims Ford Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.203193" lon="-86.165771"><name>GRVL43</name><cmt>Tims Ford Lake | Spawning Bench</cmt><desc>Tims Ford Lake | Spawning Bench</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.202718" lon="-86.139988"><name>STAK15</name><cmt>Tims Ford Lake | Stake Bed</cmt><desc>Tims Ford Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.202632" lon="-86.141451"><name>BAMB15</name><cmt>Tims Ford Lake | Bamboo Structures</cmt><desc>Tims Ford Lake | Bamboo Structures</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.202616" lon="-86.142379"><name>XMAS39</name><cmt>Tims Ford Lake | Christmas Tree</cmt><desc>Tims Ford Lake | Christmas Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.202514" lon="-86.152904"><name>GRVL44</name><cmt>Tims Ford Lake | Spawning Bench</cmt><desc>Tims Ford Lake | Spawning Bench</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.202502" lon="-86.141172"><name>BRSH9</name><cmt>Tims Ford Lake | Cypress Tree</cmt><desc>Tims Ford Lake | Cypress Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.202437" lon="-86.172504"><name>BAMB16</name><cmt>Tims Ford Lake | Bamboo Structures</cmt><desc>Tims Ford Lake | Bamboo Structures</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.202435" lon="-86.164923"><name>BAMB17</name><cmt>Tims Ford Lake | Bamboo Structures</cmt><desc>Tims Ford Lake | Bamboo Structures</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.202285" lon="-86.134548"><name>BRSH10</name><cmt>Tims Ford Lake | Cypress Tree</cmt><desc>Tims Ford Lake | Cypress Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.202188" lon="-86.165251"><name>STAK16</name><cmt>Tims Ford Lake | Stake Bed</cmt><desc>Tims Ford Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.202026" lon="-86.165433"><name>STAK17</name><cmt>Tims Ford Lake | Stake Bed</cmt><desc>Tims Ford Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.201848" lon="-86.139032"><name>STAK18</name><cmt>Tims Ford Lake | Stake Bed</cmt><desc>Tims Ford Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.201784" lon="-86.249252"><name>BAMB18</name><cmt>Tims Ford Lake | Bamboo Structures</cmt><desc>Tims Ford Lake | Bamboo Structures</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.201696" lon="-86.165680"><name>BAMB19</name><cmt>Tims Ford Lake | Bamboo Structures</cmt><desc>Tims Ford Lake | Bamboo Structures</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.201499" lon="-86.138202"><name>XMAS40</name><cmt>Tims Ford Lake | Christmas Tree</cmt><desc>Tims Ford Lake | Christmas Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.201482" lon="-86.165769"><name>PIPE22</name><cmt>Tims Ford Lake | Gas Pipe Structure</cmt><desc>Tims Ford Lake | Gas Pipe Structure</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.201440" lon="-86.273338"><name>XMAS41-20F</name><cmt>Tims Ford Lake | Christmas Tree | 20 ft</cmt><desc>Tims Ford Lake | Christmas Tree | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.201422" lon="-86.132984"><name>BRSH11</name><cmt>Tims Ford Lake | Cypress Tree</cmt><desc>Tims Ford Lake | Cypress Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.201411" lon="-86.165752"><name>XMAS42</name><cmt>Tims Ford Lake | Christmas Tree</cmt><desc>Tims Ford Lake | Christmas Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.201366" lon="-86.132895"><name>BRSH12</name><cmt>Tims Ford Lake | Cypress Tree</cmt><desc>Tims Ford Lake | Cypress Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.201362" lon="-86.248052"><name>BAMB20</name><cmt>Tims Ford Lake | Bamboo Structures</cmt><desc>Tims Ford Lake | Bamboo Structures</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.201300" lon="-86.126055"><name>BAMB21</name><cmt>Tims Ford Lake | Bamboo Structures</cmt><desc>Tims Ford Lake | Bamboo Structures</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.201299" lon="-86.116256"><name>BAMB22</name><cmt>Tims Ford Lake | Bamboo Structures</cmt><desc>Tims Ford Lake | Bamboo Structures</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.201270" lon="-86.273928"><name>XMAS43</name><cmt>Tims Ford Lake | Christmas Tree</cmt><desc>Tims Ford Lake | Christmas Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.201147" lon="-86.139253"><name>STAK19</name><cmt>Tims Ford Lake | Stake Bed</cmt><desc>Tims Ford Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.201096" lon="-86.139796"><name>PIPE23</name><cmt>Tims Ford Lake | Gas Pipe Structure</cmt><desc>Tims Ford Lake | Gas Pipe Structure</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.201050" lon="-86.160119"><name>STAK20</name><cmt>Tims Ford Lake | Stake Bed</cmt><desc>Tims Ford Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.201034" lon="-86.127541"><name>PIPE24</name><cmt>Tims Ford Lake | Gas Pipe Structure</cmt><desc>Tims Ford Lake | Gas Pipe Structure</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.200988" lon="-86.162264"><name>STAK21</name><cmt>Tims Ford Lake | Stake Bed</cmt><desc>Tims Ford Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.200817" lon="-86.163244"><name>STAK22</name><cmt>Tims Ford Lake | Stake Bed</cmt><desc>Tims Ford Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.200670" lon="-86.151275"><name>CUBE7</name><cmt>Tims Ford Lake | Mossback Conservation Cubes</cmt><desc>Tims Ford Lake | Mossback Conservation Cubes</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.200555" lon="-86.151305"><name>PIPE25</name><cmt>Tims Ford Lake | Gas Pipe Structure</cmt><desc>Tims Ford Lake | Gas Pipe Structure</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.200441" lon="-86.135806"><name>STAK23</name><cmt>Tims Ford Lake | Stake Bed</cmt><desc>Tims Ford Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.200342" lon="-86.116988"><name>XMAS44</name><cmt>Tims Ford Lake | Christmas Tree</cmt><desc>Tims Ford Lake | Christmas Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.200257" lon="-86.240071"><name>PIPE26-21F</name><cmt>Tims Ford Lake | PVC Pipe | 21 ft | Kitchens Creek</cmt><desc>Tims Ford Lake | PVC Pipe | 21 ft | Kitchens Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.200252" lon="-86.195633"><name>GRVL45</name><cmt>Tims Ford Lake | Spawning Bench</cmt><desc>Tims Ford Lake | Spawning Bench</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.200060" lon="-86.240064"><name>BAMB23</name><cmt>Tims Ford Lake | Bamboo Structures</cmt><desc>Tims Ford Lake | Bamboo Structures</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.200059" lon="-86.161797"><name>BRSH13</name><cmt>Tims Ford Lake | Cypress Tree</cmt><desc>Tims Ford Lake | Cypress Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.199983" lon="-86.135824"><name>BRSH14</name><cmt>Tims Ford Lake | Cypress Tree</cmt><desc>Tims Ford Lake | Cypress Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.199709" lon="-86.135495"><name>BRSH15</name><cmt>Tims Ford Lake | Cypress Tree</cmt><desc>Tims Ford Lake | Cypress Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.199653" lon="-86.116366"><name>PIPE27</name><cmt>Tims Ford Lake | Corrugated Pipe</cmt><desc>Tims Ford Lake | Corrugated Pipe</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.199623" lon="-86.161441"><name>BAMB24</name><cmt>Tims Ford Lake | Bamboo Structures</cmt><desc>Tims Ford Lake | Bamboo Structures</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.199475" lon="-86.161923"><name>PIPE28</name><cmt>Tims Ford Lake | Gas Pipe Structure</cmt><desc>Tims Ford Lake | Gas Pipe Structure</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.199058" lon="-86.123700"><name>BAMB25</name><cmt>Tims Ford Lake | Bamboo Structures</cmt><desc>Tims Ford Lake | Bamboo Structures</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.199004" lon="-86.144549"><name>BAMB26</name><cmt>Tims Ford Lake | Bamboo Structures</cmt><desc>Tims Ford Lake | Bamboo Structures</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.198918" lon="-86.123919"><name>PIPE29</name><cmt>Tims Ford Lake | Corrugated Pipe</cmt><desc>Tims Ford Lake | Corrugated Pipe</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.198873" lon="-86.123706"><name>PALT15</name><cmt>Tims Ford Lake | Pallet Bed</cmt><desc>Tims Ford Lake | Pallet Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.198871" lon="-86.123754"><name>CUBE8</name><cmt>Tims Ford Lake | Mossback Conservation Cubes</cmt><desc>Tims Ford Lake | Mossback Conservation Cubes</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.198857" lon="-86.115688"><name>XMAS45-15F</name><cmt>Tims Ford Lake | Christmas Tree | 15 ft | Boiling Fork Creek</cmt><desc>Tims Ford Lake | Christmas Tree | 15 ft | Boiling Fork Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.198573" lon="-86.150983"><name>BAMB27</name><cmt>Tims Ford Lake | Bamboo Structures</cmt><desc>Tims Ford Lake | Bamboo Structures</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.198343" lon="-86.195626"><name>GRVL46</name><cmt>Tims Ford Lake | Spawning Bench</cmt><desc>Tims Ford Lake | Spawning Bench</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.198223" lon="-86.144096"><name>BAMB28</name><cmt>Tims Ford Lake | Bamboo Structures</cmt><desc>Tims Ford Lake | Bamboo Structures</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.198122" lon="-86.144050"><name>XMAS46</name><cmt>Tims Ford Lake | Christmas Tree</cmt><desc>Tims Ford Lake | Christmas Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.197998" lon="-86.140609"><name>XMAS47</name><cmt>Tims Ford Lake | Christmas Tree</cmt><desc>Tims Ford Lake | Christmas Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.197840" lon="-86.140966"><name>STAK24</name><cmt>Tims Ford Lake | Stake Bed</cmt><desc>Tims Ford Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.197790" lon="-86.141038"><name>STAK25-5F</name><cmt>Tims Ford Lake | Stake Bed | 5 ft | Dry Creek</cmt><desc>Tims Ford Lake | Stake Bed | 5 ft | Dry Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.197558" lon="-86.192287"><name>PIPE30</name><cmt>Tims Ford Lake | Corrugated Pipe</cmt><desc>Tims Ford Lake | Corrugated Pipe</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.197273" lon="-86.138288"><name>XMAS48-21F</name><cmt>Tims Ford Lake | Christmas Tree | 21 ft</cmt><desc>Tims Ford Lake | Christmas Tree | 21 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.197127" lon="-86.138654"><name>PIPE31</name><cmt>Tims Ford Lake | Corrugated Pipe</cmt><desc>Tims Ford Lake | Corrugated Pipe</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.197033" lon="-86.138445"><name>PIPE32</name><cmt>Tims Ford Lake | Corrugated Pipe</cmt><desc>Tims Ford Lake | Corrugated Pipe</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.196817" lon="-86.251131"><name>PIPE33</name><cmt>Tims Ford Lake | Corrugated Pipe</cmt><desc>Tims Ford Lake | Corrugated Pipe</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.196626" lon="-86.252285"><name>XMAS49</name><cmt>Tims Ford Lake | Christmas Tree</cmt><desc>Tims Ford Lake | Christmas Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.196581" lon="-86.193499"><name>GRVL47</name><cmt>Tims Ford Lake | Spawning Bench</cmt><desc>Tims Ford Lake | Spawning Bench</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.195677" lon="-86.125195"><name>BAMB29</name><cmt>Tims Ford Lake | Bamboo Structures</cmt><desc>Tims Ford Lake | Bamboo Structures</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.194113" lon="-86.140884"><name>BAMB30</name><cmt>Tims Ford Lake | Bamboo Structures</cmt><desc>Tims Ford Lake | Bamboo Structures</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.193989" lon="-86.138225"><name>PALT16</name><cmt>Tims Ford Lake | Pallet Bed</cmt><desc>Tims Ford Lake | Pallet Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.193983" lon="-86.138303"><name>PIPE34</name><cmt>Tims Ford Lake | Gas Pipe Structure</cmt><desc>Tims Ford Lake | Gas Pipe Structure</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.193945" lon="-86.138388"><name>STAK26</name><cmt>Tims Ford Lake | Stake Bed</cmt><desc>Tims Ford Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.193898" lon="-86.138220"><name>BAMB31</name><cmt>Tims Ford Lake | Bamboo Structures</cmt><desc>Tims Ford Lake | Bamboo Structures</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.193885" lon="-86.192209"><name>PIPE35</name><cmt>Tims Ford Lake | Corrugated Pipe</cmt><desc>Tims Ford Lake | Corrugated Pipe</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.191352" lon="-86.192784"><name>GRVL48</name><cmt>Tims Ford Lake | Spawning Bench</cmt><desc>Tims Ford Lake | Spawning Bench</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.190618" lon="-86.191406"><name>PIPE36</name><cmt>Tims Ford Lake | Corrugated Pipe</cmt><desc>Tims Ford Lake | Corrugated Pipe</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.189511" lon="-86.138171"><name>STAK27</name><cmt>Tims Ford Lake | Stake Bed</cmt><desc>Tims Ford Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.189453" lon="-86.134879"><name>BAMB32</name><cmt>Tims Ford Lake | Bamboo Structures</cmt><desc>Tims Ford Lake | Bamboo Structures</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.189196" lon="-86.134523"><name>STAK28</name><cmt>Tims Ford Lake | Stake Bed</cmt><desc>Tims Ford Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.187140" lon="-86.136821"><name>XMAS50-20F</name><cmt>Tims Ford Lake | Christmas Tree | 20 ft | Dry Creek</cmt><desc>Tims Ford Lake | Christmas Tree | 20 ft | Dry Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.187115" lon="-86.135384"><name>BAMB33</name><cmt>Tims Ford Lake | Bamboo Structures</cmt><desc>Tims Ford Lake | Bamboo Structures</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.187079" lon="-86.133900"><name>BAMB34</name><cmt>Tims Ford Lake | Bamboo Structures</cmt><desc>Tims Ford Lake | Bamboo Structures</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.186929" lon="-86.136854"><name>PALT17</name><cmt>Tims Ford Lake | Pallet Bed</cmt><desc>Tims Ford Lake | Pallet Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.186920" lon="-86.136961"><name>BAMB35</name><cmt>Tims Ford Lake | Bamboo Structures</cmt><desc>Tims Ford Lake | Bamboo Structures</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.186888" lon="-86.137003"><name>PIPE37</name><cmt>Tims Ford Lake | Corrugated Pipe</cmt><desc>Tims Ford Lake | Corrugated Pipe</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.186777" lon="-86.137208"><name>PIPE38</name><cmt>Tims Ford Lake | Corrugated Pipe</cmt><desc>Tims Ford Lake | Corrugated Pipe</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.186688" lon="-86.137367"><name>XMAS51</name><cmt>Tims Ford Lake | Christmas Tree</cmt><desc>Tims Ford Lake | Christmas Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.186688" lon="-86.135931"><name>BAMB36</name><cmt>Tims Ford Lake | Bamboo Structures</cmt><desc>Tims Ford Lake | Bamboo Structures</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.180199" lon="-86.132961"><name>BRSH16</name><cmt>Tims Ford Lake | Cypress Tree</cmt><desc>Tims Ford Lake | Cypress Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.179436" lon="-86.130651"><name>BRSH17</name><cmt>Tims Ford Lake | Cypress Tree</cmt><desc>Tims Ford Lake | Cypress Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.179379" lon="-86.132143"><name>BRSH18</name><cmt>Tims Ford Lake | Cypress Tree</cmt><desc>Tims Ford Lake | Cypress Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.179253" lon="-86.130367"><name>BRSH19</name><cmt>Tims Ford Lake | Cypress Tree</cmt><desc>Tims Ford Lake | Cypress Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.178824" lon="-86.130326"><name>BRSH20</name><cmt>Tims Ford Lake | Cypress Tree</cmt><desc>Tims Ford Lake | Cypress Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.178577" lon="-86.130292"><name>BRSH21</name><cmt>Tims Ford Lake | Cypress Tree</cmt><desc>Tims Ford Lake | Cypress Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.177507" lon="-86.130704"><name>BRSH22</name><cmt>Tims Ford Lake | Cypress Tree</cmt><desc>Tims Ford Lake | Cypress Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.176714" lon="-86.131212"><name>BRSH23</name><cmt>Tims Ford Lake | Cypress Tree</cmt><desc>Tims Ford Lake | Cypress Tree</desc><sym>Fishing Area</sym></wpt>
 </gpx>

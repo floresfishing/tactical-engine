@@ -1,8 +1,51 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Flores Fishing" xmlns="http://www.topografix.com/GPX/1/1">
-<metadata><name>Watauga Lake free sample</name></metadata>
-<wpt lat="36.343487" lon="-81.994364"><name>CEDR1-22F</name><desc>Watauga Lake | Large Cedar Tree Structures</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="36.321457" lon="-82.000884"><name>CEDR10-22F</name><desc>Watauga Lake | Large Cedar Tree Structures</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="36.319407" lon="-82.000314"><name>CEDR12-22F</name><desc>Watauga Lake | Large Cedar Tree Structures</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="36.315497" lon="-82.123814"><name>XMAS5-20F</name><desc>Watauga Lake | Christmas Tree</desc><sym>Fishing Area</sym></wpt>
+<metadata><name>Watauga Lake</name></metadata>
+<wpt lat="36.374066" lon="-81.943392"><name>XMAS1-20F</name><cmt>Watauga Lake | Christmas Tree | 20 ft</cmt><desc>Watauga Lake | Christmas Tree | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.343487" lon="-81.994364"><name>CEDR1-22F</name><cmt>Watauga Lake | Large Cedar Tree Structures | 22 ft</cmt><desc>Watauga Lake | Large Cedar Tree Structures | 22 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.335807" lon="-82.008344"><name>CEDR2-22F</name><cmt>Watauga Lake | Large Cedar Tree Structures | 22 ft</cmt><desc>Watauga Lake | Large Cedar Tree Structures | 22 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.332377" lon="-81.996784"><name>CEDR3-22F</name><cmt>Watauga Lake | Large Cedar Tree Structures | 22 ft</cmt><desc>Watauga Lake | Large Cedar Tree Structures | 22 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.327997" lon="-81.992464"><name>CEDR4-22F</name><cmt>Watauga Lake | Large Cedar Tree Structures | 22 ft</cmt><desc>Watauga Lake | Large Cedar Tree Structures | 22 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.327907" lon="-81.992634"><name>XMAS2-20F</name><cmt>Watauga Lake | Christmas Tree | 20 ft</cmt><desc>Watauga Lake | Christmas Tree | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.327727" lon="-82.004844"><name>CEDR5-22F</name><cmt>Watauga Lake | Large Cedar Tree Structures | 22 ft</cmt><desc>Watauga Lake | Large Cedar Tree Structures | 22 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.327511" lon="-82.002674"><name>CEDR6-22F</name><cmt>Watauga Lake | Large Cedar Tree Structures | 22 ft</cmt><desc>Watauga Lake | Large Cedar Tree Structures | 22 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.327387" lon="-82.009084"><name>XMAS3-20F</name><cmt>Watauga Lake | Christmas Tree | 20 ft</cmt><desc>Watauga Lake | Christmas Tree | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.327027" lon="-82.006674"><name>XMAS4-20F</name><cmt>Watauga Lake | Christmas Tree | 20 ft</cmt><desc>Watauga Lake | Christmas Tree | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.326427" lon="-81.993104"><name>CEDR7-22F</name><cmt>Watauga Lake | Large Cedar Tree Structures | 22 ft</cmt><desc>Watauga Lake | Large Cedar Tree Structures | 22 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.326397" lon="-82.001584"><name>SPOT1-8F</name><cmt>Watauga Lake | Root Wad | 8 ft</cmt><desc>Watauga Lake | Root Wad | 8 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.326297" lon="-82.001664"><name>CEDR8-22F</name><cmt>Watauga Lake | Large Cedar Tree Structures | 22 ft</cmt><desc>Watauga Lake | Large Cedar Tree Structures | 22 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.325577" lon="-81.992994"><name>CEDR9-22F</name><cmt>Watauga Lake | Large Cedar Tree Structures | 22 ft</cmt><desc>Watauga Lake | Large Cedar Tree Structures | 22 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.321457" lon="-82.000884"><name>CEDR10-22F</name><cmt>Watauga Lake | Large Cedar Tree Structures | 22 ft</cmt><desc>Watauga Lake | Large Cedar Tree Structures | 22 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.320777" lon="-82.000604"><name>CEDR11-22F</name><cmt>Watauga Lake | Large Cedar Tree Structures | 22 ft</cmt><desc>Watauga Lake | Large Cedar Tree Structures | 22 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.320727" lon="-82.001354"><name>SPOT2-8F</name><cmt>Watauga Lake | Root Wad | 8 ft</cmt><desc>Watauga Lake | Root Wad | 8 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.319407" lon="-82.000314"><name>CEDR12-22F</name><cmt>Watauga Lake | Large Cedar Tree Structures | 22 ft</cmt><desc>Watauga Lake | Large Cedar Tree Structures | 22 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.315497" lon="-82.123814"><name>XMAS5-20F</name><cmt>Watauga Lake | Christmas Tree | 20 ft</cmt><desc>Watauga Lake | Christmas Tree | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.315017" lon="-82.123674"><name>CEDR13-22F</name><cmt>Watauga Lake | Large Cedar Tree Structures | 22 ft</cmt><desc>Watauga Lake | Large Cedar Tree Structures | 22 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.314917" lon="-82.003694"><name>XMAS6-20F</name><cmt>Watauga Lake | Christmas Tree | 20 ft</cmt><desc>Watauga Lake | Christmas Tree | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.314897" lon="-82.003324"><name>XMAS7-20F</name><cmt>Watauga Lake | Christmas Tree | 20 ft</cmt><desc>Watauga Lake | Christmas Tree | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.314557" lon="-82.126114"><name>XMAS8-20F</name><cmt>Watauga Lake | Christmas Tree | 20 ft</cmt><desc>Watauga Lake | Christmas Tree | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.314137" lon="-82.123384"><name>CEDR14-22F</name><cmt>Watauga Lake | Large Cedar Tree Structures | 22 ft</cmt><desc>Watauga Lake | Large Cedar Tree Structures | 22 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.313457" lon="-82.114454"><name>CEDR15-22F</name><cmt>Watauga Lake | Large Cedar Tree Structures | 22 ft</cmt><desc>Watauga Lake | Large Cedar Tree Structures | 22 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.312267" lon="-82.003924"><name>XMAS9-20F</name><cmt>Watauga Lake | Christmas Tree | 20 ft</cmt><desc>Watauga Lake | Christmas Tree | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.311397" lon="-82.126394"><name>XMAS10-20F</name><cmt>Watauga Lake | Christmas Tree | 20 ft</cmt><desc>Watauga Lake | Christmas Tree | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.311307" lon="-82.117784"><name>CEDR16-22F</name><cmt>Watauga Lake | Large Cedar Tree Structures | 22 ft</cmt><desc>Watauga Lake | Large Cedar Tree Structures | 22 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.310677" lon="-82.126924"><name>CEDR17-22F</name><cmt>Watauga Lake | Large Cedar Tree Structures | 22 ft</cmt><desc>Watauga Lake | Large Cedar Tree Structures | 22 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.310467" lon="-82.117854"><name>CEDR18-22F</name><cmt>Watauga Lake | Large Cedar Tree Structures | 22 ft</cmt><desc>Watauga Lake | Large Cedar Tree Structures | 22 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.309827" lon="-82.121034"><name>CEDR19-22F</name><cmt>Watauga Lake | Large Cedar Tree Structures | 22 ft</cmt><desc>Watauga Lake | Large Cedar Tree Structures | 22 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.309287" lon="-82.126694"><name>CEDR20-22F</name><cmt>Watauga Lake | Large Cedar Tree Structures | 22 ft</cmt><desc>Watauga Lake | Large Cedar Tree Structures | 22 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.308767" lon="-82.125144"><name>CEDR21-22F</name><cmt>Watauga Lake | Large Cedar Tree Structures | 22 ft</cmt><desc>Watauga Lake | Large Cedar Tree Structures | 22 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.308057" lon="-82.128354"><name>XMAS11-20F</name><cmt>Watauga Lake | Christmas Tree | 20 ft</cmt><desc>Watauga Lake | Christmas Tree | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.306497" lon="-82.120434"><name>CEDR22-22F</name><cmt>Watauga Lake | Large Cedar Tree Structures | 22 ft</cmt><desc>Watauga Lake | Large Cedar Tree Structures | 22 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.304587" lon="-82.118384"><name>CEDR23-22F</name><cmt>Watauga Lake | Large Cedar Tree Structures | 22 ft</cmt><desc>Watauga Lake | Large Cedar Tree Structures | 22 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.304567" lon="-82.118374"><name>XMAS12-20F</name><cmt>Watauga Lake | Christmas Tree | 20 ft</cmt><desc>Watauga Lake | Christmas Tree | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.304497" lon="-82.118474"><name>CEDR24-22F</name><cmt>Watauga Lake | Large Cedar Tree Structures | 22 ft</cmt><desc>Watauga Lake | Large Cedar Tree Structures | 22 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.304467" lon="-82.118334"><name>CEDR25-22F</name><cmt>Watauga Lake | Large Cedar Tree Structures | 22 ft</cmt><desc>Watauga Lake | Large Cedar Tree Structures | 22 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.304367" lon="-82.118414"><name>XMAS13-20F</name><cmt>Watauga Lake | Christmas Tree | 20 ft</cmt><desc>Watauga Lake | Christmas Tree | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.304307" lon="-82.118364"><name>CEDR26-22F</name><cmt>Watauga Lake | Large Cedar Tree Structures | 22 ft</cmt><desc>Watauga Lake | Large Cedar Tree Structures | 22 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.304147" lon="-82.118454"><name>CEDR27-10F</name><cmt>Watauga Lake | Cedar Stake Beds | 10 ft</cmt><desc>Watauga Lake | Cedar Stake Beds | 10 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.303927" lon="-82.123514"><name>CEDR28-22F</name><cmt>Watauga Lake | Large Cedar Tree Structures | 22 ft</cmt><desc>Watauga Lake | Large Cedar Tree Structures | 22 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.303577" lon="-82.124654"><name>CEDR29-22F</name><cmt>Watauga Lake | Large Cedar Tree Structures | 22 ft</cmt><desc>Watauga Lake | Large Cedar Tree Structures | 22 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.302997" lon="-82.130544"><name>CEDR30-22F</name><cmt>Watauga Lake | Large Cedar Tree Structures | 22 ft</cmt><desc>Watauga Lake | Large Cedar Tree Structures | 22 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.302707" lon="-82.130074"><name>CEDR31-22F</name><cmt>Watauga Lake | Large Cedar Tree Structures | 22 ft</cmt><desc>Watauga Lake | Large Cedar Tree Structures | 22 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.302157" lon="-82.130294"><name>CEDR32-10F</name><cmt>Watauga Lake | Cedar Stake Beds | 10 ft</cmt><desc>Watauga Lake | Cedar Stake Beds | 10 ft</desc><sym>Fishing Area</sym></wpt>
 </gpx>

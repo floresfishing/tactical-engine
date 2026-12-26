@@ -1,7 +1,33 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Flores Fishing" xmlns="http://www.topografix.com/GPX/1/1">
-<metadata><name>Dodge Lake free sample</name></metadata>
-<wpt lat="32.161300" lon="-83.134600"><name>BRSH7</name><desc>Dodge Lake | Trees</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="32.160850" lon="-83.136150"><name>SPOT2</name><desc>Dodge Lake | The state didn&#x27;t say</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="32.160000" lon="-83.132380"><name>SPOT4</name><desc>Dodge Lake | The state didn&#x27;t say</desc><sym>Fishing Area</sym></wpt>
+<metadata><name>Dodge Lake</name></metadata>
+<wpt lat="32.162060" lon="-83.134440"><name>SPOT1</name><cmt>Dodge Lake | placed 2014 | Crate</cmt><desc>Dodge Lake | placed 2014 | Crate</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.161800" lon="-83.136200"><name>BRSH1</name><cmt>Dodge Lake | Trees | placed 2018 | TRE</cmt><desc>Dodge Lake | Trees | placed 2018 | TRE</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.161600" lon="-83.136100"><name>BRSH2</name><cmt>Dodge Lake | Trees | placed 2018 | TRE</cmt><desc>Dodge Lake | Trees | placed 2018 | TRE</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.161600" lon="-83.135900"><name>BRSH3</name><cmt>Dodge Lake | Trees | placed 2018 | TRE</cmt><desc>Dodge Lake | Trees | placed 2018 | TRE</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.161600" lon="-83.133700"><name>BRSH4</name><cmt>Dodge Lake | Trees | placed 2018 | TRE</cmt><desc>Dodge Lake | Trees | placed 2018 | TRE</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.161500" lon="-83.136200"><name>BRSH5</name><cmt>Dodge Lake | Trees | placed 2018 | TRE</cmt><desc>Dodge Lake | Trees | placed 2018 | TRE</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.161400" lon="-83.135000"><name>BRSH6</name><cmt>Dodge Lake | Trees | placed 2018 | TRE</cmt><desc>Dodge Lake | Trees | placed 2018 | TRE</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.161300" lon="-83.134600"><name>BRSH7</name><cmt>Dodge Lake | Trees | placed 2018 | TRE</cmt><desc>Dodge Lake | Trees | placed 2018 | TRE</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.161300" lon="-83.133100"><name>BRSH8</name><cmt>Dodge Lake | Trees | placed 2018 | TRE</cmt><desc>Dodge Lake | Trees | placed 2018 | TRE</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.160850" lon="-83.136150"><name>SPOT2</name><cmt>Dodge Lake | placed 2014 | Crate</cmt><desc>Dodge Lake | placed 2014 | Crate</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.160800" lon="-83.133400"><name>BRSH9</name><cmt>Dodge Lake | Trees | placed 2018 | TRE</cmt><desc>Dodge Lake | Trees | placed 2018 | TRE</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.160560" lon="-83.131920"><name>SPOT3</name><cmt>Dodge Lake | placed 2014 | Crate</cmt><desc>Dodge Lake | placed 2014 | Crate</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.160400" lon="-83.133200"><name>BRSH10</name><cmt>Dodge Lake | Trees | placed 2018 | TRE</cmt><desc>Dodge Lake | Trees | placed 2018 | TRE</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.160300" lon="-83.131600"><name>BRSH11</name><cmt>Dodge Lake | Trees | placed 2018 | TRE</cmt><desc>Dodge Lake | Trees | placed 2018 | TRE</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.160200" lon="-83.132300"><name>BRSH12</name><cmt>Dodge Lake | Trees | placed 2018 | TRE</cmt><desc>Dodge Lake | Trees | placed 2018 | TRE</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.160000" lon="-83.132380"><name>SPOT4</name><cmt>Dodge Lake</cmt><desc>Dodge Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.159700" lon="-83.132200"><name>BRSH13</name><cmt>Dodge Lake | Trees | placed 2018 | TRE</cmt><desc>Dodge Lake | Trees | placed 2018 | TRE</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.159000" lon="-83.130700"><name>BRSH14</name><cmt>Dodge Lake | Trees | placed 2018 | TRE</cmt><desc>Dodge Lake | Trees | placed 2018 | TRE</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.158970" lon="-83.129190"><name>SPOT5</name><cmt>Dodge Lake | placed 2014 | Crate</cmt><desc>Dodge Lake | placed 2014 | Crate</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.158960" lon="-83.131580"><name>SPOT6</name><cmt>Dodge Lake</cmt><desc>Dodge Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.158800" lon="-83.128700"><name>BRSH15</name><cmt>Dodge Lake | Trees | placed 2018 | TRE</cmt><desc>Dodge Lake | Trees | placed 2018 | TRE</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.158190" lon="-83.131130"><name>SPOT7</name><cmt>Dodge Lake</cmt><desc>Dodge Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.157950" lon="-83.131620"><name>SPOT8</name><cmt>Dodge Lake | placed 2014 | Crate</cmt><desc>Dodge Lake | placed 2014 | Crate</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.157520" lon="-83.128430"><name>SPOT9</name><cmt>Dodge Lake</cmt><desc>Dodge Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.156560" lon="-83.128240"><name>SPOT10</name><cmt>Dodge Lake | placed 2014 | Crate</cmt><desc>Dodge Lake | placed 2014 | Crate</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.156300" lon="-83.126880"><name>SPOT11</name><cmt>Dodge Lake | placed 2014 | Crate</cmt><desc>Dodge Lake | placed 2014 | Crate</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.155700" lon="-83.127600"><name>BRSH16</name><cmt>Dodge Lake | Trees | placed 2018 | TRE</cmt><desc>Dodge Lake | Trees | placed 2018 | TRE</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.155210" lon="-83.128670"><name>SPOT12</name><cmt>Dodge Lake</cmt><desc>Dodge Lake</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="32.154250" lon="-83.129840"><name>SPOT13</name><cmt>Dodge Lake | placed 2014 | Crate</cmt><desc>Dodge Lake | placed 2014 | Crate</desc><sym>Fishing Area</sym></wpt>
 </gpx>

@@ -1,14 +1,223 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Flores Fishing" xmlns="http://www.topografix.com/GPX/1/1">
-<metadata><name>Normandy Lake free sample</name></metadata>
-<wpt lat="35.477058" lon="-86.220691"><name>GRVL5</name><desc>Normandy Lake | Spawning Bench</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="35.470166" lon="-86.247570"><name>CUBE9</name><desc>Normandy Lake | Mossback Conservation Cubes</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="35.463688" lon="-86.223111"><name>PIPE41</name><desc>Normandy Lake | Gas Pipe Structure</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="35.462495" lon="-86.229965"><name>STAK18</name><desc>Normandy Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="35.460573" lon="-86.228638"><name>STAK20-10F</name><desc>Normandy Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="35.457973" lon="-86.196012"><name>CUBE14</name><desc>Normandy Lake | Mossback Conservation Cubes</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="35.456973" lon="-86.192956"><name>GRVL11</name><desc>Normandy Lake | Spawning Bench</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="35.455507" lon="-86.194705"><name>PIPE55-15F</name><desc>Normandy Lake | PVC Pipe</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="35.453668" lon="-86.217900"><name>BRSH11</name><desc>Normandy Lake | Brush Line</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="35.443507" lon="-86.194255"><name>XMAS23-15F</name><desc>Normandy Lake | Christmas Tree</desc><sym>Fishing Area</sym></wpt>
+<metadata><name>Normandy Lake</name></metadata>
+<wpt lat="35.502369" lon="-86.210861"><name>CUBE1</name><cmt>Normandy Lake | Mossback Conservation Cubes</cmt><desc>Normandy Lake | Mossback Conservation Cubes</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.502057" lon="-86.211028"><name>STAK1</name><cmt>Normandy Lake | Stake Bed</cmt><desc>Normandy Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.501107" lon="-86.210005"><name>XMAS1-5F</name><cmt>Normandy Lake | Christmas Tree | 5 ft | Riley Creek</cmt><desc>Normandy Lake | Christmas Tree | 5 ft | Riley Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.492736" lon="-86.214118"><name>CUBE2</name><cmt>Normandy Lake | Mossback Conservation Cubes</cmt><desc>Normandy Lake | Mossback Conservation Cubes</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.492690" lon="-86.214338"><name>PIPE1-20F</name><cmt>Normandy Lake | PVC Pipe | 20 ft | Riley Creek</cmt><desc>Normandy Lake | PVC Pipe | 20 ft | Riley Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.489600" lon="-86.216047"><name>BRSH1</name><cmt>Normandy Lake | Cypress Tree</cmt><desc>Normandy Lake | Cypress Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.489507" lon="-86.215405"><name>PIPE2-10F</name><cmt>Normandy Lake | Corrugated Pipe | 10 ft | Riley Creek</cmt><desc>Normandy Lake | Corrugated Pipe | 10 ft | Riley Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.487039" lon="-86.216619"><name>BRSH2</name><cmt>Normandy Lake | Cypress Tree</cmt><desc>Normandy Lake | Cypress Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.486876" lon="-86.216874"><name>GRVL1</name><cmt>Normandy Lake | Spawning Bench</cmt><desc>Normandy Lake | Spawning Bench</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.486179" lon="-86.217646"><name>STAK2</name><cmt>Normandy Lake | Stake Bed</cmt><desc>Normandy Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.485901" lon="-86.220968"><name>CUBE3</name><cmt>Normandy Lake | Mossback Conservation Cubes</cmt><desc>Normandy Lake | Mossback Conservation Cubes</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.485681" lon="-86.218229"><name>STAK3</name><cmt>Normandy Lake | Stake Bed</cmt><desc>Normandy Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.484279" lon="-86.218950"><name>STAK4</name><cmt>Normandy Lake | Stake Bed</cmt><desc>Normandy Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.482638" lon="-86.220079"><name>CUBE4</name><cmt>Normandy Lake | Mossback Conservation Cubes</cmt><desc>Normandy Lake | Mossback Conservation Cubes</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.482525" lon="-86.236372"><name>PIPE3</name><cmt>Normandy Lake | Gas Pipe Structure</cmt><desc>Normandy Lake | Gas Pipe Structure</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.482345" lon="-86.237573"><name>STAK5</name><cmt>Normandy Lake | Stake Bed</cmt><desc>Normandy Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.482166" lon="-86.219829"><name>PIPE4</name><cmt>Normandy Lake | Corrugated Pipe</cmt><desc>Normandy Lake | Corrugated Pipe</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.482071" lon="-86.219809"><name>STAK6</name><cmt>Normandy Lake | Stake Bed</cmt><desc>Normandy Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.482000" lon="-86.237903"><name>PIPE5</name><cmt>Normandy Lake | Corrugated Pipe</cmt><desc>Normandy Lake | Corrugated Pipe</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.481807" lon="-86.237722"><name>XMAS2-20F</name><cmt>Normandy Lake | Christmas Tree | 20 ft | Boyd Branch</cmt><desc>Normandy Lake | Christmas Tree | 20 ft | Boyd Branch</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.481738" lon="-86.238000"><name>XMAS3</name><cmt>Normandy Lake | Christmas Tree</cmt><desc>Normandy Lake | Christmas Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.481333" lon="-86.237976"><name>PIPE6</name><cmt>Normandy Lake | Corrugated Pipe</cmt><desc>Normandy Lake | Corrugated Pipe</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.480973" lon="-86.238039"><name>STAK7</name><cmt>Normandy Lake | Stake Bed</cmt><desc>Normandy Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.480492" lon="-86.220090"><name>BRSH3</name><cmt>Normandy Lake | Cypress Tree</cmt><desc>Normandy Lake | Cypress Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.480187" lon="-86.220112"><name>PIPE7</name><cmt>Normandy Lake | Corrugated Pipe</cmt><desc>Normandy Lake | Corrugated Pipe</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.479930" lon="-86.220051"><name>STAK8</name><cmt>Normandy Lake | Stake Bed</cmt><desc>Normandy Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.479530" lon="-86.220194"><name>GRVL2</name><cmt>Normandy Lake | Spawning Bench</cmt><desc>Normandy Lake | Spawning Bench</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.479324" lon="-86.240569"><name>XMAS4</name><cmt>Normandy Lake | Christmas Tree</cmt><desc>Normandy Lake | Christmas Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.479067" lon="-86.220380"><name>PIPE8</name><cmt>Normandy Lake | Corrugated Pipe</cmt><desc>Normandy Lake | Corrugated Pipe</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.479007" lon="-86.220494"><name>STAK9</name><cmt>Normandy Lake | Stake Bed</cmt><desc>Normandy Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.478703" lon="-86.240255"><name>CUBE5</name><cmt>Normandy Lake | Mossback Conservation Cubes</cmt><desc>Normandy Lake | Mossback Conservation Cubes</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.477996" lon="-86.240394"><name>PIPE9</name><cmt>Normandy Lake | Corrugated Pipe</cmt><desc>Normandy Lake | Corrugated Pipe</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.477659" lon="-86.245499"><name>STAK10</name><cmt>Normandy Lake | Stake Bed</cmt><desc>Normandy Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.477176" lon="-86.220581"><name>STAK11</name><cmt>Normandy Lake | Stake Bed</cmt><desc>Normandy Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.477152" lon="-86.220508"><name>GRVL3</name><cmt>Normandy Lake | Spawning Bench</cmt><desc>Normandy Lake | Spawning Bench</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.477082" lon="-86.243865"><name>GRVL4</name><cmt>Normandy Lake | Spawning Bench</cmt><desc>Normandy Lake | Spawning Bench</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.477058" lon="-86.220691"><name>GRVL5</name><cmt>Normandy Lake | Spawning Bench</cmt><desc>Normandy Lake | Spawning Bench</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.476678" lon="-86.246047"><name>PIPE10</name><cmt>Normandy Lake | Corrugated Pipe</cmt><desc>Normandy Lake | Corrugated Pipe</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.476659" lon="-86.243410"><name>STAK12</name><cmt>Normandy Lake | Stake Bed</cmt><desc>Normandy Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.476495" lon="-86.243563"><name>PIPE11</name><cmt>Normandy Lake | Corrugated Pipe</cmt><desc>Normandy Lake | Corrugated Pipe</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.476447" lon="-86.243408"><name>BRSH4</name><cmt>Normandy Lake | Cypress Tree</cmt><desc>Normandy Lake | Cypress Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.476407" lon="-86.245488"><name>STAK13-10F</name><cmt>Normandy Lake | Stake Bed | 10 ft</cmt><desc>Normandy Lake | Stake Bed | 10 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.476372" lon="-86.243203"><name>PIPE12</name><cmt>Normandy Lake | Corrugated Pipe</cmt><desc>Normandy Lake | Corrugated Pipe</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.476287" lon="-86.246014"><name>PIPE13</name><cmt>Normandy Lake | Corrugated Pipe</cmt><desc>Normandy Lake | Corrugated Pipe</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.476204" lon="-86.242155"><name>PIPE14</name><cmt>Normandy Lake | Corrugated Pipe</cmt><desc>Normandy Lake | Corrugated Pipe</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.476115" lon="-86.242307"><name>PIPE15</name><cmt>Normandy Lake | Corrugated Pipe</cmt><desc>Normandy Lake | Corrugated Pipe</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.476090" lon="-86.241438"><name>PIPE16-15F</name><cmt>Normandy Lake | Corrugated Pipe | 15 ft | Boyd Branch</cmt><desc>Normandy Lake | Corrugated Pipe | 15 ft | Boyd Branch</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.476066" lon="-86.241848"><name>PIPE17</name><cmt>Normandy Lake | Corrugated Pipe</cmt><desc>Normandy Lake | Corrugated Pipe</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.476049" lon="-86.242719"><name>STAK14</name><cmt>Normandy Lake | Stake Bed</cmt><desc>Normandy Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.475864" lon="-86.242488"><name>PIPE18</name><cmt>Normandy Lake | Corrugated Pipe</cmt><desc>Normandy Lake | Corrugated Pipe</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.475649" lon="-86.239138"><name>SPOT1</name><cmt>Normandy Lake | Turnstyle</cmt><desc>Normandy Lake | Turnstyle</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.475590" lon="-86.241822"><name>STAK15-15F</name><cmt>Normandy Lake | Stake Bed | 15 ft</cmt><desc>Normandy Lake | Stake Bed | 15 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.475429" lon="-86.235100"><name>STAK16</name><cmt>Normandy Lake | Stake Bed</cmt><desc>Normandy Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.475030" lon="-86.235171"><name>CUBE6</name><cmt>Normandy Lake | Mossback Conservation Cubes</cmt><desc>Normandy Lake | Mossback Conservation Cubes</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.475016" lon="-86.235453"><name>PIPE19</name><cmt>Normandy Lake | Corrugated Pipe</cmt><desc>Normandy Lake | Corrugated Pipe</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.474794" lon="-86.239172"><name>BAMB1</name><cmt>Normandy Lake | Bamboo Structures</cmt><desc>Normandy Lake | Bamboo Structures</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.474706" lon="-86.229733"><name>CEDR1</name><cmt>Normandy Lake | Cedar Tree</cmt><desc>Normandy Lake | Cedar Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.474573" lon="-86.235288"><name>XMAS5-20F</name><cmt>Normandy Lake | Christmas Tree | 20 ft</cmt><desc>Normandy Lake | Christmas Tree | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.474303" lon="-86.238498"><name>CEDR2</name><cmt>Normandy Lake | Cedar Tree</cmt><desc>Normandy Lake | Cedar Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.474303" lon="-86.236140"><name>PIPE20</name><cmt>Normandy Lake | Corrugated Pipe</cmt><desc>Normandy Lake | Corrugated Pipe</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.474249" lon="-86.233039"><name>PIPE21</name><cmt>Normandy Lake | Corrugated Pipe</cmt><desc>Normandy Lake | Corrugated Pipe</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.474233" lon="-86.246343"><name>PIPE22</name><cmt>Normandy Lake | Corrugated Pipe</cmt><desc>Normandy Lake | Corrugated Pipe</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.474102" lon="-86.246312"><name>PIPE23</name><cmt>Normandy Lake | Gas Pipe Structure</cmt><desc>Normandy Lake | Gas Pipe Structure</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.474012" lon="-86.236679"><name>PVC1</name><cmt>Normandy Lake | PVC Structure</cmt><desc>Normandy Lake | PVC Structure</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.473918" lon="-86.221723"><name>PIPE24</name><cmt>Normandy Lake | Corrugated Pipe</cmt><desc>Normandy Lake | Corrugated Pipe</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.473282" lon="-86.227030"><name>CEDR3</name><cmt>Normandy Lake | Cedar Tree</cmt><desc>Normandy Lake | Cedar Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.472689" lon="-86.221993"><name>CUBE7</name><cmt>Normandy Lake | Mossback Conservation Cubes</cmt><desc>Normandy Lake | Mossback Conservation Cubes</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.470855" lon="-86.247838"><name>CUBE8</name><cmt>Normandy Lake | Mossback Conservation Cubes</cmt><desc>Normandy Lake | Mossback Conservation Cubes</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.470715" lon="-86.247683"><name>PIPE25</name><cmt>Normandy Lake | Corrugated Pipe</cmt><desc>Normandy Lake | Corrugated Pipe</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.470640" lon="-86.211521"><name>XMAS6-21F</name><cmt>Normandy Lake | Christmas Tree | 21 ft | Fuller Branch</cmt><desc>Normandy Lake | Christmas Tree | 21 ft | Fuller Branch</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.470378" lon="-86.212261"><name>PIPE26</name><cmt>Normandy Lake | Corrugated Pipe</cmt><desc>Normandy Lake | Corrugated Pipe</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.470172" lon="-86.247546"><name>PIPE27</name><cmt>Normandy Lake | Corrugated Pipe</cmt><desc>Normandy Lake | Corrugated Pipe</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.470166" lon="-86.247570"><name>CUBE9</name><cmt>Normandy Lake | Mossback Conservation Cubes</cmt><desc>Normandy Lake | Mossback Conservation Cubes</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.470090" lon="-86.247055"><name>XMAS7-10F</name><cmt>Normandy Lake | Christmas Tree | 10 ft</cmt><desc>Normandy Lake | Christmas Tree | 10 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.469419" lon="-86.222771"><name>PIPE28</name><cmt>Normandy Lake | Corrugated Pipe</cmt><desc>Normandy Lake | Corrugated Pipe</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.469366" lon="-86.215775"><name>PVC2</name><cmt>Normandy Lake | PVC Structure</cmt><desc>Normandy Lake | PVC Structure</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.468616" lon="-86.216995"><name>CUBE10</name><cmt>Normandy Lake | Mossback Conservation Cubes</cmt><desc>Normandy Lake | Mossback Conservation Cubes</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.468573" lon="-86.216821"><name>PIPE29-15F</name><cmt>Normandy Lake | PVC Pipe | 15 ft | Fuller Branch</cmt><desc>Normandy Lake | PVC Pipe | 15 ft | Fuller Branch</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.467820" lon="-86.215269"><name>PIPE30</name><cmt>Normandy Lake | Corrugated Pipe</cmt><desc>Normandy Lake | Corrugated Pipe</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.467424" lon="-86.214467"><name>CUBE11</name><cmt>Normandy Lake | Mossback Conservation Cubes</cmt><desc>Normandy Lake | Mossback Conservation Cubes</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.467307" lon="-86.212971"><name>PIPE31-20F</name><cmt>Normandy Lake | Corrugated Pipe | 20 ft</cmt><desc>Normandy Lake | Corrugated Pipe | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.467218" lon="-86.234505"><name>PIPE32</name><cmt>Normandy Lake | Corrugated Pipe</cmt><desc>Normandy Lake | Corrugated Pipe</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.466816" lon="-86.210972"><name>PVC3</name><cmt>Normandy Lake | PVC Structure</cmt><desc>Normandy Lake | PVC Structure</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.466767" lon="-86.198577"><name>PIPE33</name><cmt>Normandy Lake | Corrugated Pipe</cmt><desc>Normandy Lake | Corrugated Pipe</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.466400" lon="-86.233386"><name>CUBE12</name><cmt>Normandy Lake | Mossback Conservation Cubes</cmt><desc>Normandy Lake | Mossback Conservation Cubes</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.466337" lon="-86.201063"><name>PALT1</name><cmt>Normandy Lake | Pallet Bed</cmt><desc>Normandy Lake | Pallet Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.466323" lon="-86.200338"><name>PIPE34-15F</name><cmt>Normandy Lake | PVC Pipe | 15 ft | Haley Branch</cmt><desc>Normandy Lake | PVC Pipe | 15 ft | Haley Branch</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.466040" lon="-86.239022"><name>XMAS8-10F</name><cmt>Normandy Lake | Christmas Tree | 10 ft</cmt><desc>Normandy Lake | Christmas Tree | 10 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.465993" lon="-86.238688"><name>PIPE35</name><cmt>Normandy Lake | Corrugated Pipe</cmt><desc>Normandy Lake | Corrugated Pipe</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.465774" lon="-86.202328"><name>PALT2</name><cmt>Normandy Lake | Pallet Bed</cmt><desc>Normandy Lake | Pallet Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.465764" lon="-86.242608"><name>PIPE36</name><cmt>Normandy Lake | Gas Pipe Structure</cmt><desc>Normandy Lake | Gas Pipe Structure</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.465617" lon="-86.200906"><name>PIPE37</name><cmt>Normandy Lake | Corrugated Pipe</cmt><desc>Normandy Lake | Corrugated Pipe</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.465614" lon="-86.202774"><name>PIPE38</name><cmt>Normandy Lake | Corrugated Pipe</cmt><desc>Normandy Lake | Corrugated Pipe</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.465562" lon="-86.203903"><name>GRVL6</name><cmt>Normandy Lake | Spawning Bench</cmt><desc>Normandy Lake | Spawning Bench</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.465534" lon="-86.238673"><name>PIPE39</name><cmt>Normandy Lake | Gas Pipe Structure</cmt><desc>Normandy Lake | Gas Pipe Structure</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.465490" lon="-86.204421"><name>GRVL7</name><cmt>Normandy Lake | Spawning Bench</cmt><desc>Normandy Lake | Spawning Bench</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.465454" lon="-86.204499"><name>GRVL8</name><cmt>Normandy Lake | Spawning Bench</cmt><desc>Normandy Lake | Spawning Bench</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.465447" lon="-86.204006"><name>STAK17</name><cmt>Normandy Lake | Stake Bed</cmt><desc>Normandy Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.465164" lon="-86.201964"><name>PIPE40</name><cmt>Normandy Lake | Corrugated Pipe</cmt><desc>Normandy Lake | Corrugated Pipe</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.464143" lon="-86.204246"><name>CEDR4</name><cmt>Normandy Lake | Cedar Tree</cmt><desc>Normandy Lake | Cedar Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.463688" lon="-86.223111"><name>PIPE41</name><cmt>Normandy Lake | Gas Pipe Structure</cmt><desc>Normandy Lake | Gas Pipe Structure</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.463413" lon="-86.205466"><name>CEDR5</name><cmt>Normandy Lake | Cedar Tree</cmt><desc>Normandy Lake | Cedar Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.463000" lon="-86.223944"><name>XMAS9</name><cmt>Normandy Lake | Christmas Tree</cmt><desc>Normandy Lake | Christmas Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.462626" lon="-86.218138"><name>PIPE42</name><cmt>Normandy Lake | Gas Pipe Structure</cmt><desc>Normandy Lake | Gas Pipe Structure</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.462495" lon="-86.229965"><name>STAK18</name><cmt>Normandy Lake | Stake Bed</cmt><desc>Normandy Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.462297" lon="-86.229986"><name>STAK19</name><cmt>Normandy Lake | Stake Bed</cmt><desc>Normandy Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.461773" lon="-86.229111"><name>XMAS10</name><cmt>Normandy Lake | Christmas Tree</cmt><desc>Normandy Lake | Christmas Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.461040" lon="-86.229238"><name>SPOT2-10F</name><cmt>Normandy Lake | 10 ft</cmt><desc>Normandy Lake | 10 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.460798" lon="-86.205570"><name>PIPE43</name><cmt>Normandy Lake | Gas Pipe Structure</cmt><desc>Normandy Lake | Gas Pipe Structure</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.460573" lon="-86.228638"><name>STAK20-10F</name><cmt>Normandy Lake | Stake Bed | 10 ft</cmt><desc>Normandy Lake | Stake Bed | 10 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.460419" lon="-86.209622"><name>CEDR6</name><cmt>Normandy Lake | Cedar Tree</cmt><desc>Normandy Lake | Cedar Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.460338" lon="-86.217438"><name>PIPE44</name><cmt>Normandy Lake | Corrugated Pipe</cmt><desc>Normandy Lake | Corrugated Pipe</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.460301" lon="-86.228430"><name>XMAS11</name><cmt>Normandy Lake | Christmas Tree</cmt><desc>Normandy Lake | Christmas Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.459599" lon="-86.210166"><name>PIPE45</name><cmt>Normandy Lake | Gas Pipe Structure</cmt><desc>Normandy Lake | Gas Pipe Structure</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.459503" lon="-86.211855"><name>PIPE46</name><cmt>Normandy Lake | Corrugated Pipe</cmt><desc>Normandy Lake | Corrugated Pipe</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.459263" lon="-86.213149"><name>CUBE13</name><cmt>Normandy Lake | Mossback Conservation Cubes</cmt><desc>Normandy Lake | Mossback Conservation Cubes</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.459150" lon="-86.226214"><name>STAK21</name><cmt>Normandy Lake | Stake Bed</cmt><desc>Normandy Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.458976" lon="-86.225992"><name>PIPE47</name><cmt>Normandy Lake | Corrugated Pipe</cmt><desc>Normandy Lake | Corrugated Pipe</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.458959" lon="-86.212935"><name>PIPE48</name><cmt>Normandy Lake | Corrugated Pipe</cmt><desc>Normandy Lake | Corrugated Pipe</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.458895" lon="-86.226578"><name>XMAS12</name><cmt>Normandy Lake | Christmas Tree</cmt><desc>Normandy Lake | Christmas Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.458744" lon="-86.218003"><name>GRVL9</name><cmt>Normandy Lake | Spawning Bench</cmt><desc>Normandy Lake | Spawning Bench</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.458723" lon="-86.223171"><name>PIPE49-10F</name><cmt>Normandy Lake | Corrugated Pipe | 10 ft</cmt><desc>Normandy Lake | Corrugated Pipe | 10 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.458671" lon="-86.222806"><name>XMAS13</name><cmt>Normandy Lake | Christmas Tree</cmt><desc>Normandy Lake | Christmas Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.458590" lon="-86.217971"><name>PALT3-5F</name><cmt>Normandy Lake | Pallet Bed | 5 ft</cmt><desc>Normandy Lake | Pallet Bed | 5 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.458571" lon="-86.218232"><name>STAK22</name><cmt>Normandy Lake | Stake Bed</cmt><desc>Normandy Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.458501" lon="-86.218206"><name>STAK23</name><cmt>Normandy Lake | Stake Bed</cmt><desc>Normandy Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.458457" lon="-86.218038"><name>STAK24-20F</name><cmt>Normandy Lake | Stake Bed | 20 ft</cmt><desc>Normandy Lake | Stake Bed | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.458437" lon="-86.218411"><name>PIPE50</name><cmt>Normandy Lake | Corrugated Pipe</cmt><desc>Normandy Lake | Corrugated Pipe</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.458348" lon="-86.222914"><name>STAK25</name><cmt>Normandy Lake | Stake Bed</cmt><desc>Normandy Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.458217" lon="-86.222969"><name>GRVL10</name><cmt>Normandy Lake | Spawning Bench</cmt><desc>Normandy Lake | Spawning Bench</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.458185" lon="-86.226004"><name>BRSH5</name><cmt>Normandy Lake | Cypress Tree</cmt><desc>Normandy Lake | Cypress Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.458142" lon="-86.222848"><name>BAMB2</name><cmt>Normandy Lake | Bamboo Structures</cmt><desc>Normandy Lake | Bamboo Structures</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.457973" lon="-86.196012"><name>CUBE14</name><cmt>Normandy Lake | Mossback Conservation Cubes</cmt><desc>Normandy Lake | Mossback Conservation Cubes</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.457855" lon="-86.222851"><name>STAK26</name><cmt>Normandy Lake | Stake Bed</cmt><desc>Normandy Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.457617" lon="-86.194843"><name>PIPE51</name><cmt>Normandy Lake | Corrugated Pipe</cmt><desc>Normandy Lake | Corrugated Pipe</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.457557" lon="-86.209705"><name>BRSH6-15F</name><cmt>Normandy Lake | Brush Bucket | 15 ft</cmt><desc>Normandy Lake | Brush Bucket | 15 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.457105" lon="-86.214413"><name>XMAS14</name><cmt>Normandy Lake | Christmas Tree</cmt><desc>Normandy Lake | Christmas Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.457076" lon="-86.219549"><name>XMAS15</name><cmt>Normandy Lake | Christmas Tree</cmt><desc>Normandy Lake | Christmas Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.456979" lon="-86.208646"><name>BAMB3</name><cmt>Normandy Lake | Bamboo Structures</cmt><desc>Normandy Lake | Bamboo Structures</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.456973" lon="-86.225605"><name>PIPE52-5F</name><cmt>Normandy Lake | Corrugated Pipe | 5 ft</cmt><desc>Normandy Lake | Corrugated Pipe | 5 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.456973" lon="-86.192956"><name>GRVL11</name><cmt>Normandy Lake | Spawning Bench</cmt><desc>Normandy Lake | Spawning Bench</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.456953" lon="-86.194429"><name>GRVL12</name><cmt>Normandy Lake | Spawning Bench</cmt><desc>Normandy Lake | Spawning Bench</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.456934" lon="-86.221625"><name>BRSH7</name><cmt>Normandy Lake | Cypress Tree</cmt><desc>Normandy Lake | Cypress Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.456780" lon="-86.225864"><name>XMAS16</name><cmt>Normandy Lake | Christmas Tree</cmt><desc>Normandy Lake | Christmas Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.456607" lon="-86.191021"><name>XMAS17-10F</name><cmt>Normandy Lake | Christmas Tree | 10 ft | Eaff Branch</cmt><desc>Normandy Lake | Christmas Tree | 10 ft | Eaff Branch</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.456525" lon="-86.219014"><name>XMAS18</name><cmt>Normandy Lake | Christmas Tree</cmt><desc>Normandy Lake | Christmas Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.456474" lon="-86.225158"><name>CUBE15</name><cmt>Normandy Lake | Mossback Conservation Cubes</cmt><desc>Normandy Lake | Mossback Conservation Cubes</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.456215" lon="-86.190761"><name>PIPE53</name><cmt>Normandy Lake | Corrugated Pipe</cmt><desc>Normandy Lake | Corrugated Pipe</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.456202" lon="-86.221689"><name>XMAS19</name><cmt>Normandy Lake | Christmas Tree</cmt><desc>Normandy Lake | Christmas Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.456101" lon="-86.207161"><name>BAMB4</name><cmt>Normandy Lake | Bamboo Structures</cmt><desc>Normandy Lake | Bamboo Structures</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.456095" lon="-86.215076"><name>GRVL13</name><cmt>Normandy Lake | Spawning Bench</cmt><desc>Normandy Lake | Spawning Bench</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.456007" lon="-86.206988"><name>BRSH8-21F</name><cmt>Normandy Lake | Brush Bucket | 21 ft</cmt><desc>Normandy Lake | Brush Bucket | 21 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.455930" lon="-86.222830"><name>CEDR7</name><cmt>Normandy Lake | Cedar Tree</cmt><desc>Normandy Lake | Cedar Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.455807" lon="-86.203955"><name>PIPE54-10F</name><cmt>Normandy Lake | PVC Pipe | 10 ft</cmt><desc>Normandy Lake | PVC Pipe | 10 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.455507" lon="-86.194705"><name>PIPE55-15F</name><cmt>Normandy Lake | PVC Pipe | 15 ft</cmt><desc>Normandy Lake | PVC Pipe | 15 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.455483" lon="-86.192776"><name>BAMB5</name><cmt>Normandy Lake | Bamboo Structures</cmt><desc>Normandy Lake | Bamboo Structures</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.455340" lon="-86.193628"><name>STAK27</name><cmt>Normandy Lake | Stake Bed</cmt><desc>Normandy Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.455318" lon="-86.202742"><name>CUBE16</name><cmt>Normandy Lake | Mossback Conservation Cubes</cmt><desc>Normandy Lake | Mossback Conservation Cubes</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.455265" lon="-86.206091"><name>PIPE56</name><cmt>Normandy Lake | Corrugated Pipe</cmt><desc>Normandy Lake | Corrugated Pipe</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.455134" lon="-86.203600"><name>CUBE17</name><cmt>Normandy Lake | Mossback Conservation Cubes</cmt><desc>Normandy Lake | Mossback Conservation Cubes</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.455126" lon="-86.194488"><name>PIPE57</name><cmt>Normandy Lake | Corrugated Pipe</cmt><desc>Normandy Lake | Corrugated Pipe</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.455055" lon="-86.204008"><name>PIPE58</name><cmt>Normandy Lake | Corrugated Pipe</cmt><desc>Normandy Lake | Corrugated Pipe</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.455000" lon="-86.216062"><name>BRSH9</name><cmt>Normandy Lake | Cypress Tree</cmt><desc>Normandy Lake | Cypress Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.454980" lon="-86.194223"><name>BRSH10</name><cmt>Normandy Lake | Cypress Tree</cmt><desc>Normandy Lake | Cypress Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.454922" lon="-86.203617"><name>PIPE59</name><cmt>Normandy Lake | Corrugated Pipe</cmt><desc>Normandy Lake | Corrugated Pipe</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.454912" lon="-86.203515"><name>PIPE60</name><cmt>Normandy Lake | Corrugated Pipe</cmt><desc>Normandy Lake | Corrugated Pipe</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.454851" lon="-86.223836"><name>XMAS20</name><cmt>Normandy Lake | Christmas Tree</cmt><desc>Normandy Lake | Christmas Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.454834" lon="-86.203064"><name>CUBE18</name><cmt>Normandy Lake | Mossback Conservation Cubes</cmt><desc>Normandy Lake | Mossback Conservation Cubes</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.454029" lon="-86.217809"><name>PIPE61</name><cmt>Normandy Lake | Corrugated Pipe</cmt><desc>Normandy Lake | Corrugated Pipe</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.453923" lon="-86.217789"><name>PIPE62</name><cmt>Normandy Lake | Corrugated Pipe</cmt><desc>Normandy Lake | Corrugated Pipe</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.453812" lon="-86.217963"><name>ROCK1</name><cmt>Normandy Lake | Reef Ball</cmt><desc>Normandy Lake | Reef Ball</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.453761" lon="-86.217556"><name>STAK28</name><cmt>Normandy Lake | Stake Bed</cmt><desc>Normandy Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.453686" lon="-86.217535"><name>STAK29</name><cmt>Normandy Lake | Stake Bed</cmt><desc>Normandy Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.453669" lon="-86.217876"><name>ROCK2</name><cmt>Normandy Lake | Reef Ball</cmt><desc>Normandy Lake | Reef Ball</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.453668" lon="-86.217900"><name>BRSH11</name><cmt>Normandy Lake | Brush Line</cmt><desc>Normandy Lake | Brush Line</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.453628" lon="-86.217822"><name>STAK30</name><cmt>Normandy Lake | Stake Bed</cmt><desc>Normandy Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.453348" lon="-86.217904"><name>SPOT3</name><cmt>Normandy Lake | Button Bush</cmt><desc>Normandy Lake | Button Bush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.453315" lon="-86.217781"><name>BRSH12</name><cmt>Normandy Lake | Cypress Tree</cmt><desc>Normandy Lake | Cypress Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.452970" lon="-86.164838"><name>CUBE19</name><cmt>Normandy Lake | Mossback Conservation Cubes</cmt><desc>Normandy Lake | Mossback Conservation Cubes</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.452903" lon="-86.164594"><name>PIPE63</name><cmt>Normandy Lake | Gas Pipe Structure</cmt><desc>Normandy Lake | Gas Pipe Structure</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.452807" lon="-86.144805"><name>STAK31-10F</name><cmt>Normandy Lake | Stake Bed | 10 ft</cmt><desc>Normandy Lake | Stake Bed | 10 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.452755" lon="-86.142981"><name>BRSH13</name><cmt>Normandy Lake | Cypress Tree</cmt><desc>Normandy Lake | Cypress Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.451790" lon="-86.191321"><name>BRSH14-21F</name><cmt>Normandy Lake | Brush Bucket | 21 ft</cmt><desc>Normandy Lake | Brush Bucket | 21 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.451789" lon="-86.191567"><name>BAMB6</name><cmt>Normandy Lake | Bamboo Structures</cmt><desc>Normandy Lake | Bamboo Structures</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.451207" lon="-86.151971"><name>STAK32-5F</name><cmt>Normandy Lake | Stake Bed | 5 ft</cmt><desc>Normandy Lake | Stake Bed | 5 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.450940" lon="-86.164755"><name>STAK33-5F</name><cmt>Normandy Lake | Stake Bed | 5 ft</cmt><desc>Normandy Lake | Stake Bed | 5 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.448730" lon="-86.166801"><name>CUBE20</name><cmt>Normandy Lake | Mossback Conservation Cubes</cmt><desc>Normandy Lake | Mossback Conservation Cubes</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.447824" lon="-86.187952"><name>BRSH15</name><cmt>Normandy Lake | Cypress Tree</cmt><desc>Normandy Lake | Cypress Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.447546" lon="-86.182820"><name>GRVL14</name><cmt>Normandy Lake | Spawning Bench</cmt><desc>Normandy Lake | Spawning Bench</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.447497" lon="-86.189036"><name>STAK34</name><cmt>Normandy Lake | Stake Bed</cmt><desc>Normandy Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.447123" lon="-86.172438"><name>XMAS21-10F</name><cmt>Normandy Lake | Christmas Tree | 10 ft</cmt><desc>Normandy Lake | Christmas Tree | 10 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.445841" lon="-86.193462"><name>GRVL15</name><cmt>Normandy Lake | Spawning Bench</cmt><desc>Normandy Lake | Spawning Bench</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.445423" lon="-86.170755"><name>XMAS22-10F</name><cmt>Normandy Lake | Christmas Tree | 10 ft</cmt><desc>Normandy Lake | Christmas Tree | 10 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.444903" lon="-86.184514"><name>STAK35</name><cmt>Normandy Lake | Stake Bed</cmt><desc>Normandy Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.443507" lon="-86.194255"><name>XMAS23-15F</name><cmt>Normandy Lake | Christmas Tree | 15 ft | Carroll Creek</cmt><desc>Normandy Lake | Christmas Tree | 15 ft | Carroll Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.443145" lon="-86.184483"><name>STAK36</name><cmt>Normandy Lake | Stake Bed</cmt><desc>Normandy Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.441976" lon="-86.198452"><name>CUBE21</name><cmt>Normandy Lake | Mossback Conservation Cubes</cmt><desc>Normandy Lake | Mossback Conservation Cubes</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.441938" lon="-86.188339"><name>GRVL16</name><cmt>Normandy Lake | Spawning Bench</cmt><desc>Normandy Lake | Spawning Bench</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.441807" lon="-86.185188"><name>STAK37-10F</name><cmt>Normandy Lake | Stake Bed | 10 ft</cmt><desc>Normandy Lake | Stake Bed | 10 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.440747" lon="-86.185159"><name>GRVL17</name><cmt>Normandy Lake | Spawning Bench</cmt><desc>Normandy Lake | Spawning Bench</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.440699" lon="-86.165855"><name>GRVL18</name><cmt>Normandy Lake | Spawning bench</cmt><desc>Normandy Lake | Spawning bench</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.437481" lon="-86.179743"><name>GRVL19</name><cmt>Normandy Lake | Spawning bench</cmt><desc>Normandy Lake | Spawning bench</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.437360" lon="-86.184865"><name>GRVL20</name><cmt>Normandy Lake | Spawning Bench</cmt><desc>Normandy Lake | Spawning Bench</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.437353" lon="-86.179657"><name>GRVL21</name><cmt>Normandy Lake | Spawning bench</cmt><desc>Normandy Lake | Spawning bench</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.437175" lon="-86.199768"><name>CUBE22</name><cmt>Normandy Lake | Mossback Conservation Cubes</cmt><desc>Normandy Lake | Mossback Conservation Cubes</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.436590" lon="-86.179043"><name>GRVL22</name><cmt>Normandy Lake | Spawning bench</cmt><desc>Normandy Lake | Spawning bench</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.436541" lon="-86.187489"><name>GRVL23</name><cmt>Normandy Lake | Spawning Bench</cmt><desc>Normandy Lake | Spawning Bench</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.436166" lon="-86.161578"><name>BAMB7</name><cmt>Normandy Lake | Bamboo Structures</cmt><desc>Normandy Lake | Bamboo Structures</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.436091" lon="-86.161339"><name>PIPE64</name><cmt>Normandy Lake | Gas Pipe Structure</cmt><desc>Normandy Lake | Gas Pipe Structure</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.435938" lon="-86.187333"><name>GRVL24</name><cmt>Normandy Lake | Spawning bench</cmt><desc>Normandy Lake | Spawning bench</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.435799" lon="-86.178406"><name>CUBE23</name><cmt>Normandy Lake | Mossback Conservation Cubes</cmt><desc>Normandy Lake | Mossback Conservation Cubes</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.435357" lon="-86.153838"><name>STAK38-10F</name><cmt>Normandy Lake | Stake Bed | 10 ft | Crampton Creek</cmt><desc>Normandy Lake | Stake Bed | 10 ft | Crampton Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.434973" lon="-86.164588"><name>XMAS24-15F</name><cmt>Normandy Lake | Christmas Tree | 15 ft | Crampton Creek</cmt><desc>Normandy Lake | Christmas Tree | 15 ft | Crampton Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.434456" lon="-86.179261"><name>CUBE24</name><cmt>Normandy Lake | Mossback Conservation Cubes</cmt><desc>Normandy Lake | Mossback Conservation Cubes</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.433473" lon="-86.200888"><name>STAK39-10F</name><cmt>Normandy Lake | Stake Bed | 10 ft</cmt><desc>Normandy Lake | Stake Bed | 10 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.433251" lon="-86.181326"><name>CUBE25</name><cmt>Normandy Lake | Mossback Conservation Cubes</cmt><desc>Normandy Lake | Mossback Conservation Cubes</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.431023" lon="-86.150105"><name>STAK40-5F</name><cmt>Normandy Lake | Stake Bed | 5 ft | Crumpton Creek</cmt><desc>Normandy Lake | Stake Bed | 5 ft | Crumpton Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.430092" lon="-86.181022"><name>PIPE65</name><cmt>Normandy Lake | Corrugated Pipe</cmt><desc>Normandy Lake | Corrugated Pipe</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.430040" lon="-86.180971"><name>BRSH16-21F</name><cmt>Normandy Lake | Brush Bucket | 21 ft</cmt><desc>Normandy Lake | Brush Bucket | 21 ft</desc><sym>Fishing Area</sym></wpt>
 </gpx>

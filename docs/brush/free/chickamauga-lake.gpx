@@ -1,14 +1,108 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Flores Fishing" xmlns="http://www.topografix.com/GPX/1/1">
-<metadata><name>Chickamauga Lake free sample</name></metadata>
-<wpt lat="35.304757" lon="-85.063104"><name>SPOT3-22F</name><desc>Chickamauga Lake | Tennesse Tower</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="35.303735" lon="-85.057046"><name>CEDR12-11F</name><desc>Chickamauga Lake | Cedar trees</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="35.302666" lon="-85.096384"><name>STAK7-14F</name><desc>Chickamauga Lake | Stake Bucket</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="35.302659" lon="-85.096380"><name>CEDR13-13F</name><desc>Chickamauga Lake | Cedar trees</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="35.285897" lon="-85.141725"><name>MOSS29-14F</name><desc>Chickamauga Lake | Mossback</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="35.262177" lon="-85.106164"><name>SPOT5-22F</name><desc>Chickamauga Lake | Tennesse Tower</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="35.240115" lon="-85.074494"><name>STAK10-14F</name><desc>Chickamauga Lake | Stake Bucket</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="35.161027" lon="-85.121964"><name>MOSS49-11F</name><desc>Chickamauga Lake | Mossback</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="35.154017" lon="-85.091384"><name>MOSS55-11F</name><desc>Chickamauga Lake | Mossback</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="35.153097" lon="-85.123954"><name>SPOT9-22F</name><desc>Chickamauga Lake | Tennesse Tower</desc><sym>Fishing Area</sym></wpt>
+<metadata><name>Chickamauga Lake</name></metadata>
+<wpt lat="35.498135" lon="-84.990194"><name>MOSS1-11F</name><cmt>Chickamauga Lake | Mossback | 11 ft | Richland Creek</cmt><desc>Chickamauga Lake | Mossback | 11 ft | Richland Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.497268" lon="-84.851244"><name>STAK1-14F</name><cmt>Chickamauga Lake | Stake Bucket | 14 ft</cmt><desc>Chickamauga Lake | Stake Bucket | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.497261" lon="-84.851240"><name>CEDR1-12F</name><cmt>Chickamauga Lake | Cedar trees | 12 ft | Goodfield</cmt><desc>Chickamauga Lake | Cedar trees | 12 ft | Goodfield</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.492967" lon="-84.996774"><name>MOSS2-11F</name><cmt>Chickamauga Lake | Mossback | 11 ft | Richland Creek</cmt><desc>Chickamauga Lake | Mossback | 11 ft | Richland Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.492397" lon="-84.996034"><name>MOSS3-11F</name><cmt>Chickamauga Lake | Mossback | 11 ft | Richland Creek</cmt><desc>Chickamauga Lake | Mossback | 11 ft | Richland Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.492227" lon="-84.995964"><name>MOSS4-11F</name><cmt>Chickamauga Lake | Mossback | 11 ft | Richland Creek</cmt><desc>Chickamauga Lake | Mossback | 11 ft | Richland Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.484497" lon="-84.993914"><name>MOSS5-11F</name><cmt>Chickamauga Lake | Mossback | 11 ft | Richland Creek</cmt><desc>Chickamauga Lake | Mossback | 11 ft | Richland Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.481177" lon="-84.987284"><name>MOSS6-11F</name><cmt>Chickamauga Lake | Mossback | 11 ft | Richland Creek</cmt><desc>Chickamauga Lake | Mossback | 11 ft | Richland Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.480937" lon="-84.989724"><name>MOSS7-11F</name><cmt>Chickamauga Lake | Mossback | 11 ft | Richland Creek</cmt><desc>Chickamauga Lake | Mossback | 11 ft | Richland Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.478217" lon="-84.973684"><name>MOSS8-11F</name><cmt>Chickamauga Lake | Mossback | 11 ft | Richland Creek</cmt><desc>Chickamauga Lake | Mossback | 11 ft | Richland Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.478157" lon="-84.973984"><name>MOSS9-11F</name><cmt>Chickamauga Lake | Mossback | 11 ft | Richland Creek</cmt><desc>Chickamauga Lake | Mossback | 11 ft | Richland Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.472977" lon="-84.972964"><name>MOSS10-11F</name><cmt>Chickamauga Lake | Mossback | 11 ft | Richland Creek</cmt><desc>Chickamauga Lake | Mossback | 11 ft | Richland Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.472937" lon="-84.972984"><name>MOSS11-11F</name><cmt>Chickamauga Lake | Mossback | 11 ft | Richland Creek</cmt><desc>Chickamauga Lake | Mossback | 11 ft | Richland Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.464957" lon="-84.960540"><name>CEDR2-11F</name><cmt>Chickamauga Lake | Cedar trees | 11 ft | Mud Creek</cmt><desc>Chickamauga Lake | Cedar trees | 11 ft | Mud Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.443627" lon="-84.937394"><name>MOSS12-14F</name><cmt>Chickamauga Lake | Mossback | 14 ft</cmt><desc>Chickamauga Lake | Mossback | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.443547" lon="-84.936914"><name>MOSS13-14F</name><cmt>Chickamauga Lake | Mossback | 14 ft</cmt><desc>Chickamauga Lake | Mossback | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.443287" lon="-84.937054"><name>MOSS14-14F</name><cmt>Chickamauga Lake | Mossback | 14 ft</cmt><desc>Chickamauga Lake | Mossback | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.441107" lon="-84.937104"><name>MOSS15-14F</name><cmt>Chickamauga Lake | Mossback | 14 ft</cmt><desc>Chickamauga Lake | Mossback | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.441087" lon="-84.938374"><name>MOSS16-14F</name><cmt>Chickamauga Lake | Mossback | 14 ft</cmt><desc>Chickamauga Lake | Mossback | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.414417" lon="-85.026244"><name>MOSS17-14F</name><cmt>Chickamauga Lake | Mossback | 14 ft</cmt><desc>Chickamauga Lake | Mossback | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.413507" lon="-85.025914"><name>MOSS18-14F</name><cmt>Chickamauga Lake | Mossback | 14 ft</cmt><desc>Chickamauga Lake | Mossback | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.413227" lon="-85.025884"><name>MOSS19-14F</name><cmt>Chickamauga Lake | Mossback | 14 ft</cmt><desc>Chickamauga Lake | Mossback | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.412637" lon="-85.025634"><name>MOSS20-14F</name><cmt>Chickamauga Lake | Mossback | 14 ft</cmt><desc>Chickamauga Lake | Mossback | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.411967" lon="-85.024974"><name>STAK2-14F</name><cmt>Chickamauga Lake | Stake Bucket | 14 ft</cmt><desc>Chickamauga Lake | Stake Bucket | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.411960" lon="-85.024970"><name>CEDR3-10F</name><cmt>Chickamauga Lake | Cedar trees | 10 ft | Aslinger Slough</cmt><desc>Chickamauga Lake | Cedar trees | 10 ft | Aslinger Slough</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.371450" lon="-85.073674"><name>STAK3-14F</name><cmt>Chickamauga Lake | Stake Bucket | 14 ft</cmt><desc>Chickamauga Lake | Stake Bucket | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.371443" lon="-85.073666"><name>CEDR4-13F</name><cmt>Chickamauga Lake | Cedar trees | 13 ft | Sale Creek</cmt><desc>Chickamauga Lake | Cedar trees | 13 ft | Sale Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.368068" lon="-84.901446"><name>STAK4-14F</name><cmt>Chickamauga Lake | Stake Bucket | 14 ft</cmt><desc>Chickamauga Lake | Stake Bucket | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.368061" lon="-84.901442"><name>CEDR5-12F</name><cmt>Chickamauga Lake | Cedar trees | 12 ft | Agency Creek</cmt><desc>Chickamauga Lake | Cedar trees | 12 ft | Agency Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.365347" lon="-85.070154"><name>STAK5-14F</name><cmt>Chickamauga Lake | Stake Bucket | 14 ft</cmt><desc>Chickamauga Lake | Stake Bucket | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.365138" lon="-85.071321"><name>CEDR6-13F</name><cmt>Chickamauga Lake | Cedar trees | 13 ft | Sale Creek</cmt><desc>Chickamauga Lake | Cedar trees | 13 ft | Sale Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.364587" lon="-85.064824"><name>SPOT1-22F</name><cmt>Chickamauga Lake | Tennesse Tower | 22 ft</cmt><desc>Chickamauga Lake | Tennesse Tower | 22 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.359727" lon="-85.051864"><name>SPOT2-22F</name><cmt>Chickamauga Lake | Tennesse Tower | 22 ft</cmt><desc>Chickamauga Lake | Tennesse Tower | 22 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.358486" lon="-84.927159"><name>CEDR7-10F</name><cmt>Chickamauga Lake | Cedar trees | 10 ft | Gunstocker</cmt><desc>Chickamauga Lake | Cedar trees | 10 ft | Gunstocker</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.358477" lon="-84.866813"><name>CEDR8-8F</name><cmt>Chickamauga Lake | Cedar trees | 8 ft | Price Creek</cmt><desc>Chickamauga Lake | Cedar trees | 8 ft | Price Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.347487" lon="-85.041734"><name>MOSS21-11F</name><cmt>Chickamauga Lake | Mossback | 11 ft | Grasshopper Creek</cmt><desc>Chickamauga Lake | Mossback | 11 ft | Grasshopper Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.345577" lon="-85.038334"><name>MOSS22-11F</name><cmt>Chickamauga Lake | Mossback | 11 ft | Grasshopper Creek</cmt><desc>Chickamauga Lake | Mossback | 11 ft | Grasshopper Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.345568" lon="-85.040016"><name>CEDR9-16F</name><cmt>Chickamauga Lake | Cedar trees | 16 ft | Grasshopper</cmt><desc>Chickamauga Lake | Cedar trees | 16 ft | Grasshopper</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.343747" lon="-85.040614"><name>MOSS23-11F</name><cmt>Chickamauga Lake | Mossback | 11 ft | Grasshopper Creek</cmt><desc>Chickamauga Lake | Mossback | 11 ft | Grasshopper Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.342627" lon="-85.039664"><name>MOSS24-11F</name><cmt>Chickamauga Lake | Mossback | 11 ft | Grasshopper Creek</cmt><desc>Chickamauga Lake | Mossback | 11 ft | Grasshopper Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.342137" lon="-85.039624"><name>MOSS25-11F</name><cmt>Chickamauga Lake | Mossback | 11 ft | Grasshopper Creek</cmt><desc>Chickamauga Lake | Mossback | 11 ft | Grasshopper Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.340786" lon="-84.833831"><name>CEDR10-5F</name><cmt>Chickamauga Lake | Cedar trees | 5 ft | Rogers Creek</cmt><desc>Chickamauga Lake | Cedar trees | 5 ft | Rogers Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.340507" lon="-85.035614"><name>MOSS26-11F</name><cmt>Chickamauga Lake | Mossback | 11 ft | Grasshopper Creek</cmt><desc>Chickamauga Lake | Mossback | 11 ft | Grasshopper Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.337257" lon="-85.032274"><name>MOSS27-11F</name><cmt>Chickamauga Lake | Mossback | 11 ft | Grasshopper Creek</cmt><desc>Chickamauga Lake | Mossback | 11 ft | Grasshopper Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.330923" lon="-84.843888"><name>CEDR11-9F</name><cmt>Chickamauga Lake | Cedar trees | 9 ft | Candies Creek</cmt><desc>Chickamauga Lake | Cedar trees | 9 ft | Candies Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.304757" lon="-85.063104"><name>SPOT3-22F</name><cmt>Chickamauga Lake | Tennesse Tower | 22 ft</cmt><desc>Chickamauga Lake | Tennesse Tower | 22 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.303877" lon="-85.056924"><name>STAK6-14F</name><cmt>Chickamauga Lake | Stake Bucket | 14 ft</cmt><desc>Chickamauga Lake | Stake Bucket | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.303735" lon="-85.057046"><name>CEDR12-11F</name><cmt>Chickamauga Lake | Cedar trees | 11 ft | Eldridge</cmt><desc>Chickamauga Lake | Cedar trees | 11 ft | Eldridge</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.302666" lon="-85.096384"><name>STAK7-14F</name><cmt>Chickamauga Lake | Stake Bucket | 14 ft</cmt><desc>Chickamauga Lake | Stake Bucket | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.302659" lon="-85.096380"><name>CEDR13-13F</name><cmt>Chickamauga Lake | Cedar trees | 13 ft | Possum Creek</cmt><desc>Chickamauga Lake | Cedar trees | 13 ft | Possum Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.285987" lon="-85.141915"><name>MOSS28-14F</name><cmt>Chickamauga Lake | Mossback | 14 ft</cmt><desc>Chickamauga Lake | Mossback | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.285897" lon="-85.141725"><name>MOSS29-14F</name><cmt>Chickamauga Lake | Mossback | 14 ft</cmt><desc>Chickamauga Lake | Mossback | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.285857" lon="-85.142005"><name>MOSS30-14F</name><cmt>Chickamauga Lake | Mossback | 14 ft</cmt><desc>Chickamauga Lake | Mossback | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.285837" lon="-85.141915"><name>MOSS31-14F</name><cmt>Chickamauga Lake | Mossback | 14 ft</cmt><desc>Chickamauga Lake | Mossback | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.285727" lon="-85.141905"><name>MOSS32-14F</name><cmt>Chickamauga Lake | Mossback | 14 ft</cmt><desc>Chickamauga Lake | Mossback | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.285387" lon="-85.141815"><name>MOSS33-14F</name><cmt>Chickamauga Lake | Mossback | 14 ft</cmt><desc>Chickamauga Lake | Mossback | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.285247" lon="-85.141945"><name>MOSS34-14F</name><cmt>Chickamauga Lake | Mossback | 14 ft</cmt><desc>Chickamauga Lake | Mossback | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.285127" lon="-85.141645"><name>MOSS35-14F</name><cmt>Chickamauga Lake | Mossback | 14 ft</cmt><desc>Chickamauga Lake | Mossback | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.285097" lon="-85.141665"><name>MOSS36-14F</name><cmt>Chickamauga Lake | Mossback | 14 ft</cmt><desc>Chickamauga Lake | Mossback | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.285077" lon="-85.141665"><name>MOSS37-14F</name><cmt>Chickamauga Lake | Mossback | 14 ft</cmt><desc>Chickamauga Lake | Mossback | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.284917" lon="-85.141785"><name>MOSS38-14F</name><cmt>Chickamauga Lake | Mossback | 14 ft</cmt><desc>Chickamauga Lake | Mossback | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.282447" lon="-85.085964"><name>SPOT4-22F</name><cmt>Chickamauga Lake | Tennesse Tower | 22 ft</cmt><desc>Chickamauga Lake | Tennesse Tower | 22 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.280326" lon="-85.128715"><name>STAK8-14F</name><cmt>Chickamauga Lake | Stake Bucket | 14 ft</cmt><desc>Chickamauga Lake | Stake Bucket | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.280319" lon="-85.128708"><name>CEDR14-14F</name><cmt>Chickamauga Lake | Cedar trees | 14 ft | Soddy Creek</cmt><desc>Chickamauga Lake | Cedar trees | 14 ft | Soddy Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.275547" lon="-85.142515"><name>STAK9-14F</name><cmt>Chickamauga Lake | Stake Bucket | 14 ft</cmt><desc>Chickamauga Lake | Stake Bucket | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.274151" lon="-85.142875"><name>CEDR15-10F</name><cmt>Chickamauga Lake | Cedar trees | 10 ft | Soddy Creek</cmt><desc>Chickamauga Lake | Cedar trees | 10 ft | Soddy Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.262177" lon="-85.106164"><name>SPOT5-22F</name><cmt>Chickamauga Lake | Tennesse Tower | 22 ft</cmt><desc>Chickamauga Lake | Tennesse Tower | 22 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.253487" lon="-85.088674"><name>SPOT6-22F</name><cmt>Chickamauga Lake | Tennesse Tower | 22 ft</cmt><desc>Chickamauga Lake | Tennesse Tower | 22 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.240115" lon="-85.074494"><name>STAK10-14F</name><cmt>Chickamauga Lake | Stake Bucket | 14 ft</cmt><desc>Chickamauga Lake | Stake Bucket | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.240108" lon="-85.074486"><name>CEDR16-14F</name><cmt>Chickamauga Lake | Cedar trees | 14 ft | Skull Island</cmt><desc>Chickamauga Lake | Cedar trees | 14 ft | Skull Island</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.211077" lon="-85.114004"><name>SPOT7-22F</name><cmt>Chickamauga Lake | Tennesse Tower | 22 ft</cmt><desc>Chickamauga Lake | Tennesse Tower | 22 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.187787" lon="-85.141535"><name>MOSS39-14F</name><cmt>Chickamauga Lake | Mossback | 14 ft</cmt><desc>Chickamauga Lake | Mossback | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.187657" lon="-85.141145"><name>MOSS40-14F</name><cmt>Chickamauga Lake | Mossback | 14 ft</cmt><desc>Chickamauga Lake | Mossback | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.187497" lon="-85.142645"><name>MOSS41-14F</name><cmt>Chickamauga Lake | Mossback | 14 ft</cmt><desc>Chickamauga Lake | Mossback | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.187037" lon="-85.143465"><name>MOSS42-14F</name><cmt>Chickamauga Lake | Mossback | 14 ft</cmt><desc>Chickamauga Lake | Mossback | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.186957" lon="-85.140845"><name>MOSS43-14F</name><cmt>Chickamauga Lake | Mossback | 14 ft</cmt><desc>Chickamauga Lake | Mossback | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.186377" lon="-85.143885"><name>MOSS44-14F</name><cmt>Chickamauga Lake | Mossback | 14 ft</cmt><desc>Chickamauga Lake | Mossback | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.185547" lon="-85.144145"><name>MOSS45-14F</name><cmt>Chickamauga Lake | Mossback | 14 ft</cmt><desc>Chickamauga Lake | Mossback | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.185197" lon="-85.144955"><name>MOSS46-14F</name><cmt>Chickamauga Lake | Mossback | 14 ft</cmt><desc>Chickamauga Lake | Mossback | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.184887" lon="-85.145585"><name>MOSS47-14F</name><cmt>Chickamauga Lake | Mossback | 14 ft</cmt><desc>Chickamauga Lake | Mossback | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.184687" lon="-85.145555"><name>MOSS48-14F</name><cmt>Chickamauga Lake | Mossback | 14 ft</cmt><desc>Chickamauga Lake | Mossback | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.184287" lon="-85.156345"><name>PIPE1-11F</name><cmt>Chickamauga Lake | Gas Pipe Trees | 11 ft</cmt><desc>Chickamauga Lake | Gas Pipe Trees | 11 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.184172" lon="-85.148990"><name>PIPE2-9F</name><cmt>Chickamauga Lake | Gas Pipe Trees | 9 ft</cmt><desc>Chickamauga Lake | Gas Pipe Trees | 9 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.182577" lon="-85.118474"><name>PIPE3-11F</name><cmt>Chickamauga Lake | Gas Pipe Trees | 11 ft</cmt><desc>Chickamauga Lake | Gas Pipe Trees | 11 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.176657" lon="-85.130624"><name>SPOT8-22F</name><cmt>Chickamauga Lake | Tennesse Tower | 22 ft</cmt><desc>Chickamauga Lake | Tennesse Tower | 22 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.168584" lon="-85.123874"><name>PVC1-9F</name><cmt>Chickamauga Lake | PVC | 9 ft | Harrison Bay State Park</cmt><desc>Chickamauga Lake | PVC | 9 ft | Harrison Bay State Park</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.161027" lon="-85.121964"><name>MOSS49-11F</name><cmt>Chickamauga Lake | Mossback | 11 ft | Harrison Bay</cmt><desc>Chickamauga Lake | Mossback | 11 ft | Harrison Bay</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.158212" lon="-85.107687"><name>CEDR17-11F</name><cmt>Chickamauga Lake | Cedar trees | 11 ft | Harrison Bay</cmt><desc>Chickamauga Lake | Cedar trees | 11 ft | Harrison Bay</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.157467" lon="-85.081644"><name>MOSS50-11F</name><cmt>Chickamauga Lake | Mossback | 11 ft | Wolftever Creek</cmt><desc>Chickamauga Lake | Mossback | 11 ft | Wolftever Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.157117" lon="-85.133344"><name>MOSS51-11F</name><cmt>Chickamauga Lake | Mossback | 11 ft | Harrison Bay</cmt><desc>Chickamauga Lake | Mossback | 11 ft | Harrison Bay</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.157107" lon="-85.109344"><name>STAK11-14F</name><cmt>Chickamauga Lake | Stake Bucket | 14 ft</cmt><desc>Chickamauga Lake | Stake Bucket | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.157017" lon="-85.114914"><name>MOSS52-11F</name><cmt>Chickamauga Lake | Mossback | 11 ft | Harrison Bay</cmt><desc>Chickamauga Lake | Mossback | 11 ft | Harrison Bay</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.156287" lon="-85.129004"><name>MOSS53-11F</name><cmt>Chickamauga Lake | Mossback | 11 ft | Harrison Bay</cmt><desc>Chickamauga Lake | Mossback | 11 ft | Harrison Bay</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.154227" lon="-85.098364"><name>MOSS54-11F</name><cmt>Chickamauga Lake | Mossback | 11 ft | Wolftever Creek</cmt><desc>Chickamauga Lake | Mossback | 11 ft | Wolftever Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.154017" lon="-85.091384"><name>MOSS55-11F</name><cmt>Chickamauga Lake | Mossback | 11 ft | Wolftever Creek</cmt><desc>Chickamauga Lake | Mossback | 11 ft | Wolftever Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.153097" lon="-85.123954"><name>SPOT9-22F</name><cmt>Chickamauga Lake | Tennesse Tower | 22 ft</cmt><desc>Chickamauga Lake | Tennesse Tower | 22 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.152607" lon="-85.087094"><name>MOSS56-11F</name><cmt>Chickamauga Lake | Mossback | 11 ft | Wolftever Creek</cmt><desc>Chickamauga Lake | Mossback | 11 ft | Wolftever Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.150607" lon="-85.088204"><name>MOSS57-11F</name><cmt>Chickamauga Lake | Mossback | 11 ft | Wolftever Creek</cmt><desc>Chickamauga Lake | Mossback | 11 ft | Wolftever Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.149912" lon="-85.098364"><name>STAK12-14F</name><cmt>Chickamauga Lake | Stake Bucket | 14 ft</cmt><desc>Chickamauga Lake | Stake Bucket | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.149905" lon="-85.098355"><name>CEDR18-19F</name><cmt>Chickamauga Lake | Cedar trees | 19 ft | Wolftever Creek</cmt><desc>Chickamauga Lake | Cedar trees | 19 ft | Wolftever Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.148427" lon="-85.096924"><name>MOSS58-11F</name><cmt>Chickamauga Lake | Mossback | 11 ft | Wolftever Creek</cmt><desc>Chickamauga Lake | Mossback | 11 ft | Wolftever Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.148367" lon="-85.109954"><name>MOSS59-11F</name><cmt>Chickamauga Lake | Mossback | 11 ft | Harrison Bay</cmt><desc>Chickamauga Lake | Mossback | 11 ft | Harrison Bay</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.145187" lon="-85.122944"><name>SPOT10-22F</name><cmt>Chickamauga Lake | Tennesse Tower | 22 ft</cmt><desc>Chickamauga Lake | Tennesse Tower | 22 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.112845" lon="-85.175662"><name>PIPE4-11F</name><cmt>Chickamauga Lake | Gas Pipe Trees | 11 ft</cmt><desc>Chickamauga Lake | Gas Pipe Trees | 11 ft</desc><sym>Fishing Area</sym></wpt>
 </gpx>

@@ -1,14 +1,119 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Flores Fishing" xmlns="http://www.topografix.com/GPX/1/1">
-<metadata><name>Lower White Oak Lake free sample</name></metadata>
-<wpt lat="33.698389" lon="-93.082407"><name>SPOT2</name><desc>Lower White Oak Lake | Wooden</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="33.698313" lon="-93.096129"><name>BRSH18</name><desc>Lower White Oak Lake | Brushpiles</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="33.697215" lon="-93.088586"><name>BRSH33</name><desc>Lower White Oak Lake | Brushpiles</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="33.697065" lon="-93.096060"><name>BRSH35</name><desc>Lower White Oak Lake | Brushpiles</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="33.696442" lon="-93.092762"><name>BRSH43</name><desc>Lower White Oak Lake | Brushpiles</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="33.695975" lon="-93.093451"><name>BRSH50</name><desc>Lower White Oak Lake | Brushpiles</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="33.695739" lon="-93.096122"><name>BRSH54</name><desc>Lower White Oak Lake | Brushpiles</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="33.694668" lon="-93.092918"><name>BRSH57</name><desc>Lower White Oak Lake | Brushpiles</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="33.693530" lon="-93.095077"><name>BRSH72</name><desc>Lower White Oak Lake | Brushpiles</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="33.688923" lon="-93.084757"><name>SPOT8</name><desc>Lower White Oak Lake | Wooden</desc><sym>Fishing Area</sym></wpt>
+<metadata><name>White Oak Lake Lower</name></metadata>
+<wpt lat="33.706136" lon="-93.075927"><name>BRSH1</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.706033" lon="-93.078727"><name>BRSH2</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.705163" lon="-93.080566"><name>BRSH3</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.704820" lon="-93.074674"><name>BRSH4</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.704816" lon="-93.084701"><name>BRSH5</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.704672" lon="-93.074132"><name>BRSH6</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.704604" lon="-93.081450"><name>BRSH7</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.704569" lon="-93.072287"><name>BRSH8</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.704493" lon="-93.082509"><name>BRSH9</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.700823" lon="-93.080957"><name>SPOT1</name><cmt>White Oak Lake Lower | Wooden | placed 2024</cmt><desc>White Oak Lake Lower | Wooden | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.699188" lon="-93.092494"><name>BRSH10</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.698924" lon="-93.089872"><name>BRSH11</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.698900" lon="-93.089772"><name>BRSH12</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.698753" lon="-93.095393"><name>BRSH13</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.698701" lon="-93.093408"><name>BRSH14</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.698609" lon="-93.095229"><name>BRSH15</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.698492" lon="-93.093581"><name>BRSH16</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.698416" lon="-93.095320"><name>BRSH17</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.698389" lon="-93.082407"><name>SPOT2</name><cmt>White Oak Lake Lower | Wooden | placed 2024</cmt><desc>White Oak Lake Lower | Wooden | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.698313" lon="-93.096129"><name>BRSH18</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.698232" lon="-93.094641"><name>BRSH19</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.698223" lon="-93.089657"><name>SPOT3</name><cmt>White Oak Lake Lower | Wooden | placed 2024</cmt><desc>White Oak Lake Lower | Wooden | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.698161" lon="-93.094432"><name>BRSH20</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.697948" lon="-93.093654"><name>BRSH21</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.697939" lon="-93.094704"><name>BRSH22</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.697893" lon="-93.095638"><name>BRSH23</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.697772" lon="-93.087568"><name>BRSH24</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.697595" lon="-93.094887"><name>BRSH25</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.697556" lon="-93.093690"><name>SPOT4</name><cmt>White Oak Lake Lower | Wooden | placed 2024</cmt><desc>White Oak Lake Lower | Wooden | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.697523" lon="-93.094514"><name>BRSH26</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.697512" lon="-93.096300"><name>BRSH27</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.697511" lon="-93.093668"><name>BRSH28</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.697468" lon="-93.088688"><name>BRSH29</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.697302" lon="-93.087487"><name>BRSH30</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.697236" lon="-93.093525"><name>BRSH31</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.697218" lon="-93.088031"><name>BRSH32</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.697215" lon="-93.088586"><name>BRSH33</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.697178" lon="-93.094517"><name>BRSH34</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.697065" lon="-93.096060"><name>BRSH35</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.696967" lon="-93.087662"><name>BRSH36</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.696962" lon="-93.093486"><name>BRSH37</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.696839" lon="-93.087190"><name>SPOT5</name><cmt>White Oak Lake Lower | Wooden | placed 2024</cmt><desc>White Oak Lake Lower | Wooden | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.696767" lon="-93.093127"><name>BRSH38</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.696755" lon="-93.093453"><name>BRSH39</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.696658" lon="-93.092113"><name>BRSH40</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.696502" lon="-93.089904"><name>BRSH41</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.696499" lon="-93.092495"><name>BRSH42</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.696442" lon="-93.092762"><name>BRSH43</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.696432" lon="-93.093028"><name>BRSH44</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.696370" lon="-93.093614"><name>BRSH45</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.696146" lon="-93.095461"><name>BRSH46</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.696114" lon="-93.090436"><name>BRSH47</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.696097" lon="-93.086881"><name>BRSH48</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.696071" lon="-93.086827"><name>BRSH49</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.695975" lon="-93.093451"><name>BRSH50</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.695878" lon="-93.095433"><name>BRSH51</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.695862" lon="-93.087864"><name>BRSH52</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.695785" lon="-93.087918"><name>BRSH53</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.695739" lon="-93.096122"><name>BRSH54</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.695710" lon="-93.093779"><name>BRSH55</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.695597" lon="-93.093536"><name>BRSH56</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.694668" lon="-93.092918"><name>BRSH57</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.694668" lon="-93.087795"><name>BRSH58</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.694515" lon="-93.099782"><name>BRSH59</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.694491" lon="-93.100750"><name>BRSH60</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.694466" lon="-93.092308"><name>BRSH61</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.694380" lon="-93.100725"><name>BRSH62</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.694371" lon="-93.086867"><name>BRSH63</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.694364" lon="-93.086651"><name>BRSH64</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.694273" lon="-93.086257"><name>SPOT6</name><cmt>White Oak Lake Lower | Wooden | placed 2024</cmt><desc>White Oak Lake Lower | Wooden | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.694199" lon="-93.092923"><name>BRSH65</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.694140" lon="-93.103246"><name>BRSH66</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.694108" lon="-93.086708"><name>BRSH67</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.694055" lon="-93.103488"><name>BRSH68</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.693939" lon="-93.092856"><name>BRSH69</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.693708" lon="-93.100305"><name>BRSH70</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.693587" lon="-93.093035"><name>BRSH71</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.693530" lon="-93.095077"><name>BRSH72</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.693480" lon="-93.093159"><name>BRSH73</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.693349" lon="-93.093381"><name>BRSH74</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.693221" lon="-93.093623"><name>BRSH75</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.693196" lon="-93.093351"><name>BRSH76</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.693098" lon="-93.098581"><name>BRSH77</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.693060" lon="-93.087022"><name>BRSH78</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.692998" lon="-93.094196"><name>BRSH79</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.692859" lon="-93.094571"><name>BRSH80</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.692763" lon="-93.095633"><name>BRSH81</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.692732" lon="-93.100903"><name>BRSH82</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.692685" lon="-93.094797"><name>BRSH83</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.692684" lon="-93.097108"><name>BRSH84</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.692637" lon="-93.094144"><name>BRSH85</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.692626" lon="-93.095037"><name>BRSH86</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.692388" lon="-93.102588"><name>BRSH87</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.692303" lon="-93.101136"><name>BRSH88</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.692123" lon="-93.104384"><name>BRSH89</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.691863" lon="-93.101092"><name>BRSH90</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.691423" lon="-93.086474"><name>SPOT7</name><cmt>White Oak Lake Lower | Wooden | placed 2024</cmt><desc>White Oak Lake Lower | Wooden | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.691174" lon="-93.086583"><name>BRSH91</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.691057" lon="-93.080515"><name>BRSH92</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.690689" lon="-93.086435"><name>BRSH93</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.690605" lon="-93.086490"><name>BRSH94</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.690170" lon="-93.086046"><name>BRSH95</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.690097" lon="-93.085135"><name>BRSH96</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.689789" lon="-93.086905"><name>BRSH97</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.689750" lon="-93.085281"><name>BRSH98</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.688923" lon="-93.084757"><name>SPOT8</name><cmt>White Oak Lake Lower | Wooden | placed 2024</cmt><desc>White Oak Lake Lower | Wooden | placed 2024</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.688883" lon="-93.083890"><name>BRSH99</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.688796" lon="-93.083734"><name>BRSH100</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.688093" lon="-93.083956"><name>BRSH101</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.687381" lon="-93.078748"><name>BRSH102</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.687331" lon="-93.083816"><name>BRSH103</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.686637" lon="-93.084427"><name>BRSH104</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.686530" lon="-93.083921"><name>BRSH105</name><cmt>White Oak Lake Lower | Brushpiles</cmt><desc>White Oak Lake Lower | Brushpiles</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.682136" lon="-93.081977"><name>SPOT9</name><cmt>White Oak Lake Lower | Wooden | placed 2024 | OldGPX=WHL 0108</cmt><desc>White Oak Lake Lower | Wooden | placed 2024 | OldGPX=WHL 0108</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="33.678966" lon="-93.081437"><name>SPOT10</name><cmt>White Oak Lake Lower | Wooden | placed 2024 | OldGPX=WHL 0107</cmt><desc>White Oak Lake Lower | Wooden | placed 2024 | OldGPX=WHL 0107</desc><sym>Fishing Area</sym></wpt>
 </gpx>

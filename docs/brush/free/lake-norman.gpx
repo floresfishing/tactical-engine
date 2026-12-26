@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Flores Fishing" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><name>Lake Norman</name></metadata>
+<wpt lat="35.663500" lon="-80.932600"><name>SPDR1</name><cmt>Lake Norman | Porcupine</cmt><desc>Lake Norman | Porcupine</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.662700" lon="-80.898000"><name>SPDR2</name><cmt>Lake Norman | Porcupine</cmt><desc>Lake Norman | Porcupine</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.662000" lon="-80.937600"><name>SPDR3</name><cmt>Lake Norman | Porcupine</cmt><desc>Lake Norman | Porcupine</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.659700" lon="-80.958300"><name>SPDR4</name><cmt>Lake Norman | Porcupine</cmt><desc>Lake Norman | Porcupine</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.654400" lon="-80.973900"><name>SPDR5</name><cmt>Lake Norman | Porcupine</cmt><desc>Lake Norman | Porcupine</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.652900" lon="-80.955100"><name>ROCK1</name><cmt>Lake Norman | Rock Reef</cmt><desc>Lake Norman | Rock Reef</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.650500" lon="-80.954500"><name>SPDR6</name><cmt>Lake Norman | Porcupine</cmt><desc>Lake Norman | Porcupine</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.641400" lon="-80.935800"><name>SPDR7</name><cmt>Lake Norman | Porcupine</cmt><desc>Lake Norman | Porcupine</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.636700" lon="-80.919000"><name>SPDR8</name><cmt>Lake Norman | Porcupine</cmt><desc>Lake Norman | Porcupine</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.632500" lon="-80.958000"><name>SPDR9</name><cmt>Lake Norman | Porcupine</cmt><desc>Lake Norman | Porcupine</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.629500" lon="-80.937800"><name>SPDR10</name><cmt>Lake Norman | Porcupine</cmt><desc>Lake Norman | Porcupine</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.614600" lon="-80.943200"><name>ROCK2</name><cmt>Lake Norman | Rock Reef</cmt><desc>Lake Norman | Rock Reef</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.550700" lon="-80.971700"><name>PVC1</name><cmt>Lake Norman | PVC Tree</cmt><desc>Lake Norman | PVC Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.530500" lon="-80.938800"><name>PVC2</name><cmt>Lake Norman | PVC Tree</cmt><desc>Lake Norman | PVC Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.510000" lon="-80.922300"><name>PVC3</name><cmt>Lake Norman | PVC Tree</cmt><desc>Lake Norman | PVC Tree</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.501500" lon="-80.945100"><name>PVC4</name><cmt>Lake Norman | PVC Tree</cmt><desc>Lake Norman | PVC Tree</desc><sym>Fishing Area</sym></wpt>
+</gpx>

@@ -1,12 +1,15 @@
 import json
-"""The free pages lead to the right thing, and the paid list never lands in this public repo."""
+"""The free pages lead to the right thing, and nothing on them is greedy."""
 import os,re,glob
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/docs/';rd=lambda p:open(p,encoding='utf8').read()
-def test_brush_pages_give_a_sample_and_never_the_whole_list():
+def test_every_spot_is_free_on_its_lake_page():
     F=[f for f in glob.glob(R+'brush/*.html') if os.path.basename(f) not in('index.html','how-to-load.html')];assert len(F)==121
     for f in F:
-        s=rd(f);n=int(re.search(r'(\d[\d,]*) public spots',s)[1].replace(',',''));k=rd(R+'brush/free/'+os.path.basename(f)[:-5]+'.gpx').count('<wpt ')
-        assert 3<=k<=10 and k<n and s.count('/l/brush-pile-files')==1 and 'brush pile map</h1>' in s,f
+        s=rd(f);n=int(re.search(r'(\d[\d,]*) public spots',s)[1].replace(',',''));b=os.path.basename(f)[:-5]
+        assert rd(R+f'brush/free/{b}.gpx').count('<wpt ')==n==s.count('google.com/maps/search/'),f
+        assert all(os.path.getsize(R+f'brush/free/{b}{k}')>50 for k in('.usr','-helix.zip')) and s.count('/l/brush-pile-files')==1 and '$0 is fine' in s and '/l/brush-pile-maps' not in s and 'brush pile map</h1>' in s,f
+    G=glob.glob(R+'brush/free/*.gpx');assert len(G)==464 and sum(rd(g).count('<wpt ') for g in G)==14592
+    h=rd(R+'brush/index.html');assert all(h.count(f'free/{os.path.basename(g)}')==1 or os.path.exists(R+'brush/'+os.path.basename(g)[:-4]+'.html') for g in G)
 def test_held_states_are_not_there():
     for f in glob.glob(R+'brush/*.html'):assert not re.search(r'Missouri|Texas|Kansas\.|, KS',re.sub(r'<footer>.*','',rd(f),flags=re.S)),f
 def test_practice_tests_have_ten_questions_and_stay_off_the_fishing_pages():
@@ -17,14 +20,14 @@ def test_practice_tests_have_ten_questions_and_stay_off_the_fishing_pages():
     for f in ('index.html','lakes/index.html','brush/index.html','about.html'):assert 'one-test-away' not in rd(R+f)
 def test_no_address_twice_in_the_sitemap():
     u=re.findall('<loc>(.*?)</loc>',rd(R+'sitemap.xml'));assert len(u)==len(set(u))
-def test_the_ten_free_maps_are_short_and_linked():
+def test_the_ten_free_maps_are_whole_and_linked():
     F=glob.glob(R+'brush/pdf/*.pdf');assert len(F)==10;h=rd(R+'brush/index.html')
-    for f in F:assert os.path.getsize(f)<600_000 and h.count('pdf/'+os.path.basename(f))==1,f
+    for f in F:assert 300_000<os.path.getsize(f)<3_500_000 and h.count('pdf/'+os.path.basename(f))==1,f
     assert 'href="brush/"' in rd(R+'index.html')
 def test_temperature_pages_say_what_they_are():
     F=[f for f in glob.glob(R+'temp/*.html') if not f.endswith('index.html')];assert len(F)>1100
     for f in F:
-        s=rd(f);assert s.count('/l/first-to-60')==1 and 'computer model' in s and "didn't make or approve" in s,f
+        s=rd(f);assert 'gumroad' not in s and re.search(r'\.\./books/[a-z-]+\.pdf',s) and 'computer model' in s and "didn't make or approve" in s,f
         if 'crappie-spawn' not in f:assert "isn't a live reading" in s,f
     for f in F:assert not re.search(r'Bone Creek|Fort Scott',rd(f)),f
 def test_under_pages_have_both_maps():
@@ -50,3 +53,11 @@ def test_no_buy_boxes_on_fishing_pages():
     for f in glob.glob(R+'**/*.html',recursive=True):
         if '/one-test-away/' in f or f.endswith('/prints/index.html'):continue
         s=rd(f);assert not re.search(r'class="(?:btn|td)[^"]*" href="[^"]*gumroad|class="sale"><h2',s),f;assert s.count('gumroad.com/l/')<=2,f
+def test_the_state_books_are_free_and_all_there():
+    B={os.path.basename(x) for x in glob.glob(R+'books/*')};assert len(B)==48 and 'every-lake.xlsx' in B and 'south-carolina.pdf' in B
+    for f in glob.glob(R+'temp/*.html'):
+        for b in re.findall(r'\.\./books/([a-z.-]+)"',rd(f)):assert b in B,(f,b)
+def test_every_lake_page_checks_for_weather_warnings():
+    for f in glob.glob(R+'lakes/*.html')+glob.glob(R+'temp/lake-*.html'):
+        if f.endswith('index.html'):continue
+        s=rd(f);assert 'class="al" data-p="' in s and 'warn.js' in s,f

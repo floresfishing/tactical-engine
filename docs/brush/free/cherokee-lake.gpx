@@ -1,14 +1,114 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Flores Fishing" xmlns="http://www.topografix.com/GPX/1/1">
-<metadata><name>Cherokee Lake free sample</name></metadata>
-<wpt lat="36.335874" lon="-83.348167"><name>XMAS1-20F</name><desc>Cherokee Lake | Christmas Tree</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="36.211617" lon="-83.469414"><name>CEDR4-8F</name><desc>Cherokee Lake | Meduim Cedar Tree Structures</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="36.201167" lon="-83.203004"><name>CEDR16-50F</name><desc>Cherokee Lake | Cedar Trees</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="36.194407" lon="-83.205594"><name>CEDR20-50F</name><desc>Cherokee Lake | Cedar Trees</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="36.191497" lon="-83.214504"><name>CEDR27-50F</name><desc>Cherokee Lake | Cedar Trees</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="36.185947" lon="-83.224024"><name>CEDR34-15F</name><desc>Cherokee Lake | Cedar Trees</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="36.185847" lon="-83.224064"><name>CEDR36-15F</name><desc>Cherokee Lake | Cedar Trees</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="36.185437" lon="-83.224404"><name>CEDR40-50F</name><desc>Cherokee Lake | Cedar Trees</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="36.185097" lon="-83.224814"><name>CEDR45-15F</name><desc>Cherokee Lake | Cedar Trees</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="36.173164" lon="-83.491909"><name>STAK3-20F</name><desc>Cherokee Lake | Stake Beds</desc><sym>Fishing Area</sym></wpt>
+<metadata><name>Cherokee Lake</name></metadata>
+<wpt lat="36.335874" lon="-83.348167"><name>XMAS1-20F</name><cmt>Cherokee Lake | Christmas Tree | 20 ft | German Creek</cmt><desc>Cherokee Lake | Christmas Tree | 20 ft | German Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.335747" lon="-83.348454"><name>XMAS2-15F</name><cmt>Cherokee Lake | Christmas Tree | 15 ft | German Creek</cmt><desc>Cherokee Lake | Christmas Tree | 15 ft | German Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.335667" lon="-83.348384"><name>XMAS3-20F</name><cmt>Cherokee Lake | Christmas Tree | 20 ft | German Creek</cmt><desc>Cherokee Lake | Christmas Tree | 20 ft | German Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.335347" lon="-83.349534"><name>XMAS4-20F</name><cmt>Cherokee Lake | Christmas Tree | 20 ft | German Creek</cmt><desc>Cherokee Lake | Christmas Tree | 20 ft | German Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.335337" lon="-83.349844"><name>XMAS5-20F</name><cmt>Cherokee Lake | Christmas Tree | 20 ft | German Creek</cmt><desc>Cherokee Lake | Christmas Tree | 20 ft | German Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.329417" lon="-83.351634"><name>XMAS6-20F</name><cmt>Cherokee Lake | Christmas Tree | 20 ft | German Creek</cmt><desc>Cherokee Lake | Christmas Tree | 20 ft | German Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.329237" lon="-83.352184"><name>XMAS7-20F</name><cmt>Cherokee Lake | Christmas Tree | 20 ft | German Creek</cmt><desc>Cherokee Lake | Christmas Tree | 20 ft | German Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.327987" lon="-83.349364"><name>XMAS8-20F</name><cmt>Cherokee Lake | Christmas Tree | 20 ft | German Creek</cmt><desc>Cherokee Lake | Christmas Tree | 20 ft | German Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.303967" lon="-83.291514"><name>XMAS9-10F</name><cmt>Cherokee Lake | Christmas Tree | 10 ft</cmt><desc>Cherokee Lake | Christmas Tree | 10 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.297936" lon="-83.262613"><name>STAK1-20F</name><cmt>Cherokee Lake | Stake Beds | 20 ft</cmt><desc>Cherokee Lake | Stake Beds | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.295425" lon="-83.267213"><name>CEDR1-20F</name><cmt>Cherokee Lake | Cedar Tree Buckets | 20 ft</cmt><desc>Cherokee Lake | Cedar Tree Buckets | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.257077" lon="-83.285314"><name>BAMB1-20F</name><cmt>Cherokee Lake | Bamboo Buckets | 20 ft</cmt><desc>Cherokee Lake | Bamboo Buckets | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.253037" lon="-83.373254"><name>XMAS10-20F</name><cmt>Cherokee Lake | Christmas Tree | 20 ft</cmt><desc>Cherokee Lake | Christmas Tree | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.252087" lon="-83.372224"><name>PALT1-20F</name><cmt>Cherokee Lake | Pallet Bed | 20 ft</cmt><desc>Cherokee Lake | Pallet Bed | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.251827" lon="-83.372904"><name>XMAS11-20F</name><cmt>Cherokee Lake | Christmas Tree | 20 ft</cmt><desc>Cherokee Lake | Christmas Tree | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.248277" lon="-83.374984"><name>XMAS12-20F</name><cmt>Cherokee Lake | Christmas Tree | 20 ft</cmt><desc>Cherokee Lake | Christmas Tree | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.248047" lon="-83.375414"><name>XMAS13-20F</name><cmt>Cherokee Lake | Christmas Tree | 20 ft</cmt><desc>Cherokee Lake | Christmas Tree | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.245297" lon="-83.375454"><name>XMAS14-20F</name><cmt>Cherokee Lake | Christmas Tree | 20 ft</cmt><desc>Cherokee Lake | Christmas Tree | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.216117" lon="-83.466094"><name>CEDR2-8F</name><cmt>Cherokee Lake | Meduim Cedar Tree Structures | 8 ft</cmt><desc>Cherokee Lake | Meduim Cedar Tree Structures | 8 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.213997" lon="-83.466254"><name>CEDR3-8F</name><cmt>Cherokee Lake | Meduim Cedar Tree Structures | 8 ft</cmt><desc>Cherokee Lake | Meduim Cedar Tree Structures | 8 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.213976" lon="-83.464940"><name>BAMB2-20F</name><cmt>Cherokee Lake | Bamboo Buckets | 20 ft</cmt><desc>Cherokee Lake | Bamboo Buckets | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.211617" lon="-83.469414"><name>CEDR4-8F</name><cmt>Cherokee Lake | Meduim Cedar Tree Structures | 8 ft</cmt><desc>Cherokee Lake | Meduim Cedar Tree Structures | 8 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.204087" lon="-83.191224"><name>CEDR5-50F</name><cmt>Cherokee Lake | Cedar Trees | 50 ft</cmt><desc>Cherokee Lake | Cedar Trees | 50 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.203797" lon="-83.191204"><name>CEDR6-15F</name><cmt>Cherokee Lake | Cedar Trees | 15 ft</cmt><desc>Cherokee Lake | Cedar Trees | 15 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.203617" lon="-83.192824"><name>CEDR7-15F</name><cmt>Cherokee Lake | Cedar Trees | 15 ft</cmt><desc>Cherokee Lake | Cedar Trees | 15 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.203477" lon="-83.193224"><name>CEDR8-50F</name><cmt>Cherokee Lake | Cedar Trees | 50 ft</cmt><desc>Cherokee Lake | Cedar Trees | 50 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.203347" lon="-83.193514"><name>CEDR9-50F</name><cmt>Cherokee Lake | Cedar Trees | 50 ft</cmt><desc>Cherokee Lake | Cedar Trees | 50 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.203287" lon="-83.193704"><name>CEDR10-15F</name><cmt>Cherokee Lake | Cedar Trees | 15 ft</cmt><desc>Cherokee Lake | Cedar Trees | 15 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.203217" lon="-83.193824"><name>CEDR11-15F</name><cmt>Cherokee Lake | Cedar Trees | 15 ft</cmt><desc>Cherokee Lake | Cedar Trees | 15 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.203007" lon="-83.200324"><name>CEDR12-20F</name><cmt>Cherokee Lake | Cedar Trees | 20 ft</cmt><desc>Cherokee Lake | Cedar Trees | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.202897" lon="-83.194944"><name>CEDR13-15F</name><cmt>Cherokee Lake | Cedar Trees | 15 ft</cmt><desc>Cherokee Lake | Cedar Trees | 15 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.202777" lon="-83.195874"><name>CEDR14-15F</name><cmt>Cherokee Lake | Cedar Trees | 15 ft</cmt><desc>Cherokee Lake | Cedar Trees | 15 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.202167" lon="-83.200534"><name>CEDR15-15F</name><cmt>Cherokee Lake | Cedar Trees | 15 ft</cmt><desc>Cherokee Lake | Cedar Trees | 15 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.201167" lon="-83.203004"><name>CEDR16-50F</name><cmt>Cherokee Lake | Cedar Trees | 50 ft</cmt><desc>Cherokee Lake | Cedar Trees | 50 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.195817" lon="-83.210124"><name>CEDR17-50F</name><cmt>Cherokee Lake | Cedar Trees | 50 ft</cmt><desc>Cherokee Lake | Cedar Trees | 50 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.195567" lon="-83.211674"><name>CEDR18-20F</name><cmt>Cherokee Lake | Cedar Trees | 20 ft</cmt><desc>Cherokee Lake | Cedar Trees | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.194487" lon="-83.211134"><name>CEDR19-50F</name><cmt>Cherokee Lake | Cedar Trees | 50 ft</cmt><desc>Cherokee Lake | Cedar Trees | 50 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.194407" lon="-83.205594"><name>CEDR20-50F</name><cmt>Cherokee Lake | Cedar Trees | 50 ft</cmt><desc>Cherokee Lake | Cedar Trees | 50 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.194097" lon="-83.210054"><name>CEDR21-50F</name><cmt>Cherokee Lake | Cedar Trees | 50 ft</cmt><desc>Cherokee Lake | Cedar Trees | 50 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.193607" lon="-83.222674"><name>CEDR22-20F</name><cmt>Cherokee Lake | Cedar Trees | 20 ft</cmt><desc>Cherokee Lake | Cedar Trees | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.192617" lon="-83.210244"><name>CEDR23-50F</name><cmt>Cherokee Lake | Cedar Trees | 50 ft</cmt><desc>Cherokee Lake | Cedar Trees | 50 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.192067" lon="-83.210814"><name>CEDR24-50F</name><cmt>Cherokee Lake | Cedar Trees | 50 ft</cmt><desc>Cherokee Lake | Cedar Trees | 50 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.192027" lon="-83.205884"><name>CEDR25-50F</name><cmt>Cherokee Lake | Cedar Trees | 50 ft</cmt><desc>Cherokee Lake | Cedar Trees | 50 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.191707" lon="-83.210694"><name>CEDR26-50F</name><cmt>Cherokee Lake | Cedar Trees | 50 ft</cmt><desc>Cherokee Lake | Cedar Trees | 50 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.191497" lon="-83.214504"><name>CEDR27-50F</name><cmt>Cherokee Lake | Cedar Trees | 50 ft</cmt><desc>Cherokee Lake | Cedar Trees | 50 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.191457" lon="-83.211854"><name>CEDR28-50F</name><cmt>Cherokee Lake | Cedar Trees | 50 ft</cmt><desc>Cherokee Lake | Cedar Trees | 50 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.191347" lon="-83.212444"><name>CEDR29-50F</name><cmt>Cherokee Lake | Cedar Trees | 50 ft</cmt><desc>Cherokee Lake | Cedar Trees | 50 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.191117" lon="-83.214324"><name>CEDR30-50F</name><cmt>Cherokee Lake | Cedar Trees | 50 ft</cmt><desc>Cherokee Lake | Cedar Trees | 50 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.191097" lon="-83.225044"><name>CEDR31-20F</name><cmt>Cherokee Lake | Cedar Trees | 20 ft</cmt><desc>Cherokee Lake | Cedar Trees | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.191007" lon="-83.215154"><name>CEDR32-50F</name><cmt>Cherokee Lake | Cedar Trees | 50 ft</cmt><desc>Cherokee Lake | Cedar Trees | 50 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.190937" lon="-83.214244"><name>CEDR33-50F</name><cmt>Cherokee Lake | Cedar Trees | 50 ft</cmt><desc>Cherokee Lake | Cedar Trees | 50 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.186006" lon="-83.482895"><name>XMAS15-20F</name><cmt>Cherokee Lake | Christmas Tree | 20 ft</cmt><desc>Cherokee Lake | Christmas Tree | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.185947" lon="-83.224024"><name>CEDR34-15F</name><cmt>Cherokee Lake | Cedar Trees | 15 ft</cmt><desc>Cherokee Lake | Cedar Trees | 15 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.185877" lon="-83.213874"><name>CEDR35-50F</name><cmt>Cherokee Lake | Cedar Trees | 50 ft</cmt><desc>Cherokee Lake | Cedar Trees | 50 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.185847" lon="-83.224064"><name>CEDR36-15F</name><cmt>Cherokee Lake | Cedar Trees | 15 ft</cmt><desc>Cherokee Lake | Cedar Trees | 15 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.185617" lon="-83.224344"><name>CEDR37-15F</name><cmt>Cherokee Lake | Cedar Trees | 15 ft</cmt><desc>Cherokee Lake | Cedar Trees | 15 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.185547" lon="-83.224394"><name>CEDR38-50F</name><cmt>Cherokee Lake | Cedar Trees | 50 ft</cmt><desc>Cherokee Lake | Cedar Trees | 50 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.185487" lon="-83.224594"><name>CEDR39-50F</name><cmt>Cherokee Lake | Cedar Trees | 50 ft</cmt><desc>Cherokee Lake | Cedar Trees | 50 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.185437" lon="-83.224404"><name>CEDR40-50F</name><cmt>Cherokee Lake | Cedar Trees | 50 ft</cmt><desc>Cherokee Lake | Cedar Trees | 50 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.185407" lon="-83.223754"><name>CEDR41-50F</name><cmt>Cherokee Lake | Cedar Trees | 50 ft</cmt><desc>Cherokee Lake | Cedar Trees | 50 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.185357" lon="-83.222894"><name>CEDR42-50F</name><cmt>Cherokee Lake | Cedar Trees | 50 ft</cmt><desc>Cherokee Lake | Cedar Trees | 50 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.185317" lon="-83.224314"><name>CEDR43-15F</name><cmt>Cherokee Lake | Cedar Trees | 15 ft</cmt><desc>Cherokee Lake | Cedar Trees | 15 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.185287" lon="-83.214174"><name>CEDR44-20F</name><cmt>Cherokee Lake | Cedar Trees | 20 ft</cmt><desc>Cherokee Lake | Cedar Trees | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.185097" lon="-83.224814"><name>CEDR45-15F</name><cmt>Cherokee Lake | Cedar Trees | 15 ft</cmt><desc>Cherokee Lake | Cedar Trees | 15 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.185057" lon="-83.215004"><name>CEDR46-50F</name><cmt>Cherokee Lake | Cedar Trees | 50 ft</cmt><desc>Cherokee Lake | Cedar Trees | 50 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.184637" lon="-83.210994"><name>CEDR47-20F</name><cmt>Cherokee Lake | Cedar Trees | 20 ft</cmt><desc>Cherokee Lake | Cedar Trees | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.181657" lon="-83.211514"><name>CEDR48-20F</name><cmt>Cherokee Lake | Cedar Trees | 20 ft</cmt><desc>Cherokee Lake | Cedar Trees | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.176608" lon="-83.490439"><name>STAK2-20F</name><cmt>Cherokee Lake | Stake Beds | 20 ft</cmt><desc>Cherokee Lake | Stake Beds | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.175907" lon="-83.192234"><name>CEDR49-20F</name><cmt>Cherokee Lake | Cedar Trees | 20 ft</cmt><desc>Cherokee Lake | Cedar Trees | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.175817" lon="-83.194754"><name>CEDR50-50F</name><cmt>Cherokee Lake | Cedar Trees | 50 ft</cmt><desc>Cherokee Lake | Cedar Trees | 50 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.173164" lon="-83.491909"><name>STAK3-20F</name><cmt>Cherokee Lake | Stake Beds | 20 ft</cmt><desc>Cherokee Lake | Stake Beds | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.171294" lon="-83.493351"><name>BAMB3-20F</name><cmt>Cherokee Lake | Bamboo Buckets | 20 ft</cmt><desc>Cherokee Lake | Bamboo Buckets | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.157637" lon="-83.507354"><name>XMAS16-20F</name><cmt>Cherokee Lake | Christmas Tree | 20 ft</cmt><desc>Cherokee Lake | Christmas Tree | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.157497" lon="-83.507394"><name>XMAS17-20F</name><cmt>Cherokee Lake | Christmas Trees | 20 ft</cmt><desc>Cherokee Lake | Christmas Trees | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.157077" lon="-83.508484"><name>XMAS18-20F</name><cmt>Cherokee Lake | Christmas Tree | 20 ft</cmt><desc>Cherokee Lake | Christmas Tree | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.154387" lon="-83.513254"><name>XMAS19-20F</name><cmt>Cherokee Lake | Christmas Trees | 20 ft</cmt><desc>Cherokee Lake | Christmas Trees | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.154177" lon="-83.511384"><name>XMAS20-20F</name><cmt>Cherokee Lake | Christmas Trees | 20 ft</cmt><desc>Cherokee Lake | Christmas Trees | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.153607" lon="-83.240514"><name>CEDR51-20F</name><cmt>Cherokee Lake | Cedar Trees | 20 ft</cmt><desc>Cherokee Lake | Cedar Trees | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.152157" lon="-83.510184"><name>XMAS21-20F</name><cmt>Cherokee Lake | Christmas Trees | 20 ft</cmt><desc>Cherokee Lake | Christmas Trees | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.150807" lon="-83.222174"><name>CEDR52-20F</name><cmt>Cherokee Lake | Cedar Trees | 20 ft</cmt><desc>Cherokee Lake | Cedar Trees | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.144087" lon="-83.224584"><name>CEDR53-20F</name><cmt>Cherokee Lake | Cedar Trees | 20 ft</cmt><desc>Cherokee Lake | Cedar Trees | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.143597" lon="-83.230074"><name>CEDR54-20F</name><cmt>Cherokee Lake | Cedar Trees | 20 ft</cmt><desc>Cherokee Lake | Cedar Trees | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.137387" lon="-83.505484"><name>XMAS22-20F</name><cmt>Cherokee Lake | Christmas Tree | 20 ft</cmt><desc>Cherokee Lake | Christmas Tree | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.125897" lon="-83.275274"><name>ROCK1-15F</name><cmt>Cherokee Lake | Reef Balls | 15 ft</cmt><desc>Cherokee Lake | Reef Balls | 15 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.125837" lon="-83.275704"><name>CEDR55-20F</name><cmt>Cherokee Lake | Cedar Trees | 20 ft</cmt><desc>Cherokee Lake | Cedar Trees | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.125027" lon="-83.280324"><name>ROCK2-15F</name><cmt>Cherokee Lake | Reef Balls | 15 ft</cmt><desc>Cherokee Lake | Reef Balls | 15 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.124997" lon="-83.280414"><name>ROCK3-20F</name><cmt>Cherokee Lake | Reef Balls | 20 ft</cmt><desc>Cherokee Lake | Reef Balls | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.124197" lon="-83.281114"><name>ROCK4-15F</name><cmt>Cherokee Lake | Reef Balls | 15 ft</cmt><desc>Cherokee Lake | Reef Balls | 15 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.122607" lon="-83.264964"><name>CEDR56-20F</name><cmt>Cherokee Lake | Cedar Trees | 20 ft</cmt><desc>Cherokee Lake | Cedar Trees | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.122497" lon="-83.264974"><name>CEDR57-20F</name><cmt>Cherokee Lake | Cedar Trees | 20 ft</cmt><desc>Cherokee Lake | Cedar Trees | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.122167" lon="-83.265234"><name>CEDR58-20F</name><cmt>Cherokee Lake | Cedar Trees | 20 ft</cmt><desc>Cherokee Lake | Cedar Trees | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.122037" lon="-83.265334"><name>CEDR59-20F</name><cmt>Cherokee Lake | Cedar Trees | 20 ft</cmt><desc>Cherokee Lake | Cedar Trees | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.120437" lon="-83.275874"><name>ROCK5-15F</name><cmt>Cherokee Lake | Reef Balls | 15 ft</cmt><desc>Cherokee Lake | Reef Balls | 15 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.120287" lon="-83.275974"><name>ROCK6-15F</name><cmt>Cherokee Lake | Reef Balls | 15 ft</cmt><desc>Cherokee Lake | Reef Balls | 15 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.115607" lon="-83.280764"><name>CEDR60-20F</name><cmt>Cherokee Lake | Cedar Trees | 20 ft</cmt><desc>Cherokee Lake | Cedar Trees | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.115547" lon="-83.281024"><name>ROCK7-15F</name><cmt>Cherokee Lake | Reef Balls | 15 ft</cmt><desc>Cherokee Lake | Reef Balls | 15 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.115417" lon="-83.281084"><name>CEDR61-20F</name><cmt>Cherokee Lake | Cedar Trees | 20 ft</cmt><desc>Cherokee Lake | Cedar Trees | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.115277" lon="-83.281164"><name>CEDR62-20F</name><cmt>Cherokee Lake | Cedar Trees | 20 ft</cmt><desc>Cherokee Lake | Cedar Trees | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.115177" lon="-83.281334"><name>ROCK8-15F</name><cmt>Cherokee Lake | Reef Balls | 15 ft</cmt><desc>Cherokee Lake | Reef Balls | 15 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.114987" lon="-83.281674"><name>CEDR63-20F</name><cmt>Cherokee Lake | Cedar Trees | 20 ft</cmt><desc>Cherokee Lake | Cedar Trees | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.113667" lon="-83.283274"><name>CEDR64-20F</name><cmt>Cherokee Lake | Cedar Trees | 20 ft</cmt><desc>Cherokee Lake | Cedar Trees | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.103607" lon="-83.292664"><name>CEDR65-50F</name><cmt>Cherokee Lake | Cedar Trees | 50 ft</cmt><desc>Cherokee Lake | Cedar Trees | 50 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.102367" lon="-83.293164"><name>CEDR66-50F</name><cmt>Cherokee Lake | Cedar Trees | 50 ft</cmt><desc>Cherokee Lake | Cedar Trees | 50 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.100777" lon="-83.294534"><name>CEDR67-50F</name><cmt>Cherokee Lake | Cedar Trees | 50 ft</cmt><desc>Cherokee Lake | Cedar Trees | 50 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.090977" lon="-83.293314"><name>CEDR68-20F</name><cmt>Cherokee Lake | Cedar Trees | 20 ft</cmt><desc>Cherokee Lake | Cedar Trees | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.090567" lon="-83.303884"><name>CEDR69-20F</name><cmt>Cherokee Lake | Cedar Trees | 20 ft</cmt><desc>Cherokee Lake | Cedar Trees | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.085767" lon="-83.293954"><name>CEDR70-20F</name><cmt>Cherokee Lake | Cedar Trees | 20 ft</cmt><desc>Cherokee Lake | Cedar Trees | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.081527" lon="-83.300764"><name>CEDR71-50F</name><cmt>Cherokee Lake | Cedar Trees | 50 ft</cmt><desc>Cherokee Lake | Cedar Trees | 50 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.081487" lon="-83.295704"><name>CEDR72-50F</name><cmt>Cherokee Lake | Cedar Trees | 50 ft</cmt><desc>Cherokee Lake | Cedar Trees | 50 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.080427" lon="-83.301944"><name>CEDR73-50F</name><cmt>Cherokee Lake | Cedar Trees | 50 ft</cmt><desc>Cherokee Lake | Cedar Trees | 50 ft</desc><sym>Fishing Area</sym></wpt>
 </gpx>

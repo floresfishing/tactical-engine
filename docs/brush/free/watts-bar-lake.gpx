@@ -1,14 +1,140 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Flores Fishing" xmlns="http://www.topografix.com/GPX/1/1">
-<metadata><name>Watts Bar Lake free sample</name></metadata>
-<wpt lat="35.845327" lon="-84.521514"><name>MOSS5-14F</name><desc>Watts Bar Lake | Mossback</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="35.837371" lon="-84.615386"><name>MOSS6-14F</name><desc>Watts Bar Lake | Mossback</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="35.831667" lon="-84.677824"><name>STAK11-14F</name><desc>Watts Bar Lake | Stake Bucket</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="35.823961" lon="-84.531454"><name>MOSS12-14F</name><desc>Watts Bar Lake | Mossback</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="35.819244" lon="-84.651120"><name>MOSS13-14F</name><desc>Watts Bar Lake | Mossback</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="35.762830" lon="-84.762323"><name>BRSH10</name><desc>Watts Bar Lake | BL</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="35.759107" lon="-84.731654"><name>STAK17-14F</name><desc>Watts Bar Lake | Stake Bucket</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="35.696659" lon="-84.704057"><name>MOSS30-14F</name><desc>Watts Bar Lake | Mossback</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="35.693517" lon="-84.698070"><name>MOSS34-15F</name><desc>Watts Bar Lake | Mossback</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="35.665067" lon="-84.846694"><name>STAK47-14F</name><desc>Watts Bar Lake | PVC, stake buckets, gas pipe</desc><sym>Fishing Area</sym></wpt>
+<metadata><name>Watts Bar Lake</name></metadata>
+<wpt lat="35.958222" lon="-84.476753"><name>MOSS1-14F</name><cmt>Watts Bar Lake | Mossback | 14 ft</cmt><desc>Watts Bar Lake | Mossback | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.924202" lon="-84.481197"><name>MOSS2-14F</name><cmt>Watts Bar Lake | Mossback | 14 ft</cmt><desc>Watts Bar Lake | Mossback | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.899507" lon="-84.483906"><name>MOSS3-14F</name><cmt>Watts Bar Lake | Mossback | 14 ft</cmt><desc>Watts Bar Lake | Mossback | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.866277" lon="-84.601364"><name>STAK1-14F</name><cmt>Watts Bar Lake | Stake Bucket | 14 ft</cmt><desc>Watts Bar Lake | Stake Bucket | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.866200" lon="-84.602098"><name>BRSH1</name><cmt>Watts Bar Lake | BL | Caney Creek</cmt><desc>Watts Bar Lake | BL | Caney Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.853967" lon="-84.601334"><name>STAK2-14F</name><cmt>Watts Bar Lake | PVC, stake buckets, gas pipe | 14 ft | Caney Creek</cmt><desc>Watts Bar Lake | PVC, stake buckets, gas pipe | 14 ft | Caney Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.853447" lon="-84.601354"><name>STAK3-14F</name><cmt>Watts Bar Lake | PVC, stake buckets, gas pipe | 14 ft | Caney Creek</cmt><desc>Watts Bar Lake | PVC, stake buckets, gas pipe | 14 ft | Caney Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.853307" lon="-84.598364"><name>STAK4-14F</name><cmt>Watts Bar Lake | PVC, stake buckets, gas pipe | 14 ft | Caney Creek</cmt><desc>Watts Bar Lake | PVC, stake buckets, gas pipe | 14 ft | Caney Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.852967" lon="-84.598614"><name>STAK5-14F</name><cmt>Watts Bar Lake | PVC, stake buckets, gas pipe | 14 ft | Caney Creek</cmt><desc>Watts Bar Lake | PVC, stake buckets, gas pipe | 14 ft | Caney Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.852676" lon="-84.601861"><name>BRSH2</name><cmt>Watts Bar Lake | BL | Caney Creek</cmt><desc>Watts Bar Lake | BL | Caney Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.852311" lon="-84.603128"><name>MOSS4-14F</name><cmt>Watts Bar Lake | Mossback | 14 ft</cmt><desc>Watts Bar Lake | Mossback | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.852057" lon="-84.600344"><name>STAK6-14F</name><cmt>Watts Bar Lake | PVC, stake buckets, gas pipe | 14 ft | Caney Creek</cmt><desc>Watts Bar Lake | PVC, stake buckets, gas pipe | 14 ft | Caney Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.851777" lon="-84.600494"><name>STAK7-14F</name><cmt>Watts Bar Lake | PVC, stake buckets, gas pipe | 14 ft | Caney Creek</cmt><desc>Watts Bar Lake | PVC, stake buckets, gas pipe | 14 ft | Caney Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.849697" lon="-84.598724"><name>STAK8-14F</name><cmt>Watts Bar Lake | Stake Bucket | 14 ft</cmt><desc>Watts Bar Lake | Stake Bucket | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.845327" lon="-84.521514"><name>MOSS5-14F</name><cmt>Watts Bar Lake | Mossback | 14 ft</cmt><desc>Watts Bar Lake | Mossback | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.841397" lon="-84.557004"><name>STAK9-14F</name><cmt>Watts Bar Lake | Stake Bucket | 14 ft</cmt><desc>Watts Bar Lake | Stake Bucket | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.840632" lon="-84.558435"><name>BRSH3</name><cmt>Watts Bar Lake | BL</cmt><desc>Watts Bar Lake | BL</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.837371" lon="-84.615386"><name>MOSS6-14F</name><cmt>Watts Bar Lake | Mossback | 14 ft</cmt><desc>Watts Bar Lake | Mossback | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.834174" lon="-84.678588"><name>BRSH4</name><cmt>Watts Bar Lake | BL | King Creek</cmt><desc>Watts Bar Lake | BL | King Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.832707" lon="-84.673144"><name>STAK10-14F</name><cmt>Watts Bar Lake | Stake Bucket | 14 ft</cmt><desc>Watts Bar Lake | Stake Bucket | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.832445" lon="-84.498387"><name>MOSS7-14F</name><cmt>Watts Bar Lake | Mossback | 14 ft</cmt><desc>Watts Bar Lake | Mossback | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.832303" lon="-84.529526"><name>BRSH5</name><cmt>Watts Bar Lake | BL | Riley Creek</cmt><desc>Watts Bar Lake | BL | Riley Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.831667" lon="-84.677824"><name>STAK11-14F</name><cmt>Watts Bar Lake | Stake Bucket | 14 ft</cmt><desc>Watts Bar Lake | Stake Bucket | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.831063" lon="-84.573094"><name>MOSS8-14F</name><cmt>Watts Bar Lake | Mossback | 14 ft</cmt><desc>Watts Bar Lake | Mossback | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.830943" lon="-84.685658"><name>MOSS9-14F</name><cmt>Watts Bar Lake | Mossback | 14 ft</cmt><desc>Watts Bar Lake | Mossback | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.829766" lon="-84.531338"><name>MOSS10-14F</name><cmt>Watts Bar Lake | Mossback | 14 ft</cmt><desc>Watts Bar Lake | Mossback | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.829517" lon="-84.528884"><name>STAK12-14F</name><cmt>Watts Bar Lake | Stake Bucket | 14 ft</cmt><desc>Watts Bar Lake | Stake Bucket | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.829432" lon="-84.674382"><name>MOSS11-14F</name><cmt>Watts Bar Lake | Mossback | 14 ft</cmt><desc>Watts Bar Lake | Mossback | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.828004" lon="-84.674456"><name>BRSH6</name><cmt>Watts Bar Lake | BL | King Creek</cmt><desc>Watts Bar Lake | BL | King Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.823961" lon="-84.531454"><name>MOSS12-14F</name><cmt>Watts Bar Lake | Mossback | 14 ft</cmt><desc>Watts Bar Lake | Mossback | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.819244" lon="-84.651120"><name>MOSS13-14F</name><cmt>Watts Bar Lake | Mossback | 14 ft</cmt><desc>Watts Bar Lake | Mossback | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.802818" lon="-84.507673"><name>BRSH7</name><cmt>Watts Bar Lake | BL | Stamp Creek</cmt><desc>Watts Bar Lake | BL | Stamp Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.802007" lon="-84.510133"><name>MOSS14-14F</name><cmt>Watts Bar Lake | Mossback | 14 ft</cmt><desc>Watts Bar Lake | Mossback | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.800807" lon="-84.508564"><name>STAK13-14F</name><cmt>Watts Bar Lake | Stake Bucket | 14 ft</cmt><desc>Watts Bar Lake | Stake Bucket | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.793491" lon="-84.689912"><name>BRSH8</name><cmt>Watts Bar Lake | BL</cmt><desc>Watts Bar Lake | BL</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.791607" lon="-84.688194"><name>STAK14-14F</name><cmt>Watts Bar Lake | Stake Bucket | 14 ft</cmt><desc>Watts Bar Lake | Stake Bucket | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.786236" lon="-84.446382"><name>MOSS15-14F</name><cmt>Watts Bar Lake | Mossback | 14 ft</cmt><desc>Watts Bar Lake | Mossback | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.783299" lon="-84.258273"><name>MOSS16-14F</name><cmt>Watts Bar Lake | Mossback | 14 ft</cmt><desc>Watts Bar Lake | Mossback | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.772304" lon="-84.711919"><name>MOSS17-14F</name><cmt>Watts Bar Lake | Mossback | 14 ft</cmt><desc>Watts Bar Lake | Mossback | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.768297" lon="-84.717054"><name>STAK15-14F</name><cmt>Watts Bar Lake | Stake Bucket | 14 ft</cmt><desc>Watts Bar Lake | Stake Bucket | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.767866" lon="-84.716689"><name>BRSH9</name><cmt>Watts Bar Lake | BL | Phillips Branch</cmt><desc>Watts Bar Lake | BL | Phillips Branch</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.766436" lon="-84.752534"><name>MOSS18-14F</name><cmt>Watts Bar Lake | Mossback | 14 ft</cmt><desc>Watts Bar Lake | Mossback | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.764345" lon="-84.721683"><name>MOSS19-14F</name><cmt>Watts Bar Lake | Mossback | 14 ft</cmt><desc>Watts Bar Lake | Mossback | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.762830" lon="-84.762323"><name>BRSH10</name><cmt>Watts Bar Lake | BL | Whites Creek</cmt><desc>Watts Bar Lake | BL | Whites Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.762267" lon="-84.761874"><name>STAK16-14F</name><cmt>Watts Bar Lake | Stake Bucket | 14 ft</cmt><desc>Watts Bar Lake | Stake Bucket | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.759107" lon="-84.731654"><name>STAK17-14F</name><cmt>Watts Bar Lake | Stake Bucket | 14 ft</cmt><desc>Watts Bar Lake | Stake Bucket | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.758596" lon="-84.732081"><name>BRSH11</name><cmt>Watts Bar Lake | BL | Whites Creek</cmt><desc>Watts Bar Lake | BL | Whites Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.757719" lon="-84.693803"><name>BRSH12</name><cmt>Watts Bar Lake | BL</cmt><desc>Watts Bar Lake | BL</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.757617" lon="-84.694744"><name>STAK18-14F</name><cmt>Watts Bar Lake | Stake Bucket | 14 ft</cmt><desc>Watts Bar Lake | Stake Bucket | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.745545" lon="-84.742282"><name>BRSH13</name><cmt>Watts Bar Lake | BL | Whites Creek</cmt><desc>Watts Bar Lake | BL | Whites Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.745247" lon="-84.741604"><name>STAK19-14F</name><cmt>Watts Bar Lake | Stake Bucket | 14 ft</cmt><desc>Watts Bar Lake | Stake Bucket | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.744706" lon="-84.742490"><name>MOSS20-14F</name><cmt>Watts Bar Lake | Mossback | 14 ft</cmt><desc>Watts Bar Lake | Mossback | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.742877" lon="-84.705982"><name>MOSS21-14F</name><cmt>Watts Bar Lake | Mossback | 14 ft</cmt><desc>Watts Bar Lake | Mossback | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.741487" lon="-84.706974"><name>MOSS22-15F</name><cmt>Watts Bar Lake | Mossback | 15 ft</cmt><desc>Watts Bar Lake | Mossback | 15 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.732840" lon="-84.669980"><name>MOSS23-14F</name><cmt>Watts Bar Lake | Mossback | 14 ft</cmt><desc>Watts Bar Lake | Mossback | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.721129" lon="-84.720817"><name>MOSS24-14F</name><cmt>Watts Bar Lake | Mossback | 14 ft</cmt><desc>Watts Bar Lake | Mossback | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.715067" lon="-84.741614"><name>MOSS25-15F</name><cmt>Watts Bar Lake | Mossback | 15 ft</cmt><desc>Watts Bar Lake | Mossback | 15 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.713737" lon="-84.741834"><name>MOSS26-15F</name><cmt>Watts Bar Lake | Mossback | 15 ft</cmt><desc>Watts Bar Lake | Mossback | 15 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.708843" lon="-84.741024"><name>BRSH14</name><cmt>Watts Bar Lake | BL | Stump Hollow</cmt><desc>Watts Bar Lake | BL | Stump Hollow</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.707928" lon="-84.747772"><name>MOSS27-14F</name><cmt>Watts Bar Lake | Mossback | 14 ft</cmt><desc>Watts Bar Lake | Mossback | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.707447" lon="-84.750214"><name>STAK20-14F</name><cmt>Watts Bar Lake | Stake Bucket | 14 ft | Iron Hill Island</cmt><desc>Watts Bar Lake | Stake Bucket | 14 ft | Iron Hill Island</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.706378" lon="-84.745033"><name>MOSS28-14F</name><cmt>Watts Bar Lake | Mossback | 14 ft</cmt><desc>Watts Bar Lake | Mossback | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.701927" lon="-84.714874"><name>STAK21-14F</name><cmt>Watts Bar Lake | PVC, stake buckets, gas pipe | 14 ft | Big Springs</cmt><desc>Watts Bar Lake | PVC, stake buckets, gas pipe | 14 ft | Big Springs</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.701777" lon="-84.714714"><name>STAK22-14F</name><cmt>Watts Bar Lake | PVC, stake buckets, gas pipe | 14 ft | Big Springs</cmt><desc>Watts Bar Lake | PVC, stake buckets, gas pipe | 14 ft | Big Springs</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.700627" lon="-84.718984"><name>MOSS29-15F</name><cmt>Watts Bar Lake | Mossback | 15 ft</cmt><desc>Watts Bar Lake | Mossback | 15 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.697172" lon="-84.711205"><name>BRSH15</name><cmt>Watts Bar Lake | BL | Big Springs</cmt><desc>Watts Bar Lake | BL | Big Springs</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.697137" lon="-84.711164"><name>STAK23-14F</name><cmt>Watts Bar Lake | Stake Bucket | 14 ft</cmt><desc>Watts Bar Lake | Stake Bucket | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.696659" lon="-84.704057"><name>MOSS30-14F</name><cmt>Watts Bar Lake | Mossback | 14 ft</cmt><desc>Watts Bar Lake | Mossback | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.696277" lon="-84.707434"><name>STAK24-14F</name><cmt>Watts Bar Lake | PVC, stake buckets, gas pipe | 14 ft | Big Springs</cmt><desc>Watts Bar Lake | PVC, stake buckets, gas pipe | 14 ft | Big Springs</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.696157" lon="-84.707184"><name>STAK25-14F</name><cmt>Watts Bar Lake | PVC, stake buckets, gas pipe | 14 ft | Big Springs</cmt><desc>Watts Bar Lake | PVC, stake buckets, gas pipe | 14 ft | Big Springs</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.694907" lon="-84.706604"><name>STAK26-14F</name><cmt>Watts Bar Lake | PVC, stake buckets, gas pipe | 14 ft | Big Springs</cmt><desc>Watts Bar Lake | PVC, stake buckets, gas pipe | 14 ft | Big Springs</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.694777" lon="-84.764164"><name>MOSS31-15F</name><cmt>Watts Bar Lake | Mossback | 15 ft</cmt><desc>Watts Bar Lake | Mossback | 15 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.694717" lon="-84.706564"><name>STAK27-14F</name><cmt>Watts Bar Lake | PVC, stake buckets, gas pipe | 14 ft | Big Springs</cmt><desc>Watts Bar Lake | PVC, stake buckets, gas pipe | 14 ft | Big Springs</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.694407" lon="-84.703724"><name>STAK28-14F</name><cmt>Watts Bar Lake | PVC, stake buckets, gas pipe | 14 ft | Big Springs</cmt><desc>Watts Bar Lake | PVC, stake buckets, gas pipe | 14 ft | Big Springs</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.694368" lon="-84.830576"><name>MOSS32-14F</name><cmt>Watts Bar Lake | Mossback | 14 ft</cmt><desc>Watts Bar Lake | Mossback | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.694337" lon="-84.704304"><name>STAK29-14F</name><cmt>Watts Bar Lake | PVC, stake buckets, gas pipe | 14 ft | Big Springs</cmt><desc>Watts Bar Lake | PVC, stake buckets, gas pipe | 14 ft | Big Springs</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.693969" lon="-84.756152"><name>MOSS33-14F</name><cmt>Watts Bar Lake | Mossback | 14 ft</cmt><desc>Watts Bar Lake | Mossback | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.693517" lon="-84.698070"><name>MOSS34-15F</name><cmt>Watts Bar Lake | Mossback | 15 ft</cmt><desc>Watts Bar Lake | Mossback | 15 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.688729" lon="-84.707198"><name>MOSS35-15F</name><cmt>Watts Bar Lake | Mossback | 15 ft</cmt><desc>Watts Bar Lake | Mossback | 15 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.686747" lon="-84.831694"><name>STAK30-14F</name><cmt>Watts Bar Lake | Stake Bucket | 14 ft | Mud Creek</cmt><desc>Watts Bar Lake | Stake Bucket | 14 ft | Mud Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.686737" lon="-84.831694"><name>PVC1-20F</name><cmt>Watts Bar Lake | PVC | 20 ft | Piney River</cmt><desc>Watts Bar Lake | PVC | 20 ft | Piney River</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.686177" lon="-84.724114"><name>MOSS36-15F</name><cmt>Watts Bar Lake | Mossback | 15 ft</cmt><desc>Watts Bar Lake | Mossback | 15 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.685536" lon="-84.835902"><name>BRSH16</name><cmt>Watts Bar Lake | BL | Piney River</cmt><desc>Watts Bar Lake | BL | Piney River</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.683527" lon="-84.829224"><name>STAK31-14F</name><cmt>Watts Bar Lake | PVC, stake buckets, gas pipe | 14 ft | Rhea Springs</cmt><desc>Watts Bar Lake | PVC, stake buckets, gas pipe | 14 ft | Rhea Springs</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.683227" lon="-84.834724"><name>STAK32-14F</name><cmt>Watts Bar Lake | Stake Bucket | 14 ft | Mud Creek</cmt><desc>Watts Bar Lake | Stake Bucket | 14 ft | Mud Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.683227" lon="-84.828984"><name>STAK33-14F</name><cmt>Watts Bar Lake | PVC, stake buckets, gas pipe | 14 ft | Rhea Springs</cmt><desc>Watts Bar Lake | PVC, stake buckets, gas pipe | 14 ft | Rhea Springs</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.682047" lon="-84.828554"><name>STAK34-14F</name><cmt>Watts Bar Lake | PVC, stake buckets, gas pipe | 14 ft | Rhea Springs</cmt><desc>Watts Bar Lake | PVC, stake buckets, gas pipe | 14 ft | Rhea Springs</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.682017" lon="-84.829984"><name>STAK35-14F</name><cmt>Watts Bar Lake | PVC, stake buckets, gas pipe | 14 ft | Rhea Springs</cmt><desc>Watts Bar Lake | PVC, stake buckets, gas pipe | 14 ft | Rhea Springs</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.681955" lon="-84.772276"><name>MOSS37-14F</name><cmt>Watts Bar Lake | Mossback | 14 ft</cmt><desc>Watts Bar Lake | Mossback | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.681907" lon="-84.829094"><name>STAK36-14F</name><cmt>Watts Bar Lake | PVC, stake buckets, gas pipe | 14 ft | Rhea Springs</cmt><desc>Watts Bar Lake | PVC, stake buckets, gas pipe | 14 ft | Rhea Springs</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.681827" lon="-84.829824"><name>STAK37-14F</name><cmt>Watts Bar Lake | PVC, stake buckets, gas pipe | 14 ft | Rhea Springs</cmt><desc>Watts Bar Lake | PVC, stake buckets, gas pipe | 14 ft | Rhea Springs</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.678748" lon="-84.817824"><name>MOSS38-14F</name><cmt>Watts Bar Lake | Mossback | 14 ft</cmt><desc>Watts Bar Lake | Mossback | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.678127" lon="-84.829724"><name>STAK38-14F</name><cmt>Watts Bar Lake | PVC, stake buckets, gas pipe | 14 ft | Rhea Springs</cmt><desc>Watts Bar Lake | PVC, stake buckets, gas pipe | 14 ft | Rhea Springs</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.677937" lon="-84.829864"><name>STAK39-14F</name><cmt>Watts Bar Lake | PVC, stake buckets, gas pipe | 14 ft | Rhea Springs</cmt><desc>Watts Bar Lake | PVC, stake buckets, gas pipe | 14 ft | Rhea Springs</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.677407" lon="-84.804284"><name>STAK40-14F</name><cmt>Watts Bar Lake | Stake Bucket | 14 ft | Jolley Farm</cmt><desc>Watts Bar Lake | Stake Bucket | 14 ft | Jolley Farm</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.676998" lon="-84.804872"><name>BRSH17</name><cmt>Watts Bar Lake | BL | Piney River</cmt><desc>Watts Bar Lake | BL | Piney River</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.674903" lon="-84.724828"><name>MOSS39-14F</name><cmt>Watts Bar Lake | Mossback | 14 ft</cmt><desc>Watts Bar Lake | Mossback | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.673407" lon="-84.840924"><name>STAK41-14F</name><cmt>Watts Bar Lake | Stake Bucket | 14 ft</cmt><desc>Watts Bar Lake | Stake Bucket | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.669942" lon="-84.823598"><name>MOSS40-14F</name><cmt>Watts Bar Lake | Mossback | 14 ft</cmt><desc>Watts Bar Lake | Mossback | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.668907" lon="-84.845814"><name>STAK42-14F</name><cmt>Watts Bar Lake | Stake Bucket | 14 ft</cmt><desc>Watts Bar Lake | Stake Bucket | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.665497" lon="-84.845274"><name>STAK43-14F</name><cmt>Watts Bar Lake | PVC, stake buckets, gas pipe | 14 ft | Jackson Island</cmt><desc>Watts Bar Lake | PVC, stake buckets, gas pipe | 14 ft | Jackson Island</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.665387" lon="-84.842864"><name>STAK44-14F</name><cmt>Watts Bar Lake | Stake Bucket | 14 ft | Wolf Creek</cmt><desc>Watts Bar Lake | Stake Bucket | 14 ft | Wolf Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.665377" lon="-84.842864"><name>PVC2-20F</name><cmt>Watts Bar Lake | PVC | 20 ft | Piney River</cmt><desc>Watts Bar Lake | PVC | 20 ft | Piney River</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.665117" lon="-84.845114"><name>STAK45-14F</name><cmt>Watts Bar Lake | PVC, stake buckets, gas pipe | 14 ft | Jackson Island</cmt><desc>Watts Bar Lake | PVC, stake buckets, gas pipe | 14 ft | Jackson Island</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.665077" lon="-84.844704"><name>STAK46-14F</name><cmt>Watts Bar Lake | Stake Bucket | 14 ft | Jackson Island</cmt><desc>Watts Bar Lake | Stake Bucket | 14 ft | Jackson Island</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.665067" lon="-84.846694"><name>STAK47-14F</name><cmt>Watts Bar Lake | PVC, stake buckets, gas pipe | 14 ft | Jackson Island</cmt><desc>Watts Bar Lake | PVC, stake buckets, gas pipe | 14 ft | Jackson Island</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.665067" lon="-84.844704"><name>PVC3-10F</name><cmt>Watts Bar Lake | PVC | 10 ft | Piney River</cmt><desc>Watts Bar Lake | PVC | 10 ft | Piney River</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.664827" lon="-84.846104"><name>STAK48-14F</name><cmt>Watts Bar Lake | PVC, stake buckets, gas pipe | 14 ft | Jackson Island</cmt><desc>Watts Bar Lake | PVC, stake buckets, gas pipe | 14 ft | Jackson Island</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.664607" lon="-84.844674"><name>STAK49-14F</name><cmt>Watts Bar Lake | PVC, stake buckets, gas pipe | 14 ft | Jackson Island</cmt><desc>Watts Bar Lake | PVC, stake buckets, gas pipe | 14 ft | Jackson Island</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.664557" lon="-84.843544"><name>STAK50-14F</name><cmt>Watts Bar Lake | Stake Bucket | 14 ft</cmt><desc>Watts Bar Lake | Stake Bucket | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.664557" lon="-84.840514"><name>STAK51-14F</name><cmt>Watts Bar Lake | Stake Bucket | 14 ft | Wolf Creek</cmt><desc>Watts Bar Lake | Stake Bucket | 14 ft | Wolf Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.664467" lon="-84.844304"><name>STAK52-14F</name><cmt>Watts Bar Lake | PVC, stake buckets, gas pipe | 14 ft | Jackson Island</cmt><desc>Watts Bar Lake | PVC, stake buckets, gas pipe | 14 ft | Jackson Island</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.664267" lon="-84.824624"><name>STAK53-14F</name><cmt>Watts Bar Lake | Stake Bucket | 14 ft | Near Doc Smith Island</cmt><desc>Watts Bar Lake | Stake Bucket | 14 ft | Near Doc Smith Island</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.664109" lon="-84.756645"><name>MOSS41-14F</name><cmt>Watts Bar Lake | Mossback | 14 ft</cmt><desc>Watts Bar Lake | Mossback | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.663868" lon="-84.825158"><name>BRSH18</name><cmt>Watts Bar Lake | BL | Piney River</cmt><desc>Watts Bar Lake | BL | Piney River</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.663863" lon="-84.823546"><name>MOSS42-14F</name><cmt>Watts Bar Lake | Mossback | 14 ft</cmt><desc>Watts Bar Lake | Mossback | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.663367" lon="-84.846654"><name>STAK54-14F</name><cmt>Watts Bar Lake | PVC, stake buckets, gas pipe | 14 ft | Jackson Island</cmt><desc>Watts Bar Lake | PVC, stake buckets, gas pipe | 14 ft | Jackson Island</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.662807" lon="-84.839295"><name>BRSH19</name><cmt>Watts Bar Lake | BL | Piney River</cmt><desc>Watts Bar Lake | BL | Piney River</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.662802" lon="-84.747587"><name>MOSS43-14F</name><cmt>Watts Bar Lake | Mossback | 14 ft</cmt><desc>Watts Bar Lake | Mossback | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.662357" lon="-84.848094"><name>STAK55-14F</name><cmt>Watts Bar Lake | PVC, stake buckets, gas pipe | 14 ft | Jackson Island</cmt><desc>Watts Bar Lake | PVC, stake buckets, gas pipe | 14 ft | Jackson Island</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.661633" lon="-84.791520"><name>MOSS44-14F</name><cmt>Watts Bar Lake | Mossback | 14 ft</cmt><desc>Watts Bar Lake | Mossback | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.660937" lon="-84.846784"><name>STAK56-14F</name><cmt>Watts Bar Lake | Stake Bucket | 14 ft | Wolf Creek</cmt><desc>Watts Bar Lake | Stake Bucket | 14 ft | Wolf Creek</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.660930" lon="-84.846580"><name>BRSH20</name><cmt>Watts Bar Lake | BL | Piney River</cmt><desc>Watts Bar Lake | BL | Piney River</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.657712" lon="-84.797351"><name>MOSS45-14F</name><cmt>Watts Bar Lake | Mossback | 14 ft</cmt><desc>Watts Bar Lake | Mossback | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.656660" lon="-84.770702"><name>MOSS46-14F</name><cmt>Watts Bar Lake | Mossback | 14 ft</cmt><desc>Watts Bar Lake | Mossback | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.642877" lon="-84.803844"><name>STAK57-14F</name><cmt>Watts Bar Lake | Stake Bucket | 14 ft</cmt><desc>Watts Bar Lake | Stake Bucket | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.640885" lon="-84.797770"><name>MOSS47-14F</name><cmt>Watts Bar Lake | Mossback | 14 ft</cmt><desc>Watts Bar Lake | Mossback | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.640407" lon="-84.799664"><name>STAK58-14F</name><cmt>Watts Bar Lake | Stake Bucket | 14 ft</cmt><desc>Watts Bar Lake | Stake Bucket | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.640087" lon="-84.799974"><name>STAK59-14F</name><cmt>Watts Bar Lake | Stake Bucket | 14 ft</cmt><desc>Watts Bar Lake | Stake Bucket | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.637937" lon="-84.801954"><name>STAK60-14F</name><cmt>Watts Bar Lake | Stake Bucket | 14 ft</cmt><desc>Watts Bar Lake | Stake Bucket | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.637017" lon="-84.809844"><name>STAK61-14F</name><cmt>Watts Bar Lake | Stake Bucket | 14 ft | Lowes Branch</cmt><desc>Watts Bar Lake | Stake Bucket | 14 ft | Lowes Branch</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.636901" lon="-84.809933"><name>SPOT1</name><cmt>Watts Bar Lake | CT | Lowe Branch</cmt><desc>Watts Bar Lake | CT | Lowe Branch</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.635317" lon="-84.800264"><name>STAK62-14F</name><cmt>Watts Bar Lake | Stake Bucket | 14 ft</cmt><desc>Watts Bar Lake | Stake Bucket | 14 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.632987" lon="-84.797514"><name>STAK63-14F</name><cmt>Watts Bar Lake | Stake Bucket | 14 ft | Lowes Branch</cmt><desc>Watts Bar Lake | Stake Bucket | 14 ft | Lowes Branch</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.632750" lon="-84.797575"><name>SPOT2</name><cmt>Watts Bar Lake | CT | Lowe Branch</cmt><desc>Watts Bar Lake | CT | Lowe Branch</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="35.621965" lon="-84.797111"><name>MOSS48-14F</name><cmt>Watts Bar Lake | Mossback | 14 ft</cmt><desc>Watts Bar Lake | Mossback | 14 ft</desc><sym>Fishing Area</sym></wpt>
 </gpx>

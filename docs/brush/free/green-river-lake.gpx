@@ -1,14 +1,212 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Flores Fishing" xmlns="http://www.topografix.com/GPX/1/1">
-<metadata><name>Green River Lake free sample</name></metadata>
-<wpt lat="37.297630" lon="-85.309300"><name>PALT2</name><desc>Green River Lake | Plastic Pallet</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="37.297400" lon="-85.307650"><name>BRSH2</name><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="37.291921" lon="-85.315063"><name>BRSH25</name><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="37.291815" lon="-85.315146"><name>BRSH26</name><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="37.280830" lon="-85.323000"><name>PALT11</name><desc>Green River Lake | Plastic Pallet</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="37.263420" lon="-85.311360"><name>BRSH76</name><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="37.252710" lon="-85.337610"><name>BRSH81</name><desc>Green River Lake | Brush Pile</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="37.230550" lon="-85.328740"><name>STAK11</name><desc>Green River Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="37.230480" lon="-85.336920"><name>BRSH113</name><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
-<wpt lat="37.221280" lon="-85.315360"><name>STAK14</name><desc>Green River Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<metadata><name>Green River Lake</name></metadata>
+<wpt lat="37.298670" lon="-85.324760"><name>PALT1</name><cmt>Green River Lake | Plastic Pallet</cmt><desc>Green River Lake | Plastic Pallet</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.297970" lon="-85.308200"><name>BRSH1</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.297630" lon="-85.309300"><name>PALT2</name><cmt>Green River Lake | Plastic Pallet</cmt><desc>Green River Lake | Plastic Pallet</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.297400" lon="-85.307650"><name>BRSH2</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.297056" lon="-85.305306"><name>BRSH3</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.296320" lon="-85.323510"><name>BRSH4</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.294260" lon="-85.308730"><name>BRSH5</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.293774" lon="-85.319512"><name>BRSH6</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.293350" lon="-85.320470"><name>BRSH7</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.292638" lon="-85.315740"><name>BRSH8</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.292468" lon="-85.315557"><name>BRSH9</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.292422" lon="-85.315539"><name>BRSH10</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.292415" lon="-85.315300"><name>BRSH11</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.292412" lon="-85.315780"><name>BRSH12</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.292373" lon="-85.315372"><name>BRSH13</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.292360" lon="-85.316070"><name>PALT3</name><cmt>Green River Lake | Pallet Stack</cmt><desc>Green River Lake | Pallet Stack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.292312" lon="-85.315791"><name>BRSH14</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.292290" lon="-85.306560"><name>BRSH15</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.292280" lon="-85.286200"><name>BRSH16</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.292250" lon="-85.315638"><name>BRSH17</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.292235" lon="-85.316006"><name>BRSH18</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.292166" lon="-85.315896"><name>BRSH19</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.292145" lon="-85.315881"><name>BRSH20</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.292094" lon="-85.315733"><name>BRSH21</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.292072" lon="-85.315209"><name>BRSH22</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.292048" lon="-85.315850"><name>BRSH23</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.291928" lon="-85.315484"><name>BRSH24</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.291921" lon="-85.315063"><name>BRSH25</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.291815" lon="-85.315146"><name>BRSH26</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.291797" lon="-85.314426"><name>BRSH27</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.291794" lon="-85.315410"><name>BRSH28</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.291440" lon="-85.317570"><name>PALT4</name><cmt>Green River Lake | Pallet Stack</cmt><desc>Green River Lake | Pallet Stack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.291422" lon="-85.289745"><name>XMAS1</name><cmt>Green River Lake | Christmas Trees</cmt><desc>Green River Lake | Christmas Trees</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.290790" lon="-85.319480"><name>BRSH29</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.290780" lon="-85.319530"><name>BRSH30</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.290250" lon="-85.296980"><name>BRSH31</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.290220" lon="-85.312250"><name>PALT5</name><cmt>Green River Lake | Pallet Stack</cmt><desc>Green River Lake | Pallet Stack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.289304" lon="-85.307366"><name>BRSH32</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.289276" lon="-85.307458"><name>BRSH33</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.289273" lon="-85.307577"><name>BRSH34</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.289233" lon="-85.307166"><name>BRSH35</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.289212" lon="-85.307373"><name>BRSH36</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.289154" lon="-85.307130"><name>BRSH37</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.289081" lon="-85.307598"><name>BRSH38</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.288998" lon="-85.307522"><name>BRSH39</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.288961" lon="-85.307798"><name>BRSH40</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.288889" lon="-85.307703"><name>BRSH41</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.288889" lon="-85.307391"><name>BRSH42</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.288837" lon="-85.307684"><name>BRSH43</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.288831" lon="-85.307409"><name>BRSH44</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.288310" lon="-85.307670"><name>BRSH45</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.288060" lon="-85.284480"><name>PALT6</name><cmt>Green River Lake | Plastic Pallet</cmt><desc>Green River Lake | Plastic Pallet</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.287680" lon="-85.299120"><name>PALT7</name><cmt>Green River Lake | Plastic Pallet</cmt><desc>Green River Lake | Plastic Pallet</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.287360" lon="-85.311217"><name>BRSH46</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.287267" lon="-85.310813"><name>BRSH47</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.287245" lon="-85.311119"><name>BRSH48</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.287202" lon="-85.311141"><name>PALT8</name><cmt>Green River Lake | Pallet Stack</cmt><desc>Green River Lake | Pallet Stack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.287087" lon="-85.310669"><name>BRSH49</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.287001" lon="-85.310580"><name>BRSH50</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.286879" lon="-85.310490"><name>BRSH51</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.286506" lon="-85.310319"><name>BRSH52</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.286405" lon="-85.310175"><name>BRSH53</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.286219" lon="-85.310112"><name>BRSH54</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.286068" lon="-85.310014"><name>BRSH55</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.285946" lon="-85.309942"><name>BRSH56</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.285824" lon="-85.309960"><name>BRSH57</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.285716" lon="-85.309852"><name>BRSH58</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.285530" lon="-85.309762"><name>BRSH59</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.285480" lon="-85.296620"><name>PALT9</name><cmt>Green River Lake | Plastic Pallet</cmt><desc>Green River Lake | Plastic Pallet</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.285314" lon="-85.309726"><name>BRSH60</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.285034" lon="-85.309771"><name>BRSH61</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.284860" lon="-85.309480"><name>PALT10</name><cmt>Green River Lake | Pallet Stack</cmt><desc>Green River Lake | Pallet Stack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.284431" lon="-85.309520"><name>BRSH62</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.284160" lon="-85.309400"><name>BRSH63</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.284058" lon="-85.309376"><name>BRSH64</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.284037" lon="-85.309376"><name>BRSH65</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.283730" lon="-85.328900"><name>BRSH66</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.283584" lon="-85.309484"><name>BRSH67</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.280830" lon="-85.323000"><name>PALT11</name><cmt>Green River Lake | Plastic Pallet</cmt><desc>Green River Lake | Plastic Pallet</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.279912" lon="-85.321843"><name>PALT12</name><cmt>Green River Lake | Pallet Stack</cmt><desc>Green River Lake | Pallet Stack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.279833" lon="-85.321598"><name>PALT13</name><cmt>Green River Lake | Pallet Stack</cmt><desc>Green River Lake | Pallet Stack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.279828" lon="-85.321697"><name>PALT14</name><cmt>Green River Lake | Pallet Stack</cmt><desc>Green River Lake | Pallet Stack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.279609" lon="-85.323434"><name>PALT15</name><cmt>Green River Lake | Pallet Stack</cmt><desc>Green River Lake | Pallet Stack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.279519" lon="-85.323020"><name>PALT16</name><cmt>Green River Lake | Pallet Stack</cmt><desc>Green River Lake | Pallet Stack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.279506" lon="-85.323219"><name>PALT17</name><cmt>Green River Lake | Pallet Stack</cmt><desc>Green River Lake | Pallet Stack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.279413" lon="-85.322986"><name>PALT18</name><cmt>Green River Lake | Pallet Stack</cmt><desc>Green River Lake | Pallet Stack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.279347" lon="-85.322995"><name>PALT19</name><cmt>Green River Lake | Pallet Stack</cmt><desc>Green River Lake | Pallet Stack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.279277" lon="-85.322908"><name>PALT20</name><cmt>Green River Lake | Pallet Stack</cmt><desc>Green River Lake | Pallet Stack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.279209" lon="-85.322797"><name>PALT21</name><cmt>Green River Lake | Pallet Stack</cmt><desc>Green River Lake | Pallet Stack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.279171" lon="-85.322877"><name>PALT22</name><cmt>Green River Lake | Pallet Stack</cmt><desc>Green River Lake | Pallet Stack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.279149" lon="-85.322654"><name>PALT23</name><cmt>Green River Lake | Pallet Stack</cmt><desc>Green River Lake | Pallet Stack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.279146" lon="-85.322051"><name>PALT24</name><cmt>Green River Lake | Pallet Stack</cmt><desc>Green River Lake | Pallet Stack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.279126" lon="-85.322176"><name>PALT25</name><cmt>Green River Lake | Pallet Stack</cmt><desc>Green River Lake | Pallet Stack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.279114" lon="-85.323378"><name>PALT26</name><cmt>Green River Lake | Pallet Stack</cmt><desc>Green River Lake | Pallet Stack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.279094" lon="-85.322579"><name>PALT27</name><cmt>Green River Lake | Pallet Stack</cmt><desc>Green River Lake | Pallet Stack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.279070" lon="-85.321190"><name>PALT28</name><cmt>Green River Lake | Pallet Stack</cmt><desc>Green River Lake | Pallet Stack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.278840" lon="-85.316730"><name>PALT29</name><cmt>Green River Lake | Plastic Pallet</cmt><desc>Green River Lake | Plastic Pallet</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.278831" lon="-85.322437"><name>PALT30</name><cmt>Green River Lake | Pallet Stack</cmt><desc>Green River Lake | Pallet Stack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.278763" lon="-85.322653"><name>PALT31</name><cmt>Green River Lake | Pallet Stack</cmt><desc>Green River Lake | Pallet Stack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.278710" lon="-85.321000"><name>PALT32</name><cmt>Green River Lake | Pallet Stack</cmt><desc>Green River Lake | Pallet Stack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.278640" lon="-85.321250"><name>PALT33</name><cmt>Green River Lake | Pallet Stack</cmt><desc>Green River Lake | Pallet Stack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.278604" lon="-85.322232"><name>PALT34</name><cmt>Green River Lake | Pallet Stack</cmt><desc>Green River Lake | Pallet Stack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.278564" lon="-85.321740"><name>PALT35</name><cmt>Green River Lake | Pallet Stack</cmt><desc>Green River Lake | Pallet Stack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.278549" lon="-85.321517"><name>PALT36</name><cmt>Green River Lake | Pallet Stack</cmt><desc>Green River Lake | Pallet Stack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.278471" lon="-85.321285"><name>PALT37</name><cmt>Green River Lake | Pallet Stack</cmt><desc>Green River Lake | Pallet Stack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.278377" lon="-85.321139"><name>PALT38</name><cmt>Green River Lake | Pallet Stack</cmt><desc>Green River Lake | Pallet Stack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.278190" lon="-85.304030"><name>BRSH68</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.277686" lon="-85.320684"><name>PALT39</name><cmt>Green River Lake | Pallet Stack</cmt><desc>Green River Lake | Pallet Stack</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.275630" lon="-85.307470"><name>BRSH69</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.275563" lon="-85.307610"><name>BRSH70</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.271630" lon="-85.323700"><name>BRSH71</name><cmt>Green River Lake | Brush Pile</cmt><desc>Green River Lake | Brush Pile</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.271440" lon="-85.331390"><name>BRSH72</name><cmt>Green River Lake | Brush Pile</cmt><desc>Green River Lake | Brush Pile</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.271030" lon="-85.333930"><name>PALT40</name><cmt>Green River Lake | Plastic Pallet</cmt><desc>Green River Lake | Plastic Pallet</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.270120" lon="-85.302350"><name>STAK1</name><cmt>Green River Lake | Stake Bed</cmt><desc>Green River Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.268790" lon="-85.327230"><name>PALT41</name><cmt>Green River Lake | Plastic Pallet</cmt><desc>Green River Lake | Plastic Pallet</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.268750" lon="-85.327060"><name>BRSH73</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.267890" lon="-85.301370"><name>STAK2</name><cmt>Green River Lake | Stake Bed</cmt><desc>Green River Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.264400" lon="-85.339070"><name>BRSH74</name><cmt>Green River Lake | Brush Pile</cmt><desc>Green River Lake | Brush Pile</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.264210" lon="-85.308650"><name>STAK3</name><cmt>Green River Lake | Stake Bed</cmt><desc>Green River Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.263640" lon="-85.320800"><name>BRSH75</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.263420" lon="-85.311360"><name>BRSH76</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.262700" lon="-85.322600"><name>STAK4</name><cmt>Green River Lake | Stake Bed</cmt><desc>Green River Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.261810" lon="-85.320460"><name>BRSH77</name><cmt>Green River Lake | Brush Pile</cmt><desc>Green River Lake | Brush Pile</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.261570" lon="-85.320620"><name>STAK5</name><cmt>Green River Lake | Stake Bed</cmt><desc>Green River Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.258300" lon="-85.343900"><name>STAK6</name><cmt>Green River Lake | Stake Bed</cmt><desc>Green River Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.255460" lon="-85.322330"><name>BRSH78</name><cmt>Green River Lake | Brush Pile</cmt><desc>Green River Lake | Brush Pile</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.255190" lon="-85.323620"><name>BRSH79</name><cmt>Green River Lake | Brush Pile</cmt><desc>Green River Lake | Brush Pile</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.254400" lon="-85.342840"><name>BRSH80</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.253730" lon="-85.342520"><name>STAK7</name><cmt>Green River Lake | Stake Bed</cmt><desc>Green River Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.252710" lon="-85.337610"><name>BRSH81</name><cmt>Green River Lake | Brush Pile</cmt><desc>Green River Lake | Brush Pile</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.252510" lon="-85.332460"><name>BRSH82</name><cmt>Green River Lake | Brush Pile</cmt><desc>Green River Lake | Brush Pile</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.251750" lon="-85.332630"><name>BRSH83</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.251110" lon="-85.325850"><name>BRSH84</name><cmt>Green River Lake | Brush Pile</cmt><desc>Green River Lake | Brush Pile</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.251040" lon="-85.338100"><name>BRSH85</name><cmt>Green River Lake | Brush Pile</cmt><desc>Green River Lake | Brush Pile</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.250750" lon="-85.325460"><name>BRSH86</name><cmt>Green River Lake | Brush Pile</cmt><desc>Green River Lake | Brush Pile</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.250740" lon="-85.325450"><name>STAK8</name><cmt>Green River Lake | Stake Bed</cmt><desc>Green River Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.247770" lon="-85.327940"><name>BRSH87</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.247340" lon="-85.334470"><name>BRSH88</name><cmt>Green River Lake | Brush Pile</cmt><desc>Green River Lake | Brush Pile</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.246470" lon="-85.329050"><name>BRSH89</name><cmt>Green River Lake | Brush Pile</cmt><desc>Green River Lake | Brush Pile</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.243840" lon="-85.330470"><name>BRSH90</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.243740" lon="-85.337710"><name>BRSH91</name><cmt>Green River Lake | Brush Pile</cmt><desc>Green River Lake | Brush Pile</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.243620" lon="-85.329870"><name>BRSH92</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.242880" lon="-85.337040"><name>STAK9</name><cmt>Green River Lake | Stake Bed</cmt><desc>Green River Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.238760" lon="-85.328990"><name>BRSH93</name><cmt>Green River Lake | Brush Pile</cmt><desc>Green River Lake | Brush Pile</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.238040" lon="-85.331980"><name>BRSH94</name><cmt>Green River Lake | Brush Pile</cmt><desc>Green River Lake | Brush Pile</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.237665" lon="-85.304592"><name>STAK10</name><cmt>Green River Lake | Stake Bed</cmt><desc>Green River Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.237190" lon="-85.331120"><name>BRSH95</name><cmt>Green River Lake | Brush Pile</cmt><desc>Green River Lake | Brush Pile</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.237000" lon="-85.292640"><name>BRSH96</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.236808" lon="-85.292940"><name>BRSH97</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.236600" lon="-85.305010"><name>BRSH98</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.236489" lon="-85.292596"><name>BRSH99</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.236267" lon="-85.292470"><name>BRSH100</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.235982" lon="-85.292253"><name>BRSH101</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.235693" lon="-85.292075"><name>BRSH102</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.235244" lon="-85.291898"><name>BRSH103</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.234990" lon="-85.331090"><name>BRSH104</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.234850" lon="-85.330984"><name>BRSH105</name><cmt>Green River Lake | Brush Pile</cmt><desc>Green River Lake | Brush Pile</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.234698" lon="-85.291687"><name>BRSH106</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.234523" lon="-85.291603"><name>BRSH107</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.233760" lon="-85.299730"><name>BRSH108</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.231990" lon="-85.325420"><name>BRSH109</name><cmt>Green River Lake | Brush Pile</cmt><desc>Green River Lake | Brush Pile</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.231730" lon="-85.329090"><name>BRSH110</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.231640" lon="-85.327190"><name>BRSH111</name><cmt>Green River Lake | Brush Pile</cmt><desc>Green River Lake | Brush Pile</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.230830" lon="-85.299360"><name>BRSH112</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.230550" lon="-85.328740"><name>STAK11</name><cmt>Green River Lake | Stake Bed</cmt><desc>Green River Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.230480" lon="-85.336920"><name>BRSH113</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.230380" lon="-85.337040"><name>BRSH114</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.230260" lon="-85.336750"><name>PALT42</name><cmt>Green River Lake | Plastic Pallet</cmt><desc>Green River Lake | Plastic Pallet</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.230240" lon="-85.336710"><name>PALT43</name><cmt>Green River Lake | Plastic Pallet</cmt><desc>Green River Lake | Plastic Pallet</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.230240" lon="-85.336660"><name>PALT44</name><cmt>Green River Lake | Plastic Pallet</cmt><desc>Green River Lake | Plastic Pallet</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.229030" lon="-85.298930"><name>BRSH115</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.228660" lon="-85.282950"><name>PALT45</name><cmt>Green River Lake | Plastic Pallet</cmt><desc>Green River Lake | Plastic Pallet</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.225710" lon="-85.300275"><name>BRSH116</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.225516" lon="-85.300293"><name>BRSH117</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.225410" lon="-85.336490"><name>BRSH118</name><cmt>Green River Lake | Brush Pile</cmt><desc>Green River Lake | Brush Pile</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.225320" lon="-85.298770"><name>BRSH119</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.225255" lon="-85.300286"><name>BRSH120</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.225038" lon="-85.300232"><name>BRSH121</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.224590" lon="-85.330310"><name>PALT46</name><cmt>Green River Lake | Plastic Pallet</cmt><desc>Green River Lake | Plastic Pallet</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.224490" lon="-85.330420"><name>STAK12</name><cmt>Green River Lake | Stake Bed</cmt><desc>Green River Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.224330" lon="-85.330080"><name>BRSH122</name><cmt>Green River Lake | Brush Pile</cmt><desc>Green River Lake | Brush Pile</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.224090" lon="-85.314370"><name>STAK13</name><cmt>Green River Lake | Stake Bed</cmt><desc>Green River Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.223740" lon="-85.314400"><name>BRSH123</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.223680" lon="-85.299060"><name>BRSH124</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.223480" lon="-85.299300"><name>BRSH125</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.222884" lon="-85.300298"><name>BRSH126</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.222659" lon="-85.300283"><name>BRSH127</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.222401" lon="-85.300338"><name>BRSH128</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.222187" lon="-85.300383"><name>BRSH129</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.221880" lon="-85.300348"><name>BRSH130</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.221584" lon="-85.300380"><name>BRSH131</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.221335" lon="-85.300408"><name>BRSH132</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.221280" lon="-85.315360"><name>STAK14</name><cmt>Green River Lake | Stake Bed</cmt><desc>Green River Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.221178" lon="-85.300462"><name>BRSH133</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.221046" lon="-85.300495"><name>BRSH134</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.220700" lon="-85.300720"><name>BRSH135</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.220690" lon="-85.317990"><name>STAK15</name><cmt>Green River Lake | Stake Bed</cmt><desc>Green River Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.220508" lon="-85.300581"><name>BRSH136</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.220490" lon="-85.285680"><name>PALT47</name><cmt>Green River Lake | Plastic Pallet</cmt><desc>Green River Lake | Plastic Pallet</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.220470" lon="-85.268760"><name>BRSH137</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.220340" lon="-85.268790"><name>PALT48</name><cmt>Green River Lake | Plastic Pallet</cmt><desc>Green River Lake | Plastic Pallet</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.220277" lon="-85.300632"><name>BRSH138</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.219942" lon="-85.300707"><name>BRSH139</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.219260" lon="-85.328380"><name>BRSH140</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.219080" lon="-85.328650"><name>BRSH141</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.218550" lon="-85.337010"><name>STAK16</name><cmt>Green River Lake | Stake Bed</cmt><desc>Green River Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.218106" lon="-85.280471"><name>STAK17</name><cmt>Green River Lake | Stake Bed</cmt><desc>Green River Lake | Stake Bed</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="37.218070" lon="-85.284040"><name>BRSH142</name><cmt>Green River Lake | Brush</cmt><desc>Green River Lake | Brush</desc><sym>Fishing Area</sym></wpt>
 </gpx>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Flores Fishing" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><name>Boone Resservoir</name></metadata>
+<wpt lat="36.281577" lon="-82.234574"><name>ROCK1-15F</name><cmt>Boone Resservoir | Reef Balls | 15 ft</cmt><desc>Boone Resservoir | Reef Balls | 15 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.281367" lon="-82.234624"><name>ROCK2-20F</name><cmt>Boone Resservoir | Reef Balls | 20 ft</cmt><desc>Boone Resservoir | Reef Balls | 20 ft</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.270327" lon="-82.253874"><name>STAK1</name><cmt>Boone Resservoir | Stake Beds</cmt><desc>Boone Resservoir | Stake Beds</desc><sym>Fishing Area</sym></wpt>
+<wpt lat="36.265747" lon="-82.253964"><name>STAK2</name><cmt>Boone Resservoir | Stake Beds</cmt><desc>Boone Resservoir | Stake Beds</desc><sym>Fishing Area</sym></wpt>
+</gpx>
