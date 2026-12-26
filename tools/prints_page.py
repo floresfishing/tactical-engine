@@ -1,5 +1,5 @@
 """Two pages: /lakes/council-grove-city.html, the free depth map people search for, and /prints/, where they can ask for one on paper.
-No money changes hands on this site. The sale happens on Etsy: put the listing's address in ETSY and run this again, then tools/bottom_bar.py.
+No money changes hands on this site. The sale happens somewhere else. If there's ever an Etsy listing, put its address in ETSY and run this again, then tools/bottom_bar.py.
    python3 tools/prints_page.py"""
 import sys,os,json,html,datetime,re
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));D=R+'/docs/';sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
@@ -34,7 +34,7 @@ def lake():
 def prints():
     nm=lambda l:{'atchison-county-park':'Atchison County Lake','lake-kahola':'Lake Kahola','wabaunsee-county':'Lake Wabaunsee'}.get(l['s'],l['k'])
     o=''.join(f'<option>{e(nm(l))}</option>' for l in sorted(LAKES,key=nm) if l['s'] not in HOLD and l['s']!='council-grove-city')
-    how=f'<li><b>3. Buy it on Etsy.</b> <a href="{ETSY}">It\'s here</a>. It gets printed and mailed to you.</li>' if ETSY else '<li><b>3. When you like it, buy it on Etsy.</b> The shop is opening soon. I\'ll send you the link with your picture, and it gets printed and mailed to you.</li>'
+    how=f'<li><b>3. Buy it on Etsy.</b> <a href="{ETSY}">It\'s here</a>. It gets printed and mailed to you.</li>' if ETSY else '<li><b>3. When you like it, you pay.</b> Not before. Then it gets printed and mailed to you.</li>'
     b=f'''<p class="crumb"><a href="../maps/">Depth maps</a></p><h1>Your lake on the wall</h1><p class="lead">An 18 by 24 inch print of Council Grove City Lake with the water let out. The cabins around it are drawn in, and yours gets marked.</p>
 <p>{f'<a class="btn" href="{ETSY}">Buy it on Etsy</a><a class="btn q" href="#ask">See yours first</a>' if ETSY else '<a class="btn" href="#ask">See yours first</a>'}</p>
 <div class="g two"><figure class="ph"><img src="img/council-grove-city-lake-night.webp" alt="Night print of Council Grove City Lake, Kansas, with the depths cut like paper and the cabins lit up" width="1050" height="1400" fetchpriority="high"><figcaption>Night</figcaption></figure><figure class="ph"><img src="img/council-grove-city-lake-day.webp" alt="Day print of Council Grove City Lake, Kansas, with the Flint Hills around it" width="1050" height="1400"><figcaption>Day</figcaption></figure></div>
