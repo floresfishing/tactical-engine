@@ -20,3 +20,15 @@ def test_the_ten_free_maps_are_short_and_linked():
     F=glob.glob(R+'brush/pdf/*.pdf');assert len(F)==10;h=rd(R+'brush/index.html')
     for f in F:assert os.path.getsize(f)<600_000 and h.count('pdf/'+os.path.basename(f))==1,f
     assert 'href="brush/"' in rd(R+'index.html')
+def test_temperature_pages_say_what_they_are():
+    F=[f for f in glob.glob(R+'temp/*.html') if not f.endswith('index.html')];assert len(F)>1100
+    for f in F:
+        s=rd(f);assert s.count('/l/first-to-60')==1 and 'computer model' in s and "didn't make or approve" in s,f
+        if 'crappie-spawn' not in f:assert "isn't a live reading" in s,f
+    for f in F:assert not re.search(r'Bone Creek|Fort Scott',rd(f)),f
+def test_under_pages_have_both_maps():
+    F=[f for f in glob.glob(R+'under/*.html') if not f.endswith('index.html')];assert len(F)==10
+    for f in F:
+        n=os.path.basename(f)[:-5];assert rd(f).count('/l/town-under-the-lake')==1 and all(os.path.exists(R+f'under/img/{n}{k}.webp') for k in('','-then','-now')),f
+def test_home_page_links_to_all_three():
+    h=rd(R+'index.html');assert all(f'href="{x}/"' in h for x in('temp','brush','under'))
