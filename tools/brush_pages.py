@@ -1,7 +1,7 @@
 """Free brush pile pages, one per lake outside Kansas, that lead to the paid files on Gumroad. No money changes hands here.
 The full list of spots is NOT in this public repo and must never be. Only a small free sample per lake is.
    python3 tools/brush_pages.py /path/to/lakes.json     then tools/bottom_bar.py
-HOLD: Missouri stays out until the state answers about reuse. Texas stays out for good (its data says not for profit)."""
+Missouri is out of the pages and the paid files as of December 26, 2026. Its site asks for permission first. Texas stays out for good (its data says not for profit)."""
 import sys,os,json,html,re,math,subprocess,collections,zipfile,datetime,shutil,random
 from PIL import Image,ImageDraw
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));D=R+'/docs/';sys.path.insert(0,R+'/tools')
@@ -38,7 +38,7 @@ def dots(pts,w,h,f,r=6):
     im.save(f,quality=82)
 def gpx(f,nm,rows):
     X=e;open(f,'w',encoding='utf8').write(f'<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Flores Fishing" xmlns="http://www.topografix.com/GPX/1/1">\n<metadata><name>{X(nm)} free sample</name></metadata>\n'+''.join(f'<wpt lat="{y:.6f}" lon="{x:.6f}"><name>{X(n)}</name><desc>{X(nm)} | {X(t or W[k])}</desc><sym>Fishing Area</sym></wpt>\n' for x,y,k,_,n,t in rows)+'</gpx>\n')
-def buybox(N,K,line):return f'<div class="sale"><h2>{line}</h2><p>Brush Pile Files is {N:,} public spots on {K} lakes in 8 states, one file per lake, for Garmin, Humminbird and Lowrance. Load it before you leave the house.</p><p><a class="btn" href="{BUY}">Get all of them, $29</a></p><p class="s">The states give their raw lists away free, and some even have files you can load. You\'re paying for one cleaned up set with names your graph can show.</p></div>'
+def buybox(N,K,line):return f'<div class="sale"><h2>{line}</h2><p>Brush Pile Files is {N:,} public spots on {K} lakes in 7 states, one file per lake, for Garmin, Humminbird and Lowrance. Load it before you leave the house.</p><p><a class="btn" href="{BUY}">Get all of them, $29</a></p><p class="s">The states give their raw lists away free, and some even have files you can load. You\'re paying for one cleaned up set with names your graph can show.</p></div>'
 def main(src):
     L=json.load(open(src));N=sum(x['n'] for x in L);K=len(L);shutil.rmtree(OUT,ignore_errors=True)
     for d in('img','free'):os.makedirs(OUT+d)
