@@ -1,7 +1,7 @@
 """The bar at the bottom of every page on a phone, same spot and same look as the app's. Run it last, after any other builder. Safe to run twice."""
 import os,re,sys
 D=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/docs/'
-SKIP={'app/index.html','find.html','work.html','grand/index.html'}
+SKIP={'app/index.html','find.html','work.html','grand/index.html','google8457d76409092be2.html'}
 TABS=[('home','./','Home'),('lakes','lakes/','Lakes'),('maps','maps/','Maps'),('fish','fish/','Fish'),('science','science/','Science')]
 def lit(p):
     a=p.split('/')[0]

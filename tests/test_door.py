@@ -63,11 +63,11 @@ def test_march_lakes_only_show_what_was_already_public():
 def test_the_same_bar_is_on_every_page():
     import pathlib
     docs = pathlib.Path(__file__).resolve().parent.parent / "docs"
-    skip = {"app/index.html", "find.html", "work.html", "grand/index.html"}
+    skip = {"app/index.html", "find.html", "work.html", "grand/index.html","google8457d76409092be2.html"}
     n = 0
     for f in docs.rglob("*.html"):
         rel = f.relative_to(docs).as_posix()
-        if rel in skip:
+        if rel in skip or rel.startswith("one-test-away/"):   # the job tests have their own look
             continue
         s = f.read_text(encoding="utf8")
         assert s.count('<nav class="tb"') == 1, rel
