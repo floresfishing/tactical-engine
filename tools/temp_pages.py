@@ -31,7 +31,7 @@ def sale(st,n,what):return f'<div class="sale"><h2>{what}</h2><p>First to 60 tel
 SRC='''<h2>Where this comes from</h2><div class="col"><p>These are normal temperatures for the top of the water, from 30 years, 1991 to 2020. They come from a U.S. Geological Survey computer model, not a thermometer in this lake. We checked it against real spring readings on 1,433 big lakes. Half the time it was within 2 degrees, and 9 times out of 10 it was within 6.</p><p>The backs of shallow coves warm up first. The deep end by the dam goes last. Lakes that cool a power plant run warmer than this says.</p><p class="s"><a href="https://doi.org/10.5066/P9CEMS0M">USGS data, Willard and others, 2022</a>. They didn't make or approve this page. Ice, wind and cold water can kill you, so don't use this to decide if it's safe to get in.</p></div>'''
 def warm(u,t):
     v=u[str(t)]
-    return 'Rarely' if v is None else 'Stays over it most winters' if v[0]<=4 else f'{fs(v[0])}'
+    return 'Rarely' if v is None else 'Over it most winters' if v[0]<=4 else f'{fs(v[0])}'
 def rng(u,t):
     v=u[str(t)];return '' if v is None or v[0]<=4 else f"{'January' if v[1]<=4 else fs(v[1])} to {fs(v[2])}"
 def main(src):
@@ -56,9 +56,7 @@ def main(src):
         a1=f"The top of the water on {n} is normally about {mo[0][0]} degrees in January, {mo[3][0]} in April, {mo[6][0]} in July and {mo[9][0]} in October."
         near=sorted((x for x in P if x is not r),key=lambda x:math.hypot((x['x']-r['x'])*.8,x['y']-r['y']))[:6]
         ex=[]
-        b=next((c for c in(bp.slug(n),bp.slug(n)+'-'+bp.slug(S[0])) if c in bl),None)
-        if b:ex.append(f'<a href="../brush/{b}.html">Brush pile map</a>')
-        if bp.slug(n)+'.html' in un:ex.append(f'<a href="../under/{bp.slug(n)}.html">What\'s under it</a>')
+        # links to the brush map, the old map and the 3D lake go on top, from all_lakes.py. It matches them by name and state.
         sg=next((s for s in r['sts'] if s in spr),None)
         body=f'''<p class="crumb"><a href="./">Lake temperatures</a> / {e(st)}</p><h1 class="t">{e(n)} water temperature</h1><p class="lead">What's normal through the year, and when it warms up.</p>
 <div class="now"><b id="nb">{mo[D.date.today().month-1][0]}°</b><span id="nt">is about normal for {MN[D.date.today().month-1]}. This isn't a live reading.</span></div>
@@ -67,7 +65,7 @@ def main(src):
 {f"<h2>When do crappie spawn on {e(n)}?</h2><div class=col><p>{e(w)} Day length, muddy water and cold fronts move it around too.</p></div>" if ck else ''}
 <h2>Month by month</h2><table class="bt"><tr><th>Month</th><th>Normal</th><th>Cool year</th><th>Warm year</th></tr>{''.join(f'<tr><td>{MN[i]}</td><td>{a}°</td><td>{l}°</td><td>{h}°</td></tr>' for i,(a,l,h) in enumerate(mo))}</table><p class="s">It's normally warmest around {f(hot+1)} and coldest around {f(cold+1)}.</p>
 {sale(st,N,'Find the lake that warms up first')}
-<h2>More on this one</h2><ul class="k"><li>{r['ac']:,} acres in {e(st)}</li>{''.join(f'<li>{x}</li>' for x in ex)}{f'<li><a href="crappie-spawn-{bp.slug(lakes.ST[sg])}.html">When crappie spawn in {lakes.ST[sg]}, lake by lake</a></li>' if sg else ''}</ul>
+<h2>More on this one</h2><ul class="k"><li>In {e(st)}</li>{''.join(f'<li>{x}</li>' for x in ex)}{f'<li><a href="crappie-spawn-{bp.slug(lakes.ST[sg])}.html">When crappie spawn in {lakes.ST[sg]}, lake by lake</a></li>' if sg else ''}</ul>
 <h2>Lakes close by</h2><ul class="bpl">{''.join(f'<li><a href="{x["sl"]}.html">{e(x["name"])}</a><span>{"60° "+fs(x["up"]["60"][0]) if x["up"]["60"] and x["up"]["60"][0]>4 else ""}</span></li>' for x in near)}</ul>{SRC}
 <script>{{const c={json.dumps([round(r['cl'][i]) for i in range(0,365,5)],separators=(',',':'))},d=new Date(),n=Math.min(364,Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(d.getFullYear(),0,1))/864e5));document.getElementById("nb").textContent=c[Math.min(72,Math.round(n/5))]+"°";document.getElementById("nt").textContent="is about normal for "+d.toLocaleDateString("en-US",{{month:"long",day:"numeric"}})+". This isn't a live reading.";const l=document.getElementById("tl"),x=36+384*n/364;l.setAttribute("x1",x);l.setAttribute("x2",x);l.setAttribute("visibility","visible")}}</script>'''
         qa=[(f'What is the water temperature of {n}?',a1+' These are normal temperatures, not a live reading.')]

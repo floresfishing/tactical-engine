@@ -1,3 +1,4 @@
+import json
 """The free pages lead to the right thing, and the paid list never lands in this public repo."""
 import os,re,glob
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/docs/';rd=lambda p:open(p,encoding='utf8').read()
@@ -32,3 +33,15 @@ def test_under_pages_have_both_maps():
         n=os.path.basename(f)[:-5];assert rd(f).count('/l/town-under-the-lake')==1 and all(os.path.exists(R+f'under/img/{n}{k}.webp') for k in('','-then','-now')),f
 def test_home_page_links_to_all_three():
     h=rd(R+'index.html');assert all(f'href="{x}/"' in h for x in('temp','brush','under'))
+def test_one_search_finds_every_lake():
+    A=json.loads(re.search(r'window\.ALL=(\[\[.*?\]\]);',rd(R+'all.js'))[1]);assert len(A)>1200 and sum(x[3]=='k' for x in A)==58
+    assert len({(x[0],x[1]) for x in A})==len(A) and len({x[2] for x in A})==len(A)
+    for x in A:
+        f=x[2].split('?')[0];assert os.path.exists(R+f+('index.html' if f.endswith('/') else '')),x
+        if x[3]!='k':assert 'id="rn"' in rd(R+x[2]) and '../now.js' in rd(R+x[2]),x
+    for f in('index.html','lakes/index.html'):assert rd(R+f).count('class="fnd"')==1 and 'find.js' in rd(R+f)
+def test_top_links_go_to_the_same_lake():
+    assert '../brush/' not in rd(R+'temp/lake-murray-oklahoma.html') and '../brush/lake-murray.html' in rd(R+'temp/lake-murray-south-carolina.html')
+    assert '../under/' not in rd(R+'temp/douglas-lake-michigan.html') and '../under/douglas-lake.html' in rd(R+'temp/douglas-lake-tennessee.html')
+def test_the_lake_list_has_no_spots_and_no_march_lakes():
+    s=rd(R+'../data/lake_points.json');assert not re.search(r'Bone Creek|Fort Scott|Cedar Creek Lake.{0,20}KS',s);assert all(len(str(q).split('.')[-1])<=3 for v in json.loads(s).values() for q in v['p'])

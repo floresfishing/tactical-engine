@@ -1,0 +1,6 @@
+/* One search for every lake we have. The list is all.js and it loads the first time somebody taps the box. */
+(()=>{for(const F of document.querySelectorAll(".fnd")){const I=F.querySelector("input"),O=F.querySelector("div"),R=F.dataset.r||"";let ask;
+const load=()=>ask=ask||new Promise((ok,no)=>{if(window.ALL)return ok();const s=document.createElement("script");s.src=R+"all.js";s.onload=ok;s.onerror=()=>{ask=null;no()};document.head.append(s)});
+const go=()=>{const v=I.value.toLowerCase().replace(/[^a-z0-9 ]/g,"").trim();if(v.length<2){O.innerHTML="";return}
+  load().then(()=>{if(v!==I.value.toLowerCase().replace(/[^a-z0-9 ]/g,"").trim())return;const H=LAKEFIND(v),n=H.length;O.innerHTML=H.slice(0,8).map(x=>`<a href="${R}${x[2]}"><b>${x[0]}</b><small>${x[1]}. ${LAKEHAS(x)}</small></a>`).join("")+(n>8?`<p>${n-8} more. Keep typing, or add the state.</p>`:n?"":"<p>Nothing by that name. Try one word of it, like Hartwell.</p>")}).catch(()=>{O.innerHTML="<p>The list didn't load. Check your signal and try again.</p>"})};
+I.addEventListener("focus",()=>load().catch(()=>{}));I.addEventListener("input",go);I.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();const a=O.querySelector("a");if(a)location.href=a.href}});if(I.value)go()}})();
