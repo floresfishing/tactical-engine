@@ -155,3 +155,18 @@ def test_the_lake_is_a_depth_map_with_a_little_shape():
     j = rd('lake3d.js'); assert 'RELIEF=.25' in j and 'ex=xs*(l.vx?1:RELIEF)' in j
     # the March 20 lakes don't get their lines drawn on the bare bottom
     assert 'u.bare,opt.gold===false?0:1' in j and 'Lake3D.set({gold:!HOLD.includes(L.s)})' in rd('app.js')
+
+
+def test_every_lake_has_its_dam():
+    """A wall at the deep end of every lake, on the water's edge, so it doesn't look like it falls off. No GPS in the file."""
+    import numpy as np; from PIL import Image; from scipy.ndimage import distance_transform_edt as edt
+    D = json.loads(re.search(r'const DAMS=(\{.*\});', rd('dams.js'))[1]); assert set(D) == {l['s'] for l in LK}
+    for s, L in D.items():
+        t = np.array(Image.open(R + f't-{s}.png').convert('RGB')); lake = t[..., 0] > 0; H, W = lake.shape; inn, out = edt(lake), edt(~lake); k = max(1, max(W, H) / 640)
+        for a in L:
+            assert all(0 <= v <= 1000 for v in a), s
+            P = [(a[i] / 1000 * W, a[i + 1] / 1000 * H) for i in range(0, len(a), 2)]
+            Q = [(x0 + (x1 - x0) * u, y0 + (y1 - y0) * u) for (x0, y0), (x1, y1) in zip(P, P[1:]) for u in np.linspace(0, 1, 9)]
+            g = lambda M: [M[min(H - 1, int(y)), min(W - 1, int(x))] / k for x, y in Q]
+            assert max(g(inn)) < 5 and np.median(g(out)) < 6, (s, max(g(inn)), np.median(g(out)))
+    assert rd('index.html').index('dams.js') < rd('index.html').index('"lake3d.js"') and '"dams.js"' in rd('sw.js')
