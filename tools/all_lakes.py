@@ -41,6 +41,7 @@ def main():
         us=next((u for u,(n,q) in UN.items() if n==v['n'] and q in v['s']),None)
         if us:links.append((f'../under/{us}.html',"What's under it"))
         if not d3:links.append((f"../app/?map&at={v['p'][0]},{v['p'][1]}&n={up.quote(SHOW.get(v['n'],v['n']))}",'Photo map with GPS'))
+        links.append((f'../ask/?l={(tm or key)}','Ten questions, answered'))
         has='<p class="has">'+''.join(f'<a href="{h}">{x}</a>' for h,x in links)+'</p>' if links else ''
         blk=f'''{CSS}{has if kind=='temp' else ''}<h2>Before you head out</h2><div class="rn" id="rn" data-c="{e(C)}"><div class="al" data-p="{v['p'][0]},{v['p'][1]}" hidden></div>{'<div class="lv"><b>Checking the level</b><span>Live from USGS.</span></div>' if v['g'] else ''}<div class="wn"><b>Checking the wind</b><span>From the National Weather Service.</span></div><div class="sk"><b>Checking the sky</b><span>From the National Weather Service.</span></div><div class="su" hidden><b></b><span></span></div><div class="dy"></div></div>{'<div class="yl" hidden></div>' if v['g'] and len(v['g'])>2 else ''}{has if kind=='brush' else ''}<script src="../warn.js" defer></script><script src="../now.js" defer></script>'''
         if kind=='temp':put(p,re.search(r'<p class="lead">.*?</p>',t)[0],'now',blk)
@@ -56,7 +57,7 @@ window.LAKEFIND=v=>{const W=v.split(/\\s+/).filter(w=>w!=="lake"&&w!=="reservoir
 window.LAKEHAS=x=>{const f=x[3];if(f==="k")return"3D, depth map, live wind and level";const a=[f.includes("l")?"Live wind and level":"Live wind"];if(f.includes("b"))a.push("brush pile map");if(f.includes("u"))a.push("old town map");if(f.includes("t"))a.push("water temperature");return a.length<2?a[0]:a.slice(0,-1).join(", ")+(a.length>2?",":"")+" and "+a[a.length-1]};
 ''')
     h=rd('index.html');h=re.sub(r'<label class="pick">.*?</label>','',h,flags=re.S).replace('document.getElementById("go").onchange=e=>{if(e.target.value)location.href=e.target.value};','');wr('index.html',h)
-    lead=re.search(r'<p class="lead">.*?</p>',h)[0];put('index.html',lead,'all',box('','Which lake?'))
+    lead=re.search(r'<p class="lead">.*?</p>',h)[0];put('index.html',lead,'all',box('','Which lake?')+'<p style="margin:-6px 0 22px"><a class="btn" href="ask/">Is today a good day to fish?</a></p>')
     # the Kansas lake pages point at what else we have on them
     for s0 in (k['s'] for k in K):
         if not os.path.exists(D+f'lakes/{s0}.html'):continue
