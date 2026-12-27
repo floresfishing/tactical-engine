@@ -44,3 +44,13 @@ def test_kka_is_always_a_link_to_them():
     for p in pages('index.html','about.html','lakes/*.html'):
         h=rd(p);b=re.sub(r'<(script|style)[^>]*>.*?</\1>','',h[h.index('<body'):],flags=re.S)
         assert b.count('Kansas Kayak Anglers')==b.count('<a href="https://www.kansaskayakanglers.com/">Kansas Kayak Anglers</a>'),p
+
+def test_level_in_the_title_only_where_there_is_a_gauge():
+    import json,re
+    P=json.load(open(R+'../data/lake_points.json',encoding='utf8'))
+    for k,v in P.items():
+        if k.startswith('temp/'):assert ('Water Level Today' in re.search('<title>([^<]*)',rd(k+'.html'))[1])==bool(v['g']),k
+
+def test_about_is_about_the_lakes():
+    h=rd('about.html')
+    for w in('No spots.','Nobody','My call goes out'):assert w not in h.split('<footer')[0].replace("Nobody's private spots",''),w

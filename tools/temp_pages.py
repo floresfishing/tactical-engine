@@ -36,7 +36,7 @@ def warm(u,t):
 def rng(u,t):
     v=u[str(t)];return '' if v is None or v[0]<=4 else f"{'January' if v[1]<=4 else fs(v[1])} to {fs(v[2])}"
 def main(src):
-    os.chdir(src);sys.path.insert(0,src);import lakes
+    os.chdir(src);sys.path.insert(0,src);import lakes;LP=json.load(open(R+'/data/lake_points.json'))
     A=lakes.load();K=[r for r in A if r['ac']>=500 or 'KS' in r['sts']];N=len(K);os.makedirs(OUT,exist_ok=True)
     for x in os.listdir(OUT):os.remove(OUT+x)
     BK=DOC+'books/';shutil.rmtree(BK,ignore_errors=True);os.makedirs(BK);BOOKS=[]
@@ -60,10 +60,10 @@ def main(src):
         ck=w and not set(r['sts'])&{'MT','ID','WY','UT','NV','OR','WA','FL'}
         a1=f"The top of the water on {n} is normally about {mo[0][0]} degrees in January, {mo[3][0]} in April, {mo[6][0]} in July and {mo[9][0]} in October."
         near=sorted((x for x in P if x is not r),key=lambda x:math.hypot((x['x']-r['x'])*.8,x['y']-r['y']))[:6]
-        ex=[]
+        ex=[];lvl=bool((LP.get('temp/'+sl) or {}).get('g'))
         # links to the brush map, the old map and the 3D lake go on top, from all_lakes.py. It matches them by name and state.
         sg=next((s for s in r['sts'] if s in spr),None)
-        body=f'''<p class="crumb"><a href="./">Lake temperatures</a> / {e(st)}</p><h1 class="t">{e(n)} water temperature</h1><p class="lead">What's normal through the year, and when it warms up.</p>
+        body=f'''<p class="crumb"><a href="./">Lake temperatures</a> / {e(st)}</p><h1 class="t">{e(n)} {'water level and temperature' if lvl else 'water temperature'}</h1><p class="lead">{"Today's level, the wind and rain, and when the water warms up." if lvl else "What's normal through the year, and when it warms up."}</p>
 <div class="now"><b id="nb">{mo[D.date.today().month-1][0]}°</b><span id="nt">is about normal for {MN[D.date.today().month-1]}. This isn't a live reading.</span></div>
 {chart(r)}<p class="s">The line is normal. The blue is where it lands 8 years out of 10.</p>
 <h2>When it warms up</h2><table class="bt"><tr><th>Gets to</th><th>Normally</th><th>Early to late year</th></tr>{''.join(f'<tr><td><b>{t}°</b></td><td>{warm(u,t)}</td><td>{rng(u,t)}</td></tr>' for t in(50,55,60,65,70))}</table>
@@ -75,7 +75,7 @@ def main(src):
 <script>{{const c={json.dumps([round(r['cl'][i]) for i in range(0,365,5)],separators=(',',':'))},d=new Date(),n=Math.min(364,Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(d.getFullYear(),0,1))/864e5));document.getElementById("nb").textContent=c[Math.min(72,Math.round(n/5))]+"°";document.getElementById("nt").textContent="is about normal for "+d.toLocaleDateString("en-US",{{month:"long",day:"numeric"}})+". This isn't a live reading.";const l=document.getElementById("tl"),x=36+384*n/364;l.setAttribute("x1",x);l.setAttribute("x2",x);l.setAttribute("visibility","visible")}}</script>'''
         qa=[(f'What is the water temperature of {n}?',a1+' These are normal temperatures, not a live reading.')]
         if ck:qa.append((f'When do crappie spawn on {n}?',w))
-        page(sl+'.html',f'{n} Water Temperature by Month, {" and ".join(r["sts"])}',f'{a1} See when it normally hits 50, 55, 60 and 65.',body,[crumb((n,f'temp/{sl}.html')),faq(qa)])
+        page(sl+'.html',f'{n} Water Level Today, Wind, Water Temperature ({", ".join(r["sts"])})' if lvl else f'{n} Water Temperature by Month, {" and ".join(r["sts"])}',f"{n}'s water level right now and how much it's moved this week, plus wind, rain and weather warnings. {a1}" if lvl else f'{a1} See when it normally hits 50, 55, 60 and 65.',body,[crumb((n,f'temp/{sl}.html')),faq(qa)])
     for s in spr:
         n=lakes.ST[s];L=[r for r in K if s in r['sts'] and r['up']['55'] and r['up']['60'] and r['up']['65'] and r['up']['60'][0]>4];part=s in PART
         v55=sorted(max(1,r['up']['55'][0]) for r in L);v65=sorted(r['up']['65'][0] for r in L);a,b=v55[int(.08*len(v55))],v55[min(len(v55)-1,int(.92*len(v55)))];c,d=v65[int(.08*len(v65))],v65[min(len(v65)-1,int(.92*len(v65)))]
