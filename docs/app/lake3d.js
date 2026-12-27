@@ -1,6 +1,7 @@
 "use strict";
 /* The lake, in 3D, with no library. Terrain and lakebed come from t-<lake>.png: red = depth (feet x 2 + 20, 0 on land), green = land height above normal pool.
-   The bottom is stretched so 50 feet of water shows across 10 miles of lake. The land is not: it's drawn at its real height. */
+   It reads like a depth map with a little shape to it. The bottom is stretched, but only a quarter of what it used to be (RELIEF), so a deep hole sits where it really is.
+   The shading still comes from the taller version, so ledges and channels show. The land is drawn at its real height. */
 const Lake3D=(()=>{
 const V=`#version 300 es
 precision highp float;layout(location=0)in vec3 p;layout(location=1)in vec3 n;layout(location=2)in vec3 a;uniform mat4 M;out vec3 P,N,A;void main(){P=p;N=n;A=a;gl_Position=M*vec4(p,1.);}`;
@@ -11,7 +12,7 @@ float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),
 vec3 fin(vec3 c){c=c*(2.51*c+.03)/(c*(2.43*c+.59)+.14);return pow(clamp(c,0.,1.),vec3(1./2.2));}
 const vec3 DEEP=vec3(.002,.020,.052),SHAL=vec3(.018,.20,.215);`;
 /* A.x feet above pool, A.y lake mask, A.z distance fade */
-const TF=LIB+`in vec3 P,N,A;uniform vec2 band,uvk;uniform vec3 key;uniform float glow,step10,nrm,skin,dry,kd;uniform sampler2D tex,edge;
+const TF=LIB+`in vec3 P,N,A;uniform vec2 band,uvk;uniform vec3 key;uniform float glow,step10,nrm,skin,dry,kd,bare;uniform sampler2D tex,edge;
 /* depth sets the color: pale green in the shallows, down through blue to indigo, stretched to fit each lake. Light only shades it a little. */
 const vec4 RP[11]=vec4[11](vec4(0.,0.827,0.918,0.776),vec4(4.,0.698,0.875,0.753),vec4(7.,0.557,0.824,0.749),vec4(10.,0.400,0.753,0.761),vec4(15.,0.243,0.643,0.769),vec4(20.,0.173,0.510,0.737),vec4(25.,0.165,0.392,0.675),vec4(30.,0.173,0.294,0.600),vec4(35.,0.176,0.208,0.514),vec4(40.,0.173,0.149,0.424),vec4(46.,0.145,0.090,0.329));
 vec3 ramp(float t){vec3 c=RP[0].yzw;for(int i=1;i<11;i++)c=mix(c,RP[i].yzw,clamp((t-RP[i-1].x)/(RP[i].x-RP[i-1].x),0.,1.));return c;}
@@ -21,7 +22,7 @@ void main(){vec3 n=normalize(N);float e=A.x,d=L-e,wet=smoothstep(.0,.5,d)*smooth
  float lit=max(dot(n,sun),0.);float g=ns(P.xz*70.)*.5+ns(P.xz*190.)*.5;
  vec3 grass=pow(land,vec3(1.25))*(.95+.7*g);grass=mix(grass,vec3(.20,.17,.13),smoothstep(.9,.6,n.y)*.6);
  vec3 mud=mix(vec3(.31,.245,.170),vec3(.165,.128,.098),clamp(-e*kd/45.,0.,1.))*(.86+.24*g);
- float inn=max(A.y,smoothstep(0.,-.006,P.y)*step(.02,A.y));vec3 c=mix(grass,mud,smoothstep(.2,.55,inn)*step(e,nrm+1.5));
+ float inn=max(A.y,smoothstep(0.,-.0015,P.y)*step(.02,A.y));vec3 c=mix(grass,mud,smoothstep(.2,.55,inn)*step(e,nrm+1.5));
  float land_=0.;if(skin>0.){vec3 ph=pow(texture(tex,P.xz*uvk+.5).rgb,vec3(2.2));ph=mix(ph,vec3(dot(ph,vec3(.3,.59,.11))),.3*dry)*mix(.74,.42,dry);float bed=smoothstep(.35,.65,inn);float sl=skin*(1.-bed);c=mix(c,ph*.95*(.95+.1*g),sl);c=mix(c,c*mix(vec3(1.22,1.10,.92),vec3(1.95,1.72,1.42),dry),skin*bed);land_=sl;}
  float bd=smoothstep(.2,.55,inn);c=c*(amb*mix(1.,1.45,land_)+sunC*mix(mix(lit,.62*soft,bd),.34+.56*lit,land_))*mix(1.,.55+.45*soft,bd);
  float dep=-e,fw=fwidth(dep)+1e-4,ln=abs(fract(dep/step10+.5)-.5)*step10/fw;
@@ -32,7 +33,8 @@ void main(){vec3 n=normalize(N);float e=A.x,d=L-e,wet=smoothstep(.0,.5,d)*smooth
   float ed=(1.-smoothstep(.6,1.8,min(abs(d-band.x),abs(d-band.y))/fw))*glow;
   vec3 gold=vec3(1.,.40,.018)*(.30+.42*lit+.24*g)*(.55+dot(sunC,vec3(.33))*.55);u=mix(u,gold,inb*.80);u=mix(u,vec3(1.1,.62,.12),ed*.6);u*=1.+(line*.55+thin*.20)*(1.-inb*.5);u+=line*.012;
   c=mix(c,u,wet);}
- else c+=line*vec3(.085,.075,.052)+thin*vec3(.030,.026,.018);
+ else if(nrm<-.5)c+=line*vec3(.085,.075,.052)+thin*vec3(.030,.026,.018);
+ else{float bb=smoothstep(.35,.65,inn)*bare;c*=mix(1.,mix(1.12,.40,smoothstep(0.,42.,dep*kd)),bb);c*=1.-(line*.55+thin*.26)*bb;c+=(1.-bare)*(line*vec3(.085,.075,.052)+thin*vec3(.030,.026,.018));}
  float see=A.z;if(P.y<0.)see=min(see,texture(edge,mix(eye,P,eye.y/(eye.y-P.y)).xz*uvk+.5).r);c=fin(c);o=vec4(mix(bg,c,see),1.);}`;
 const WF=LIB+`in vec3 P,N,A;uniform vec2 wind;uniform float amp,open,foam;
 void main(){if(A.y<.12||A.z<.02||A.x>=L)discard;vec2 q=P.xz,w=wind,s=vec2(-w.y,w.x);vec2 r=vec2(dot(q,w),dot(q,s));
@@ -81,15 +83,16 @@ let blank=null,skinN=0;
 /* one picture at a time, so a phone never holds more than it needs. If it can't load, the plain ground stays. */
 function skin(u){const m=cur,n=++skinN;if(!m||sk&&sk.m===m)return;const i=new Image;i.onload=()=>{if(n!==skinN||cur!==m)return;if(sk)gl.deleteTexture(sk.t);const t=gl.createTexture(),x=gl.getExtension("EXT_texture_filter_anisotropic"),big=gl.getParameter(gl.MAX_TEXTURE_SIZE);let s=i;if(Math.max(i.width,i.height)>big){s=document.createElement("canvas");const k=big/Math.max(i.width,i.height);s.width=i.width*k;s.height=i.height*k;s.getContext("2d").drawImage(i,0,0,s.width,s.height)}
   gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,s);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);if(x)gl.texParameterf(gl.TEXTURE_2D,x.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(8,gl.getParameter(x.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));sk={t,m,a:0};busy=performance.now()};i.src=u}
+const RELIEF=.25;
 function size(){const r=Math.min(devicePixelRatio||1,2),w=cv.clientWidth,h=cv.clientHeight;cv.width=Math.round(w*r);cv.height=Math.round(h*r)}
 function blur(a,W,H,ok,n){let s=a;for(let k=0;k<n;k++){const o=new Float32Array(s.length);for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x;let t=0,c=0;for(let dy=-1;dy<2;dy++)for(let dx=-1;dx<2;dx++){const X=x+dx,Y=y+dy;if(X<0||Y<0||X>=W||Y>=H)continue;const q=Y*W+X;if(ok&&ok[q]!==ok[i])continue;const g=dx&&dy?1:dx||dy?2:4;t+=s[q]*g;c+=g}o[i]=t/c}s=o}return s}
 async function build(l){
   if(cache[l.s])return cache[l.s];const im=new Image;im.src=/\./.test(l.src||"")?l.src:"t-"+l.s+".png";await im.decode();const W=im.width,H=im.height,N=W*H,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d",{willReadFrequently:true});x.drawImage(im,0,0);const d=x.getImageData(0,0,W,H).data;
   let e=new Float32Array(N);const lake=new Uint8Array(N);let mx=0;for(let i=0;i<N;i++){const r=d[i*4];lake[i]=r?1:0;e[i]=r?-(r-20)/(l.q||2):d[i*4+1]/.8-100;if(r)mx=Math.max(mx,-e[i])}
   e=blur(e,W,H,lake,l.bl??2);const mask=blur(Float32Array.from(lake),W,H,null,2),far=t=>{const a=new Float32Array(N);for(let i=0;i<N;i++)a[i]=t(i)?0:1e6;for(const s of[1,-1])for(let j=0,y=s>0?0:H-1;j<H;j++,y+=s)for(let i=0,x=s>0?0:W-1;i<W;i++,x+=s){const k=y*W+x,X=x-s,Q=x+s,Y=y-s,l=X>=0&&X<W;let m=a[k];if(l)m=Math.min(m,a[y*W+X]+1);if(Y>=0&&Y<H){m=Math.min(m,a[Y*W+x]+1);if(l)m=Math.min(m,a[Y*W+X]+1.41);if(Q>=0&&Q<W)m=Math.min(m,a[Y*W+Q]+1.41)}a[k]=m}return a};
-  const S=Math.max(W,H)/2,G=S*.34,d0=far(i=>lake[i]),d1=far(i=>d0[i]>G),dist=far(i=>lake[i]||d1[i]>=G),ex=(l.vx||.21)/Math.max(mx,38);let nl=0;for(let i=0;i<N;i++)nl+=lake[i];const xl=1/(S*Math.sqrt(l.d[2]*43560/nl));let Yf=new Float32Array(N);for(let i=0;i<N;i++)Yf[i]=lake[i]?e[i]*ex:e[i]*xl+ex*.35;
+  const S=Math.max(W,H)/2,G=S*.34,d0=far(i=>lake[i]),d1=far(i=>d0[i]>G),dist=far(i=>lake[i]||d1[i]>=G),xs=(l.vx||.21)/Math.max(mx,38),ex=xs*(l.vx?1:RELIEF);let nl=0;for(let i=0;i<N;i++)nl+=lake[i];const xl=1/(S*Math.sqrt(l.d[2]*43560/nl));let Yf=new Float32Array(N);for(let i=0;i<N;i++)Yf[i]=lake[i]?e[i]*ex:e[i]*xl+ex*.35;let Ys=new Float32Array(N);for(let i=0;i<N;i++)Ys[i]=lake[i]?e[i]*xs:e[i]*xl+xs*.35;Ys=blur(Ys,W,H,null,2);
   Yf=blur(Yf,W,H,null,2);const es=blur(e,W,H,null,1),sm=new Float32Array(N);for(let i=0;i<N;i++)sm[i]=lake[i]&&mask[i]>.97?e[i]:Yf[i]<0||lake[i]?Math.min(Yf[i]/ex,es[i]<0?0:9):es[i];
-  const vb=new Float32Array(N*9),mar=S*.24;for(let y=0;y<H;y++)for(let X=0;X<W;X++){const i=y*W+X,o=i*9,l0=Yf[y*W+Math.max(0,X-1)],r0=Yf[y*W+Math.min(W-1,X+1)],u=Yf[Math.max(0,y-1)*W+X],b=Yf[Math.min(H-1,y+1)*W+X],n=nrm([(l0-r0)*S/2,1,(u-b)*S/2]);
+  const vb=new Float32Array(N*9),mar=S*.24;for(let y=0;y<H;y++)for(let X=0;X<W;X++){const i=y*W+X,o=i*9,l0=Ys[y*W+Math.max(0,X-1)],r0=Ys[y*W+Math.min(W-1,X+1)],u=Ys[Math.max(0,y-1)*W+X],b=Ys[Math.min(H-1,y+1)*W+X],n=nrm([(l0-r0)*S/2,1,(u-b)*S/2]);
     const ed=Math.min(X,y,W-1-X,H-1-y)/(S*.12),f=clamp(1-dist[i]/mar,0,1)*clamp(ed,0,1);vb.set([(X-W/2)/S,Yf[i],(y-H/2)/S,n[0],n[1],n[2],sm[i],mask[i],f*f*(3-2*f)],o)}
   const ix=[],wx=[];for(let y=0;y<H-1;y++)for(let X=0;X<W-1;X++){const i=y*W+X;if(Math.max(vb[i*9+8],vb[(i+1)*9+8],vb[(i+W)*9+8],vb[(i+W+1)*9+8])<=0)continue;ix.push(i,i+W,i+1,i+1,i+W,i+W+1);if(mask[i]>.02||mask[i+W+1]>.02)wx.push(i,i+W,i+1,i+1,i+W,i+W+1)}
   const mk=(v,q)=>{const a=gl.createVertexArray();gl.bindVertexArray(a);const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,v,gl.STATIC_DRAW);for(let k=0;k<3;k++){gl.enableVertexAttribArray(k);gl.vertexAttribPointer(k,3,gl.FLOAT,false,36,k*12)}const E=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,E);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint32Array(q),gl.STATIC_DRAW);gl.bindVertexArray(null);return{a,n:q.length}};
@@ -144,7 +147,7 @@ function frame(now){requestAnimationFrame(frame);if(!cur||!running||document.hid
   const v=view(cam);MV=v.M;E3=v;onView(cam.yaw,st);gl.viewport(0,0,cv.width,cv.height);gl.clearColor(...bg,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.disable(gl.BLEND);
   if(sk&&sk.m===cur)sk.a=Math.min(1,sk.a+dt*(calm?99:1.4));
   const com=p=>{gl.useProgram(p.p);const u=p.u;gl.uniformMatrix4fv(u.M,false,v.M);u.sun&&gl.uniform3fv(u.sun,sd);u.sunC&&gl.uniform3fv(u.sunC,sc);u.amb&&gl.uniform3fv(u.amb,am);u.bg&&gl.uniform3fv(u.bg,bg);u.eye&&gl.uniform3fv(u.eye,v.e);u.land&&gl.uniform3fv(u.land,st.land);u.L&&gl.uniform1f(u.L,st.L);u.t&&gl.uniform1f(u.t,calm?0:t%600);u.day&&gl.uniform1f(u.day,night?0:dy);return u};
-  let u=com(pT);gl.uniform2f(u.band,st.a+(st.L-st.L0),st.z+(st.L-st.L0));gl.uniform1f(u.glow,(1-k)*st.glow);gl.uniform1f(u.step10,m.step);gl.uniform1f(u.nrm,m.l.nrm||0);gl.uniform1f(u.kd,Math.min(45/m.mx,2.1));{const w=cam.yaw,S_=Math.sin(w),C_=Math.cos(w);gl.uniform3f(u.key,-.40*C_-.34*S_,.85,-.40*S_+.34*C_)}{const ok=sk&&sk.m===m;gl.uniform1f(u.skin,ok?sk.a:0);gl.uniform1f(u.dry,k);gl.uniform2f(u.uvk,m.S/m.W,m.S/m.H);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,ok?sk.t:blank);gl.uniform1i(u.tex,0);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,m.edge);gl.uniform1i(u.edge,1);gl.activeTexture(gl.TEXTURE0)}gl.bindVertexArray(m.land.a);gl.drawElements(gl.TRIANGLES,m.land.n,gl.UNSIGNED_INT,0);
+  let u=com(pT);gl.uniform2f(u.band,st.a+(st.L-st.L0),st.z+(st.L-st.L0));gl.uniform1f(u.glow,(1-k)*st.glow);gl.uniform1f(u.step10,m.step);gl.uniform1f(u.nrm,m.l.nrm||0);gl.uniform1f(u.kd,Math.min(45/m.mx,2.1));gl.uniform1f(u.bare,opt.gold===false?0:1);{const w=cam.yaw,S_=Math.sin(w),C_=Math.cos(w);gl.uniform3f(u.key,-.40*C_-.34*S_,.85,-.40*S_+.34*C_)}{const ok=sk&&sk.m===m;gl.uniform1f(u.skin,ok?sk.a:0);gl.uniform1f(u.dry,k);gl.uniform2f(u.uvk,m.S/m.W,m.S/m.H);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,ok?sk.t:blank);gl.uniform1i(u.tex,0);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,m.edge);gl.uniform1i(u.edge,1);gl.activeTexture(gl.TEXTURE0)}gl.bindVertexArray(m.land.a);gl.drawElements(gl.TRIANGLES,m.land.n,gl.UNSIGNED_INT,0);
   const put=(n,sh,cb,cy)=>{if(!n)return;u=com(pF);gl.uniform3fv(u.shape,sh);gl.uniform3fv(u.back,cb);gl.uniform3fv(u.belly,cy);gl.bindVertexArray(fishMesh.vao);gl.bindBuffer(gl.ARRAY_BUFFER,ib);gl.bufferSubData(gl.ARRAY_BUFFER,0,inst.subarray(0,n*8));gl.drawElementsInstanced(gl.TRIANGLES,fishMesh.n,gl.UNSIGNED_SHORT,0,n)};
   if(k>.03);else if(opt.mix&&mix.length){const keep=shown;shown=1;school(dt,t);let o=0;kinds.forEach((q,k)=>{put(swim(dt,t,mix.slice(o,o+q.n),.026),q.shape,q.back,q.belly);o+=q.n});shown=keep}else put(swim(dt,t,fish,.027),shape,cols[0],cols[1]);
   gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);const up=new Float32Array(v.M);for(let q=0;q<4;q++)up[12+q]+=v.M[4+q]*st.L*(st.L>0?m.xl:m.ex);u=com(pW);gl.uniformMatrix4fv(u.M,false,up);const wr=(st.wind+180)*Math.PI/180;gl.uniform2f(u.wind,Math.sin(wr),-Math.cos(wr));gl.uniform1f(u.amp,clamp(st.mph/25,.06,1)*.17);gl.uniform1f(u.foam,1-clamp(k*30,0,1));gl.uniform1f(u.open,1-clamp((k-.96)/.04,0,1));gl.bindVertexArray(m.water.a);gl.drawElements(gl.TRIANGLES,m.water.n,gl.UNSIGNED_INT,0);
@@ -156,7 +159,7 @@ function pick(px,py){if(!cur||!E3)return;const m=cur,v=E3,nx=px/cv.clientWidth*2
 const where=()=>pin?{u:(pin.x*cur.S+cur.W/2+.5)/cur.W,v:(pin.z*cur.S+cur.H/2+.5)/cur.H,d:st.L0-pin.e}:null;
 function touch(){const P=new Map;let mv=0,pd=0,tap=0;const hit=()=>{busy=performance.now();goal=null};
   cv.addEventListener("pointerdown",e=>{cv.setPointerCapture(e.pointerId);P.set(e.pointerId,[e.clientX,e.clientY]);mv=P.size>1?99:0;pd=0;hit()});
-  cv.addEventListener("pointermove",e=>{if(!P.has(e.pointerId))return;const o=P.get(e.pointerId),dx=e.clientX-o[0],dy=e.clientY-o[1];hit();mv+=Math.abs(dx)+Math.abs(dy);if(P.size===1){cam.yaw-=dx*.0062;cam.pitch=clamp(cam.pitch+dy*.0045,.22,1.52)}
+  cv.addEventListener("pointermove",e=>{if(!P.has(e.pointerId))return;const o=P.get(e.pointerId),dx=e.clientX-o[0],dy=e.clientY-o[1];hit();mv+=Math.abs(dx)+Math.abs(dy);if(P.size===1){cam.yaw-=dx*.0062;cam.pitch=clamp(cam.pitch+dy*.0045,cur&&cur.l.vx?.22:.5,1.52)}
     else{const k=cam.dist*.33*2/cv.clientHeight/P.size,c=Math.cos(cam.yaw),s=Math.sin(cam.yaw);cam.x-=(c*dx+s*-dy)*k;cam.z-=(s*dx-c*-dy)*k;}P.set(e.pointerId,[e.clientX,e.clientY]);if(P.size===2){const[a,b]=[...P.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pd)cam.dist=clamp(cam.dist*pd/d,home.dist*.16,home.dist*1.5);pd=d}cam.x=clamp(cam.x,-1,1);cam.z=clamp(cam.z,-1,1)});
   const up=e=>{if(P.delete(e.pointerId)&&e.type==="pointerup"&&mv<9&&!P.size){const n=performance.now();if(n-tap<300){goal={...home};let y=goal.yaw;while(y-cam.yaw>Math.PI)y-=TAU;while(y-cam.yaw<-Math.PI)y+=TAU;goal.yaw=y;pin=null;onPin(null);onTap(null)}else pick(e.clientX,e.clientY);tap=n}pd=0};cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);
   cv.addEventListener("wheel",e=>{e.preventDefault();hit();cam.dist=clamp(cam.dist*Math.exp(e.deltaY*.001),home.dist*.16,home.dist*1.5)},{passive:false})}

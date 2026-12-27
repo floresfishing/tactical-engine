@@ -149,3 +149,9 @@ def test_the_states_list_is_in_and_ours_line_up():
     assert {x[7] for x in P if x[7]} == {l['s'] for l in LK} - set(off)          # every lake of ours is on the list, or the app says it isn't
     assert all(36.9 < x[4] < 40.1 and -102.2 < x[5] < -94.5 and not re.search(r'[<>"&]', x[0] + x[1] + x[6]) for x in P)
     assert '"places.js"' in rd('sw.js') and 'the leases change' in rd('app.js')
+
+
+def test_the_lake_is_a_depth_map_with_a_little_shape():
+    j = rd('lake3d.js'); assert 'RELIEF=.25' in j and 'ex=xs*(l.vx?1:RELIEF)' in j
+    # the March 20 lakes don't get their lines drawn on the bare bottom
+    assert 'u.bare,opt.gold===false?0:1' in j and 'Lake3D.set({gold:!HOLD.includes(L.s)})' in rd('app.js')
