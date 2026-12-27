@@ -35,9 +35,9 @@ def test_nobodys_spots_leave_the_phone():
 
 def test_it_opens_with_no_signal():
     sw = rd('sw.js')
-    for f in ('geo.js', 'log.js', 'map.js'): assert f'"{f}"' in sw
+    for f in ('geo.js', 'log.js', 'map.js', 'ways.js'): assert f'"{f}"' in sw
     assert 'caches.open("photo-1")' in sw
-    h = rd('index.html'); assert h.index('geo.js') < h.index('map.js') < h.index('"log.js"') < h.index('"app.js"')
+    h = rd('index.html'); assert h.index('geo.js') < h.index('map.js') < h.index('ways.js') < h.index('"log.js"') < h.index('"app.js"')
 
 
 def test_phone_run():
@@ -57,8 +57,43 @@ def test_phone_run():
             xy = g.evaluate("()=>{const q=LakeMap._(),m=q.L,e=m.geo;return q.toS((-96.9050-e[0])/(e[2]-e[0])*m.w,(e[3]-39.0905)/(e[3]-e[1])*m.h)}")
             g.touchscreen.tap(*xy); g.wait_for_selector('#spot [data-a=spot]'); t = g.inner_text('#spot')
             la, lo = map(float, re.search(r'(3\d\.\d+), (-9\d\.\d+)', t).groups()); assert abs(la - 39.0905) < .0006 and abs(lo + 96.9050) < .0006 and 'feet deep' in t
-            g.click('#spot [data-a=spot]'); g.fill('#f-n', 'Test <b>rock</b>'); g.click('[data-a=keepspot]'); g.wait_for_selector('#spot [data-a=open]'); assert 'Test <b>rock</b>' in g.inner_text('#spot')
+            g.click('#spot [data-a=spot]'); g.wait_for_selector('#qm [data-w=rock]'); g.click('#qm [data-q=note]'); g.wait_for_selector('#f-n'); g.fill('#f-n', 'Test <b>rock</b>'); g.select_option('#f-what', 'rock'); g.click('[data-a=keepspot]'); g.wait_for_selector('#spot [data-a=open]'); assert 'Test <b>rock</b>' in g.inner_text('#spot')
+            assert g.evaluate("()=>Log._().A.map(x=>[x.what,x.n])") == [['rock', 'Test <b>rock</b>']]        # one tap, one mark, not two
             g.click('#spot [data-a=boat]'); g.wait_for_function("()=>/feet|miles/.test(document.getElementById('gd1').textContent)"); assert 'south' in g.inner_text('#gd1')
             g.goto(B + '?map&lake=bone-creek'); g.wait_for_function("()=>LakeMap._().L&&LakeMap._().L.k==='bone-creek'"); g.wait_for_timeout(500); w = g.evaluate("()=>{const q=LakeMap._(),m=q.L;for(let y=0;y<m.h;y+=9)for(let x=0;x<m.w;x+=9)if(q.depth(x,y)>25)return q.toS(x,y)}"); g.touchscreen.tap(*w); g.wait_for_timeout(500)
             assert g.is_visible('#pin') and not g.is_visible('#spot') and not g.is_visible('#fo'); assert not bad, bad; b.close()
+    finally: srv.shutdown()
+
+
+def test_the_walk_in_files_are_there_and_the_derby_lakes_have_none():
+    """Roads, parking and public land for every placed lake. Credit stays on, and nothing about the March 20 lakes."""
+    for s in GEO:
+        j = json.load(open(R + f'm/{s}-w.json')); assert set(j) == {'q', 'known', 'p', 'k', 'w', 'l', 'e', 'who'}, s
+    for s in HOLD: assert not os.path.exists(R + f'm/{s}-w.json')
+    assert sum(len(json.load(open(R + f'm/{s}-w.json'))['k']) for s in GEO) > 700
+    assert 'OpenStreetMap contributors' in rd('log.js') and 'OpenStreetMap contributors' in rd('app.js')
+    for w in ('fetch(', 'XMLHttpRequest', 'sendBeacon'): assert rd('ways.js').count(w) == (1 if w == 'fetch(' else 0)
+
+
+def test_walk_me_in():
+    """From the bank at Melvern: a walk comes up, it never crosses the lake, the GPS follows it, and marking something on the way works."""
+    import functools, http.server, threading, pytest
+    pw = pytest.importorskip('playwright.sync_api')
+    class Q(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *a): pass
+    srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Q, directory=R + '..')); threading.Thread(target=srv.serve_forever, daemon=True).start()
+    try:
+        with pw.sync_playwright() as p:
+            b = p.chromium.launch(); c = b.new_context(viewport={'width': 390, 'height': 844}, has_touch=True, is_mobile=True, service_workers='block', geolocation={'latitude': 38.72, 'longitude': -95.70, 'accuracy': 5}, permissions=['geolocation'])
+            g = c.new_page(); bad = []; g.on('pageerror', lambda e: bad.append(str(e)))
+            g.route('**/*', lambda r: r.continue_() if '127.0.0.1' in r.request.url or r.request.url.startswith(('data:', 'blob:')) else r.abort())
+            g.goto(f'http://127.0.0.1:{srv.server_port}/app/?map&lake=melvern'); g.wait_for_function('()=>LakeMap.lit', timeout=60000)
+            xy = g.evaluate("()=>{LakeMap.see(38.51138,-95.76587);return new Promise(r=>setTimeout(()=>r(LakeMap._().toS(...LakeMap.toM(38.51138,-95.76587))),700))}")
+            g.touchscreen.tap(*xy); g.click('#spot [data-a=walk]'); g.wait_for_selector('#spot [data-a=walkin]'); t = g.inner_text('#spot'); assert 'minute walk' in t and 'off the bank' in t and 'OpenStreetMap' in t
+            line = g.evaluate("()=>Log._().PL.q.line.map(q=>LakeMap.toG(...q))")
+            wet = g.evaluate("()=>{const L=LakeMap._().L,c=document.createElement('canvas').getContext('2d'),a=Log._().PL.q.line;let n=0;for(let i=1;i<a.length;i++)for(let u=.05;u<1;u+=.05)if(c.isPointInPath(L.shore,a[i-1][0]+(a[i][0]-a[i-1][0])*u,a[i-1][1]+(a[i][1]-a[i-1][1])*u,'evenodd'))n++;return n}"); assert wet < 3
+            g.click('#spot [data-a=walkin]'); g.wait_for_function("()=>/miles/.test(document.getElementById('gd1').textContent)"); assert 'where you park' in g.inner_text('#gd2')
+            c.set_geolocation({'latitude': line[0][0], 'longitude': line[0][1], 'accuracy': 5}); g.wait_for_function("()=>/to go/.test(document.getElementById('gd1').textContent)")
+            g.click('#mi'); g.click('#qm [data-w=wood]'); g.wait_for_function("()=>document.getElementById('qm').hidden"); assert g.evaluate("()=>Log._().A[0].what") == 'wood' and g.evaluate("()=>!!Log._().G")
+            c.set_geolocation({'latitude': line[-1][0], 'longitude': line[-1][1], 'accuracy': 5}); g.wait_for_function("()=>/at the bank/.test(document.getElementById('gd1').textContent)"); assert g.is_visible('#spot [data-a=back]'); assert not bad, bad; b.close()
     finally: srv.shutdown()
