@@ -196,3 +196,13 @@ def test_zoom_works_like_a_map():
             g.click('#zi'); still(); assert D()[0] < d0 * .7; assert g.is_visible('#zw'); g.click('#zw'); still(); assert abs(D()[0] - 1) < .02 and not g.is_visible('#zw')
             g.evaluate("()=>{Element.prototype.setPointerCapture=()=>{};for(let i=0;i<2;i++)for(const k of['pointerdown','pointerup'])document.elementFromPoint(230,430).dispatchEvent(new PointerEvent(k,{pointerId:9,clientX:230,clientY:430,bubbles:true,cancelable:true}))}"); still(); assert D()[0] < .6, 'double tap'; assert g.evaluate('()=>visualViewport.scale') == 1; assert not bad, bad; b.close()
     finally: srv.shutdown()
+
+
+def test_the_music_is_ours_quiet_and_easy_to_shut_off():
+    j, h, sw = rd('music.js'), rd('index.html'), rd('sw.js')
+    assert '"music.js"' in sw and h.index('"app.js"') < h.index('"music.js"')
+    assert os.path.getsize(R + 'music.mp3') < 700_000
+    # only our own file, one button, remembered, stops when the app's put away, never on a data saver
+    assert re.findall(r'fetch\("([^"]+)"', j) == ['music.mp3'] and 'http' not in j and 'spotify' not in (j + h).lower()
+    assert 'id="mu"' in h and 'localStorage.setItem(K' in j and 'visibilitychange' in j and 'saveData' in j
+    assert 'audioSession.type="ambient"' in j
