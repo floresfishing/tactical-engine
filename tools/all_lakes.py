@@ -1,7 +1,7 @@
 """One search for every lake, and live wind, clouds and level on every lake page. Run after build_site, brush_pages, temp_pages and under_pages, then run bottom_bar.py.
    python3 tools/all_lakes.py
 data/lake_points.json has the middle of each lake and its USGS level gauge, if it has one. It has no spots in it."""
-import os,re,json,html
+import urllib.parse as up,os,re,json,html
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));D=R+'/docs/';e=html.escape
 ST=dict(AL='Alabama',AZ='Arizona',AR='Arkansas',CA='California',CO='Colorado',CT='Connecticut',DE='Delaware',FL='Florida',GA='Georgia',ID='Idaho',IL='Illinois',IN='Indiana',IA='Iowa',KS='Kansas',KY='Kentucky',LA='Louisiana',ME='Maine',MD='Maryland',MA='Massachusetts',MI='Michigan',MN='Minnesota',MS='Mississippi',MO='Missouri',MT='Montana',NE='Nebraska',NV='Nevada',NH='New Hampshire',NJ='New Jersey',NM='New Mexico',NY='New York',NC='North Carolina',ND='North Dakota',OH='Ohio',OK='Oklahoma',OR='Oregon',PA='Pennsylvania',RI='Rhode Island',SC='South Carolina',SD='South Dakota',TN='Tennessee',TX='Texas',UT='Utah',VT='Vermont',VA='Virginia',WA='Washington',WV='West Virginia',WI='Wisconsin',WY='Wyoming')
 rd=lambda p:open(D+p,encoding='utf8').read()
@@ -40,6 +40,7 @@ def main():
         if mate:links.append((f'../{mate}.html','Brush pile map' if kind=='temp' else 'Water temperature'))
         us=next((u for u,(n,q) in UN.items() if n==v['n'] and q in v['s']),None)
         if us:links.append((f'../under/{us}.html',"What's under it"))
+        if not d3:links.append((f"../app/?map&at={v['p'][0]},{v['p'][1]}&n={up.quote(SHOW.get(v['n'],v['n']))}",'Photo map with GPS'))
         has='<p class="has">'+''.join(f'<a href="{h}">{x}</a>' for h,x in links)+'</p>' if links else ''
         blk=f'''{CSS}{has if kind=='temp' else ''}<h2>Before you head out</h2><div class="rn" id="rn" data-c="{e(C)}"><div class="al" data-p="{v['p'][0]},{v['p'][1]}" hidden></div>{'<div class="lv"><b>Checking the level</b><span>Live from USGS.</span></div>' if v['g'] else ''}<div class="wn"><b>Checking the wind</b><span>From the National Weather Service.</span></div><div class="sk"><b>Checking the sky</b><span>From the National Weather Service.</span></div><div class="su" hidden><b></b><span></span></div><div class="dy"></div></div>{'<div class="yl" hidden></div>' if v['g'] and len(v['g'])>2 else ''}{has if kind=='brush' else ''}<script src="../warn.js" defer></script><script src="../now.js" defer></script>'''
         if kind=='temp':put(p,re.search(r'<p class="lead">.*?</p>',t)[0],'now',blk)

@@ -46,7 +46,7 @@ def test_every_lake_has_the_new_map_and_a_way_back():
         d = json.loads((app / "m" / f"{x['s']}.json").read_text())
         assert d["shore"] and d["w"] > 300 and d["h"] > 300, x["s"]
     page = (app / "index.html").read_text()
-    assert page.count('<div class="hd"><button class="bk">') == 6 and 'class="x"' not in page
+    assert page.count('<div class="hd"><button class="bk">') == 7 and 'class="x"' not in page
     for t in ("lake", "map", "catch", "info"):
         assert f'data-t="{t}"' in page
     js = (app / "app.js").read_text()
