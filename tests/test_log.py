@@ -170,3 +170,29 @@ def test_every_lake_has_its_dam():
             g = lambda M: [M[min(H - 1, int(y)), min(W - 1, int(x))] / k for x, y in Q]
             assert max(g(inn)) < 5 and np.median(g(out)) < 6, (s, max(g(inn)), np.median(g(out)))
     assert rd('index.html').index('dams.js') < rd('index.html').index('"lake3d.js"') and '"dams.js"' in rd('sw.js')
+
+
+def test_zoom_works_like_a_map():
+    """Pinch zooms where your fingers are, one finger slides, a small wobble doesn't turn it, + and - work, and Whole lake brings it back. A layout change never throws the zoom away."""
+    import functools, http.server, math, threading, pytest
+    pw = pytest.importorskip('playwright.sync_api')
+    class Q(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *a): pass
+    srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Q, directory=R + '..')); threading.Thread(target=srv.serve_forever, daemon=True).start()
+    try:
+        with pw.sync_playwright() as p:
+            b = p.chromium.launch(args=['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']); c = b.new_context(viewport={'width': 390, 'height': 760}, has_touch=True, is_mobile=True, service_workers='block'); g = c.new_page(); cd = c.new_cdp_session(g); bad = []; g.on('pageerror', lambda e: bad.append(str(e)))
+            g.route('**/*', lambda r: r.continue_() if '127.0.0.1' in r.request.url or r.request.url.startswith(('data:', 'blob:')) else r.abort())
+            g.goto(f'http://127.0.0.1:{srv.server_port}/app/?lake=milford'); g.wait_for_function("()=>{try{return Lake3D._().cur.l.s==='milford'}catch(e){return false}}", timeout=60000)
+            still = lambda: (g.wait_for_timeout(150), g.wait_for_function('()=>Lake3D._().still', timeout=60000)); still(); T = lambda k, P: cd.send('Input.dispatchTouchEvent', {'type': k, 'touchPoints': [{'x': x, 'y': y, 'id': i} for i, (x, y) in enumerate(P)]})
+            D = lambda: g.evaluate('()=>{const a=Lake3D._();return[a.cam.dist/a.home.dist,a.cam.yaw-a.home.yaw]}'); G = lambda x, y: g.evaluate('([x,y])=>Lake3D._().gnd(x,y)', [x, y]); off = lambda a, z: math.hypot(a[0] - z[0], a[1] - z[1]) * 760 / (2 * .3426 * g.evaluate('()=>Lake3D._().cam.dist'))
+            q = G(215, 380); P = lambda u: [(215 + s * math.cos(.15 * u) * (25 + 50 * u), 380 + s * math.sin(.15 * u) * (25 + 50 * u)) for s in (-1, 1)]; T('touchStart', P(0)[:1]); T('touchStart', P(0))
+            for i in range(1, 11): T('touchMove', P(i / 10)); g.wait_for_timeout(16)
+            assert off(q, G(215, 380)) < 4; T('touchEnd', []); still(); d, y = D(); assert .25 < d < .42 and abs(y) < .01
+            q = G(150, 250); T('touchStart', [(150, 250)])
+            for i in range(1, 9): T('touchMove', [(150 + 5 * i, 250 + 5 * i)]); g.wait_for_timeout(16)
+            assert off(q, G(190, 290)) < 12; g.wait_for_timeout(200); T('touchEnd', []); still(); d0 = D()[0]
+            g.evaluate("()=>dispatchEvent(new Event('resize'))"); g.wait_for_timeout(200); assert abs(D()[0] - d0) < .02
+            g.click('#zi'); still(); assert D()[0] < d0 * .7; assert g.is_visible('#zw'); g.click('#zw'); still(); assert abs(D()[0] - 1) < .02 and not g.is_visible('#zw')
+            g.evaluate("()=>{Element.prototype.setPointerCapture=()=>{};for(let i=0;i<2;i++)for(const k of['pointerdown','pointerup'])document.elementFromPoint(230,430).dispatchEvent(new PointerEvent(k,{pointerId:9,clientX:230,clientY:430,bubbles:true,cancelable:true}))}"); still(); assert D()[0] < .6, 'double tap'; assert g.evaluate('()=>visualViewport.scale') == 1; assert not bad, bad; b.close()
+    finally: srv.shutdown()

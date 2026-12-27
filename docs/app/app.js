@@ -102,7 +102,7 @@ function lake(){const m=mon+1,inS=m>=4&&m<=10,corps=!!L.t&&/^Corps/.test(L.t[0])
   <h3>Level</h3><p>${LV?`${(L.l.normal+LV.off).toFixed(1)} feet. Normal is ${L.l.normal.toFixed(1)}. ${Math.abs(LV.week)<.13?"Holding steady.":(LV.week>0?"Up ":"Down ")+ft(LV.week)+" in a week."}`:L.l?"The gauge isn't answering right now.":"Nobody posts a live level for this lake."}</p>
   <h3>Ramps, camping, open or closed</h3><p>${OFFLIST.includes(L.s)?"This one isn't on the state's public fishing list. Find out who runs it before you go.":"It's on the state's public fishing list. "+((PLACES.find(x=>x[7]===L.s)||[])[6]||"")}</p>${L.t?`<p>Ask the ${L.t[0]}.</p>`:"<p>I don't have a number I trust for this lake yet. Check who runs it and whether it's open to the public before you go.</p>"}${tel()}${L.cp?`<p><a href="${L.cp}">Campgrounds on Recreation.gov</a></p>`:""}${corps?'<p><a href="https://corpslakes.erdc.dren.mil/visitors/status.cfm?state=KS">Corps list of open and closed areas</a></p>':""}
   <h3>Swimming and algae</h3><p>${L.sw?L.sw.replace(/^Yes\. /,""):"I couldn't confirm a public beach here."} The state checks for blue-green algae April through October${inS?"":", so nobody is checking now"}. <a href="https://www.kdhe.ks.gov/hab">Current list</a>, or call 855-422-5253.</p>${L.w&&L.w.length?`<h3>Good to know</h3><ul class="r">${L.w.map(x=>`<li>${x}</li>`).join("")}</ul>`:""}
-  <h3>What is this?</h3><p><button class="btn sh" id="hlp">Show me how it works</button></p><p>A free place to learn how Kansas lakes work. Nobody's private spots, and a source for every number. <a href="../about.html">About this place</a>.</p><h3>More from Flores Fishing</h3><p><a href="../">Home</a>, <a href="../lakes/">all the lakes</a>, <a href="../best/">best lakes by fish</a>, <a href="../science/">the science</a> and <a href="https://floresfishing.beehiiv.com">the newsletter</a>.</p>
+  <h3>What is this?</h3><p><button class="btn sh" id="hlp">Show me how it works</button></p><p>The fish swimming around in 3D are just for show.</p><p>A free place to learn how Kansas lakes work. Nobody's private spots, and a source for every number. <a href="../about.html">About this place</a>.</p><h3>More from Flores Fishing</h3><p><a href="../">Home</a>, <a href="../lakes/">all the lakes</a>, <a href="../best/">best lakes by fish</a>, <a href="../science/">the science</a> and <a href="https://floresfishing.beehiiv.com">the newsletter</a>.</p>
   <h3>Where this bottom comes from</h3><p>${L.src==="predam"?"I couldn't find a published depth survey of this lake. This is the valley the way federal maps had it before the dam flooded it. I tested the same method at Big Hill, where there is a survey, and a typical spot was off by about 3 feet.":`The Kansas Biological Survey at KU mapped it in ${L.d[3]}. I smoothed between their depth lines.`} ${L.l?"Depths move with today's lake level. ":""}Silt has filled some of it since. ${gl3&&Lake3D._().cur?`In 3D the bottom is stretched about ${Math.round(Lake3D._().cur.ex/Lake3D._().cur.xl)} times so you can see it.`:"The bottom is stretched so you can see it."} The land around it is close to its real height. Zoomed way in on the photo, the depth lines can sit 100 feet off on the big lakes. Don't steer by it.</p><p class="s">Land heights: USGS. Airphoto: State of Kansas, 2014. ${L.l?`Level: ${L.l.src==="cwms"?"Army Corps of Engineers":"USGS"}. `:""}${L.d[2].toLocaleString()} acres.</p>`}
 
 /* ---------- actions ---------- */
@@ -130,7 +130,7 @@ const HALF={"milford":22,"wilson":28,"melvern":20,"big-hill":21,"perry":21,"clin
 /* the March 20 derby lakes don't get a map to save, or a slider that stops at any depth, until that derby is over */
 const HOLD=["bone-creek","cedar-creek","lake-fort-scott"];
 /* what it's for: say they're biting at 12 feet. Let 12 feet out and the edge of the water, in gold, is everywhere on the lake that deep. Counted from today's level where there's a gauge, since that's the water people read a depth in. */
-let whyT="";const whySay=n=>{const m=L.d[0]+OFF(),e=m>=24?12:m>=12?6:4,t=!n?`Biting at ${e} feet? Slide it to ${e} and see everywhere that deep.`:n>=m?"That's the whole bottom. Drag to turn it.":`Everywhere on the gold line is ${n===1?"1 foot":n+" feet"} deep ${LV?"today":"when the lake's full"}.`;if(t!==whyT)$("why").textContent=whyT=t};
+let whyT="";const whySay=n=>{const m=L.d[0]+OFF(),e=m>=24?12:m>=12?6:4,t=!n?`Biting at ${e} feet? Slide it to ${e} and see everywhere that deep.`:n>=m?"That's the whole bottom. Zoom in and look around.":`Everywhere on the gold line is ${n===1?"1 foot":n+" feet"} deep ${LV?"today":"when the lake's full"}.`;if(t!==whyT)$("why").textContent=whyT=t};
 let halfT="",slT="";const halfSay=st=>{slideAt(st);if(!Lake3D.draining||HOLD.includes(L.s))return;const n=Math.max(0,Math.round(st.L0-st.L)),t=Math.round(-st.L)===HALF[L.s]?"About half the lake is dry":-st.L>=Lake3D._().cur.mx?"All the way dry":!n?"Full":n===1?"1 foot down":n+" feet down";whySay(-st.L>=Lake3D._().cur.mx?999:n);if(t!==halfT)$("half").textContent=halfT=t};
 /* ---------- the slider: put a finger on it and the water goes where the finger goes ---------- */
 const SL=$("sl"),lv=$("wat");let onIt=0;
@@ -152,7 +152,7 @@ $("snd").onclick=()=>send("cards/"+L.s+".jpg",L.k+" with the water let out. Turn
 /* ---------- shell ---------- */
 /* /drain/<lake>.html shows the app in a frame on its page */
 const FRAMED=self!==top;if(FRAMED)document.body.classList.add("framed");if(FRAMED)document.head.append(Object.assign(document.createElement("base"),{target:"_top"}));
-function lay(){const p=$("panel").getBoundingClientRect(),t=$("top").getBoundingClientRect(),w=$("alert");w.style.top=t.bottom+10+"px";const a=(w.hidden?t.bottom:w.getBoundingClientRect().bottom)+4,b=innerWidth>=900?90:innerHeight-p.top+6;LakeMap.free.top=a;LakeMap.free.bottom=b;document.documentElement.style.setProperty("--fb",b+10+"px");if(gl3){Lake3D.free.top=a;Lake3D.free.bottom=b}}
+function lay(){const p=$("panel").getBoundingClientRect(),t=$("top").getBoundingClientRect(),w=$("alert");w.style.top=t.bottom+10+"px";const a=(w.hidden?t.bottom:w.getBoundingClientRect().bottom)+4,b=innerWidth>=900?90:innerHeight-p.top+6;LakeMap.free.top=a;LakeMap.free.bottom=b;document.documentElement.style.setProperty("--fb",b+10+"px");document.documentElement.style.setProperty("--zt",a+4+"px");if(gl3){Lake3D.free.top=a;Lake3D.free.bottom=b}}
 const addr=()=>PLACE?"?map&at="+PLACE.la.toFixed(5)+","+PLACE.lo.toFixed(5)+"&n="+encodeURIComponent(PLACE.n):(baseMap?"?map&lake=":"?lake=")+L.s;
 /* anywhere we don't have a depth map for: just the photo from above, with the same taps, marks and GPS */
 function setPlace(p){PLACE=p;document.body.classList.toggle("else",!!p);const n=p?p.n:L.k;$("nm").textContent=n;$("nm").style.setProperty("--n",Math.max(8,n.length));document.title=n+" · Flores Fishing"}
@@ -186,7 +186,14 @@ $("pickb").onclick=()=>{stop();$("lq").value="";finder("");show("lakes");$("lq")
 const pinAt=(x,y,d)=>{const p=$("pin");if(x===null){p.hidden=true;return}p.hidden=false;p.style.transform=`translate(${x}px,${y}px) translate(-50%,-100%)`;const t=d===null?"Here":d<=0?"Dry today":Math.round(d)+" ft";if(p.firstChild.textContent!==t)p.firstChild.textContent=t};
 LakeMap.onPin(pinAt);LakeMap.off(OFF);
 try{gl3=Lake3D.init($("c"))}catch(e){gl3=false;console.error(e.message)}$("dr").hidden=!gl3;
-if(gl3){Lake3D.onView((yaw,s)=>{const y=yaw*180/Math.PI;$("ar").style.transform=`rotate(${s.wind+180-y}deg)`;$("cn").style.transform=`rotate(${-y}deg)`;halfSay(s)});
+/* + and - do the same thing on the lake and on the map. Whole lake shows up once you've moved it */
+let zSay="";const zFace=(own,flat)=>{const k=flatOn+"|"+own+"|"+flat;if(k===zSay)return;zSay=k;$("zw").hidden=!own;$("zw").textContent=PLACE?"Start over":"Whole lake";$("zt").textContent=flat?"Tilt":"Flat";$("zt").setAttribute("aria-label",flat?"Tilt it to see the shape":"Look straight down");document.body.classList.toggle("zoomed",own)};
+$("zi").onclick=()=>flatOn?LakeMap.step(1.8):Lake3D.step(1.8);$("zo").onclick=()=>flatOn?LakeMap.step(1/1.8):Lake3D.step(1/1.8);$("zn").onclick=()=>Lake3D.north();$("zt").onclick=()=>Lake3D.tilt();$("zw").onclick=()=>flatOn?LakeMap.whole():Lake3D.whole();
+setInterval(()=>{if(flatOn)zFace(LakeMap.near,true)},300);
+/* a pinch with a finger on the words or the buttons used to zoom the whole page */
+for(const n of["gesturestart","gesturechange"])document.addEventListener(n,e=>{if(!e.target.closest||!e.target.closest("dialog"))e.preventDefault()},{passive:false});
+if(!gl3)$("zb").classList.add("off");
+if(gl3){Lake3D.onView((yaw,s,own,flat)=>{const y=yaw*180/Math.PI;$("ar").style.transform=`rotate(${s.wind+180-y}deg)`;$("cn").style.transform=`rotate(${-y}deg)`;if(!flatOn)zFace(own,flat);halfSay(s)});
   Lake3D.onPin(pinAt)}
 addEventListener("resize",()=>{lay();if(gl3)Lake3D.refit();LakeMap.refit()});setInterval(()=>{if(doy===null)tell()},6e4);
 /* ---------- ask it anything ---------- */
@@ -233,7 +240,7 @@ const openD=()=>document.querySelector("dialog[open]"),isQ=()=>document.body.cla
 function show(id){for(const d of document.querySelectorAll("dialog[open]"))if(d.id!==id)d.close();if(!$(id).open)$(id).show();$(id).querySelector(".in").scrollTop=0;nav()}
 function nav(){const d=openD(),t=d&&(d.id==="catch"||d.id==="info"||d.id==="log")?d.id:flatOn?"map":"lake",w="Back to the "+(flatOn?"map":"lake");
   document.querySelectorAll("#tabs button").forEach(b=>b.dataset.t===t?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
-  $("scrim").hidden=!d;for(const i of["c","m","top","panel","fab","qm"])$(i).inert=!!d;document.querySelectorAll("dialog .bk").forEach(b=>b.textContent=b.closest("dialog").id==="catch"&&Catch.deep()||b.closest("dialog").id==="log"&&Log.deep()?"Back":w);
+  $("scrim").hidden=!d;for(const i of["c","m","top","panel","fab","qm","zb","zw"])$(i).inert=!!d;document.querySelectorAll("dialog .bk").forEach(b=>b.textContent=b.closest("dialog").id==="catch"&&Catch.deep()||b.closest("dialog").id==="log"&&Log.deep()?"Back":w);
   if(FRAMED)return;clearTimeout(hT);if(away()){if(!H1){H1=true;history.pushState({ff:1},"")}}else if(H1)hT=setTimeout(()=>{if(!away()&&H1){H1=false;skip=true;history.back()}},200)}
 function back(){const d=openD();if(d){if(d.id==="catch"&&Catch.back()||d.id==="log"&&Log.back())return nav();d.close()}else if(Log.open())Log.close();else if(!isQ())quiet(true);else if(flatOn!==baseMap)flatMap(baseMap);nav()}
 addEventListener("popstate",()=>{if(skip){skip=false;try{history.replaceState(null,"",addr())}catch(e){}return}H1=false;if(away())back()});
@@ -249,7 +256,7 @@ $("tabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;const t=b.
 /* quiet first: the lake and two buttons. The rest opens when you ask for it. */
 const quiet=v=>{document.body.classList.toggle("quiet",v);if(gl3)Lake3D.set({mix:v});stop();lay();if(gl3)Lake3D.refit();nav()};
 $("b1").onclick=()=>{$("dr").click();$("b1").textContent=$("dr").textContent};$("b2").onclick=()=>caught("start");$("more").onclick=()=>quiet(false);$("b3").onclick=()=>$("bi").click();
-$("c").addEventListener("pointerdown",()=>{$("hint").textContent="Drag to turn it. Tap the water for depth and GPS. The fish are just for show.";store.set("ff-hi",1)},{once:true});if(store.get("ff-hi"))$("hint").textContent="Drag to turn it. Tap the water for depth and GPS. The fish are just for show.";
+$("c").addEventListener("pointerdown",()=>{$("hint").textContent="Pinch or tap + to zoom. One finger moves it. Tap the water for depth and GPS.";store.set("ff-hi",1)},{once:true});if(store.get("ff-hi"))$("hint").textContent="Pinch or tap + to zoom. One finger moves it. Tap the water for depth and GPS.";
 quiet(true);
 /* links from the fish and lake pages: ?catch opens the key, ?fish=blue-catfish opens that fish with this lake's rule */
 if(START.has("fish")&&Catch.has("="+START.get("fish")))caught("="+START.get("fish"));else if(START.has("catch"))caught(Catch.has(START.get("catch"))?START.get("catch"):"start");
