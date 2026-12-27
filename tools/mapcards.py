@@ -7,7 +7,7 @@ from PIL import Image,ImageDraw,ImageFont
 D='/home/claude/tactical-engine/docs/';BCF='/root/.fonts/BarlowCondensed-Bold.ttf';_I=glob.glob('/usr/share/fonts/opentype/inter/*')
 def BC(z):return ImageFont.truetype(BCF,round(z))
 def IN(z,w='Medium'):return ImageFont.truetype(next(x for x in _I if os.path.basename(x).startswith(f'Inter-{w}.')),round(z))
-NAVY=(13,20,48);CREAM=(253,246,230);SUN=(240,166,60);SOFT=(196,199,214)
+NAVY=(16,17,13);CREAM=(255,255,255);SUN=(255,210,31);SOFT=(196,199,214)
 RAMP=[(0,(250,226,172)),(4,(243,204,128)),(7,(196,214,150)),(10,(126,203,186)),(15,(66,170,198)),(20,(44,134,192)),(25,(42,102,176)),(30,(44,76,156)),(35,(46,54,134)),(40,(47,38,112)),(46,(40,24,86))]
 FULL={'cheney':'Cheney Reservoir','marion':'Marion Reservoir','john-redmond':'John Redmond Reservoir','kirwin':'Kirwin Reservoir','lovewell':'Lovewell Reservoir','chase-county-sfl':'Chase State Lake','douglas-county-sfl':'Douglas State Lake','leavenworth-county-sfl':'Leavenworth State Lake','wilson-county-sfl':'Wilson State Fishing Lake','louisburg-sfl':'Louisburg Middle Creek','polk-daniels-elk-county-sfl':'Polk Daniels Lake','atchison-county-park':'Atchison County Lake','elk-city':'Elk City Lake','lake-shawnee':'Lake Shawnee','lake-kahola':'Lake Kahola','lake-fort-scott':'Lake Fort Scott','new-olathe':'Lake Olathe','council-grove-city':'Council Grove City Lake'}
 def name(s):k=LK[s]['k'];return FULL.get(s,k if 'Lake' in k or 'Reservoir' in k else k+' Lake')

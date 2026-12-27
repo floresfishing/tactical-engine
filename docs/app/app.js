@@ -3,7 +3,7 @@ const $=i=>document.getElementById(i),store={get(k){try{return JSON.parse(localS
 /* the bottom of the ladder: how far you can see down, and how green it is */
 const WN=Object.keys(WATER).length,see=f=>f<2.95?Math.round(f*12)+" inches":f.toFixed(1)+" feet",water=()=>{const w=WATER[L.s];return w?`<p>On a usual summer visit you could see about <b>${see(w[0])}</b> down. That's number ${w[2]} of ${WN} lakes for clear water, and number ${w[3]} for green.</p><p>Green is algae, the bottom of the food chain. Bugs too small to see eat it, little fish eat the bugs, bass eat the little fish. But green alone doesn't mean good fishing. Across 96 Kansas lakes, greener water did not go with more largemouth. Clear lakes had about as many 15 inch bass as muddy ones, plus a lot more small ones to go through. Blue cats leaned toward the murkier lakes.</p><p class="s">Middle of ${w[4]} state visits, the last in ${w[5]}. It changes with rain and wind, so trust your own eyes. ${src("https://www.waterqualitydata.us/","KDHE samples")}. Thirteen lakes is a small test.</p>`:"<p>I couldn't find state water samples for this lake.</p>"};
 const DIRS=["north","northeast","east","southeast","south","southwest","west","northwest"],dir=d=>DIRS[Math.round((d%360)/45)%8],cap=s=>s[0].toUpperCase()+s.slice(1),low=s=>s[0].toLowerCase()+s.slice(1),clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
-const COL=["#4fb477","#f0a63c","#ef6a45"],rate=h=>h.w>=15||h.g>=22?2:h.w<10&&h.g<15?0:1;
+const COL=["#4fb477","#ffd21f","#ef6a45"],rate=h=>h.w>=15||h.g>=22?2:h.w<10&&h.g<15?0:1;
 let flatOn=false,PLACE=null,baseMap=false,H1=false,skip=false,hT=0,L,WX=null,LV=null,gl3=false,doy=null,playing=0,RB=null,DRY=false;
 const OFF=()=>LV?LV.off:0,CAP=()=>Math.min(45,Math.round(L.d[0]+OFF()));
 
@@ -37,7 +37,7 @@ const clk=t=>part(t,{hour:"numeric",minute:"2-digit"}).replace(/ [AP]M/,"");
 const BODY={lmb:[.25,.13,[.09,.13,.05],[.70,.72,.48]],smb:[.25,.13,[.17,.12,.05],[.66,.58,.36]],crp:[.37,.09,[.12,.15,.15],[.80,.84,.82]],blg:[.42,.10,[.07,.12,.16],[.85,.50,.14]],wal:[.17,.12,[.20,.17,.05],[.84,.78,.50]],wht:[.31,.11,[.20,.25,.27],[.92,.95,.94]],chn:[.17,.15,[.12,.14,.13],[.72,.72,.64]],blu:[.21,.16,[.13,.19,.25],[.82,.86,.88]],flt:[.16,.18,[.20,.15,.06],[.70,.60,.34]]};
 
 /* ---------- the year ---------- */
-const HUE=["#f4f8fa","#ffb13d","#ff6a45"],GN=["in the traveling group","at the narrows","in Madison Creek"],TOLD={
+const HUE=["#f4f8fa","#ffd21f","#ff6a45"],GN=["in the traveling group","at the narrows","in Madison Creek"],TOLD={
 7:["29 by the narrows, 2 in the creek","Nearly every followed fish sat where the lake pinches down below the big flats."],
 8:["All 31 bunched up","Same stretch of lake in the heat of summer: the narrows and the mouth of Madison Creek."],
 9:["They start to split","Three slid well down the lake. Two went up to the causeway. Most hadn't left the narrows."],
@@ -48,7 +48,7 @@ spring:[["Shallow","A Milford guide has found blues in a foot of water when spri
 const side=()=>SIDES[monthNow()>=3&&monthNow()<=6?"spring":"winter"];
 function ribbon(){const W=360,H=74,X=d=>d/365*W,n=X(DOY).toFixed(1);let g="";
   if(followed()){for(let m=1;m<=12;m++){const T=TRACK[m],x=(m-1)*30+1.5;if(!T){g+=`<rect x="${x}" y="4" width="27" height="50" fill="#fff" fill-opacity=".07"/>`;continue}let y=54;for(const q of[2,1,0]){const h=T.filter(t=>t[2]===q).length/31*50;y-=h;g+=`<rect x="${x}" y="${y.toFixed(1)}" width="27" height="${h.toFixed(1)}" fill="${HUE[q]}"/>`}}}
-  else{const y=h=>54-(h-8.5)/7*46,P=[];for(let d=0;d<=365;d+=7)P.push(X(d).toFixed(1)+" "+y(daylight(Math.min(d,364)).hrs).toFixed(1));g=`<path d="M0 54L${P.join("L")}L360 54Z" fill="#f0a63c" fill-opacity=".85"/>`;if(L.e)g+=`<circle cx="${X(L.ed).toFixed(1)}" cy="${y(daylight(L.ed).hrs).toFixed(1)}" r="4" fill="#fff"/>`}
+  else{const y=h=>54-(h-8.5)/7*46,P=[];for(let d=0;d<=365;d+=7)P.push(X(d).toFixed(1)+" "+y(daylight(Math.min(d,364)).hrs).toFixed(1));g=`<path d="M0 54L${P.join("L")}L360 54Z" fill="#ffd21f" fill-opacity=".85"/>`;if(L.e)g+=`<circle cx="${X(L.ed).toFixed(1)}" cy="${y(daylight(L.ed).hrs).toFixed(1)}" r="4" fill="#fff"/>`}
   $("rb").innerHTML=g+`<path d="M${n} 4V54" stroke="#fff" stroke-opacity=".5" stroke-dasharray="2 3"/>`+[..."JFMAMJJASOND"].map((m,i)=>`<text x="${(i+.5)*30}" y="${H-2}" text-anchor="middle" fill="${i===mon?"#fff":"#8fa3ab"}" font-weight="${i===mon?700:400}" font-size="12">${m}</text>`).join("")+`<g id="ph"><path d="M0 0V56" stroke="#fff" stroke-width="2"/><circle r="5" fill="#fff"/></g>`;tell()}
 let lastT=0;
 function tell(){const now=doy===null,d=now?DOY:doy,k=S.fish,f=FISH[k],m=monAt(d),dd=L.e&&!now&&Math.abs(d-L.ed)<1.5,T=tracks(),q=followed()&&!T,D=daylight(d);
@@ -175,7 +175,7 @@ function finder(q){q=q.toLowerCase().trim();const hit=LAKES.filter(x=>!q||(x.k+"
   $("lks").innerHTML=(D.length?(q?"":"<h3>2027 KKA derby lakes</h3>")+D.map(row).join(""):"")+(O.length?(q?"":(DRY?"<h3>"+LAKES.length+" Kansas lakes, A to Z</h3>":"<h3>Most searched in Kansas</h3>"))+O.map(row).join(""):"")||(q?"":"<p>That one isn't in here yet. It needs a published depth survey before I'll draw it.</p>");if(!DRY)others(q,hit.length)}
 /* every lake outside Kansas has its own page: live wind and level, brush piles, old maps. The list loads the first time the picker opens. */
 let allAsk;const allIn=()=>allAsk=allAsk||new Promise((ok,no)=>{const s=document.createElement("script");s.src="../all.js";s.onload=ok;s.onerror=()=>{allAsk=null;no()};document.head.append(s)});
-function others(q,n){const v=q.replace(/[^a-z0-9 ]/g,""),put=h=>{if($("lq").value.toLowerCase().trim()===q)$("oth").innerHTML=h},none="<p>I don't have that one yet. Try one word of it, like Hartwell.</p>";$("lks").insertAdjacentHTML(q?"beforeend":"afterbegin",'<div id="oth"></div>');
+function others(q,n){const v=q.replace(/[^a-z0-9 ]/g,""),put=h=>{if($("lq").value.toLowerCase().trim()===q)$("oth").innerHTML=h},none="<p>I don't have that one yet. Try one word of it, like Melvern.</p>";$("lks").insertAdjacentHTML(q?"beforeend":"afterbegin",'<div id="oth"></div>');
   allIn().then(()=>{const M=ALL.filter(x=>x[3]!=="k");if(v.length<2)return put(`<p>Not in Kansas? Type your lake. There are ${M.length.toLocaleString("en-US")} more.</p>`);const H=LAKEFIND(v).filter(x=>x[3]!=="k");put(H.length?"<h3>"+(n?"Other lakes":"Lakes with their own page")+"</h3>"+H.slice(0,12).map(x=>`<a href="../${x[2]}"><b>${x[0]}</b><small>${x[1]}. ${LAKEHAS(x)}</small></a>`).join(""):n?"":none)}).catch(()=>{if(q&&!n)put("<p>The list of other lakes needs a signal. Try again in a bit.</p>")})}
 $("pickb").onclick=()=>{stop();$("lq").value="";finder("");show("lakes");$("lq").blur()};$("lq").oninput=e=>finder(e.target.value);$("lks").onclick=e=>{const b=e.target.closest("button");if(b){$("lakes").close();pick(b.dataset.s)}};$("lakes").onclick=e=>{if(e.target===$("lakes"))$("lakes").close()};
 const pinAt=(x,y,d)=>{const p=$("pin");if(x===null){p.hidden=true;return}p.hidden=false;p.style.transform=`translate(${x}px,${y}px) translate(-50%,-100%)`;const t=d===null?"Here":d<=0?"Dry today":Math.round(d)+" ft";if(p.firstChild.textContent!==t)p.firstChild.textContent=t};

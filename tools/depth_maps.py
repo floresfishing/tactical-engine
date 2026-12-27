@@ -21,8 +21,8 @@ for s in sys.argv[3:]:
     ax.set_xlim(0,W);ax.set_ylim(H,0)
     ft=math.sqrt(l['d'][2]*43560/m.sum())/Z;mi=max([x for x in(.25,.5,1,2) if x*5280/ft<W*.3] or [.25]);n=mi*5280/ft
     name=l['k'] if 'Lake' in l['k'] else l['k']+' Lake'
-    fig.text(.03,1-.62/h,f'{name} depth map',fontproperties=BC,size=36,color='white',va='center');fig.text(.03,1-1.1/h,f"Feet of water at normal level. "+(f"From the {l['d'][3]} Kansas Biological Survey map." if l['src']=='survey' else 'From federal maps of the valley before the dam. No published survey.')+' Not for steering.',size=14,color='#a9bac0',va='center')
-    fig.text(.97,1-.62/h,'floresfishing.github.io/tactical-engine',size=12.5,color='#f2b33d',va='center',ha='right')
+    fig.text(.03,1-.62/h,f'{name} depth map',fontproperties=BC,size=36,color='white',va='center');fig.text(.03,1-1.1/h,f"Feet of water at normal level. "+(f"From the {l['d'][3]} Kansas Biological Survey map." if l['src']=='survey' else 'From federal maps of the valley before the dam. No published survey.')+' Not for steering.',size=14,color='#c8c6ba',va='center')
+    fig.text(.97,1-.62/h,'floresfishing.github.io/tactical-engine',size=12.5,color='#ffd21f',va='center',ha='right')
     # key
     for i,v in enumerate(lv[:-1]):
         a=fig.add_axes([.03+i*.047,1-1.62/h,.047,.17/h]);a.set_facecolor(cm(BoundaryNorm(lv,cm.N)(v+step/2)));a.set_xticks([]);a.set_yticks([]);[z.set_visible(False) for z in a.spines.values()]

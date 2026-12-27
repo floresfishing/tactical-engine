@@ -11,13 +11,13 @@ def card(im,big,small,out):
     g=np.zeros((630,1200),float);yy=np.arange(630)[:,None]/630;g[:]=np.clip((yy-.42)/.4,0,.92);a=np.asarray(im).astype(float);bg=np.array([10,24,32.]);a=a*(1-g[...,None])+bg*g[...,None];im=Image.fromarray(a.astype('uint8'));d=ImageDraw.Draw(im)
     z=104
     while d.textlength(big,ImageFont.truetype(TT,z))>1090:z-=4
-    d.text((54,500),big,font=ImageFont.truetype(TT,z),fill='white',anchor='ls');d.text((56,565),small,font=ImageFont.truetype(TT,42),fill='#f2b33d',anchor='ls');d.text((1146,50),'FLORES FISHING',font=ImageFont.truetype(TT,30),fill='white',anchor='rs');im.save(out,quality=84,optimize=True)
+    d.text((54,500),big,font=ImageFont.truetype(TT,z),fill='white',anchor='ls');d.text((56,565),small,font=ImageFont.truetype(TT,42),fill='#ffd21f',anchor='ls');d.text((1146,50),'FLORES FISHING',font=ImageFont.truetype(TT,30),fill='white',anchor='rs');im.save(out,quality=84,optimize=True)
 for s in P.PUBLIC:
     im=Image.open(f'{HE}/{s}.png').convert('RGB');im.save(f'{D}lakes/img/{s}.webp',quality=82,method=6);im.resize((600,400),3).save(f'{D}lakes/img/{s}-s.webp',quality=78,method=6);card(im,nm(L[s]),'Depth map, live level, limits',f'{D}lakes/img/{s}-card.jpg')
 # tagged fish, five months
 T=json.loads(open(D+'app/track.js').read().split('const TRACK=')[1].rstrip().rstrip(';'));t=np.array(Image.open(D+'app/t-milford.png'));r=t[:,:,0].astype(float);m=r>0;dep=np.where(m,(r-20)/2,np.nan)
 from matplotlib.colors import LinearSegmentedColormap
-cm=LinearSegmentedColormap.from_list('w',['#8fd3e2','#2f8fbd','#1d5f9c','#12366d']);HUE=['#5cc6f2','#ffb13d','#ff6a45'];HUE=['#ffffff','#ffb13d','#ff6a45'];MK=['o','s','^'];rng=np.random.default_rng(4)
+cm=LinearSegmentedColormap.from_list('w',['#8fd3e2','#2f8fbd','#1d5f9c','#12366d']);HUE=['#5cc6f2','#ffd21f','#ff6a45'];HUE=['#ffffff','#ffd21f','#ff6a45'];MK=['o','s','^'];rng=np.random.default_rng(4)
 fig,ax=plt.subplots(1,5,figsize=(15,7.4),facecolor=BG);plt.subplots_adjust(.01,.13,.99,.86,.02)
 for a,k,n in zip(ax,'7 8 9 10 11'.split(),['July','August','September','October','November']):
     a.set_facecolor(BG);a.axis('off');a.imshow(dep,cmap=cm,alpha=.62);a.contour(np.where(m,1.,0.),[.5],colors='#dff1f3',linewidths=.8)

@@ -42,7 +42,7 @@ if not only:
     y,x=np.mgrid[0:1280,0:720].astype('f4');k=np.clip(1-np.maximum(np.maximum((x-200)/210,0),np.abs(y-655)/150-.25),0,1);k=k*k*(3-2*k)*.72;im=np.zeros((1280,720,4),np.uint8);im[...,:3]=(13,20,48);im[...,3]=(k*255).astype(np.uint8);Image.fromarray(im).save('/tmp/hero_shade.png')
     cmd+=['-loop','1','-framerate','30','-t','15','-i','/tmp/hero_shade.png'];fc.append('[0:v][6:v]overlay[z0]')
     fc.append('[z0][l1]overlay[b1]');fc+=[f'[b{i-1}][l{i}]overlay[b{i}]' for i in range(2,6)]
-    fc.append("[b5]crop=720:960:0:100,fps=24,fade=in:st=0:d=0.4:color=0x0d1430,fade=out:st=14.6:d=0.4:color=0x0d1430,format=yuv420p[v]")
+    fc.append("[b5]crop=720:960:0:100,fps=24,fade=in:st=0:d=0.4:color=0x10110d,fade=out:st=14.6:d=0.4:color=0x10110d,format=yuv420p[v]")
     subprocess.run(cmd+['-filter_complex',';'.join(fc),'-map','[v]','-an','-t','15','-c:v','libx264','-crf','28','-preset','slow','-movflags','+faststart','/tmp/hero_new.mp4'],check=True);os.replace('/tmp/hero_new.mp4',R+'/docs/hero.mp4')
     subprocess.run(['ffmpeg','-y','-loglevel','error','-ss','13','-i',R+'/docs/hero.mp4','-frames:v','1','/tmp/hero_p.png'],check=True)
     from PIL import Image

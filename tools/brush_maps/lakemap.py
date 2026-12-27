@@ -93,7 +93,7 @@ class Lake:
     def web(s,w=1200,h=800):
         """The picture for the web page. Every spot as a dot, no numbers and no GPS."""
         X,Y,z,v=s.frame(s.view,w,h,40);n=len(s.P);r=7 if n<80 else 6 if n<250 else 4.6
-        return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}"><rect width="{w}" height="{h}" fill="#0d1430"/>{s.water(X,Y,z,v,"#1d5a86","#7db4d8",1.1)}'+''.join(f'<circle cx="{X(p["x"]):.1f}" cy="{Y(p["y"]):.1f}" r="{r}" fill="#f0c53c" stroke="#0d1430" stroke-width="1.2"/>' for p in s.P)+f'<text x="34" y="{h-34}" font-family="BC" font-weight="700" font-size="44" fill="#fdf6e6" paint-order="stroke" stroke="#0d1430" stroke-width="8" stroke-linejoin="round">{e(s.name)} brush pile map</text></svg>'
+        return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}"><rect width="{w}" height="{h}" fill="#10110d"/>{s.water(X,Y,z,v,"#1d5a86","#7db4d8",1.1)}'+''.join(f'<circle cx="{X(p["x"]):.1f}" cy="{Y(p["y"]):.1f}" r="{r}" fill="#f0c53c" stroke="#10110d" stroke-width="1.2"/>' for p in s.P)+f'<text x="34" y="{h-34}" font-family="BC" font-weight="700" font-size="44" fill="#ffffff" paint-order="stroke" stroke="#10110d" stroke-width="8" stroke-linejoin="round">{e(s.name)} brush pile map</text></svg>'
     def sec(s,i,foot):
         L=s.B[i];w=672;h=min(570,838-39*((len(L)+1)//2));bb=(min(p['x'] for p in L),min(p['y'] for p in L),max(p['x'] for p in L),max(p['y'] for p in L));X,Y,z,v=s.frame(bb,w,h,46);o=s.water(X,Y,z,v);used=[(w-150,h-34,w,h)];rr=[r for r in s.R if v.contains(Point(r[1],r[2]))]
         q=[(X(p['x']),Y(p['y'])) for p in L];used+=[(a-3.4,b-3.4,a+3.4,b+3.4) for a,b in q]+[(X(r[1])-6,Y(r[2])-6,X(r[1])+6,Y(r[2])+6) for r in rr]

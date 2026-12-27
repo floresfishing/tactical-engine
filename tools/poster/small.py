@@ -11,6 +11,6 @@ def small(s,px=300):
     b=Image.fromarray((a*al+NAVY*(1-al)).round().clip(0,255).astype('uint8'));q=Image.new('RGB',(int(2*h),)*2,tuple(int(v) for v in NAVY));x0,y0=int(cx-h),int(cy-h)
     bx=(max(0,x0),max(0,y0),min(1200,int(cx+h)),min(630,int(cy+h)));q.paste(b.crop(bx),(bx[0]-x0,bx[1]-y0));q=q.resize((px,px),Image.LANCZOS);q.save(D+s+'-s.webp',quality=74,method=6);return q
 if __name__=='__main__':
-    L=json.load(open(sys.argv[1]))['LAKES'];W=Image.new('RGB',(12*110,5*110),(13,20,48))
+    L=json.load(open(sys.argv[1]))['LAKES'];W=Image.new('RGB',(12*110,5*110),(16,17,13))
     for i,l in enumerate(sorted(L,key=lambda l:l['k'])):W.paste(small(l['s']).resize((108,108)),((i%12)*110,(i//12)*110))
     W.save('/tmp/thumbs58.jpg',quality=88);print(sum(os.path.getsize(D+l['s']+'-s.webp') for l in L)//1000,'kB')
