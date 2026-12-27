@@ -38,7 +38,7 @@ def build(s):
     lake=polys[0].__class__() if not polys else None
     polys.sort(key=lambda p:-p.area);lake=polys[0]
     for p in polys[1:]:lake=lake.symmetric_difference(p)                 # islands are holes, same as the app draws it
-    frame=box(0,0,W,H);near=lake.buffer(4200/ft).intersection(frame);ways=[];park=[];water=[]
+    deep=lake.buffer(-40/ft);frame=box(0,0,W,H);near=lake.buffer(4200/ft).intersection(frame);ways=[];park=[];water=[]
     for x in E:
         t=x.get('tags',{});G=[pt(q) for q in x.get('geometry',[]) if q];h=t.get('highway');shut=t.get('access') in('private','no','permit','customers','military')or t.get('foot')=='no'and h in NOCAR
         ctr=pt(x) if x['type']=='node' else (sum(p[0] for p in G)/len(G),sum(p[1] for p in G)/len(G)) if G else ((X((x['bounds']['minlon']+x['bounds']['maxlon'])/2),Y((x['bounds']['minlat']+x['bounds']['maxlat'])/2)) if 'bounds' in x else None)
@@ -47,9 +47,13 @@ def build(s):
             if t.get('parking')in('underground','multi-storey','street_side')or not near.contains(Point(ctr)):continue
             q=LineString(G).interpolate(.5,normalized=True).coords[0] if ramp and len(G)>1 else ctr
             park.append([q[0],q[1],1 if ramp else 0,re.sub(r'\s+',' ',t.get('name',''))[:40]])
-        if t.get('man_made')=='pier' and len(G)>1 and not shut:ways.append((3,G))
+        if t.get('man_made')=='pier' and len(G)>1 and not shut and LineString(G).length*ft<400:ways.append((3,G))      # fishing docks. The long ones are marinas
         if h and len(G)>1 and h not in SKIP and not shut and t.get('service') not in('driveway','emergency_access','drive-through'):      # nobody gets started in a stranger's driveway
-            ways.append((4 if h in BIG else 2 if h in NOCAR else 1 if h=='service' else 0,G))
+            ty=4 if h in BIG else 2 if h in NOCAR else 1 if h=='service' else 0
+            # old roads the lake covered up are still on the map. A trail, a track or a park road only crosses water if it's marked as a bridge
+            if ty in(1,2) and not t.get('bridge') and LineString(G).intersection(deep).length*ft>60:
+                z=LineString(G).difference(lake.buffer(-15/ft));ways+=[(ty,list(q.coords)) for q in (z.geoms if hasattr(z,'geoms') else [z]) if q.geom_type=='LineString' and len(q.coords)>1]
+            else:ways.append((ty,G))
         if t.get('natural')=='water' and t.get('intermittent')!='yes':
             for r in ([G] if x['type']=='way' else [[pt(q) for q in m.get('geometry',[]) if q] for m in x.get('members',[]) if m.get('role')=='outer']):
                 if len(r)>3:
@@ -81,7 +85,7 @@ def build(s):
     cost=np.full((gh,gw),2.4,np.float32)
     if known:cost[~pm]=14
     for ty,G in sorted(ways,key=lambda w:-w[0]):
-        im=Image.new('L',(gw,gh));ImageDraw.Draw(im).line([(a*k,b*k) for a,b in G],fill=1,width=1);m=np.array(im)>0;cost[m]={0:1.1,1:1,2:1,3:1,4:7}[ty];wet[m&(ty!=4)]=False
+        im=Image.new('L',(gw,gh));ImageDraw.Draw(im).line([(a*k,b*k) for a,b in G],fill=1,width=1);m=np.array(im)>0;cost[m]={0:1.1,1:1,2:1,3:1,4:7}[ty];cost[m&wet&(ty==0)]=5;wet[m&(ty!=4)]=False
     cost[wet]=-1;src=[(min(gh-1,max(0,int(p[1]*k))),min(gw-1,max(0,int(p[0]*k)))) for p in park]
     def dryest(q):      # a ramp's middle can sit in the water: slide it to the closest land
         if cost[q]>0:return q

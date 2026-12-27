@@ -71,6 +71,17 @@ def test_the_walk_in_files_are_there_and_the_derby_lakes_have_none():
         j = json.load(open(R + f'm/{s}-w.json')); assert set(j) == {'q', 'known', 'p', 'k', 'w', 'l', 'e', 'who'}, s
     for s in HOLD: assert not os.path.exists(R + f'm/{s}-w.json')
     assert sum(len(json.load(open(R + f'm/{s}-w.json'))['k']) for s in GEO) > 700
+    # no trail or track runs through a lake: two old roads the water covered up were on the map (Tuttle Creek, El Dorado)
+    from shapely.geometry import LineString, Polygon
+    for s in ('tuttle-creek', 'el-dorado', 'melvern', 'cheney'):
+        j, d = json.load(open(R + f'm/{s}-w.json')), json.load(open(R + f'm/{s}.json')); P = sorted((Polygon(list(zip(a[::2], a[1::2]))).buffer(0) for a in d['shore'] if len(a) > 7), key=lambda p: -p.area); L = P[0]
+        for p in P[1:]: L = L.symmetric_difference(p)
+        L = L.buffer(-60 / (d['ft'] / 2))
+        for w in j['p']:
+            if w[0] != 2: continue
+            x = y = 0; c = []
+            for i in range(1, len(w), 2): x += w[i]; y += w[i + 1]; c.append((x / j['q'], y / j['q']))
+            if len(c) > 1: assert LineString(c).intersection(L).length * d['ft'] / 2 < 1100, (s, c[0])
     assert 'OpenStreetMap contributors' in rd('log.js') and 'OpenStreetMap contributors' in rd('app.js')
     for w in ('fetch(', 'XMLHttpRequest', 'sendBeacon'): assert rd('ways.js').count(w) == (1 if w == 'fetch(' else 0)
 
