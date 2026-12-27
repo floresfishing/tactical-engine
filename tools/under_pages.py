@@ -1,11 +1,11 @@
-"""What's under the lake: the government's map from before the dam, with today's water on top. Leads to the prints on Gumroad.
+"""What's under the lake: the government's map from before the dam, with today's water on top.
    python3 tools/under_pages.py /path/to/then     then tools/bottom_bar.py
 then/ has web/<slug>-then.webp, -now.webp, <slug>.webp and out/places.json, made by the scripts in tools/then/."""
 import sys,os,json,html,re,shutil,datetime
 from PIL import Image
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));D=R+'/docs/';sys.path.insert(0,R+'/tools')
 import boxes,brush_pages as bp
-OUT=D+'under/';B=bp.B;BUY='https://fishflores3.gumroad.com/l/town-under-the-lake';e=bp.e;DAY=datetime.date.today().isoformat();MAP=[]
+OUT=D+'under/';B=bp.B;e=bp.e;DAY=datetime.date.today().isoformat();MAP=[]
 # slug: name, place, what's drowned there (title), map years, the story, brush page, temperature page
 L={
 'kentucky-lake':('Kentucky Lake','Kentucky','Birmingham','1936 and 1938',"Birmingham, Kentucky sat on the west bank of the Tennessee River. The government started buying land in 1942, the town was torn down in 1943, and the water came up in 1944. The streets, the ferry and the road down to it are all on the old map."),
@@ -57,11 +57,11 @@ def main(src):
 {names}
 <h2>Before you go looking</h2><ul class="k"><li><b>It might not be there.</b> A lot of buildings were moved or torn down before the water came up.</li><li><b>Look, don't take.</b> It's against the law to dig up or take old things from government lake land.</li><li><b>Don't steer by this.</b> It's not a navigation chart.</li></ul>
 <h2>More lakes</h2><ul class="ul">{''.join(f'<li><a href="{q}.html"><img src="img/{q}-now.webp" alt="" width="1440" height="1200" loading="lazy"><b>{e(L[q][0])}</b><span>{e(L[q][2][0].upper()+L[q][2][1:])}</span></a></li>' for q in near)}</ul>
-<p class="s">Old map: U.S. Geological Survey{' and Tennessee Valley Authority' if st in('Tennessee','Alabama','North Carolina') or s=='kentucky-lake' else ''}. Shoreline: U.S. Geological Survey. They didn't make or approve this page.</p><p class="s">If you want this one on your wall, there's a <a href="{BUY}">print file</a>, $15.</p>'''
+<p class="s">Old map: U.S. Geological Survey{' and Tennessee Valley Authority' if st in('Tennessee','Alabama','North Carolina') or s=='kentucky-lake' else ''}. Shoreline: U.S. Geological Survey. They didn't make or approve this page.</p>'''
         q1=re.sub('<[^>]+>','',story).replace('See it from the air in the 1930s.','').strip()
         page(s+'.html',f"What's Under {n}? See {w[0].upper()+w[1:] if not w.startswith(('old ','the ')) else w} Before the Dam",f'Slide between the government map from {y} and {n} today. See the roads, houses and river that are under the water now.',body,[crumb((n,f'under/{s}.html')),{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":f"What is under {n}?","acceptedAnswer":{"@type":"Answer","text":q1}}]},{"@type":"ImageObject","contentUrl":B+f'under/img/{s}.webp',"name":f'{n} then and now map',"creditText":"Flores Fishing"}],s+'.jpg')
     idx=f'''<h1 class="t">What's under the lake</h1><p class="lead">Most big lakes used to be a valley, and somebody lived there. These are the government's own maps from before the dam, with today's water on top.</p><ul class="ul">{''.join(f'<li><a href="{s}.html"><img src="img/{s}-now.webp" alt="{e(L[s][0])} with the old map showing through" width="1440" height="1200"{"" if i<4 else " loading=lazy"}><b>{e(L[s][0])}</b><span>{e(L[s][2][0].upper()+L[s][2][1:])}, {L[s][1]}</span></a></li>' for i,s in enumerate(keys))}</ul>
-<p class="s" style="margin-top:34px">These are free to look at. If you want one on your wall, there's a <a href="{BUY}">print file</a>, $15.</p>'''
+<p class="s" style="margin-top:34px">These are free to look at.</p>'''
     page('index.html',"What's Under the Lake? Old Maps From Before the Dam",'See the towns, roads and rivers under Kentucky Lake, Guntersville, Cherokee, Douglas, Fontana, Table Rock and more on the maps drawn before the dams.',idx,[crumb(),{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":i+1,"name":L[s][0],"url":B+f'under/{s}.html'} for i,s in enumerate(keys)]}],'kentucky-lake.jpg')
     p=D+'sitemap.xml';s=re.sub(rf'<url><loc>{re.escape(B)}under/.*?</url>\n','',open(p,encoding='utf8').read(),flags=re.S);open(p,'w',encoding='utf8').write(s.replace('</urlset>',''.join(f'<url><loc>{u}</loc><lastmod>{DAY}</lastmod></url>\n' for u in MAP)+'</urlset>'))
     p=D+'before/index.html';s=re.sub(r'<!--under-->.*?<!--/under-->','',open(p,encoding='utf8').read(),flags=re.S);k='</main>';assert s.count(k)==1;open(p,'w',encoding='utf8').write(s.replace(k,'<!--under--><h2>On the old maps</h2><p>Milford, Perry and Clinton, plus seven lakes in other states. <a href="../under/">See what\'s under the lake</a></p><!--/under-->'+k))

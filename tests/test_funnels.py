@@ -33,7 +33,7 @@ def test_temperature_pages_say_what_they_are():
 def test_under_pages_have_both_maps():
     F=[f for f in glob.glob(R+'under/*.html') if not f.endswith('index.html')];assert len(F)==10
     for f in F:
-        n=os.path.basename(f)[:-5];assert rd(f).count('/l/town-under-the-lake')==1 and all(os.path.exists(R+f'under/img/{n}{k}.webp') for k in('','-then','-now')),f
+        n=os.path.basename(f)[:-5];assert 'gumroad' not in rd(f) and all(os.path.exists(R+f'under/img/{n}{k}.webp') for k in('','-then','-now')),f
 def test_home_page_links_to_all_three():
     h=rd(R+'index.html');assert all(f'href="{x}/"' in h for x in('temp','brush','under'))
 def test_one_search_finds_every_lake():
@@ -51,8 +51,8 @@ def test_the_lake_list_has_no_spots_and_no_march_lakes():
 def test_no_buy_boxes_on_fishing_pages():
     """Ernesto, December 26, 2026: the paid stuff felt greedy. One small line at the bottom, never a button or a box."""
     for f in glob.glob(R+'**/*.html',recursive=True):
-        if '/one-test-away/' in f or f.endswith('/prints/index.html'):continue
-        s=rd(f);assert not re.search(r'class="(?:btn|td)[^"]*" href="[^"]*gumroad|class="sale"><h2',s),f;assert s.count('gumroad.com/l/')<=2,f
+        if '/one-test-away/' in f:continue
+        s=rd(f);assert not re.search(r'class="(?:btn|td)[^"]*" href="[^"]*gumroad|class="sale"><h2',s),f;assert s.count('gumroad.com/l/')<=1,f
 def test_the_state_books_are_free_and_all_there():
     B={os.path.basename(x) for x in glob.glob(R+'books/*')};assert len(B)==48 and 'every-lake.xlsx' in B and 'south-carolina.pdf' in B
     for f in glob.glob(R+'temp/*.html'):
