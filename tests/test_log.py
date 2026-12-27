@@ -108,3 +108,44 @@ def test_walk_me_in():
             g.click('#mi'); g.click('#qm [data-w=wood]'); g.wait_for_function("()=>document.getElementById('qm').hidden"); assert g.evaluate("()=>Log._().A[0].what") == 'wood' and g.evaluate("()=>!!Log._().G")
             c.set_geolocation({'latitude': line[-1][0], 'longitude': line[-1][1], 'accuracy': 5}); g.wait_for_function("()=>/at the bank/.test(document.getElementById('gd1').textContent)"); assert g.is_visible('#spot [data-a=back]'); assert not bad, bad; b.close()
     finally: srv.shutdown()
+
+
+def test_nobody_gets_walked_across_a_yard():
+    """Every foot of a walk is on public ground or a regular public road, by the same files the phone gets. No public ground on record, no walk."""
+    import functools, http.server, random, threading, pytest
+    pw = pytest.importorskip('playwright.sync_api')
+    from shapely.geometry import LineString, Point, Polygon
+    from shapely.ops import unary_union
+    class Q(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *a): pass
+    srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Q, directory=R + '..')); threading.Thread(target=srv.serve_forever, daemon=True).start()
+    def walk(a, i, q):
+        x = y = 0; c = []
+        for k in range(i, len(a), 2): x += a[k]; y += a[k + 1]; c.append((x / q, y / q))
+        return c
+    random.seed(3); got = 0
+    try:
+        with pw.sync_playwright() as p:
+            b = p.chromium.launch(); g = b.new_context(viewport={'width': 390, 'height': 844}, service_workers='block').new_page()
+            g.route('**/*', lambda r: r.continue_() if '127.0.0.1' in r.request.url or r.request.url.startswith(('data:', 'blob:')) else r.abort())
+            g.goto(f'http://127.0.0.1:{srv.server_port}/app/?map&lake=milford'); g.wait_for_function('()=>LakeMap._().L', timeout=60000)
+            for s in ('milford', 'lone-star', 'big-hill', 'lake-shawnee', 'council-grove-city', 'eureka', 'lake-kahola'):
+                j = json.load(open(R + f'm/{s}-w.json')); pts = [[random.random(), random.random()] for _ in range(30)]
+                o = g.evaluate("""async([s,P])=>{pick(s);await flatMap(true);const W=await Ways.load(s);for(let i=0;i<100&&!(LakeMap._().L&&LakeMap._().L.k===s);i++)await new Promise(r=>setTimeout(r,50));const m=LakeMap._().L;return{ft:m.ft,o:P.map(([u,v])=>{const q=Ways.plan(W,m,{x:u*m.w,y:v*m.h},null,LakeMap._().depth(u*m.w,v*m.h)!==null);return q&&q.line})}}""", [s, pts])
+                L = [x for x in o['o'] if x and len(x) > 1]; got += len(L)
+                if not j['known']: assert not L, s; continue
+                land = [Polygon(walk(r[0], 0, j['q']), [walk(h, 0, j['q']) for h in r[1:]]).buffer(0) for r in j['l']]; road = [LineString(walk(w, 1, j['q'])) for w in j['p'] if w[0] in (0, 4) and len(w) > 4]
+                ok = unary_union(land + road).buffer(70 / o['ft'])
+                for x in L: assert LineString(x).difference(ok).length * o['ft'] < 40, (s, x[0])
+            b.close()
+    finally: srv.shutdown()
+    assert got > 40
+
+
+def test_the_states_list_is_in_and_ours_line_up():
+    a = json.load(open(R + '../../data/atlas.json')); t = rd('places.js')
+    P = json.JSONDecoder().raw_decode(t, t.index('['))[0]; off = json.JSONDecoder().raw_decode(t, t.index('OFFLIST=') + 8)[0]
+    assert len(P) == len(a['places']) > 450 and off == a['not_listed']
+    assert {x[7] for x in P if x[7]} == {l['s'] for l in LK} - set(off)          # every lake of ours is on the list, or the app says it isn't
+    assert all(36.9 < x[4] < 40.1 and -102.2 < x[5] < -94.5 and not re.search(r'[<>"&]', x[0] + x[1] + x[6]) for x in P)
+    assert '"places.js"' in rd('sw.js') and 'the leases change' in rd('app.js')

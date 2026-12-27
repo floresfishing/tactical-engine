@@ -1,0 +1,4378 @@
+{
+"source": "Kansas Department of Wildlife and Parks, 2026 Fishing Access map",
+"map": "https://www.arcgis.com/home/item.html?id=5e206e1a08ed4446af19d6a6df9dd664",
+"updated": "July 10, 2026",
+"not_listed": [
+"lake-kahola",
+"augusta-santa-fe",
+"augusta-city"
+],
+"places": [
+{
+"n": "Agra City Lake",
+"town": "",
+"kind": "town",
+"ac": 5,
+"note": "",
+"la": 39.75996,
+"lo": -99.12707
+},
+{
+"n": "Alma City Lake",
+"town": "",
+"kind": "town",
+"ac": 80,
+"note": "",
+"la": 38.97918,
+"lo": -96.26167
+},
+{
+"n": "Amesbury Lake",
+"town": "Overland Park",
+"kind": "town",
+"ac": 4,
+"note": "",
+"la": 38.87107,
+"lo": -94.73148
+},
+{
+"n": "Antelope Lake",
+"town": "Graham County",
+"kind": "town",
+"ac": 80,
+"note": "Invasive species here. Clean, drain and dry.",
+"la": 39.37406,
+"lo": -100.11166
+},
+{
+"n": "Anthony City Lake",
+"town": "",
+"kind": "town",
+"ac": 116,
+"note": "Periodically Dry.",
+"la": 37.17775,
+"lo": -98.05081
+},
+{
+"n": "Antioch Ponds",
+"town": "Johnson County",
+"kind": "town",
+"ac": 1,
+"note": "",
+"la": 39.00987,
+"lo": -94.68389
+},
+{
+"n": "Arkalon Recreation Area",
+"town": "Liberal",
+"kind": "town",
+"ac": 5,
+"note": "",
+"la": 37.11882,
+"lo": -100.78323
+},
+{
+"n": "Arkansas River access",
+"town": "",
+"kind": "river",
+"ac": 0,
+"note": "",
+"la": 38.0588,
+"lo": -97.99618
+},
+{
+"n": "Arkansas River access",
+"town": "71st Street",
+"kind": "river",
+"ac": 0,
+"note": "",
+"la": 37.56596,
+"lo": -97.28851
+},
+{
+"n": "Arkansas River access",
+"town": "Arkansas City West",
+"kind": "river",
+"ac": 0,
+"note": "",
+"la": 37.06393,
+"lo": -97.05513
+},
+{
+"n": "Arkansas River access",
+"town": "Arkansas River Park",
+"kind": "river",
+"ac": 0,
+"note": "",
+"la": 37.7236,
+"lo": -97.38482
+},
+{
+"n": "Arkansas River access",
+"town": "Carey Park",
+"kind": "river",
+"ac": 0,
+"note": "",
+"la": 38.02251,
+"lo": -97.92017
+},
+{
+"n": "Arkansas River access",
+"town": "Derby",
+"kind": "river",
+"ac": 0,
+"note": "",
+"la": 37.54322,
+"lo": -97.27417
+},
+{
+"n": "Arkansas River access",
+"town": "Garvey Park",
+"kind": "river",
+"ac": 0,
+"note": "",
+"la": 37.6297,
+"lo": -97.32714
+},
+{
+"n": "Arkansas River access",
+"town": "Herman Hill Park",
+"kind": "river",
+"ac": 0,
+"note": "",
+"la": 37.64855,
+"lo": -97.33932
+},
+{
+"n": "Arkansas River access",
+"town": "Hwy54/Kellogg",
+"kind": "river",
+"ac": 0,
+"note": "",
+"la": 37.67919,
+"lo": -97.34186
+},
+{
+"n": "Arkansas River access",
+"town": "Lincoln Street",
+"kind": "river",
+"ac": 0,
+"note": "",
+"la": 37.67181,
+"lo": -97.34306
+},
+{
+"n": "Arkansas River access",
+"town": "Lower Grouse Creek",
+"kind": "river",
+"ac": 0,
+"note": "",
+"la": 37.00339,
+"lo": -96.9214
+},
+{
+"n": "Arkansas River access",
+"town": "Oxford",
+"kind": "river",
+"ac": 0,
+"note": "",
+"la": 37.27476,
+"lo": -97.16302
+},
+{
+"n": "Arkansas River access",
+"town": "Sim Park",
+"kind": "river",
+"ac": 0,
+"note": "",
+"la": 37.69734,
+"lo": -97.37008
+},
+{
+"n": "Arkansas River access",
+"town": "South Alden",
+"kind": "river",
+"ac": 0,
+"note": "",
+"la": 38.20829,
+"lo": -98.32037
+},
+{
+"n": "Arma City Lake",
+"town": "",
+"kind": "town",
+"ac": 1,
+"note": "",
+"la": 37.53969,
+"lo": -94.69235
+},
+{
+"n": "Arrowhead Park Lake",
+"town": "Valley Center",
+"kind": "town",
+"ac": 5,
+"note": "",
+"la": 37.84772,
+"lo": -97.37798
+},
+{
+"n": "Atchison City Lake #1",
+"town": "",
+"kind": "town",
+"ac": 4,
+"note": "Winter Fishing Opportunity - Trout Water.",
+"la": 39.57947,
+"lo": -95.11856
+},
+{
+"n": "Atchison City Lake #2",
+"town": "",
+"kind": "town",
+"ac": 3,
+"note": "",
+"la": 39.57929,
+"lo": -95.12351
+},
+{
+"n": "Atchison City Lake #24",
+"town": "",
+"kind": "town",
+"ac": 4,
+"note": "",
+"la": 39.54452,
+"lo": -95.13853
+},
+{
+"n": "Atchison City Lake #3",
+"town": "",
+"kind": "town",
+"ac": 4,
+"note": "",
+"la": 39.57757,
+"lo": -95.12679
+},
+{
+"n": "Atchison City Lake #4",
+"town": "",
+"kind": "town",
+"ac": 4,
+"note": "",
+"la": 39.57523,
+"lo": -95.13324
+},
+{
+"n": "Atchison City Lake #6",
+"town": "",
+"kind": "town",
+"ac": 4,
+"note": "",
+"la": 39.56649,
+"lo": -95.14059
+},
+{
+"n": "Atchison City Lake #7",
+"town": "",
+"kind": "town",
+"ac": 10,
+"note": "",
+"la": 39.56538,
+"lo": -95.14907
+},
+{
+"n": "Atchison City Lake #8",
+"town": "",
+"kind": "town",
+"ac": 14,
+"note": "",
+"la": 39.55975,
+"lo": -95.15883
+},
+{
+"n": "Atchison City Lake #9",
+"town": "",
+"kind": "town",
+"ac": 18,
+"note": "",
+"la": 39.55517,
+"lo": -95.16399
+},
+{
+"n": "Atchison County Lake",
+"town": "",
+"kind": "town",
+"ac": 60,
+"note": "",
+"la": 39.63876,
+"lo": -95.4544,
+"s": "atchison-county-park"
+},
+{
+"n": "Atchison State Fishing Lake",
+"town": "",
+"kind": "state",
+"ac": 66,
+"note": "",
+"la": 39.63512,
+"lo": -95.17365
+},
+{
+"n": "Atwood Lake",
+"town": "",
+"kind": "town",
+"ac": 31,
+"note": "",
+"la": 39.81572,
+"lo": -101.04216
+},
+{
+"n": "Auburndale Park Stream",
+"town": "Topeka",
+"kind": "town",
+"ac": 2,
+"note": "",
+"la": 39.0682,
+"lo": -95.7017
+},
+{
+"n": "Barber State Fishing Lake",
+"town": "",
+"kind": "state",
+"ac": 77,
+"note": "Upper End Periodically Dry.",
+"la": 37.29894,
+"lo": -98.58172
+},
+{
+"n": "Bartlett City Lake",
+"town": "",
+"kind": "town",
+"ac": 19,
+"note": "",
+"la": 37.05897,
+"lo": -95.21603
+},
+{
+"n": "Basehor Civic Center Pond",
+"town": "",
+"kind": "town",
+"ac": 1,
+"note": "",
+"la": 39.1262,
+"lo": -94.94804
+},
+{
+"n": "Baxter Springs River Access",
+"town": "Pond",
+"kind": "pond",
+"ac": 1,
+"note": "",
+"la": 37.02253,
+"lo": -94.71968
+},
+{
+"n": "Beaver Lake",
+"town": "Osawatomie",
+"kind": "town",
+"ac": 3,
+"note": "",
+"la": 38.52907,
+"lo": -94.9992
+},
+{
+"n": "Bernard Community Park Pond",
+"town": "Lansing City Lake #2",
+"kind": "town",
+"ac": 2,
+"note": "Channel Catfish Stocked.",
+"la": 39.23187,
+"lo": -94.9431
+},
+{
+"n": "Big 11",
+"town": "Wyandotte County",
+"kind": "town",
+"ac": 3,
+"note": "See local regulations.",
+"la": 39.11766,
+"lo": -94.63735
+},
+{
+"n": "Big Blue/Kansas River access",
+"town": "",
+"kind": "river",
+"ac": 0,
+"note": "",
+"la": 39.19136,
+"lo": -96.53723
+},
+{
+"n": "Big Bull Creek",
+"town": "",
+"kind": "town",
+"ac": 0,
+"note": "",
+"la": 38.76301,
+"lo": -94.98193
+},
+{
+"n": "Big Bull Creek",
+"town": "",
+"kind": "town",
+"ac": 0,
+"note": "",
+"la": 38.75704,
+"lo": -94.9804
+},
+{
+"n": "Big Bull Creek",
+"town": "",
+"kind": "town",
+"ac": 0,
+"note": "",
+"la": 38.77779,
+"lo": -94.99077
+},
+{
+"n": "Big Bull Creek",
+"town": "",
+"kind": "town",
+"ac": 0,
+"note": "",
+"la": 38.74502,
+"lo": -94.97069
+},
+{
+"n": "Big Bull Creek",
+"town": "",
+"kind": "town",
+"ac": 0,
+"note": "",
+"la": 38.77682,
+"lo": -94.98485
+},
+{
+"n": "Big Bull Creek",
+"town": "",
+"kind": "town",
+"ac": 0,
+"note": "",
+"la": 38.77555,
+"lo": -94.98784
+},
+{
+"n": "Big Bull Creek",
+"town": "",
+"kind": "town",
+"ac": 0,
+"note": "",
+"la": 38.77154,
+"lo": -94.98902
+},
+{
+"n": "Big Bull Creek",
+"town": "",
+"kind": "town",
+"ac": 0,
+"note": "",
+"la": 38.7681,
+"lo": -94.99032
+},
+{
+"n": "Big Bull Creek",
+"town": "",
+"kind": "town",
+"ac": 0,
+"note": "",
+"la": 38.78096,
+"lo": -94.97821
+},
+{
+"n": "Big Bull Creek",
+"town": "",
+"kind": "town",
+"ac": 0,
+"note": "",
+"la": 38.76969,
+"lo": -94.99049
+},
+{
+"n": "Big Bull Creek",
+"town": "",
+"kind": "town",
+"ac": 0,
+"note": "",
+"la": 38.77372,
+"lo": -94.99032
+},
+{
+"n": "Big Bull Creek",
+"town": "",
+"kind": "town",
+"ac": 0,
+"note": "",
+"la": 38.74444,
+"lo": -94.98554
+},
+{
+"n": "Big Creek access",
+"town": "",
+"kind": "river",
+"ac": 0,
+"note": "",
+"la": 38.86382,
+"lo": -99.33708
+},
+{
+"n": "Big Hill North Lake",
+"town": "",
+"kind": "pond",
+"ac": 14,
+"note": "",
+"la": 37.27909,
+"lo": -95.42746
+},
+{
+"n": "Big Hill Reservoir",
+"town": "",
+"kind": "reservoir",
+"ac": 1240,
+"note": "",
+"la": 37.28252,
+"lo": -95.46234,
+"s": "big-hill"
+},
+{
+"n": "Big Hill South Lake",
+"town": "",
+"kind": "pond",
+"ac": 5,
+"note": "",
+"la": 37.26092,
+"lo": -95.42664
+},
+{
+"n": "Black Kettle State Fishing Lake",
+"town": "",
+"kind": "state",
+"ac": 8,
+"note": "",
+"la": 38.2292,
+"lo": -97.51021
+},
+{
+"n": "Blackbird and Sunflower Ponds (SP1andSP2)",
+"town": "Wichita",
+"kind": "town",
+"ac": 12,
+"note": "",
+"la": 37.75688,
+"lo": -97.49561
+},
+{
+"n": "Blackbob Park Pond",
+"town": "Olathe",
+"kind": "town",
+"ac": 1,
+"note": "Invasive species here. Clean, drain and dry.",
+"la": 38.85563,
+"lo": -94.75242
+},
+{
+"n": "Blue Mound City Lake",
+"town": "",
+"kind": "town",
+"ac": 19,
+"note": "",
+"la": 38.10496,
+"lo": -95.02665
+},
+{
+"n": "Bluffs",
+"town": "Junction City",
+"kind": "town",
+"ac": 5,
+"note": "",
+"la": 39.00359,
+"lo": -96.85962
+},
+{
+"n": "Bone Creek Reservoir",
+"town": "",
+"kind": "town",
+"ac": 540,
+"note": "",
+"la": 37.62257,
+"lo": -94.74421,
+"s": "bone-creek"
+},
+{
+"n": "Bourbon State Fishing Lake",
+"town": "",
+"kind": "state",
+"ac": 103,
+"note": "",
+"la": 37.79435,
+"lo": -95.06668
+},
+{
+"n": "Bridgewater Lake",
+"town": "Edgerton",
+"kind": "town",
+"ac": 2,
+"note": "Invasive species here. Clean, drain and dry.",
+"la": 38.76354,
+"lo": -95.01663
+},
+{
+"n": "Brown State Fishing Lake",
+"town": "",
+"kind": "state",
+"ac": 62,
+"note": "",
+"la": 39.84807,
+"lo": -95.3753
+},
+{
+"n": "Browning Oxbow",
+"town": "",
+"kind": "pond",
+"ac": 100,
+"note": "Invasive species here. Clean, drain and dry.",
+"la": 39.76162,
+"lo": -94.91853
+},
+{
+"n": "Bulldog Park Pond",
+"town": "",
+"kind": "town",
+"ac": 2,
+"note": "",
+"la": 38.35841,
+"lo": -97.63438
+},
+{
+"n": "Butler State Fishing Lake",
+"town": "",
+"kind": "state",
+"ac": 124,
+"note": "",
+"la": 37.54827,
+"lo": -96.68951
+},
+{
+"n": "Carey Park Lagoon and Fishing Pond",
+"town": "",
+"kind": "town",
+"ac": 6,
+"note": "",
+"la": 38.03395,
+"lo": -97.92857
+},
+{
+"n": "Carey Park Ponds",
+"town": "Hutchinson",
+"kind": "town",
+"ac": 5,
+"note": "Invasive species here. Clean, drain and dry.",
+"la": 38.02348,
+"lo": -97.91213
+},
+{
+"n": "Cedar Bluff Reservoir",
+"town": "",
+"kind": "reservoir",
+"ac": 6869,
+"note": "Invasive species here. Clean, drain and dry.",
+"la": 38.78518,
+"lo": -99.7558
+},
+{
+"n": "Cedar Brook Pond",
+"town": "Mulvane",
+"kind": "town",
+"ac": 1,
+"note": "",
+"la": 37.486,
+"lo": -97.22702
+},
+{
+"n": "Cedar Brook Pond 1",
+"town": "",
+"kind": "town",
+"ac": 2,
+"note": "",
+"la": 37.94939,
+"lo": -95.4035
+},
+{
+"n": "Cedar Brook Pond 2",
+"town": "",
+"kind": "town",
+"ac": 0,
+"note": "",
+"la": 37.94999,
+"lo": -95.40295
+},
+{
+"n": "Cedar Brook Pond 3",
+"town": "",
+"kind": "town",
+"ac": 0,
+"note": "",
+"la": 37.95024,
+"lo": -95.40192
+},
+{
+"n": "Cedar Creek Reservoir",
+"town": "Bourbon County",
+"kind": "town",
+"ac": 220,
+"note": "",
+"la": 37.82229,
+"lo": -94.80311,
+"s": "cedar-creek"
+},
+{
+"n": "Cedar Creek access",
+"town": "",
+"kind": "river",
+"ac": 0,
+"note": "",
+"la": 38.98192,
+"lo": -94.92255
+},
+{
+"n": "Cedar Crest Pond",
+"town": "Topeka",
+"kind": "town",
+"ac": 3,
+"note": "",
+"la": 39.06321,
+"lo": -95.74902
+},
+{
+"n": "Cedar Lake",
+"town": "Olathe",
+"kind": "town",
+"ac": 56,
+"note": "",
+"la": 38.84385,
+"lo": -94.84094
+},
+{
+"n": "Cedar Niles",
+"town": "",
+"kind": "town",
+"ac": 0,
+"note": "",
+"la": 38.87894,
+"lo": -94.88716
+},
+{
+"n": "Cedar Valley Reservoir",
+"town": "Garnett",
+"kind": "town",
+"ac": 350,
+"note": "",
+"la": 38.24756,
+"lo": -95.31957,
+"s": "cedar-creek-garnett"
+},
+{
+"n": "Centennial Park Pond",
+"town": "",
+"kind": "town",
+"ac": 2,
+"note": "",
+"la": 38.9668,
+"lo": -94.86901
+},
+{
+"n": "Centennial Pond / Kid's Fishing Pond",
+"town": "Pratt",
+"kind": "pond",
+"ac": 4,
+"note": "",
+"la": 37.63309,
+"lo": -98.69269
+},
+{
+"n": "Central Park",
+"town": "",
+"kind": "town",
+"ac": 2,
+"note": "",
+"la": 38.34674,
+"lo": -97.01726
+},
+{
+"n": "Central Park Lake",
+"town": "Topeka",
+"kind": "town",
+"ac": 3,
+"note": "",
+"la": 39.03931,
+"lo": -95.69049
+},
+{
+"n": "Centralia City Lake",
+"town": "",
+"kind": "town",
+"ac": 400,
+"note": "",
+"la": 39.70478,
+"lo": -96.15623,
+"s": "centralia"
+},
+{
+"n": "Chanute City Lake (Santa Fe Lake)",
+"town": "",
+"kind": "town",
+"ac": 80,
+"note": "",
+"la": 37.65399,
+"lo": -95.45756
+},
+{
+"n": "Chase State Fishing Lake",
+"town": "",
+"kind": "state",
+"ac": 109,
+"note": "Invasive species here. Clean, drain and dry.",
+"la": 38.3681,
+"lo": -96.58495,
+"s": "chase-county-sfl"
+},
+{
+"n": "Cheney Reservoir",
+"town": "",
+"kind": "reservoir",
+"ac": 9550,
+"note": "Invasive species here. Clean, drain and dry.",
+"la": 37.74208,
+"lo": -97.81828,
+"s": "cheney"
+},
+{
+"n": "Chisholm Island Pond",
+"town": "Wichita",
+"kind": "town",
+"ac": 5,
+"note": "",
+"la": 37.74113,
+"lo": -97.26779
+},
+{
+"n": "Chisholm Ridge Lakes",
+"town": "Clearwater",
+"kind": "town",
+"ac": 5,
+"note": "",
+"la": 37.50519,
+"lo": -97.48942
+},
+{
+"n": "Chishom North Lake",
+"town": "Wichita",
+"kind": "town",
+"ac": 23,
+"note": "",
+"la": 37.74783,
+"lo": -97.26773
+},
+{
+"n": "Chishom Pointe Lake",
+"town": "Park City",
+"kind": "town",
+"ac": 3,
+"note": "",
+"la": 37.80162,
+"lo": -97.30721
+},
+{
+"n": "Cimarron Grasslands Fishing Pits",
+"town": "",
+"kind": "town",
+"ac": 15,
+"note": "",
+"la": 37.13601,
+"lo": -101.8231
+},
+{
+"n": "Clarion Park Pond",
+"town": "Topeka",
+"kind": "town",
+"ac": 4,
+"note": "",
+"la": 38.99803,
+"lo": -95.74725
+},
+{
+"n": "Clark State Fishing Lake",
+"town": "",
+"kind": "state",
+"ac": 300,
+"note": "Invasive species here. Clean, drain and dry.",
+"la": 37.39292,
+"lo": -99.78611
+},
+{
+"n": "Clinton Reservoir",
+"town": "",
+"kind": "reservoir",
+"ac": 7000,
+"note": "",
+"la": 38.91328,
+"lo": -95.35147,
+"s": "clinton"
+},
+{
+"n": "Coffey County Lake",
+"town": "",
+"kind": "town",
+"ac": 5090,
+"note": "Invasive species here. Clean, drain and dry.",
+"la": 38.22588,
+"lo": -95.69351
+},
+{
+"n": "Coldwater City Lake",
+"town": "",
+"kind": "town",
+"ac": 250,
+"note": "",
+"la": 37.24903,
+"lo": -99.34846
+},
+{
+"n": "Colwich City Lake",
+"town": "",
+"kind": "town",
+"ac": 10,
+"note": "",
+"la": 37.78213,
+"lo": -97.52982
+},
+{
+"n": "Concannon State Fishing Lake",
+"town": "",
+"kind": "state",
+"ac": 50,
+"note": "Periodically Dry.",
+"la": 38.0688,
+"lo": -100.55952
+},
+{
+"n": "Cottonwood River access",
+"town": "",
+"kind": "river",
+"ac": 0,
+"note": "",
+"la": 38.3861,
+"lo": -96.18154
+},
+{
+"n": "Cottonwood River access",
+"town": "",
+"kind": "river",
+"ac": 0,
+"note": "",
+"la": 38.37525,
+"lo": -96.5408
+},
+{
+"n": "Council Grove City Lake",
+"town": "",
+"kind": "town",
+"ac": 434,
+"note": "Invasive species here. Clean, drain and dry.",
+"la": 38.6736,
+"lo": -96.56024,
+"s": "council-grove-city"
+},
+{
+"n": "Council Grove Reservoir",
+"town": "",
+"kind": "reservoir",
+"ac": 3280,
+"note": "Invasive species here. Clean, drain and dry.",
+"la": 38.69244,
+"lo": -96.50332,
+"s": "council-grove"
+},
+{
+"n": "Country Club Lake",
+"town": "Marysville",
+"kind": "town",
+"ac": 10,
+"note": "",
+"la": 39.84266,
+"lo": -96.62877
+},
+{
+"n": "Cowley State Fishing Lake",
+"town": "",
+"kind": "state",
+"ac": 84,
+"note": "Invasive species here. Clean, drain and dry.",
+"la": 37.09845,
+"lo": -96.80312
+},
+{
+"n": "Crawford State Fishing Lake",
+"town": "",
+"kind": "state",
+"ac": 150,
+"note": "",
+"la": 37.63901,
+"lo": -94.81179
+},
+{
+"n": "Cruiser Lake",
+"town": "Wichita",
+"kind": "town",
+"ac": 35,
+"note": "",
+"la": 37.73972,
+"lo": -97.31479
+},
+{
+"n": "Crystal Lake",
+"town": "Garnett",
+"kind": "town",
+"ac": 25,
+"note": "",
+"la": 38.26823,
+"lo": -95.24595
+},
+{
+"n": "Deep Creek access",
+"town": "Pillsbury Crossing",
+"kind": "river",
+"ac": 0,
+"note": "",
+"la": 39.12901,
+"lo": -96.44068
+},
+{
+"n": "Delaware River access",
+"town": "",
+"kind": "river",
+"ac": 0,
+"note": "",
+"la": 39.35052,
+"lo": -95.45474
+},
+{
+"n": "Dillon Nature Center",
+"town": "Hutchinson",
+"kind": "town",
+"ac": 3,
+"note": "",
+"la": 38.08806,
+"lo": -97.8773
+},
+{
+"n": "Dillon's Pond",
+"town": "Wichita",
+"kind": "town",
+"ac": 2,
+"note": "",
+"la": 37.69227,
+"lo": -97.46576
+},
+{
+"n": "Dorner Park Pond",
+"town": "",
+"kind": "town",
+"ac": 2,
+"note": "",
+"la": 37.55265,
+"lo": -97.34137
+},
+{
+"n": "Douglas State Fishing Lake",
+"town": "",
+"kind": "state",
+"ac": 180,
+"note": "",
+"la": 38.80299,
+"lo": -95.15804,
+"s": "douglas-county-sfl"
+},
+{
+"n": "East Lake",
+"town": "Carbondale",
+"kind": "town",
+"ac": 265,
+"note": "",
+"la": 38.81472,
+"lo": -95.64007,
+"s": "strowbridge-reservoir"
+},
+{
+"n": "East Park Lake",
+"town": "Harvey County",
+"kind": "town",
+"ac": 254,
+"note": "",
+"la": 38.04855,
+"lo": -97.20059
+},
+{
+"n": "East Park Pond",
+"town": "El Dorado",
+"kind": "town",
+"ac": 1,
+"note": "See local regulations. Invasive species here. Clean, drain and dry.",
+"la": 37.8165,
+"lo": -96.84369
+},
+{
+"n": "Edgerton City Lake",
+"town": "",
+"kind": "town",
+"ac": 5,
+"note": "",
+"la": 38.76395,
+"lo": -95.00403
+},
+{
+"n": "Edna City Lake",
+"town": "",
+"kind": "town",
+"ac": 11,
+"note": "",
+"la": 37.0366,
+"lo": -95.3935
+},
+{
+"n": "Eight Mile Creek access",
+"town": "",
+"kind": "river",
+"ac": 0,
+"note": "",
+"la": 38.63035,
+"lo": -95.28558
+},
+{
+"n": "El Dorado Reservoir",
+"town": "",
+"kind": "reservoir",
+"ac": 8000,
+"note": "Invasive species here. Clean, drain and dry.",
+"la": 37.86329,
+"lo": -96.80536,
+"s": "el-dorado"
+},
+{
+"n": "Elk City Reservoir",
+"town": "",
+"kind": "reservoir",
+"ac": 4450,
+"note": "",
+"la": 37.26019,
+"lo": -95.79162,
+"s": "elk-city"
+},
+{
+"n": "Elkhorn Lake",
+"town": "Holton",
+"kind": "town",
+"ac": 4,
+"note": "Winter Fishing Opportunity - Trout Water.",
+"la": 39.47197,
+"lo": -95.74223
+},
+{
+"n": "Ellis City Lake",
+"town": "",
+"kind": "town",
+"ac": 30,
+"note": "",
+"la": 38.9376,
+"lo": -99.56444
+},
+{
+"n": "Elm Creek Lake",
+"town": "Bourbon County",
+"kind": "town",
+"ac": 106,
+"note": "",
+"la": 37.75635,
+"lo": -94.85446
+},
+{
+"n": "Elwood Wildlife Area Pond",
+"town": "",
+"kind": "town",
+"ac": 11,
+"note": "",
+"la": 39.74276,
+"lo": -94.92316
+},
+{
+"n": "Emerson Lake",
+"town": "Jewell",
+"kind": "town",
+"ac": 10,
+"note": "",
+"la": 39.67224,
+"lo": -98.16143
+},
+{
+"n": "Emery Park Pond",
+"town": "Wichita",
+"kind": "town",
+"ac": 7,
+"note": "",
+"la": 37.61609,
+"lo": -97.30975
+},
+{
+"n": "Empire Lake",
+"town": "Riverton",
+"kind": "pond",
+"ac": 800,
+"note": "",
+"la": 37.06732,
+"lo": -94.69642
+},
+{
+"n": "Eureka City Lake",
+"town": "",
+"kind": "town",
+"ac": 259,
+"note": "",
+"la": 37.89907,
+"lo": -96.29706,
+"s": "eureka"
+},
+{
+"n": "FSCC Lakes",
+"town": "",
+"kind": "town",
+"ac": 2,
+"note": "",
+"la": 37.81876,
+"lo": -94.71518
+},
+{
+"n": "Fall River Reservoir",
+"town": "",
+"kind": "reservoir",
+"ac": 2500,
+"note": "",
+"la": 37.65823,
+"lo": -96.07565,
+"s": "fall-river"
+},
+{
+"n": "Fall River State Park Kids Pond",
+"town": "",
+"kind": "pond",
+"ac": 1,
+"note": "Youth Mentor Fishing Only.",
+"la": 37.65203,
+"lo": -96.11036
+},
+{
+"n": "Fall River access",
+"town": "",
+"kind": "river",
+"ac": 0,
+"note": "",
+"la": 37.64516,
+"lo": -96.06924
+},
+{
+"n": "Fall River access",
+"town": "",
+"kind": "river",
+"ac": 0,
+"note": "",
+"la": 37.51438,
+"lo": -95.84908
+},
+{
+"n": "Ford State Fishing Lake",
+"town": "",
+"kind": "state",
+"ac": 48,
+"note": "Periodically Dry.",
+"la": 37.82383,
+"lo": -99.91808
+},
+{
+"n": "Fort Riley Ponds",
+"town": "",
+"kind": "town",
+"ac": 0,
+"note": "See Fishing Regs for further information. Invasive species here. Clean, drain and dry.",
+"la": 39.0504,
+"lo": -96.77762
+},
+{
+"n": "Fr. Padilla Pond",
+"town": "Herington",
+"kind": "town",
+"ac": 2,
+"note": "",
+"la": 38.67653,
+"lo": -96.94446
+},
+{
+"n": "Franklin Street Pond",
+"town": "",
+"kind": "town",
+"ac": 2,
+"note": "South of Franklin St.",
+"la": 37.81938,
+"lo": -95.44173
+},
+{
+"n": "Freedom Valley Lake",
+"town": "Topeka",
+"kind": "town",
+"ac": 1,
+"note": "",
+"la": 39.03741,
+"lo": -95.65626
+},
+{
+"n": "Frisco Lake",
+"town": "Olathe",
+"kind": "town",
+"ac": 12,
+"note": "",
+"la": 38.87004,
+"lo": -94.80442
+},
+{
+"n": "Frontenac City Lake",
+"town": "",
+"kind": "town",
+"ac": 5,
+"note": "3 Ponds.",
+"la": 37.46456,
+"lo": -94.69309
+},
+{
+"n": "Gardner City Lake",
+"town": "",
+"kind": "town",
+"ac": 100,
+"note": "",
+"la": 38.84764,
+"lo": -94.92781,
+"s": "gardner-city"
+},
+{
+"n": "Garnett City Lake North",
+"town": "",
+"kind": "town",
+"ac": 55,
+"note": "",
+"la": 38.30319,
+"lo": -95.24349
+},
+{
+"n": "Geary State Fishing Lake",
+"town": "",
+"kind": "state",
+"ac": 97,
+"note": "",
+"la": 38.90266,
+"lo": -96.86254
+},
+{
+"n": "Glen Elder Reservoir",
+"town": "",
+"kind": "reservoir",
+"ac": 12586,
+"note": "",
+"la": 39.49324,
+"lo": -98.34785
+},
+{
+"n": "Golf Course Pond",
+"town": "Dodge City",
+"kind": "town",
+"ac": 2,
+"note": "",
+"la": 37.76617,
+"lo": -100.04271
+},
+{
+"n": "Goodman State Fishing Lake",
+"town": "",
+"kind": "state",
+"ac": 40,
+"note": "Periodically Dry.",
+"la": 38.38744,
+"lo": -99.8527
+},
+{
+"n": "Governor's Pond West and East",
+"town": "Topeka",
+"kind": "town",
+"ac": 1,
+"note": "Invasive species here. Clean, drain and dry.",
+"la": 39.06108,
+"lo": -95.7445
+},
+{
+"n": "Greenbush Community Lake",
+"town": "",
+"kind": "town",
+"ac": 5,
+"note": "",
+"la": 37.51018,
+"lo": -94.98748
+},
+{
+"n": "Gridley City Lake",
+"town": "",
+"kind": "town",
+"ac": 33,
+"note": "",
+"la": 38.11277,
+"lo": -95.87934
+},
+{
+"n": "Grouse Creek access",
+"town": "North",
+"kind": "river",
+"ac": 0,
+"note": "",
+"la": 37.03504,
+"lo": -96.90483
+},
+{
+"n": "Grouse Creek access",
+"town": "South",
+"kind": "river",
+"ac": 0,
+"note": "",
+"la": 37.01657,
+"lo": -96.90716
+},
+{
+"n": "Gunn Park East",
+"town": "Fort Scott",
+"kind": "town",
+"ac": 2,
+"note": "",
+"la": 37.82878,
+"lo": -94.72119
+},
+{
+"n": "Gunn Park West",
+"town": "Fort Scott",
+"kind": "town",
+"ac": 11,
+"note": "Temporarily Closed.",
+"la": 37.82742,
+"lo": -94.72482
+},
+{
+"n": "Hargis Creek Lake",
+"town": "Wellington",
+"kind": "town",
+"ac": 65,
+"note": "",
+"la": 37.28081,
+"lo": -97.38714
+},
+{
+"n": "Harrison Park Pond",
+"town": "Wichita",
+"kind": "town",
+"ac": 1,
+"note": "",
+"la": 37.66884,
+"lo": -97.22161
+},
+{
+"n": "Harvey County Camp Hawk",
+"town": "",
+"kind": "town",
+"ac": 2,
+"note": "",
+"la": 37.99488,
+"lo": -97.36323
+},
+{
+"n": "Heatherstone Park Pond",
+"town": "Olathe",
+"kind": "town",
+"ac": 1,
+"note": "",
+"la": 38.90405,
+"lo": -94.74468
+},
+{
+"n": "Helland Pond",
+"town": "",
+"kind": "town",
+"ac": 4,
+"note": "",
+"la": 39.03271,
+"lo": -96.86116
+},
+{
+"n": "Herington City Lake, New",
+"town": "",
+"kind": "town",
+"ac": 555,
+"note": "",
+"la": 38.65105,
+"lo": -97.01431,
+"s": "herington-reservoir"
+},
+{
+"n": "Herington City Lake, Old",
+"town": "",
+"kind": "town",
+"ac": 367,
+"note": "",
+"la": 38.66219,
+"lo": -96.99463,
+"s": "herington-city"
+},
+{
+"n": "Heritage",
+"town": "",
+"kind": "town",
+"ac": 0,
+"note": "",
+"la": 38.8392,
+"lo": -94.74987
+},
+{
+"n": "Heritage",
+"town": "",
+"kind": "town",
+"ac": 0,
+"note": "",
+"la": 38.83872,
+"lo": -94.75064
+},
+{
+"n": "Heritage",
+"town": "",
+"kind": "town",
+"ac": 0,
+"note": "",
+"la": 38.81686,
+"lo": -94.7431
+},
+{
+"n": "Heritage Golf",
+"town": "",
+"kind": "town",
+"ac": 0,
+"note": "",
+"la": 38.82102,
+"lo": -94.75256
+},
+{
+"n": "Heritage Park Lake",
+"town": "Johnson County",
+"kind": "town",
+"ac": 20,
+"note": "",
+"la": 38.83533,
+"lo": -94.74919
+},
+{
+"n": "Hess Park Pond",
+"town": "",
+"kind": "town",
+"ac": 1,
+"note": "",
+"la": 38.39053,
+"lo": -97.67511
+},
+{
+"n": "Hesston Interstate Park Pond",
+"town": "",
+"kind": "town",
+"ac": 0,
+"note": "",
+"la": 38.14716,
+"lo": -97.41886
+},
+{
+"n": "Hiawatha City Lake",
+"town": "",
+"kind": "town",
+"ac": 7,
+"note": "",
+"la": 39.82613,
+"lo": -95.52804
+},
+{
+"n": "High Park",
+"town": "Derby",
+"kind": "town",
+"ac": 4,
+"note": "",
+"la": 37.5508,
+"lo": -97.22756
+},
+{
+"n": "High School Demon Lake",
+"town": "Dodge City",
+"kind": "town",
+"ac": 2,
+"note": "",
+"la": 37.78224,
+"lo": -100.04809
+},
+{
+"n": "Highland Park Pond",
+"town": "Chanute",
+"kind": "town",
+"ac": 1,
+"note": "See local regulations.",
+"la": 37.68648,
+"lo": -95.46465
+},
+{
+"n": "Hillsdale Reservoir",
+"town": "",
+"kind": "reservoir",
+"ac": 4580,
+"note": "",
+"la": 38.66587,
+"lo": -94.91451,
+"s": "hillsdale"
+},
+{
+"n": "Hodgeman State Fishing Lake Wildlife Area",
+"town": "",
+"kind": "state",
+"ac": 87,
+"note": "Periodically Dry.",
+"la": 38.04789,
+"lo": -99.82472
+},
+{
+"n": "Holyrood Lake",
+"town": "",
+"kind": "town",
+"ac": 0,
+"note": "Occasionally Dry.",
+"la": 38.68568,
+"lo": -98.39855
+},
+{
+"n": "Homer's Pond",
+"town": "Junction City",
+"kind": "town",
+"ac": 5,
+"note": "",
+"la": 39.02167,
+"lo": -96.85014
+},
+{
+"n": "Hoover Pond",
+"town": "Kingman",
+"kind": "town",
+"ac": 1,
+"note": "Invasive species here. Clean, drain and dry.",
+"la": 37.63849,
+"lo": -98.10868
+},
+{
+"n": "Horse Thief Reservoir",
+"town": "",
+"kind": "town",
+"ac": 450,
+"note": "",
+"la": 38.06197,
+"lo": -100.05054
+},
+{
+"n": "Horseshoe Bend Park Pond",
+"town": "Topeka",
+"kind": "town",
+"ac": 1,
+"note": "",
+"la": 38.9905,
+"lo": -95.67773
+},
+{
+"n": "Idle Hour Lake East and West",
+"town": "Altamont",
+"kind": "town",
+"ac": 34,
+"note": "",
+"la": 37.14002,
+"lo": -95.29018
+},
+{
+"n": "Idlewild Lake",
+"town": "Waterville",
+"kind": "town",
+"ac": 9,
+"note": "",
+"la": 39.70879,
+"lo": -96.74459
+},
+{
+"n": "Ike's Flyfishing Pond",
+"town": "Eisenhower SP",
+"kind": "pond",
+"ac": 0,
+"note": "",
+"la": 38.52148,
+"lo": -95.75191
+},
+{
+"n": "Indian Rock Pond",
+"town": "Salina",
+"kind": "town",
+"ac": 2,
+"note": "Periodically Dry.",
+"la": 38.83623,
+"lo": -97.58873
+},
+{
+"n": "Inman-Country Park Pond",
+"town": "",
+"kind": "town",
+"ac": 1,
+"note": "",
+"la": 38.23975,
+"lo": -97.76002
+},
+{
+"n": "Ironwoods Park Pond",
+"town": "Leawood",
+"kind": "town",
+"ac": 2,
+"note": "",
+"la": 38.86028,
+"lo": -94.62268
+},
+{
+"n": "Island Park Lake",
+"town": "Winfield",
+"kind": "town",
+"ac": 7,
+"note": "",
+"la": 37.24951,
+"lo": -96.99744
+},
+{
+"n": "Jackson County Banner Creek Reservoir",
+"town": "",
+"kind": "town",
+"ac": 535,
+"note": "",
+"la": 39.455,
+"lo": -95.77352,
+"s": "banner-creek"
+},
+{
+"n": "Jackson Heights School Pond",
+"town": "Holton",
+"kind": "town",
+"ac": 1,
+"note": "",
+"la": 39.5239,
+"lo": -95.74126
+},
+{
+"n": "Jeffery Energy Center Lakes",
+"town": "",
+"kind": "pond",
+"ac": 450,
+"note": "Limited Access. Invasive species here. Clean, drain and dry.",
+"la": 39.25887,
+"lo": -96.14063
+},
+{
+"n": "Jerry Dishman Lake",
+"town": "Manhattan",
+"kind": "town",
+"ac": 6,
+"note": "",
+"la": 39.18422,
+"lo": -96.63021
+},
+{
+"n": "Jetmore City Lake",
+"town": "",
+"kind": "town",
+"ac": 106,
+"note": "Periodically Dry.",
+"la": 38.05291,
+"lo": -99.95542
+},
+{
+"n": "Jewell State Fishing Lake",
+"town": "",
+"kind": "state",
+"ac": 57,
+"note": "",
+"la": 39.69854,
+"lo": -98.28008
+},
+{
+"n": "John Redmond Reservoir",
+"town": "",
+"kind": "reservoir",
+"ac": 9400,
+"note": "Invasive species here. Clean, drain and dry.",
+"la": 38.25018,
+"lo": -95.80388,
+"s": "john-redmond"
+},
+{
+"n": "Jones Park Ponds",
+"town": "Emporia",
+"kind": "town",
+"ac": 3,
+"note": "",
+"la": 38.42573,
+"lo": -96.20177
+},
+{
+"n": "Junction City Wetland Park and Riverwalk Ponds",
+"town": "",
+"kind": "town",
+"ac": 9,
+"note": "",
+"la": 39.01708,
+"lo": -96.822
+},
+{
+"n": "KDOT East Lake",
+"town": "",
+"kind": "town",
+"ac": 7,
+"note": "",
+"la": 37.76557,
+"lo": -97.31997
+},
+{
+"n": "KDOT West Lake",
+"town": "",
+"kind": "town",
+"ac": 10,
+"note": "",
+"la": 37.76412,
+"lo": -97.32509
+},
+{
+"n": "Kanopolis Reservoir",
+"town": "",
+"kind": "reservoir",
+"ac": 3550,
+"note": "Invasive species here. Clean, drain and dry.",
+"la": 38.61669,
+"lo": -97.99044
+},
+{
+"n": "Kansas River access",
+"town": "",
+"kind": "river",
+"ac": 0,
+"note": "",
+"la": 39.18726,
+"lo": -96.4221
+},
+{
+"n": "Kansas River access",
+"town": "",
+"kind": "river",
+"ac": 0,
+"note": "",
+"la": 38.98487,
+"lo": -94.97468
+},
+{
+"n": "Kansas River access",
+"town": "",
+"kind": "river",
+"ac": 0,
+"note": "",
+"la": 38.97192,
+"lo": -95.21616
+},
+{
+"n": "Kansas River access",
+"town": "",
+"kind": "river",
+"ac": 0,
+"note": "",
+"la": 39.00032,
+"lo": -95.23882
+},
+{
+"n": "Kansas River access",
+"town": "",
+"kind": "river",
+"ac": 0,
+"note": "",
+"la": 39.11602,
+"lo": -94.61201
+},
+{
+"n": "Kansas River access",
+"town": "",
+"kind": "river",
+"ac": 0,
+"note": "",
+"la": 39.05069,
+"lo": -95.38756
+},
+{
+"n": "Kansas River access",
+"town": "",
+"kind": "river",
+"ac": 0,
+"note": "",
+"la": 38.9547,
+"lo": -95.09829
+},
+{
+"n": "Kansas River access",
+"town": "",
+"kind": "river",
+"ac": 0,
+"note": "",
+"la": 39.05048,
+"lo": -94.81666
+},
+{
+"n": "Kansas River access",
+"town": "",
+"kind": "river",
+"ac": 0,
+"note": "",
+"la": 39.09445,
+"lo": -94.71106
+},
+{
+"n": "Kansas River access",
+"town": "Belvue",
+"kind": "river",
+"ac": 0,
+"note": "",
+"la": 39.20291,
+"lo": -96.17556
+},
+{
+"n": "Kansas River access",
+"town": "Kaw State Park",
+"kind": "river",
+"ac": 0,
+"note": "",
+"la": 39.06898,
+"lo": -95.75344
+},
+{
+"n": "Kansas River access",
+"town": "Manhattan - Pillsbury Dr",
+"kind": "river",
+"ac": 0,
+"note": "",
+"la": 39.17416,
+"lo": -96.55295
+},
+{
+"n": "Kansas River access",
+"town": "Ogden Boat Ramp (Restroom)",
+"kind": "river",
+"ac": 0,
+"note": "",
+"la": 39.10516,
+"lo": -96.69612
+},
+{
+"n": "Kansas River access",
+"town": "Seward Ave",
+"kind": "river",
+"ac": 0,
+"note": "",
+"la": 39.06042,
+"lo": -95.59444
+},
+{
+"n": "Kansas River access",
+"town": "Topeka - Coffer Dam",
+"kind": "river",
+"ac": 0,
+"note": "",
+"la": 39.07418,
+"lo": -95.71607
+},
+{
+"n": "Kansas River access",
+"town": "Wamego",
+"kind": "river",
+"ac": 0,
+"note": "",
+"la": 39.19818,
+"lo": -96.30534
+},
+{
+"n": "Kechi Lake",
+"town": "",
+"kind": "town",
+"ac": 1,
+"note": "",
+"la": 37.80105,
+"lo": -97.27996
+},
+{
+"n": "Keith Sebelius (Norton) Reservoir",
+"town": "",
+"kind": "reservoir",
+"ac": 2300,
+"note": "",
+"la": 39.79524,
+"lo": -99.94668
+},
+{
+"n": "Keller Lake",
+"town": "St. Francis",
+"kind": "town",
+"ac": 3,
+"note": "",
+"la": 39.77989,
+"lo": -101.81028
+},
+{
+"n": "Kill Creek",
+"town": "",
+"kind": "town",
+"ac": 0,
+"note": "",
+"la": 38.91953,
+"lo": -94.97063
+},
+{
+"n": "Kill Creek",
+"town": "",
+"kind": "town",
+"ac": 0,
+"note": "",
+"la": 38.91349,
+"lo": -94.97096
+},
+{
+"n": "Kill Creek",
+"town": "",
+"kind": "town",
+"ac": 0,
+"note": "",
+"la": 38.91057,
+"lo": -94.9684
+},
+{
+"n": "Kill Creek Lake and Ponds",
+"town": "Johnson County",
+"kind": "town",
+"ac": 30,
+"note": "",
+"la": 38.91167,
+"lo": -94.97237
+},
+{
+"n": "Kill Creek Streamway",
+"town": "",
+"kind": "town",
+"ac": 0,
+"note": "",
+"la": 38.95623,
+"lo": -94.97596
+},
+{
+"n": "Kill Creek Streamway",
+"town": "",
+"kind": "town",
+"ac": 0,
+"note": "",
+"la": 38.95599,
+"lo": -94.97746
+},
+{
+"n": "King Lake",
+"town": "",
+"kind": "town",
+"ac": 9,
+"note": "",
+"la": 38.41867,
+"lo": -96.17312
+},
+{
+"n": "Kingman State Fishing Lake",
+"town": "",
+"kind": "state",
+"ac": 144,
+"note": "Invasive species here. Clean, drain and dry.",
+"la": 37.65635,
+"lo": -98.26117
+},
+{
+"n": "Kingston Lake",
+"town": "Overland Park",
+"kind": "town",
+"ac": 8,
+"note": "",
+"la": 38.84973,
+"lo": -94.6786
+},
+{
+"n": "Kiowa State Fishing Lake",
+"town": "",
+"kind": "state",
+"ac": 21,
+"note": "",
+"la": 37.6117,
+"lo": -99.30132
+},
+{
+"n": "Kirwin Reservoir",
+"town": "",
+"kind": "reservoir",
+"ac": 5000,
+"note": "",
+"la": 39.65603,
+"lo": -99.15092,
+"s": "kirwin"
+},
+{
+"n": "Knebler #1",
+"town": "Ark City",
+"kind": "town",
+"ac": 16,
+"note": "",
+"la": 37.07259,
+"lo": -97.02035
+},
+{
+"n": "Knebler #2",
+"town": "Ark City",
+"kind": "town",
+"ac": 5,
+"note": "",
+"la": 37.07129,
+"lo": -97.02426
+},
+{
+"n": "La Cygne Reservoir",
+"town": "",
+"kind": "reservoir",
+"ac": 2600,
+"note": "",
+"la": 38.36325,
+"lo": -94.65338
+},
+{
+"n": "Lake Afton",
+"town": "Sedgwick County",
+"kind": "town",
+"ac": 258,
+"note": "Invasive species here. Clean, drain and dry.",
+"la": 37.61091,
+"lo": -97.62716
+},
+{
+"n": "Lake Charles",
+"town": "Dodge City",
+"kind": "town",
+"ac": 1,
+"note": "",
+"la": 37.77524,
+"lo": -100.03921
+},
+{
+"n": "Lake Fort Scott",
+"town": "Fort Scott",
+"kind": "town",
+"ac": 350,
+"note": "",
+"la": 37.77963,
+"lo": -94.75709,
+"s": "lake-fort-scott"
+},
+{
+"n": "Lake George",
+"town": "Andover",
+"kind": "town",
+"ac": 3,
+"note": "",
+"la": 37.6911,
+"lo": -97.1199
+},
+{
+"n": "Lake Henry and Picnic Ponds",
+"town": "Clinton State Park",
+"kind": "pond",
+"ac": 4,
+"note": "",
+"la": 38.93679,
+"lo": -95.35557
+},
+{
+"n": "Lake Lenexa",
+"town": "Lenexa",
+"kind": "town",
+"ac": 30,
+"note": "",
+"la": 38.96575,
+"lo": -94.8382
+},
+{
+"n": "Lake Miola",
+"town": "Paola",
+"kind": "town",
+"ac": 220,
+"note": "",
+"la": 38.58791,
+"lo": -94.8438,
+"s": "miola"
+},
+{
+"n": "Lake Olathe",
+"town": "Olathe",
+"kind": "town",
+"ac": 172,
+"note": "",
+"la": 38.87719,
+"lo": -94.87203,
+"s": "new-olathe"
+},
+{
+"n": "Lake Shawnee",
+"town": "Shawnee County",
+"kind": "town",
+"ac": 416,
+"note": "Invasive species here. Clean, drain and dry.",
+"la": 39.00834,
+"lo": -95.62654,
+"s": "lake-shawnee"
+},
+{
+"n": "Lake Wabaunsee",
+"town": "Eskridge",
+"kind": "fee",
+"ac": 214,
+"note": "The town or county charges to fish here. Invasive species here. Clean, drain and dry.",
+"la": 38.86394,
+"lo": -96.19353,
+"s": "wabaunsee-county"
+},
+{
+"n": "Lakeside",
+"town": "Pittsburg",
+"kind": "town",
+"ac": 4,
+"note": "",
+"la": 37.40285,
+"lo": -94.71345
+},
+{
+"n": "Lakeside Park",
+"town": "",
+"kind": "town",
+"ac": 5,
+"note": "",
+"la": 38.37378,
+"lo": -97.65078
+},
+{
+"n": "Lakewood Lake",
+"town": "Salina",
+"kind": "town",
+"ac": 6,
+"note": "",
+"la": 38.84668,
+"lo": -97.58811
+},
+{
+"n": "Larned City Pond",
+"town": "",
+"kind": "town",
+"ac": 2,
+"note": "",
+"la": 38.17177,
+"lo": -99.103
+},
+{
+"n": "LeClere Lake",
+"town": "Coffeyville",
+"kind": "town",
+"ac": 7,
+"note": "",
+"la": 37.05287,
+"lo": -95.64075
+},
+{
+"n": "Leavenworth State Fishing Lake",
+"town": "",
+"kind": "state",
+"ac": 160,
+"note": "",
+"la": 39.12417,
+"lo": -95.15164,
+"s": "leavenworth-county-sfl"
+},
+{
+"n": "Lebo City Lake",
+"town": "",
+"kind": "town",
+"ac": 70,
+"note": "Invasive species here. Clean, drain and dry.",
+"la": 38.42491,
+"lo": -95.8885
+},
+{
+"n": "Lebo Kids Pond",
+"town": "",
+"kind": "fee",
+"ac": 2,
+"note": "The town or county charges to fish here.",
+"la": 38.41491,
+"lo": -95.87189
+},
+{
+"n": "Lenora City Lake",
+"town": "",
+"kind": "town",
+"ac": 42,
+"note": "",
+"la": 39.60304,
+"lo": -99.96584
+},
+{
+"n": "Lewis/Young Park Lake",
+"town": "Louisburg",
+"kind": "town",
+"ac": 2,
+"note": "",
+"la": 38.64739,
+"lo": -94.70516
+},
+{
+"n": "Lexington Lake",
+"town": "",
+"kind": "town",
+"ac": 0,
+"note": "Johnson County Permit Required.",
+"la": 38.96821,
+"lo": -95.00844
+},
+{
+"n": "Lexington Lake",
+"town": "",
+"kind": "town",
+"ac": 0,
+"note": "",
+"la": 38.96525,
+"lo": -95.00941
+},
+{
+"n": "Lexington Lake",
+"town": "",
+"kind": "town",
+"ac": 0,
+"note": "",
+"la": 38.9642,
+"lo": -95.00576
+},
+{
+"n": "Lincoln County Lake",
+"town": "",
+"kind": "town",
+"ac": 0,
+"note": "",
+"la": 39.02895,
+"lo": -98.15166
+},
+{
+"n": "Lincoln Park Lake",
+"town": "Pittsburg",
+"kind": "town",
+"ac": 1,
+"note": "",
+"la": 37.4181,
+"lo": -94.71597
+},
+{
+"n": "Linn County Critzer Reservoir",
+"town": "",
+"kind": "town",
+"ac": 220,
+"note": "",
+"la": 38.14946,
+"lo": -94.92747
+},
+{
+"n": "Linn County Strip Pits",
+"town": "",
+"kind": "town",
+"ac": 1,
+"note": "",
+"la": 38.0813,
+"lo": -94.68444
+},
+{
+"n": "Little Lake",
+"town": "Horton",
+"kind": "town",
+"ac": 10,
+"note": "",
+"la": 39.66907,
+"lo": -95.519
+},
+{
+"n": "Logan City Lake",
+"town": "",
+"kind": "town",
+"ac": 25,
+"note": "",
+"la": 39.62781,
+"lo": -99.58053
+},
+{
+"n": "Logan State Fishing Lake",
+"town": "",
+"kind": "state",
+"ac": 60,
+"note": "Periodically Dry.",
+"la": 38.93378,
+"lo": -101.23671
+},
+{
+"n": "Lone Star Lake",
+"town": "Douglas County",
+"kind": "town",
+"ac": 195,
+"note": "Invasive species here. Clean, drain and dry.",
+"la": 38.83589,
+"lo": -95.38005,
+"s": "lone-star"
+},
+{
+"n": "Louisburg City Lake",
+"town": "",
+"kind": "town",
+"ac": 23,
+"note": "",
+"la": 38.60786,
+"lo": -94.67306
+},
+{
+"n": "Lovewell Reservoir",
+"town": "",
+"kind": "reservoir",
+"ac": 2986,
+"note": "",
+"la": 39.89033,
+"lo": -98.05016,
+"s": "lovewell"
+},
+{
+"n": "Lyon State Fishing Lake",
+"town": "",
+"kind": "state",
+"ac": 135,
+"note": "",
+"la": 38.54462,
+"lo": -96.06088
+},
+{
+"n": "Madison City Lake",
+"town": "",
+"kind": "town",
+"ac": 114,
+"note": "",
+"la": 38.10578,
+"lo": -96.14999,
+"s": "madison-city"
+},
+{
+"n": "Mahaffie Farmstead Pond",
+"town": "Olathe",
+"kind": "town",
+"ac": 1,
+"note": "",
+"la": 38.89312,
+"lo": -94.80354
+},
+{
+"n": "Marais Des Cygnes River access",
+"town": "",
+"kind": "river",
+"ac": 0,
+"note": "",
+"la": 38.24903,
+"lo": -94.68708
+},
+{
+"n": "Marais Des Cygnes River access",
+"town": "",
+"kind": "river",
+"ac": 0,
+"note": "",
+"la": 38.50637,
+"lo": -94.93203
+},
+{
+"n": "Marais des Cygnes Wildlife Area",
+"town": "",
+"kind": "pond",
+"ac": 1967,
+"note": "",
+"la": 38.25732,
+"lo": -94.71033
+},
+{
+"n": "Marion County Lake",
+"town": "",
+"kind": "town",
+"ac": 153,
+"note": "Invasive species here. Clean, drain and dry.",
+"la": 38.31839,
+"lo": -96.98714
+},
+{
+"n": "Marion Reservoir",
+"town": "",
+"kind": "reservoir",
+"ac": 6160,
+"note": "Invasive species here. Clean, drain and dry.",
+"la": 38.39061,
+"lo": -97.10881,
+"s": "marion"
+},
+{
+"n": "Marmaton River access",
+"town": "",
+"kind": "river",
+"ac": 0,
+"note": "Access via Rock Creek Lake Road for foot or small boats/hand launch boats. Water level varies. Parking.",
+"la": 37.81699,
+"lo": -94.75705
+},
+{
+"n": "Marmaton River access",
+"town": "",
+"kind": "river",
+"ac": 0,
+"note": "Gunn Park Boat Ramp. Small boats only. Water level varies. Common fish species: White crappie, channel catfish, bluegill, green sunfish, largemouth bass, flathead catfish, carp, drum.",
+"la": 37.82736,
+"lo": -94.72695
+},
+{
+"n": "Marmaton River access",
+"town": "",
+"kind": "river",
+"ac": 0,
+"note": "Gunn Park Dam - Shoreline angling on east side of the dam.",
+"la": 37.82832,
+"lo": -94.72709
+},
+{
+"n": "Marquette Eisenhower Pond",
+"town": "",
+"kind": "town",
+"ac": 1,
+"note": "",
+"la": 38.55814,
+"lo": -97.83977
+},
+{
+"n": "Mary's Lake",
+"town": "Lawrence",
+"kind": "town",
+"ac": 6,
+"note": "",
+"la": 38.9294,
+"lo": -95.2163
+},
+{
+"n": "McLaughlin Pond",
+"town": "Valley Center",
+"kind": "town",
+"ac": 3,
+"note": "",
+"la": 37.84177,
+"lo": -97.36729
+},
+{
+"n": "McPherson State Fishing Lake",
+"town": "",
+"kind": "state",
+"ac": 46,
+"note": "",
+"la": 38.47997,
+"lo": -97.46955
+},
+{
+"n": "Meade State Fishing Lake",
+"town": "",
+"kind": "state",
+"ac": 80,
+"note": "",
+"la": 37.16681,
+"lo": -100.43455
+},
+{
+"n": "Meadowbrook",
+"town": "",
+"kind": "town",
+"ac": 0,
+"note": "",
+"la": 38.96044,
+"lo": -94.64479
+},
+{
+"n": "Meadowbrook",
+"town": "",
+"kind": "town",
+"ac": 0,
+"note": "",
+"la": 38.9581,
+"lo": -94.64234
+},
+{
+"n": "Meadowbrook",
+"town": "",
+"kind": "town",
+"ac": 0,
+"note": "",
+"la": 38.95906,
+"lo": -94.64391
+},
+{
+"n": "Melvern Reservoir",
+"town": "",
+"kind": "reservoir",
+"ac": 7000,
+"note": "Invasive species here. Clean, drain and dry.",
+"la": 38.50757,
+"lo": -95.73524,
+"s": "melvern"
+},
+{
+"n": "Melvern River Pond",
+"town": "",
+"kind": "pond",
+"ac": 90,
+"note": "Invasive species here. Clean, drain and dry.",
+"la": 38.51804,
+"lo": -95.702
+},
+{
+"n": "Merritt and Smith Lakes",
+"town": "",
+"kind": "pond",
+"ac": 10,
+"note": "",
+"la": 39.34729,
+"lo": -94.9197
+},
+{
+"n": "Miami State Fishing Lake",
+"town": "",
+"kind": "state",
+"ac": 101,
+"note": "",
+"la": 38.42054,
+"lo": -94.79278
+},
+{
+"n": "Middle Creek State Fishing Lake",
+"town": "",
+"kind": "state",
+"ac": 280,
+"note": "",
+"la": 38.50644,
+"lo": -94.6789,
+"s": "louisburg-sfl"
+},
+{
+"n": "Milford Hatchery Supply Pond",
+"town": "",
+"kind": "pond",
+"ac": 100,
+"note": "",
+"la": 39.07926,
+"lo": -96.88497
+},
+{
+"n": "Milford Reservoir",
+"town": "",
+"kind": "reservoir",
+"ac": 16020,
+"note": "Invasive species here. Clean, drain and dry.",
+"la": 39.14115,
+"lo": -96.91762,
+"s": "milford"
+},
+{
+"n": "Milford State Park Pond",
+"town": "",
+"kind": "pond",
+"ac": 2,
+"note": "",
+"la": 39.09986,
+"lo": -96.90005
+},
+{
+"n": "Mill Creek Streamway",
+"town": "",
+"kind": "town",
+"ac": 0,
+"note": "",
+"la": 38.985,
+"lo": -94.81427
+},
+{
+"n": "Mined Land Wildlife Area",
+"town": "",
+"kind": "pond",
+"ac": 1500,
+"note": "Multiple Locations. Invasive species here. Clean, drain and dry.",
+"la": 37.27408,
+"lo": -94.93159
+},
+{
+"n": "Mission Lake",
+"town": "Horton",
+"kind": "town",
+"ac": 125,
+"note": "",
+"la": 39.68006,
+"lo": -95.51787
+},
+{
+"n": "Missouri River access",
+"town": "",
+"kind": "river",
+"ac": 0,
+"note": "",
+"la": 39.56561,
+"lo": -95.11224
+},
+{
+"n": "Missouri River access",
+"town": "",
+"kind": "river",
+"ac": 0,
+"note": "",
+"la": 39.329,
+"lo": -94.91022
+},
+{
+"n": "Mize Lake",
+"town": "Lenexa",
+"kind": "town",
+"ac": 5,
+"note": "",
+"la": 38.95415,
+"lo": -94.87626
+},
+{
+"n": "Moline New City Lake",
+"town": "",
+"kind": "town",
+"ac": 185,
+"note": "",
+"la": 37.38829,
+"lo": -96.31785,
+"s": "moline-reservoir"
+},
+{
+"n": "Moline Old City Lake (South)",
+"town": "",
+"kind": "town",
+"ac": 65,
+"note": "",
+"la": 37.35068,
+"lo": -96.34209
+},
+{
+"n": "Montgomery State Fishing Lake",
+"town": "",
+"kind": "state",
+"ac": 105,
+"note": "",
+"la": 37.1632,
+"lo": -95.69206
+},
+{
+"n": "Monticello Springs Lake",
+"town": "Shawnee",
+"kind": "town",
+"ac": 2,
+"note": "",
+"la": 38.9845,
+"lo": -94.84558
+},
+{
+"n": "Mound City Lake",
+"town": "",
+"kind": "town",
+"ac": 148,
+"note": "",
+"la": 38.12296,
+"lo": -94.89139
+},
+{
+"n": "Mulberry Park Lake",
+"town": "",
+"kind": "town",
+"ac": 3,
+"note": "",
+"la": 37.5635,
+"lo": -94.6188
+},
+{
+"n": "Nebo State Fishing Lake",
+"town": "",
+"kind": "state",
+"ac": 38,
+"note": "",
+"la": 39.447,
+"lo": -95.59753
+},
+{
+"n": "Nemaha State Fishing Lake",
+"town": "",
+"kind": "state",
+"ac": 18,
+"note": "",
+"la": 39.77199,
+"lo": -96.03136
+},
+{
+"n": "Neosho River access",
+"town": "",
+"kind": "river",
+"ac": 0,
+"note": "",
+"la": 38.31033,
+"lo": -95.94873
+},
+{
+"n": "Neosho River access",
+"town": "",
+"kind": "river",
+"ac": 0,
+"note": "",
+"la": 38.20386,
+"lo": -95.73024
+},
+{
+"n": "Neosho River access",
+"town": "",
+"kind": "river",
+"ac": 0,
+"note": "",
+"la": 38.2357,
+"lo": -95.76175
+},
+{
+"n": "Neosho River access",
+"town": "",
+"kind": "river",
+"ac": 0,
+"note": "",
+"la": 37.73253,
+"lo": -95.45918
+},
+{
+"n": "Neosho River access",
+"town": "",
+"kind": "river",
+"ac": 0,
+"note": "",
+"la": 37.92141,
+"lo": -95.42741
+},
+{
+"n": "Neosho River access",
+"town": "",
+"kind": "river",
+"ac": 0,
+"note": "",
+"la": 38.0084,
+"lo": -95.55335
+},
+{
+"n": "Neosho River access",
+"town": "",
+"kind": "river",
+"ac": 0,
+"note": "",
+"la": 37.03614,
+"lo": -95.08145
+},
+{
+"n": "Neosho River access",
+"town": "",
+"kind": "river",
+"ac": 0,
+"note": "",
+"la": 37.17667,
+"lo": -95.10309
+},
+{
+"n": "Neosho River access",
+"town": "Humboldt",
+"kind": "river",
+"ac": 0,
+"note": "",
+"la": 37.81072,
+"lo": -95.44917
+},
+{
+"n": "Neosho State Fishing Lake",
+"town": "",
+"kind": "state",
+"ac": 92,
+"note": "",
+"la": 37.42394,
+"lo": -95.19948
+},
+{
+"n": "Neosho Wildlife Area",
+"town": "",
+"kind": "pond",
+"ac": 800,
+"note": "",
+"la": 37.48691,
+"lo": -95.1316
+},
+{
+"n": "New Strawn City Lake",
+"town": "",
+"kind": "fee",
+"ac": 3,
+"note": "The town or county charges to fish here.",
+"la": 38.26097,
+"lo": -95.74351
+},
+{
+"n": "North Park Lake",
+"town": "Bonner Springs",
+"kind": "town",
+"ac": 3,
+"note": "",
+"la": 39.076,
+"lo": -94.89238
+},
+{
+"n": "North Pond",
+"town": "Hutchinson",
+"kind": "town",
+"ac": 2,
+"note": "",
+"la": 38.09655,
+"lo": -97.87764
+},
+{
+"n": "Oaklawn Idlewild Pond",
+"town": "",
+"kind": "town",
+"ac": 0,
+"note": "",
+"la": 37.59921,
+"lo": -97.3028
+},
+{
+"n": "Ogden City Lake",
+"town": "",
+"kind": "town",
+"ac": 24,
+"note": "",
+"la": 39.1004,
+"lo": -96.70826
+},
+{
+"n": "Olathe E HS Pond",
+"town": "Olathe",
+"kind": "town",
+"ac": 1,
+"note": "",
+"la": 38.89772,
+"lo": -94.75478
+},
+{
+"n": "Olpe City Lake",
+"town": "",
+"kind": "town",
+"ac": 90,
+"note": "",
+"la": 38.25016,
+"lo": -96.18424
+},
+{
+"n": "Olpe Kids Pond",
+"town": "",
+"kind": "town",
+"ac": 1,
+"note": "",
+"la": 38.26416,
+"lo": -96.16755
+},
+{
+"n": "One Hundred and Ten Mile Creek access",
+"town": "",
+"kind": "river",
+"ac": 0,
+"note": "",
+"la": 38.75337,
+"lo": -95.67567
+},
+{
+"n": "Oregon Trail Park Pond",
+"town": "Lawrence",
+"kind": "town",
+"ac": 2,
+"note": "",
+"la": 38.97828,
+"lo": -95.3238
+},
+{
+"n": "Oregon Trail Pond",
+"town": "Olathe",
+"kind": "town",
+"ac": 2,
+"note": "",
+"la": 38.86582,
+"lo": -94.84554
+},
+{
+"n": "Osage City Lake",
+"town": "",
+"kind": "town",
+"ac": 49,
+"note": "",
+"la": 38.61753,
+"lo": -95.83272
+},
+{
+"n": "Osage Kids Fishing Pond",
+"town": "",
+"kind": "town",
+"ac": 1,
+"note": "",
+"la": 38.63519,
+"lo": -95.81603
+},
+{
+"n": "Osage State Fishing Lake",
+"town": "",
+"kind": "state",
+"ac": 140,
+"note": "",
+"la": 38.76478,
+"lo": -95.67138
+},
+{
+"n": "Osawatomie City Lake",
+"town": "",
+"kind": "town",
+"ac": 21,
+"note": "",
+"la": 38.52717,
+"lo": -94.99295
+},
+{
+"n": "Ottawa State Fishing Lake",
+"town": "",
+"kind": "state",
+"ac": 138,
+"note": "Invasive species here. Clean, drain and dry.",
+"la": 39.10749,
+"lo": -97.57059
+},
+{
+"n": "Overbrook City Lake",
+"town": "",
+"kind": "town",
+"ac": 0,
+"note": "",
+"la": 38.78051,
+"lo": -95.54918
+},
+{
+"n": "Overbrook Kids Pond",
+"town": "",
+"kind": "town",
+"ac": 0,
+"note": "",
+"la": 38.77793,
+"lo": -95.54896
+},
+{
+"n": "Pack Park Pond",
+"town": "Moundridge",
+"kind": "town",
+"ac": 2,
+"note": "",
+"la": 38.21319,
+"lo": -97.52665
+},
+{
+"n": "Park Pond (Bonner Lake)",
+"town": "Wyandotte County",
+"kind": "town",
+"ac": 7,
+"note": "See local regulations.",
+"la": 39.11057,
+"lo": -94.87063
+},
+{
+"n": "Parker City Lake",
+"town": "",
+"kind": "town",
+"ac": 7,
+"note": "",
+"la": 38.31837,
+"lo": -94.9994
+},
+{
+"n": "Parsons City Lake",
+"town": "",
+"kind": "town",
+"ac": 980,
+"note": "",
+"la": 37.40837,
+"lo": -95.34117,
+"s": "parsons"
+},
+{
+"n": "Pat Dawson Billings NandS Lakes",
+"town": "Lawrence",
+"kind": "town",
+"ac": 10,
+"note": "",
+"la": 38.93222,
+"lo": -95.29026
+},
+{
+"n": "Perry Reservoir",
+"town": "",
+"kind": "reservoir",
+"ac": 11600,
+"note": "Invasive species here. Clean, drain and dry.",
+"la": 39.13982,
+"lo": -95.45871,
+"s": "perry"
+},
+{
+"n": "Perry Wildlife Area Pond",
+"town": "134th St",
+"kind": "pond",
+"ac": 1,
+"note": "",
+"la": 39.2895,
+"lo": -95.46425
+},
+{
+"n": "Perry Wildlife Area Pond",
+"town": "Edwards",
+"kind": "town",
+"ac": 0,
+"note": "",
+"la": 39.36962,
+"lo": -95.49712
+},
+{
+"n": "Perry Wildlife Area Pond",
+"town": "Ellis",
+"kind": "pond",
+"ac": 1,
+"note": "",
+"la": 39.38782,
+"lo": -95.49093
+},
+{
+"n": "Perry Wildlife Area Pond",
+"town": "Geary",
+"kind": "pond",
+"ac": 2,
+"note": "",
+"la": 39.30846,
+"lo": -95.45021
+},
+{
+"n": "Perry Wildlife Area Pond",
+"town": "Hwy 16",
+"kind": "town",
+"ac": 0,
+"note": "",
+"la": 39.35028,
+"lo": -95.48794
+},
+{
+"n": "Peter Pan Park Ponds",
+"town": "Emporia",
+"kind": "town",
+"ac": 3,
+"note": "",
+"la": 38.39424,
+"lo": -96.18819
+},
+{
+"n": "Pierson Park Lake",
+"town": "Wyandotte County",
+"kind": "fee",
+"ac": 12,
+"note": "The town or county charges to fish here. See local regulations.",
+"la": 39.06639,
+"lo": -94.71162
+},
+{
+"n": "Plainville City Lake",
+"town": "",
+"kind": "town",
+"ac": 200,
+"note": "",
+"la": 39.22485,
+"lo": -99.31835
+},
+{
+"n": "Pleasanton City Lake, East",
+"town": "",
+"kind": "town",
+"ac": 127,
+"note": "",
+"la": 38.19496,
+"lo": -94.68779,
+"s": "pleasanton-reservoir"
+},
+{
+"n": "Pleasanton City Lake, Old",
+"town": "",
+"kind": "town",
+"ac": 11,
+"note": "",
+"la": 38.17334,
+"lo": -94.7242
+},
+{
+"n": "Pleasanton City Lake, West",
+"town": "",
+"kind": "town",
+"ac": 32,
+"note": "",
+"la": 38.17399,
+"lo": -94.7303
+},
+{
+"n": "Poling Park Lake",
+"town": "Benton",
+"kind": "town",
+"ac": 2,
+"note": "",
+"la": 37.79492,
+"lo": -97.11303
+},
+{
+"n": "Polk Daniels Lake",
+"town": "Howard",
+"kind": "town",
+"ac": 69,
+"note": "",
+"la": 37.4624,
+"lo": -96.22766,
+"s": "polk-daniels-elk-county-sfl"
+},
+{
+"n": "Pomona Reservoir",
+"town": "",
+"kind": "reservoir",
+"ac": 4000,
+"note": "",
+"la": 38.65887,
+"lo": -95.56804,
+"s": "pomona"
+},
+{
+"n": "Pony Creek Lake",
+"town": "Sabetha",
+"kind": "town",
+"ac": 171,
+"note": "",
+"la": 39.9436,
+"lo": -95.78166,
+"s": "pony-creek"
+},
+{
+"n": "Pottawatomie County Cross Creek Lake",
+"town": "",
+"kind": "town",
+"ac": 49,
+"note": "",
+"la": 39.41015,
+"lo": -96.09039
+},
+{
+"n": "Pottawatomie State Fishing Lake #1",
+"town": "",
+"kind": "state",
+"ac": 24,
+"note": "",
+"la": 39.46968,
+"lo": -96.40845
+},
+{
+"n": "Pottawatomie State Fishing Lake #2",
+"town": "",
+"kind": "state",
+"ac": 75,
+"note": "",
+"la": 39.22925,
+"lo": -96.52598
+},
+{
+"n": "Prairie Center Park Pond",
+"town": "Olathe",
+"kind": "town",
+"ac": 1,
+"note": "",
+"la": 38.89286,
+"lo": -94.84838
+},
+{
+"n": "Prairie Center Pond",
+"town": "Olathe",
+"kind": "town",
+"ac": 5,
+"note": "",
+"la": 38.87928,
+"lo": -94.89594
+},
+{
+"n": "Prairie Golf Course Pond South",
+"town": "",
+"kind": "town",
+"ac": 0,
+"note": "",
+"la": 37.77936,
+"lo": -98.03188
+},
+{
+"n": "Prairie Lake",
+"town": "Holton",
+"kind": "town",
+"ac": 78,
+"note": "",
+"la": 39.48855,
+"lo": -95.68833
+},
+{
+"n": "Pratt County Lake",
+"town": "",
+"kind": "town",
+"ac": 51,
+"note": "",
+"la": 37.62903,
+"lo": -98.681
+},
+{
+"n": "Pretty Prairie Golf Course Pond Middle",
+"town": "",
+"kind": "town",
+"ac": 0,
+"note": "",
+"la": 37.78003,
+"lo": -98.03269
+},
+{
+"n": "Pretty Prairie Golf Course Pond North",
+"town": "",
+"kind": "town",
+"ac": 0,
+"note": "",
+"la": 37.78211,
+"lo": -98.03613
+},
+{
+"n": "Rainbow Valley",
+"town": "Derby",
+"kind": "town",
+"ac": 2,
+"note": "",
+"la": 37.55841,
+"lo": -97.25
+},
+{
+"n": "Regency Park Lake",
+"town": "Overland Park",
+"kind": "town",
+"ac": 3,
+"note": "",
+"la": 38.85919,
+"lo": -94.66082
+},
+{
+"n": "Renwick USD 267 Pond",
+"town": "Andale",
+"kind": "town",
+"ac": 0,
+"note": "",
+"la": 37.7973,
+"lo": -97.63905
+},
+{
+"n": "Republican River access",
+"town": "",
+"kind": "river",
+"ac": 0,
+"note": "",
+"la": 39.26667,
+"lo": -97.01216
+},
+{
+"n": "Republican River access",
+"town": "Access to Kansas River from Republican.",
+"kind": "river",
+"ac": 0,
+"note": "",
+"la": 39.06067,
+"lo": -96.80281
+},
+{
+"n": "Resurrection Pond",
+"town": "Lenexa",
+"kind": "town",
+"ac": 2,
+"note": "",
+"la": 38.97593,
+"lo": -94.73003
+},
+{
+"n": "Richmond City Lake",
+"town": "",
+"kind": "town",
+"ac": 21,
+"note": "",
+"la": 38.39373,
+"lo": -95.22401
+},
+{
+"n": "Riggs Lake",
+"town": "Haysville",
+"kind": "town",
+"ac": 1,
+"note": "",
+"la": 37.56829,
+"lo": -97.36209
+},
+{
+"n": "River Trail",
+"town": "Melvern",
+"kind": "pond",
+"ac": 0,
+"note": "",
+"la": 38.51314,
+"lo": -95.63491
+},
+{
+"n": "Rock Creek Lake",
+"town": "Fort Scott",
+"kind": "town",
+"ac": 75,
+"note": "",
+"la": 37.80875,
+"lo": -94.75359,
+"s": "rock-creek"
+},
+{
+"n": "Rocky Ford access",
+"town": "",
+"kind": "river",
+"ac": 0,
+"note": "",
+"la": 39.2394,
+"lo": -96.58714
+},
+{
+"n": "Rocky Pond",
+"town": "Belleville",
+"kind": "town",
+"ac": 27,
+"note": "Periodically Dry.",
+"la": 39.82959,
+"lo": -97.6194
+},
+{
+"n": "Rooks State Fishing Lake",
+"town": "",
+"kind": "state",
+"ac": 67,
+"note": "Periodically Dry.",
+"la": 39.4014,
+"lo": -99.31815
+},
+{
+"n": "Rose Hill School Street Pond",
+"town": "",
+"kind": "town",
+"ac": 9,
+"note": "",
+"la": 37.55413,
+"lo": -97.12714
+},
+{
+"n": "Rose's Pond",
+"town": "Lenexa",
+"kind": "town",
+"ac": 2,
+"note": "",
+"la": 38.96943,
+"lo": -94.75821
+},
+{
+"n": "Sabetha City Lake",
+"town": "",
+"kind": "town",
+"ac": 100,
+"note": "",
+"la": 39.90726,
+"lo": -95.90007
+},
+{
+"n": "Saline River access",
+"town": "",
+"kind": "river",
+"ac": 0,
+"note": "",
+"la": 38.96473,
+"lo": -98.67673
+},
+{
+"n": "Saline State Fishing Lake",
+"town": "",
+"kind": "state",
+"ac": 38,
+"note": "Periodically Dry.",
+"la": 38.90214,
+"lo": -97.6559
+},
+{
+"n": "Sam's Pond",
+"town": "Syracuse",
+"kind": "town",
+"ac": 50,
+"note": "",
+"la": 37.96311,
+"lo": -101.76038
+},
+{
+"n": "Sand Creek",
+"town": "Newton",
+"kind": "town",
+"ac": 20,
+"note": "",
+"la": 38.04306,
+"lo": -97.35556
+},
+{
+"n": "Sandra Shaw Pond",
+"town": "Lawrence",
+"kind": "town",
+"ac": 3,
+"note": "",
+"la": 38.98233,
+"lo": -95.24658
+},
+{
+"n": "Sandsage Bison Range and Reserve Pond",
+"town": "",
+"kind": "pond",
+"ac": 5,
+"note": "Periodically Dry.",
+"la": 37.95579,
+"lo": -100.89134
+},
+{
+"n": "Scott State Fishing Lake",
+"town": "",
+"kind": "state",
+"ac": 115,
+"note": "Invasive species here. Clean, drain and dry.",
+"la": 38.68957,
+"lo": -100.92336
+},
+{
+"n": "Sedan New City Lake (South)",
+"town": "",
+"kind": "town",
+"ac": 70,
+"note": "",
+"la": 37.15121,
+"lo": -96.2087,
+"s": "sedan-city-south"
+},
+{
+"n": "Sedan Old City Lake (North)",
+"town": "",
+"kind": "town",
+"ac": 55,
+"note": "",
+"la": 37.17307,
+"lo": -96.21722
+},
+{
+"n": "Sedgwick County Park Lakes",
+"town": "Wichita",
+"kind": "town",
+"ac": 63,
+"note": "Multiple Impoundments. Invasive species here. Clean, drain and dry.",
+"la": 37.71704,
+"lo": -97.4172
+},
+{
+"n": "Sedgwick North Pond",
+"town": "",
+"kind": "town",
+"ac": 0,
+"note": "",
+"la": 37.91638,
+"lo": -97.41285
+},
+{
+"n": "Sedgwick South Pond",
+"town": "",
+"kind": "town",
+"ac": 0,
+"note": "",
+"la": 37.91527,
+"lo": -97.41392
+},
+{
+"n": "Settler's Park Pond",
+"town": "Olathe",
+"kind": "town",
+"ac": 2,
+"note": "",
+"la": 38.91519,
+"lo": -94.81413
+},
+{
+"n": "Severy City Lake",
+"town": "",
+"kind": "town",
+"ac": 10,
+"note": "",
+"la": 37.6215,
+"lo": -96.17315,
+"s": "severy-city"
+},
+{
+"n": "Shawnee Jr.",
+"town": "Shawnee County",
+"kind": "town",
+"ac": 2,
+"note": "",
+"la": 38.99833,
+"lo": -95.63578
+},
+{
+"n": "Shawnee Mission",
+"town": "",
+"kind": "town",
+"ac": 0,
+"note": "",
+"la": 38.98649,
+"lo": -94.78808
+},
+{
+"n": "Shawnee Mission",
+"town": "",
+"kind": "town",
+"ac": 0,
+"note": "",
+"la": 38.99029,
+"lo": -94.79948
+},
+{
+"n": "Shawnee Mission",
+"town": "",
+"kind": "town",
+"ac": 0,
+"note": "",
+"la": 38.98277,
+"lo": -94.79356
+},
+{
+"n": "Shawnee Mission",
+"town": "",
+"kind": "town",
+"ac": 0,
+"note": "",
+"la": 38.98283,
+"lo": -94.795
+},
+{
+"n": "Shawnee Mission Lake",
+"town": "Johnson County",
+"kind": "town",
+"ac": 121,
+"note": "",
+"la": 38.9844,
+"lo": -94.80342
+},
+{
+"n": "Shawnee State Fishing Lake",
+"town": "",
+"kind": "state",
+"ac": 135,
+"note": "",
+"la": 39.2036,
+"lo": -95.80448
+},
+{
+"n": "Sheridan State Fishing Lake",
+"town": "",
+"kind": "state",
+"ac": 67,
+"note": "Invasive species here. Clean, drain and dry.",
+"la": 39.35952,
+"lo": -100.22859
+},
+{
+"n": "Shoal Creek access",
+"town": "",
+"kind": "river",
+"ac": 0,
+"note": "",
+"la": 37.04228,
+"lo": -94.64252
+},
+{
+"n": "Smoky Gardens",
+"town": "Sherman",
+"kind": "town",
+"ac": 11,
+"note": "Periodically Dry.",
+"la": 39.18755,
+"lo": -101.75678
+},
+{
+"n": "Smoky Hill River access",
+"town": "",
+"kind": "river",
+"ac": 0,
+"note": "",
+"la": 38.82695,
+"lo": -97.58642
+},
+{
+"n": "Solomon River access",
+"town": "",
+"kind": "river",
+"ac": 0,
+"note": "",
+"la": 39.12102,
+"lo": -97.71208
+},
+{
+"n": "South Fork Ninnescah River access",
+"town": "",
+"kind": "river",
+"ac": 0,
+"note": "",
+"la": 37.63344,
+"lo": -98.73216
+},
+{
+"n": "South Lake",
+"town": "Overland Park",
+"kind": "town",
+"ac": 5,
+"note": "",
+"la": 38.97218,
+"lo": -94.67361
+},
+{
+"n": "South Lake",
+"town": "Wichita",
+"kind": "town",
+"ac": 17,
+"note": "",
+"la": 37.59527,
+"lo": -97.3571
+},
+{
+"n": "Spring Creek Lake",
+"town": "Baldwin",
+"kind": "town",
+"ac": 7,
+"note": "",
+"la": 38.7541,
+"lo": -95.1623
+},
+{
+"n": "Spring Hill City Lake",
+"town": "",
+"kind": "town",
+"ac": 38,
+"note": "",
+"la": 38.76002,
+"lo": -94.84121
+},
+{
+"n": "Spring Lake Ponds",
+"town": "Newton",
+"kind": "town",
+"ac": 7,
+"note": "See local regulations.",
+"la": 38.01626,
+"lo": -97.34945
+},
+{
+"n": "Spring River access",
+"town": "",
+"kind": "river",
+"ac": 0,
+"note": "",
+"la": 37.05831,
+"lo": -94.70259
+},
+{
+"n": "St. Francis Sand Pits",
+"town": "",
+"kind": "pond",
+"ac": 5,
+"note": "",
+"la": 39.74028,
+"lo": -101.868
+},
+{
+"n": "Stagecoach Park Pond",
+"town": "Olathe",
+"kind": "town",
+"ac": 5,
+"note": "",
+"la": 38.88876,
+"lo": -94.79871
+},
+{
+"n": "Sterling City Lake",
+"town": "",
+"kind": "town",
+"ac": 10,
+"note": "",
+"la": 38.20349,
+"lo": -98.20235
+},
+{
+"n": "Stoll Park Lake",
+"town": "Johnson County",
+"kind": "town",
+"ac": 2,
+"note": "",
+"la": 38.91683,
+"lo": -94.72906
+},
+{
+"n": "Stone Creek",
+"town": "Derby",
+"kind": "town",
+"ac": 2,
+"note": "",
+"la": 37.57868,
+"lo": -97.26407
+},
+{
+"n": "Stone Park Lake",
+"town": "Great Bend",
+"kind": "town",
+"ac": 50,
+"note": "",
+"la": 38.35235,
+"lo": -98.77174
+},
+{
+"n": "Summercrest Lake",
+"town": "Overland Park",
+"kind": "town",
+"ac": 1,
+"note": "",
+"la": 38.92572,
+"lo": -94.67178
+},
+{
+"n": "Sunfield Pond",
+"town": "North Newton",
+"kind": "town",
+"ac": 2,
+"note": "See local regulations.",
+"la": 38.0747,
+"lo": -97.35439
+},
+{
+"n": "Sunflower Nature",
+"town": "",
+"kind": "town",
+"ac": 0,
+"note": "",
+"la": 38.94109,
+"lo": -95.0153
+},
+{
+"n": "Talbott Lake",
+"town": "",
+"kind": "town",
+"ac": 0,
+"note": "",
+"la": 38.07845,
+"lo": -97.92978
+},
+{
+"n": "Tanko",
+"town": "Cherryvale",
+"kind": "town",
+"ac": 11,
+"note": "",
+"la": 37.259,
+"lo": -95.55238
+},
+{
+"n": "Thayer City Lake",
+"town": "",
+"kind": "town",
+"ac": 30,
+"note": "",
+"la": 37.48263,
+"lo": -95.48539
+},
+{
+"n": "Thayer City Lake, New",
+"town": "",
+"kind": "town",
+"ac": 45,
+"note": "",
+"la": 37.4821,
+"lo": -95.4968
+},
+{
+"n": "Tolen Creek Pond",
+"town": "Parsons",
+"kind": "town",
+"ac": 5,
+"note": "See local regulations.",
+"la": 37.36344,
+"lo": -95.25437
+},
+{
+"n": "Tomahawk Parkway Lakes",
+"town": "Leawood",
+"kind": "town",
+"ac": 5,
+"note": "North Pond (3 ac), Middle Pond (1 ac), South Pond (1 ac).",
+"la": 38.91985,
+"lo": -94.62706
+},
+{
+"n": "Toronto Reservoir",
+"town": "",
+"kind": "reservoir",
+"ac": 2800,
+"note": "",
+"la": 37.76951,
+"lo": -95.94471,
+"s": "toronto"
+},
+{
+"n": "Trail Blazer Pond",
+"town": "",
+"kind": "town",
+"ac": 0,
+"note": "",
+"la": 38.81419,
+"lo": -94.94518
+},
+{
+"n": "Trexler Lake",
+"town": "",
+"kind": "town",
+"ac": 0,
+"note": "",
+"la": 39.42418,
+"lo": -99.85107
+},
+{
+"n": "Troy - 4-H Lake",
+"town": "Doniphan County",
+"kind": "town",
+"ac": 5,
+"note": "",
+"la": 39.78808,
+"lo": -95.09994
+},
+{
+"n": "Tuttle Creek Reservoir",
+"town": "",
+"kind": "reservoir",
+"ac": 15800,
+"note": "",
+"la": 39.30743,
+"lo": -96.63888,
+"s": "tuttle-creek"
+},
+{
+"n": "Uniontown School Pond",
+"town": "",
+"kind": "town",
+"ac": 2,
+"note": "",
+"la": 37.84961,
+"lo": -94.97059
+},
+{
+"n": "University Lake",
+"town": "Pitsburg",
+"kind": "town",
+"ac": 2,
+"note": "",
+"la": 37.39022,
+"lo": -94.69837
+},
+{
+"n": "VFW Pond",
+"town": "Columbus",
+"kind": "town",
+"ac": 2,
+"note": "",
+"la": 37.16412,
+"lo": -94.83553
+},
+{
+"n": "Valley Falls City Lake",
+"town": "",
+"kind": "town",
+"ac": 8,
+"note": "",
+"la": 39.37908,
+"lo": -95.42916
+},
+{
+"n": "Valley Falls Hagge Pond",
+"town": "",
+"kind": "town",
+"ac": 2,
+"note": "",
+"la": 39.34738,
+"lo": -95.46292
+},
+{
+"n": "Verdigris River access",
+"town": "",
+"kind": "river",
+"ac": 0,
+"note": "",
+"la": 37.06016,
+"lo": -95.63493
+},
+{
+"n": "Verdigris River access",
+"town": "",
+"kind": "river",
+"ac": 0,
+"note": "",
+"la": 37.22837,
+"lo": -95.69689
+},
+{
+"n": "Veteran's Pond",
+"town": "Ark City",
+"kind": "town",
+"ac": 16,
+"note": "",
+"la": 37.04673,
+"lo": -97.05028
+},
+{
+"n": "Vets Park Lake",
+"town": "Great Bend",
+"kind": "town",
+"ac": 13,
+"note": "",
+"la": 38.37076,
+"lo": -98.79515
+},
+{
+"n": "Villa High Lake",
+"town": "Colby",
+"kind": "town",
+"ac": 2,
+"note": "",
+"la": 39.38146,
+"lo": -101.0518
+},
+{
+"n": "Vineyard Park Pond",
+"town": "",
+"kind": "town",
+"ac": 0,
+"note": "",
+"la": 38.8952,
+"lo": -99.30597
+},
+{
+"n": "Wall Park Pond",
+"town": "",
+"kind": "town",
+"ac": 8,
+"note": "",
+"la": 38.36425,
+"lo": -97.65419
+},
+{
+"n": "Walnut River access",
+"town": "",
+"kind": "river",
+"ac": 0,
+"note": "",
+"la": 37.81759,
+"lo": -96.83827
+},
+{
+"n": "Walnut River access",
+"town": "Arkansas City",
+"kind": "river",
+"ac": 0,
+"note": "",
+"la": 37.05694,
+"lo": -97.02542
+},
+{
+"n": "Wamego City Lake",
+"town": "",
+"kind": "town",
+"ac": 1,
+"note": "",
+"la": 39.2024,
+"lo": -96.30126
+},
+{
+"n": "Warnock Lake",
+"town": "Atchison City Lake #23",
+"kind": "town",
+"ac": 39,
+"note": "",
+"la": 39.53797,
+"lo": -95.1502
+},
+{
+"n": "Warren Stone Lake",
+"town": "LaCrosse",
+"kind": "town",
+"ac": 30,
+"note": "Periodically Dry.",
+"la": 38.54176,
+"lo": -99.27635
+},
+{
+"n": "Washington State Fishing Lake",
+"town": "",
+"kind": "state",
+"ac": 65,
+"note": "Invasive species here. Clean, drain and dry.",
+"la": 39.92601,
+"lo": -97.11937
+},
+{
+"n": "Waterworks Lakes",
+"town": "Olathe",
+"kind": "town",
+"ac": 7,
+"note": "Waterworks Lake (6 ac) and North Waterworks Park Lake (1 ac).",
+"la": 38.87222,
+"lo": -94.81043
+},
+{
+"n": "Watson Park Lake",
+"town": "Wichita",
+"kind": "town",
+"ac": 42,
+"note": "",
+"la": 37.64339,
+"lo": -97.34097
+},
+{
+"n": "Webster Reservoir",
+"town": "",
+"kind": "reservoir",
+"ac": 3780,
+"note": "",
+"la": 39.39285,
+"lo": -99.44087
+},
+{
+"n": "Wellington City Lake",
+"town": "",
+"kind": "town",
+"ac": 674,
+"note": "",
+"la": 37.2163,
+"lo": -97.52518
+},
+{
+"n": "West Lake",
+"town": "Topeka",
+"kind": "town",
+"ac": 6,
+"note": "",
+"la": 39.05777,
+"lo": -95.73055
+},
+{
+"n": "West Park Lake",
+"town": "Harvey County",
+"kind": "town",
+"ac": 15,
+"note": "",
+"la": 38.07632,
+"lo": -97.58329
+},
+{
+"n": "West Pond",
+"town": "Parsons",
+"kind": "town",
+"ac": 1,
+"note": "See local regulations.",
+"la": 37.34622,
+"lo": -95.28605
+},
+{
+"n": "Wilderness Lake",
+"town": "Overland Park",
+"kind": "town",
+"ac": 3,
+"note": "",
+"la": 38.83761,
+"lo": -94.64089
+},
+{
+"n": "Wilderness Park Ponds",
+"town": "Pittsburg",
+"kind": "town",
+"ac": 3,
+"note": "",
+"la": 37.44943,
+"lo": -94.71056
+},
+{
+"n": "Wildwood Park Ponds",
+"town": "",
+"kind": "town",
+"ac": 20,
+"note": "",
+"la": 37.95986,
+"lo": -100.91549
+},
+{
+"n": "Wilson Reservoir",
+"town": "",
+"kind": "reservoir",
+"ac": 9040,
+"note": "Invasive species here. Clean, drain and dry.",
+"la": 38.93344,
+"lo": -98.54666,
+"s": "wilson"
+},
+{
+"n": "Wilson State Fishing Lake",
+"town": "",
+"kind": "state",
+"ac": 110,
+"note": "",
+"la": 37.69862,
+"lo": -95.67193,
+"s": "wilson-county-sfl"
+},
+{
+"n": "Windom City Lake",
+"town": "",
+"kind": "town",
+"ac": 1,
+"note": "",
+"la": 38.38142,
+"lo": -97.91078
+},
+{
+"n": "Winfield City Lake",
+"town": "",
+"kind": "fee",
+"ac": 1200,
+"note": "The town or county charges to fish here. Invasive species here. Clean, drain and dry.",
+"la": 37.35368,
+"lo": -96.8743,
+"s": "winfield-city"
+},
+{
+"n": "Woodland Park Pond",
+"town": "Mt. Hope",
+"kind": "town",
+"ac": 2,
+"note": "",
+"la": 37.87407,
+"lo": -97.66648
+},
+{
+"n": "Woodland Ridge",
+"town": "Spring Hill",
+"kind": "town",
+"ac": 2,
+"note": "",
+"la": 38.75125,
+"lo": -94.80884
+},
+{
+"n": "Woodson State Fishing Lake",
+"town": "",
+"kind": "state",
+"ac": 180,
+"note": "",
+"la": 37.79337,
+"lo": -95.84262
+},
+{
+"n": "Wyandotte County Lake",
+"town": "",
+"kind": "fee",
+"ac": 407,
+"note": "The town or county charges to fish here. See local regulations. Invasive species here. Clean, drain and dry.",
+"la": 39.1651,
+"lo": -94.78172,
+"s": "wyandotte-county"
+},
+{
+"n": "Yates Center City Lake",
+"town": "",
+"kind": "town",
+"ac": 200,
+"note": "",
+"la": 37.83741,
+"lo": -95.80228,
+"s": "new-yates-center"
+},
+{
+"n": "Yates Center Lake, South (Owl)",
+"town": "",
+"kind": "town",
+"ac": 250,
+"note": "",
+"la": 37.86536,
+"lo": -95.75048,
+"s": "yates-center-reservoir"
+}
+]
+}
