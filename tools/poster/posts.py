@@ -11,7 +11,7 @@ So the 8 incher you let go isn't a small fish. It's next year's fish fry.
 You can turn Perry on your phone and let the water out. Link's in the comments. I'm still dialing it in, so try it and tell me what's missing or what looks off.""",f"Turn Perry with your finger and watch the water go out: {B}drain/perry.html\nDepth map, limits and what the state counted: {B}lakes/perry.html"),
 ('02-melvern','2026-12-29T18:30:00','Melvern',"""Starting Friday you can keep a 15 inch walleye at Melvern. It's been 18.
 
-Here's what changed. The walleye they stock there live just fine, but they grow slow once they get close to 18 inches. So hardly anybody ever got to keep one.
+Here's what changed. The state's reason: the walleye they stock there live just fine, but they slow down growing as they get close to 18 inches.
 
 Anglers said something. The state looked into it, printed what it wanted to do and gave people 30 days to write in. In November the commission voted 6 to 0 at a public hearing. It's the law on January 1.
 
