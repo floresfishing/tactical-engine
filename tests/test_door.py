@@ -30,7 +30,7 @@ def test_every_lake_opens_its_own_picture():
     assert line == r'/\./.test(l.src||"")?l.src:"t-"+l.s+".png"'
     raw = (app / "lakes.js").read_text()
     lakes = json.JSONDecoder().raw_decode(raw, raw.index("["))[0]
-    assert len(lakes) >= 58
+    assert len(lakes) >= 99
     for x in lakes:
         assert "." not in str(x.get("src", "")), x["s"]
         assert (app / f"t-{x['s']}.png").stat().st_size > 1000, x["s"]

@@ -20,7 +20,7 @@ def main():
     P=json.load(open(R+'/data/lake_points.json'));K=json.loads(re.search(r'const LAKES=(\[.*?\]);?\s*(?:\n|const|$)',rd('app/lakes.js'),re.S)[1]);assert {x[:-5] for x in os.listdir(D+'under') if x.endswith('.html')}-{'index'}==set(UN)
     A=[];ks={}
     for k in K:
-        nm=k['k'] if re.search(r'Lake|Reservoir|Creek\b.*\)',k['k']) else k['k']+' Lake';u=f"lakes/{k['s']}.html" if os.path.exists(D+f"lakes/{k['s']}.html") else f"app/?lake={k['s']}"
+        nm=k['k'] if re.search(r'Lake|Reservoir|Pond|Creek\b.*\)',k['k']) else k['k']+' Lake';u=f"lakes/{k['s']}.html" if os.path.exists(D+f"lakes/{k['s']}.html") else f"app/?lake={k['s']}"
         A.append([nm,'Kansas',u,'k'])
     # Wilson is Wilson Lake, not Wilson State Lake. The plain name wins when two come out the same
     for k in sorted(K,key=lambda k:len(k['k'])):ks.setdefault(' '.join(norm(k['k'])),k['s'])

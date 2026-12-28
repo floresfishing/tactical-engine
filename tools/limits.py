@@ -39,6 +39,9 @@ def rows(s):
     return [x if x[3] else x[:3] for x in o]
 def notes(s):
     w=[]
+    if s in S.SUNFISH:w.append(S.SUNSAY)
+    if s in S.DRY:w.append('The state says this one goes dry sometimes. Check that it has water before you drive.')
+    if s in S.POSTED:w.append("The state fish hatchery uses this water. Read the posted notice there for what you can and can't do.")
     if s in S.FEE:w.append('A local fee may apply here, on top of your state license.')
     if s in S.INSPECT:w.append("The state's rule book says your boat has to be inspected here. Call before you haul.")
     if s in S.ZEBRA:w.append(ZEB)

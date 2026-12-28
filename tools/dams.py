@@ -12,6 +12,9 @@ OSM=['https://overpass.kumi.systems/api/interpreter','https://overpass.private.c
 # read off the airphoto by eye, where the map had no line or only a scrap of one
 HAND={'rock-creek':[222,125,260,101,355,113,500,105,535,122],'lake-fort-scott':[235,97,405,95],'toronto':[568,888,600,893,750,911],'wyandotte-county':[759,103,888,211],'eureka':[906,411,812,650],'el-dorado':[150,775,285,893,345,893],'lake-kahola':[768,180,893,450],'cedar-creek-garnett':[742,100,782,165],'banner-creek':[906,205,906,435],
  'leavenworth-county-sfl':[277,872,466,903],'wilson-county-sfl':[160,904,330,900],'new-olathe':[120,108,240,100,346,121],'sedan-city-south':[598,911,820,860],'atchison-county-park':[109,460,120,758,246,771],'yates-center-reservoir':[828,594,887,689],'augusta-santa-fe':[773,806,898,712,849,645]}
+HAND.update({'holyrood':[410,100,800,175],'parker-city':[545,885,750,700],'thayer-new':[105,310,185,165],'trexler':[400,880,450,780,560,745,690,690,815,655],'cowley-sfl':[115,410,118,545],'montgomery-sfl':[835,775,888,625],'idle-hour-west':[800,258,885,480,800,730],'idle-hour-east':[884,420,890,600,880,735,750,893],'louisburg-city':[169,883,554,877],'geary-sfl':[130,183,315,107],'crawford-sfl':[660,105,820,175],'thayer-city':[117,355,127,673]})
+# dug ponds, river cutoffs and ones where I can't see a dam on the photo: no wall is better than a wrong one
+NONE={'atwood','chanute-city','tanko','leclere','melvern-river-pond','miami-sfl','milford-hatchery','sterling-city','stone-park','vets-park'}
 def pull(B):
     if os.path.exists(C):return json.load(open(C))
     q='[out:json][timeout:170];('+''.join(f'way["waterway"~"^(dam|weir)$"]({s},{w},{n},{e});way["man_made"~"^(dyke|embankment)$"]({s},{w},{n},{e});' for w,s,e,n in B.values())+');out geom tags;'
@@ -60,6 +63,7 @@ def main():
     B=json.loads(re.search(r'const GEO=(\{.*\});',open(A+'geo.js').read())[1]);j=pull(B);O={};miss=[]
     raw=open(A+'lakes.js').read();every=[l['s'] for l in json.JSONDecoder().raw_decode(raw,raw.index('['))[0]]
     for s in every:
+        if s in NONE:continue
         w,so,e,n=B.get(s,(0,0,1,1));had=s in B
         t=np.array(Image.open(A+f't-{s}.png').convert('RGB'));H,W=t.shape[:2];lake=t[...,0]>0;d=distance_transform_edt(~lake);dep=(t[...,0].astype(float)-20)/2;out=[]
         for x in j['elements'] if had else []:

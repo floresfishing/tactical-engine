@@ -5,7 +5,7 @@ import sys,os,re,json
 SH=os.path.abspath(sys.argv[1]);ONLY=sys.argv[2].split(',') if len(sys.argv)>2 and sys.argv[2] else None
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from mapcards import *
-sys.path.insert(0,'/home/claude/tactical-engine/data')
+sys.path.insert(0,REPO+'data')
 import public_lakes as P
 STR=((247,226,168),(241,180,72),(233,128,48),(214,72,44),(176,44,84),(112,62,146),(62,118,170),(32,58,110))
 HOLD=('bone-creek','cedar-creek','lake-fort-scott')
@@ -57,6 +57,7 @@ def send(s,c,out):
         d.text((x,1206),b,font=BC(80),fill=CREAM,anchor='ls',stroke_width=5,stroke_fill=NAVY)
         d.text((x+2,1250),t,font=IN(28),fill=SOFT,anchor='ls');x+=max(BC(80).getlength(b),IN(28).getlength(t))+56
     t=f'University of Kansas sonar, {yr}. The bottom is stretched.' if LK[s]['src']=='survey' else 'No depth survey. Shaped from old federal maps. The bottom is stretched.'
+    if s in SL.LAKES:t=f"State of Kansas sonar{', '+str(y) if (y:=LK[s]['d'][3]) else ''}. The bottom is stretched so you can see it."
     if s=='john-redmond':t='University of Kansas sonar, 2007. Dredged in 2016. The bottom is stretched.'
     d.text((57,1322),t,font=IN(23),fill=SOFT,anchor='ls');logo(im,160,1080-44-160,1350-26);im.save(out,quality=88,subsampling=0)
 
@@ -79,8 +80,8 @@ def flat(s,out,CW=1200):
 
 def doors():
     """the link cards for the front page and the maps page"""
-    mapwide('clinton','See the lake before you fish it','58 Kansas lakes. Free.','Depth, level, wind and limits',D+'share.jpg')
-    mapwide('el-dorado','Kansas lake depth maps','58 lakes. Free.','Find yours and save it',D+'maps/card.jpg')
+    mapwide('clinton','See the lake before you fish it','99 Kansas lakes. Free.','Depth, level, wind and limits',D+'share.jpg')
+    mapwide('el-dorado','Kansas lake depth maps','99 lakes. Free.','Find yours and save it',D+'maps/card.jpg')
     # 12 feet let out, with the gold line: python3 tools/shots.py <folder> clinton 12
     cv=np.empty((630,1200,3),np.uint8);cv[:]=NAVY;put(cv,cut(f'{SH}/clinton-12.png'),600,272,1160,500);im=Image.fromarray(cv);d=ImageDraw.Draw(im);stripes(d,1200,9)
     d.text((600,592),'Biting at 12 feet? See everywhere that deep.',font=BC(66),fill=CREAM,anchor='ms',stroke_width=6,stroke_fill=NAVY);im.save(D+'drain/img/front.jpg',quality=86,optimize=True,progressive=True)

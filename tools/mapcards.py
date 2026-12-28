@@ -4,7 +4,7 @@ import sys,os,json,math,numpy as np,cv2,glob
 sys.path.insert(0,'/home/claude/geo')
 from glasslib import *
 from PIL import Image,ImageDraw,ImageFont
-D='/home/claude/tactical-engine/docs/';BCF='/root/.fonts/BarlowCondensed-Bold.ttf';_I=glob.glob('/usr/share/fonts/opentype/inter/*')
+D=REPO+'docs/';BCF='/root/.fonts/BarlowCondensed-Bold.ttf';_I=glob.glob('/usr/share/fonts/opentype/inter/*')
 def BC(z):return ImageFont.truetype(BCF,round(z))
 def IN(z,w='Medium'):return ImageFont.truetype(next(x for x in _I if os.path.basename(x).startswith(f'Inter-{w}.')),round(z))
 NAVY=(16,17,13);CREAM=(255,255,255);SUN=(255,210,31);SOFT=(196,199,214)
@@ -67,10 +67,10 @@ def card(s,CW=1080,CH=1350,S=2):
     for i,c in enumerate(((247,226,168),(241,180,72),(233,128,48),(214,72,44),(176,44,84),(112,62,146),(62,118,170),(32,58,110))):d.rectangle((round(CW*S*i/8),0,round(CW*S*(i+1)/8),11*S),fill=c)
     n=name(s);z=118
     while BC(z*S).getlength(n)>(CW-112)*S:z-=3
-    d.text((54*S,128*S),n,font=BC(z*S),fill=CREAM,anchor='ls',stroke_width=round(1*S),stroke_fill=NAVY);d.text((56*S,176*S),'Depth in feet at normal level',font=IN(31*S),fill=SUN,anchor='ls')
+    d.text((54*S,128*S),n,font=BC(z*S),fill=CREAM,anchor='ls',stroke_width=round(1*S),stroke_fill=NAVY);d.text((56*S,176*S),('Depth in feet the day the state mapped it' if s in SL.LAKES else 'Depth in feet at normal level'),font=IN(31*S),fill=SUN,anchor='ls')
     scale_bar(d,56*S,(CH-172)*S,m,k,S,IN(24*S,'SemiBold'));north(d,(CW-84)*S,(CH-222)*S,turn,S)
     ramp_bar(d,56*S,(CH-122)*S,(CW-56-248)*S,24*S,m['mx'],S,IN(22*S,'SemiBold'));y=LK[s]['d'][3]
-    d.text((56*S,(CH-28)*S),f'University of Kansas sonar, {y}. '+('Dredged in 2016.' if s=='john-redmond' else 'Silt has moved in since.'),font=IN(23*S),fill=SOFT,anchor='ls')
+    d.text((56*S,(CH-28)*S),(f"State of Kansas sonar{', '+str(y) if y else ''}. " if s in SL.LAKES else f'University of Kansas sonar, {y}. ')+('Dredged in 2016.' if s=='john-redmond' else 'Silt has moved in since.'),font=IN(23*S),fill=SOFT,anchor='ls')
     lg=Image.open(D+'logo.png').convert('RGBA');z=150*S;lg=lg.resize((z,round(z*lg.height/lg.width)),Image.LANCZOS);im.paste(lg,((CW-44)*S-z,(CH-22)*S-lg.height),lg);return im.resize((CW,CH),Image.LANCZOS)
 if __name__=='__main__':
     O=sys.argv[1];os.makedirs(O,exist_ok=True)

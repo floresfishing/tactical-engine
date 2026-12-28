@@ -37,10 +37,10 @@ def main():
             P.append(dict(n=n,town=town,kind=kind,ac=round(ac) if ac>=1 else 0,note=re.sub(r'\s+',' ',note).strip(),la=round(g['y'],5),lo=round(g['x'],5)))
     # which ones are ours already? same name, or close enough to be the same water and about the same size
     mi=lambda l,p:math.hypot((l['c'][0]-p['la'])*69,(l['c'][1]-p['lo'])*69*math.cos(math.radians(p['la'])));core=lambda n:set(re.sub(r'\b(lake|reservoir|city|county|co|state|fishing|new|old|the|sfl)\b',' ',re.sub(r'[^a-z ]',' ',n.lower())).split())
-    Q=sorted((not(core(l['k'])&core(p['n']+' '+p['town'])),mi(l,p),i,l['s']) for l in LK for i,p in enumerate(P) if p['kind']!='river' and mi(l,p)<(4.5 if l['d'][2]>1500 else 1.5) and .4<max(1,p['ac'])/l['d'][2]<2.5);done=set()
+    Q=sorted((not(core(l['k'])&core(p['n']+' '+p['town'])),mi(l,p),i,l['s']) for l in LK for i,p in enumerate(P) if p['kind']!='river' and mi(l,p)<(4.5 if l['d'][2]>1500 else 1.5) and (.4<max(1,p['ac'])/l['d'][2]<2.5 or mi(l,p)<.5 and core(l['k'])&core(p['n']) and (p['ac']<1 or p['ac']>l['d'][2])));done=set()
     for _,_,i,s in Q:
         if s not in done and 's' not in P[i]:P[i]['s']=s;done.add(s)
-    off=[l['s'] for l in LK if l['s'] not in done]
+    off=[l['s'] for l in LK if l['s'] not in done and l['s']!='idle-hour-west']      # the state lists Idle Hour East and West as one place
     day=datetime.datetime.fromtimestamp(edit/1000,datetime.UTC).strftime('%B %-d, %Y');P.sort(key=lambda p:(p['n'],p['town']))
     json.dump(dict(source='Kansas Department of Wildlife and Parks, 2026 Fishing Access map',map='https://www.arcgis.com/home/item.html?id='+MAP,updated=day,not_listed=off,places=P),open(R+'data/atlas.json','w'),indent=0,ensure_ascii=False)
     K=['reservoir','state','town','fee','river','pond'];rows=[[p['n'],p['town'],K.index(p['kind']),p['ac'],p['la'],p['lo'],p['note'],p.get('s',0)] for p in P]

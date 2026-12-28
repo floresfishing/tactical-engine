@@ -1,5 +1,5 @@
 """Where every lake map sits on the earth, so a tap on it is a real GPS point. Pulls each shoreline again, works out the same box glassmaps.py drew in, and checks the drawn shoreline lands on it.
-Writes docs/app/geo.js. Run it by itself: python3 tools/geo.py"""
+Writes docs/app/geo.js. Run it by itself: python3 tools/geo.py [lake ...]"""
 import json,re,math,subprocess,urllib.parse,hashlib,os,time,sys,numpy as np
 from concurrent.futures import ThreadPoolExecutor
 import os;R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/';q=urllib.parse.urlencode
@@ -8,16 +8,20 @@ HAVE={'Wilson Lake':'wilson','Perry Lake':'perry','Milford Lake':'milford','Melv
 exec(re.search(r'def slug\(l\):.*?\n(?=def )',src,re.S)[0]);exec(re.search(r'def get\(u.*?\n(?=q=)',src,re.S)[0]);os.makedirs('/tmp/geo',exist_ok=True);os.chdir('/tmp/geo');os.makedirs('cache',exist_ok=True)
 KU=json.load(open(R+'tools/ku.json'));BY={slug(l):l for l in KU};S=json.load(open(R+'tools/shore.json'))
 raw=open(R+'docs/app/lakes.js').read();LK=json.JSONDecoder().raw_decode(raw,raw.index('['))[0]
+sys.path.insert(0,R+'tools');import state_lakes as SL
+ONLY=sys.argv[1:]          # name some lakes to redo just those and keep the rest
+LK=[x for x in LK if not ONLY or x['s'] in ONLY]
 b0=re.search(r"    d=\.05 if.*?    r=best\[1\]\[0\]",src,re.S)[0]
 exec('def ring(l):\n'+b0.replace("    r=best[1][0]","    return best[1],best[2]"))
 def one(x):
     s=x['s']
     try:
+        if s in SL.LAKES:return s,SL.ring(s),'the state\'s own shoreline'
         if s in S:return s,S[s],'shore.json'
         r=ring(BY[s]);return s,r[0],r[1]
     except Exception as e:return s,None,repr(e)
 with ThreadPoolExecutor(5) as ex:O={s:(g,n) for s,g,n in ex.map(one,LK)}
-out={}
+out=json.loads(re.search(r'const GEO=(\{.*\});',open(R+'docs/app/geo.js').read())[1]) if ONLY else {}
 for x in LK:
     s=x['s'];g,n=O[s]
     if not g:print('NO',s,n);continue

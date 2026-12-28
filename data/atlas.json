@@ -51,7 +51,8 @@
 "ac": 116,
 "note": "Periodically Dry.",
 "la": 37.17775,
-"lo": -98.05081
+"lo": -98.05081,
+"s": "anthony-city"
 },
 {
 "n": "Antioch Ponds",
@@ -322,7 +323,8 @@
 "ac": 31,
 "note": "",
 "la": 39.81572,
-"lo": -101.04216
+"lo": -101.04216,
+"s": "atwood"
 },
 {
 "n": "Auburndale Park Stream",
@@ -612,7 +614,8 @@
 "ac": 103,
 "note": "",
 "la": 37.79435,
-"lo": -95.06668
+"lo": -95.06668,
+"s": "bourbon-sfl"
 },
 {
 "n": "Bridgewater Lake",
@@ -630,7 +633,8 @@
 "ac": 62,
 "note": "",
 "la": 39.84807,
-"lo": -95.3753
+"lo": -95.3753,
+"s": "brown-sfl"
 },
 {
 "n": "Browning Oxbow",
@@ -657,7 +661,8 @@
 "ac": 124,
 "note": "",
 "la": 37.54827,
-"lo": -96.68951
+"lo": -96.68951,
+"s": "butler-sfl"
 },
 {
 "n": "Carey Park Lagoon and Fishing Pond",
@@ -831,7 +836,8 @@
 "ac": 80,
 "note": "",
 "la": 37.65399,
-"lo": -95.45756
+"lo": -95.45756,
+"s": "chanute-city"
 },
 {
 "n": "Chase State Fishing Lake",
@@ -1016,7 +1022,8 @@
 "ac": 84,
 "note": "Invasive species here. Clean, drain and dry.",
 "la": 37.09845,
-"lo": -96.80312
+"lo": -96.80312,
+"s": "cowley-sfl"
 },
 {
 "n": "Crawford State Fishing Lake",
@@ -1025,7 +1032,8 @@
 "ac": 150,
 "note": "",
 "la": 37.63901,
-"lo": -94.81179
+"lo": -94.81179,
+"s": "crawford-sfl"
 },
 {
 "n": "Cruiser Lake",
@@ -1043,7 +1051,8 @@
 "ac": 25,
 "note": "",
 "la": 38.26823,
-"lo": -95.24595
+"lo": -95.24595,
+"s": "crystal-garnett"
 },
 {
 "n": "Deep Creek access",
@@ -1144,7 +1153,8 @@
 "ac": 11,
 "note": "",
 "la": 37.0366,
-"lo": -95.3935
+"lo": -95.3935,
+"s": "edna-city"
 },
 {
 "n": "Eight Mile Creek access",
@@ -1191,7 +1201,8 @@
 "ac": 30,
 "note": "",
 "la": 38.9376,
-"lo": -99.56444
+"lo": -99.56444,
+"s": "ellis-city"
 },
 {
 "n": "Elm Creek Lake",
@@ -1374,7 +1385,8 @@
 "ac": 55,
 "note": "",
 "la": 38.30319,
-"lo": -95.24349
+"lo": -95.24349,
+"s": "garnett-north"
 },
 {
 "n": "Geary State Fishing Lake",
@@ -1383,7 +1395,8 @@
 "ac": 97,
 "note": "",
 "la": 38.90266,
-"lo": -96.86254
+"lo": -96.86254,
+"s": "geary-sfl"
 },
 {
 "n": "Glen Elder Reservoir",
@@ -1665,7 +1678,8 @@
 "ac": 0,
 "note": "Occasionally Dry.",
 "la": 38.68568,
-"lo": -98.39855
+"lo": -98.39855,
+"s": "holyrood"
 },
 {
 "n": "Homer's Pond",
@@ -1710,7 +1724,8 @@
 "ac": 34,
 "note": "",
 "la": 37.14002,
-"lo": -95.29018
+"lo": -95.29018,
+"s": "idle-hour-east"
 },
 {
 "n": "Idlewild Lake",
@@ -1819,7 +1834,8 @@
 "ac": 57,
 "note": "",
 "la": 39.69854,
-"lo": -98.28008
+"lo": -98.28008,
+"s": "jewell-sfl"
 },
 {
 "n": "John Redmond Reservoir",
@@ -2117,7 +2133,8 @@
 "ac": 144,
 "note": "Invasive species here. Clean, drain and dry.",
 "la": 37.65635,
-"lo": -98.26117
+"lo": -98.26117,
+"s": "kingman-sfl"
 },
 {
 "n": "Kingston Lake",
@@ -2312,7 +2329,8 @@
 "ac": 7,
 "note": "",
 "la": 37.05287,
-"lo": -95.64075
+"lo": -95.64075,
+"s": "leclere"
 },
 {
 "n": "Leavenworth State Fishing Lake",
@@ -2467,7 +2485,8 @@
 "ac": 23,
 "note": "",
 "la": 38.60786,
-"lo": -94.67306
+"lo": -94.67306,
+"s": "louisburg-city"
 },
 {
 "n": "Lovewell Reservoir",
@@ -2486,7 +2505,8 @@
 "ac": 135,
 "note": "",
 "la": 38.54462,
-"lo": -96.06088
+"lo": -96.06088,
+"s": "lyon-sfl"
 },
 {
 "n": "Madison City Lake",
@@ -2669,7 +2689,8 @@
 "ac": 90,
 "note": "Invasive species here. Clean, drain and dry.",
 "la": 38.51804,
-"lo": -95.702
+"lo": -95.702,
+"s": "melvern-river-pond"
 },
 {
 "n": "Merritt and Smith Lakes",
@@ -2687,7 +2708,8 @@
 "ac": 101,
 "note": "",
 "la": 38.42054,
-"lo": -94.79278
+"lo": -94.79278,
+"s": "miami-sfl"
 },
 {
 "n": "Middle Creek State Fishing Lake",
@@ -2706,7 +2728,8 @@
 "ac": 100,
 "note": "",
 "la": 39.07926,
-"lo": -96.88497
+"lo": -96.88497,
+"s": "milford-hatchery"
 },
 {
 "n": "Milford Reservoir",
@@ -2807,7 +2830,8 @@
 "ac": 105,
 "note": "",
 "la": 37.1632,
-"lo": -95.69206
+"lo": -95.69206,
+"s": "montgomery-sfl"
 },
 {
 "n": "Monticello Springs Lake",
@@ -2942,7 +2966,8 @@
 "ac": 92,
 "note": "",
 "la": 37.42394,
-"lo": -95.19948
+"lo": -95.19948,
+"s": "neosho-sfl"
 },
 {
 "n": "Neosho Wildlife Area",
@@ -3095,7 +3120,8 @@
 "ac": 138,
 "note": "Invasive species here. Clean, drain and dry.",
 "la": 39.10749,
-"lo": -97.57059
+"lo": -97.57059,
+"s": "ottawa-sfl"
 },
 {
 "n": "Overbrook City Lake",
@@ -3140,7 +3166,8 @@
 "ac": 7,
 "note": "",
 "la": 38.31837,
-"lo": -94.9994
+"lo": -94.9994,
+"s": "parker-city"
 },
 {
 "n": "Parsons City Lake",
@@ -3241,7 +3268,8 @@
 "ac": 200,
 "note": "",
 "la": 39.22485,
-"lo": -99.31835
+"lo": -99.31835,
+"s": "plainville-city"
 },
 {
 "n": "Pleasanton City Lake, East",
@@ -3516,7 +3544,8 @@
 "ac": 67,
 "note": "Periodically Dry.",
 "la": 39.4014,
-"lo": -99.31815
+"lo": -99.31815,
+"s": "rooks-sfl"
 },
 {
 "n": "Rose Hill School Street Pond",
@@ -3625,7 +3654,8 @@
 "ac": 55,
 "note": "",
 "la": 37.17307,
-"lo": -96.21722
+"lo": -96.21722,
+"s": "sedan-city-north"
 },
 {
 "n": "Sedgwick County Park Lakes",
@@ -3734,7 +3764,8 @@
 "ac": 135,
 "note": "",
 "la": 39.2036,
-"lo": -95.80448
+"lo": -95.80448,
+"s": "shawnee-sfl"
 },
 {
 "n": "Sheridan State Fishing Lake",
@@ -3869,7 +3900,8 @@
 "ac": 10,
 "note": "",
 "la": 38.20349,
-"lo": -98.20235
+"lo": -98.20235,
+"s": "sterling-city"
 },
 {
 "n": "Stoll Park Lake",
@@ -3896,7 +3928,8 @@
 "ac": 50,
 "note": "",
 "la": 38.35235,
-"lo": -98.77174
+"lo": -98.77174,
+"s": "stone-park"
 },
 {
 "n": "Summercrest Lake",
@@ -3941,7 +3974,8 @@
 "ac": 11,
 "note": "",
 "la": 37.259,
-"lo": -95.55238
+"lo": -95.55238,
+"s": "tanko"
 },
 {
 "n": "Thayer City Lake",
@@ -3950,7 +3984,8 @@
 "ac": 30,
 "note": "",
 "la": 37.48263,
-"lo": -95.48539
+"lo": -95.48539,
+"s": "thayer-city"
 },
 {
 "n": "Thayer City Lake, New",
@@ -3959,7 +3994,8 @@
 "ac": 45,
 "note": "",
 "la": 37.4821,
-"lo": -95.4968
+"lo": -95.4968,
+"s": "thayer-new"
 },
 {
 "n": "Tolen Creek Pond",
@@ -4005,7 +4041,8 @@
 "ac": 0,
 "note": "",
 "la": 39.42418,
-"lo": -99.85107
+"lo": -99.85107,
+"s": "trexler"
 },
 {
 "n": "Troy - 4-H Lake",
@@ -4105,7 +4142,8 @@
 "ac": 13,
 "note": "",
 "la": 38.37076,
-"lo": -98.79515
+"lo": -98.79515,
+"s": "vets-park"
 },
 {
 "n": "Villa High Lake",
@@ -4186,7 +4224,8 @@
 "ac": 65,
 "note": "Invasive species here. Clean, drain and dry.",
 "la": 39.92601,
-"lo": -97.11937
+"lo": -97.11937,
+"s": "washington-sfl"
 },
 {
 "n": "Waterworks Lakes",
@@ -4342,7 +4381,8 @@
 "ac": 180,
 "note": "",
 "la": 37.79337,
-"lo": -95.84262
+"lo": -95.84262,
+"s": "woodson-sfl"
 },
 {
 "n": "Wyandotte County Lake",

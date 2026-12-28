@@ -65,6 +65,17 @@ TABLE={
 'yates-center-reservoir':('Yates Center - South (Owl)','chn2 chn15 crp10 crp10in lmb18 wal2 wip2 wip18'),
 'pleasanton-reservoir':('Pleasanton City Lake - East','chn2 chn15 lmb2 lmb21 smb2 wal2 wal18 sge2 sge18 str2 str18 wip2 wip18'),
 'strowbridge-reservoir':('Carbondale East Lake','lmb2 lmb18 wal2 wal18 sge2 sge18 wip2 wip18'),
+# the 41 lakes from the state's own sonar maps, both lists read December 28, 2026
+'idle-hour-east':('Altamont City Lake','chn5 chn15 lmb13-18'),'idle-hour-west':('Altamont City Lake','chn5 chn15 lmb13-18'),'anthony-city':('',''),'atwood':('Atwood Lake','chn5 chn15 lmb2 lmb18 wip2'),
+'bourbon-sfl':('Bourbon State Fishing Lake','chn2 chn15 wal2 wal18 sge2 sge18'),'brown-sfl':('Brown State Fishing Lake','chn2 chn15 crp20 lmb2 lmb18'),'butler-sfl':('Butler State Fishing Lake','chn2 chn15'),'chanute-city':('Chanute City Lake','chn2 chn15 lmb2 spb2 sge2 sge18 wip18'),
+'tanko':('Cherryvale City Lake (Tanko)','chn5 chn15 lmb18'),'leclere':('Coffeyville - LeClere Lake','chn5 lmb2 lmb18'),'cowley-sfl':('Cowley State Fishing Lake','chn5 chn15'),'crawford-sfl':('Crawford State Fishing Lake','chn5 chn15 lmb2 lmb18 wal2 wal18 sge2 sge18 wip2 wip18'),
+'edna-city':('Edna City Lake','chn5 chn15 lmb18'),'ellis-city':('Ellis City Lake','chn5 wip2'),'garnett-north':('Garnett City Lake North','chn2 chn15 crp10 crp10in lmb15-21 smb2 smb18 wal2 wal18 wip2 wip18'),'crystal-garnett':('Garnett City Lake South','chn2 chn15 crp10 crp10in lmb13-18 wal2 wal18 wip2 wip18'),
+'geary-sfl':('Geary State Fishing Lake','chn5 sge18'),'holyrood':('Holyrood City Lake','chn5'),'jewell-sfl':('Jewell State Fishing Lake','chn5 chn15 lmb18'),'kingman-sfl':('Kingman State Fishing Lake','chn2 chn15 lmb18 wal18'),
+'louisburg-city':('Louisburg City Lake','chn5 lmb13-18 wip2'),'lyon-sfl':('Lyon State Fishing Lake','chn5 chn15 lmb13-18 wal18 sge18 wip2'),'melvern-river-pond':('Melvern River Pond','chn2 chn15 crp10 crp10in lmb2 lmb13-18 spb2 wal2 wal18 wip2 wip18'),'miami-sfl':('Miami State Fishing Lake','chn5 chn15 lmb13-18'),
+'milford-hatchery':('Milford Hatchery Water Supply Pond','chn2 crp10 lmb2 smb2 spb2 wal2 sgr2 sge2 wip2'),'montgomery-sfl':('Montgomery State Fishing Lake','chn5 chn15 lmb13-18'),'neosho-sfl':('Neosho State Fishing Lake','chn5 chn15 lmb18'),'ottawa-sfl':('Ottawa State Fishing Lake','chn5 wip18'),
+'parker-city':('Parker City Lake','chn2 chn15 lmb2 lmb13-18'),'plainville-city':('Plainville Township Lake','chn5 lmb18 wip2 wip18'),'rooks-sfl':('Rooks State Fishing Lake','chn5 lmb18'),'sedan-city-north':('Sedan Old City Lake (North)','chn5 chn15 lmb13-18'),
+'shawnee-sfl':('Shawnee State Fishing Lake','chn5'),'sterling-city':('Sterling City Lake','sge2 sge21 wip2'),'stone-park':('Great Bend Stone Lake','chn5 smb18 wip2 wip18'),'thayer-city':('Thayer City Lake (Old)','chn5 chn15 crp20 lmb13-18'),
+'thayer-new':('Thayer City Lake (New)','chn5 chn15 crp20 lmb13-18'),'trexler':('Graham County - Trexler Lake','chn5 wal2 wal18'),'vets-park':("Great Bend Veteran's Park",'chn5 sge21'),'washington-sfl':('Washington State Fishing Lake','chn5 sge2 sge21'),'woodson-sfl':('Woodson State Fishing Lake','chn2 chn15 crp10 crp10in lmb13-18 smb2 smb18 wal2 wal18 wip2 wip18'),
 }
 # what the rule book prints, lake by lake. Wyandotte County just says "See Local Regulations."
 BOOK={
@@ -122,12 +133,24 @@ BOOK={
 'yates-center-reservoir':'chn 2/15, crp 10/10, lmb 5/18, wal 2/15, wip 2/18',
 'pleasanton-reservoir':'chn 2/15, crp 50/-, lmb 2/21, smb 2/15, wal 2/18, sge 2/18, str 2/18, wip 2/18',
 'strowbridge-reservoir':'chn 10/-, flt 5/-, crp 50/-, lmb 2/18, wal 2/18, sge 2/18, wip 2/18',
+# the 41 lakes from the state's sonar maps. In the booklet Cowley, Geary, Montgomery and Sterling sit next to other lakes' columns and can't be read apart for sure, so those four carry the table only
+'idle-hour-east':'chn 5/15, crp 50/-, lmb 5/13-18','idle-hour-west':'chn 5/15, crp 50/-, lmb 5/13-18','anthony-city':'chn 10/-, flt 5/-, crp 50/-, lmb 5/15','atwood':'chn 5/15, crp 50/-, lmb 2/18, sge 5/15','bourbon-sfl':'chn 2/15, crp 50/-, lmb 5/15, spb 5/15, wal 2/18, sge 2/18','brown-sfl':'chn 2/15, flt 5/-, crp 20/-, lmb 2/18, wal 5/15',
+'butler-sfl':'chn 2/15, flt 5/-, crp 50/-, lmb 5/15, wal 5/15','chanute-city':'chn 2/15, flt 5/-, crp 50/-, lmb 2/15, spb 2/15, sge 2/18','tanko':'chn 5/15, crp 50/-, lmb 5/18','leclere':'chn 5/-, crp 50/-, lmb 2/18','crawford-sfl':'chn 5/15, flt 5/-, crp 50/-, lmb 2/18, spb 5/15, wal 2/18','edna-city':'chn 5/15, crp 50/-, lmb 5/18','ellis-city':'chn 5/-, flt 5/-, crp 50/-, lmb 5/15, sge 5/15',
+'garnett-north':'chn 2/15, flt 5/-, crp 10/10, lmb 5/15-21, smb 5/18, wal 2/18, wip 2/18','crystal-garnett':'chn 2/15, flt 5/-, crp 10/10, lmb 5/13-18, wal 2/18, wip 2/18','holyrood':'','jewell-sfl':'chn 5/15, crp 50/-, lmb 5/18','kingman-sfl':'chn 2/15, flt 5/-, crp 50/-, lmb 5/18','louisburg-city':'chn 5/-, crp 50/-, lmb 5/13-18, sge 5/15','lyon-sfl':'chn 5/15, crp 50/-, lmb 5/13-18, wal 5/18, sge 5/18, wip 2/-',
+'melvern-river-pond':'chn 2/15, flt 5/-, crp 10/10, lmb 2/13-18, wal 2/18, wip 2/18','miami-sfl':'chn 5/15, flt 5/-, crp 50/-, lmb 5/13-18','milford-hatchery':'chn 2/-, crp 10/-, lmb 2/15, smb 2/15, spb 2/15, wal 2/15, sgr 2/15, sge 2/15, wip 2/-','neosho-sfl':'chn 5/15, crp 50/-, lmb 5/18','ottawa-sfl':'chn 5/-, flt 5/-, crp 50/-, lmb 5/15, sge 5/15','parker-city':'chn 2/15, crp 50/-, lmb 2/13-18',
+'plainville-city':'chn 5/-, flt 5/-, crp 50/-, lmb 5/18, wip 2/18','rooks-sfl':'chn 5/-, flt 5/-, crp 50/-, lmb 5/18','sedan-city-north':'chn 5/15, flt 5/-, crp 50/-, lmb 5/13-18, sge 5/15','shawnee-sfl':'chn 5/-, flt 5/-, crp 50/-, lmb 5/15, smb 5/15, wal 5/15','stone-park':'chn 5/-, crp 50/-, lmb 5/15, smb 5/18, wip 2/18, str 5/-','thayer-city':'chn 5/15, crp 20/-, lmb 5/13-18','thayer-new':'chn 5/15, crp 20/-, lmb 5/13-18',
+'trexler':'chn 5/-, crp 50/-, lmb 5/15, wal 2/18','vets-park':'chn 5/-, crp 50/-, lmb 5/15, sge 5/21','washington-sfl':'chn 5/-, flt 5/-, crp 50/-, lmb 5/15, sge 2/21','woodson-sfl':'chn 2/15, flt 5/-, crp 10/10, lmb 5/13-18, smb 2/18',
 }
 # on neither list. Whoever owns the water sets the rule, so the app says read the sign.
 NEITHER=('lake-kahola','augusta-santa-fe','augusta-city')
 # rule book alerts for lakes that don't have a page of their own yet
-ZEBRA=('chase-county-sfl','council-grove','council-grove-city','gardner-city','john-redmond','leavenworth-county-sfl','miola','strowbridge-reservoir','winfield-city')
+ZEBRA=('chase-county-sfl','council-grove','council-grove-city','gardner-city','john-redmond','leavenworth-county-sfl','miola','strowbridge-reservoir','winfield-city','kingman-sfl','melvern-river-pond','stone-park')
 FEE=('wabaunsee-county','winfield-city');INSPECT=('eureka','wabaunsee-county')
+# the booklet's own bluegill rule: these lakes only, and it's in the booklet, not the table
+SUNFISH={'jewell-sfl','miami-sfl','shawnee-sfl'}
+SUNSAY='Bluegill, redear and green sunfish from 6 to 9 inches go back here. Over 9 inches you can keep 5 a day. Under 6 there is no limit.'
+DRY={'anthony-city','rooks-sfl','ellis-city','holyrood'}
+POSTED={'milford-hatchery'}
 NOTE={('marion','wal'):'Only 1 can be 21 inches or longer.'}
 DIFF="The state's two lists don't match here. This keeps you legal on both."
 MELVERN=' through December 31, 2026'

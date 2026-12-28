@@ -10,8 +10,9 @@ function verdict([d,l,n]){let m;const s=x=>`<p>${x}${n?" "+n:""}</p>`;
   if(m=/^only 1 (at|over) (.+)$/.exec(l))return[`Yes. Only 1 can be ${m[1]==="at"?m[2]:"over "+m[2]}`,s(cap(d)+".")];
   if(m=/^(\d+) inches(.*)$/.exec(l))return[`Yes, if it's ${m[1]} inches or longer`,s(`${cap(d)}${m[2]}.`)];
   return["Yes, any length",s(cap(d)+".")]}
-function keep(f){const g=f.r,R=KRULE[L.s],S=KSTATE[g],sign=`<p class="s">${R?"Checked December 22, 2026. ":""}The sign at the ramp and ${LAW} win.</p>`;
+function keep(f){const g=f.r,R=KRULE[L.s],S=KSTATE[g],sign=`<p class="s">${R?`Checked December ${L.src==="state"?28:22}, 2026. `:""}The sign at the ramp and ${LAW} win.</p>`;
   if(g==="law")return["Don't let it go",`<p>It's against the law to have a live one in Kansas or turn one loose. Kill it, then eat it or throw it in the trash.</p><p>If the state doesn't list them in this lake, they want to hear from you. <a href="https://www.ksoutdoors.gov/discover-learn/aquatic-invasive-species">Here's how to report it</a>.</p>`,2];
+  if(g==="no"&&KSUN.includes(L.s)&&/bluegill|redear|green sunfish/i.test(f.n))return["Depends how long it is","<p>From 6 to 9 inches it goes back here. Over 9 inches you can keep 5 a day. Under 6 there's no limit.</p>"+sign,1];
   if(g==="no")return["Yes. No state limit",R?`<p>The state doesn't limit these at ${L.k}.</p>${sign}`:`<p>Whoever runs ${L.k} can set their own rule, so read the sign.</p>${sign}`];
   if(R){const r=R[g]||S,w=/ through December 31, 2026$/.test(r[1])&&new Date>=new Date(2027,0,1)?[S[0],S[1],"The longer length limit here came off January 1, 2027. "+S[2]]:r,v=verdict(w);return[v[0],v[1]+sign]}
   return["Read the sign first",`<p>${L.k} isn't on either of the state's lists. Statewide it's ${S[0]}, ${len(S[1])}, but whoever runs this lake can set their own rule.</p>${sign}`,1]}

@@ -35,7 +35,7 @@ def build():
             assert os.path.exists(R+'/docs/'+a[2]),a[2]
             assert a[4]=='else' or (a[4][0]=='=' and a[4][1:] in F) or a[4] in C.STEPS,a[4]
     open(R+'/docs/app/key.js','w').write('/* Built by tools/build_key.py from data/catch_key.py. Marks: Missouri, Texas, West Virginia, Minnesota and Kansas field guides. Rules: K.A.R. 115-25-14, the Kansas special limits table and 2026 rule book. */\n'
-      f'const KEY={J({k:dict(q=v["q"],s=v["s"],a=[list(a) for a in v["a"]]) for k,v in C.STEPS.items()})};\nconst KF={J(F)};\nconst KELSE={J(E)};\nconst KCRED={J(cr)};\nconst KSTATE={J(C.STATE)};\nconst KRULE={J(RU)};\n')
+      f'const KEY={J({k:dict(q=v["q"],s=v["s"],a=[list(a) for a in v["a"]]) for k,v in C.STEPS.items()})};\nconst KF={J(F)};\nconst KELSE={J(E)};\nconst KCRED={J(cr)};\nconst KSTATE={J(C.STATE)};\nconst KRULE={J(RU)};\nconst KSUN={J(sorted(S.SUNFISH))};\n')
     return F,RU
 if __name__=='__main__':
     F,RU=build();print(len(F),'fish,',len(C.STEPS),'questions,',len(RU),'lakes on the state lists,',os.path.getsize(R+'/docs/app/key.js')//1024,'KB')

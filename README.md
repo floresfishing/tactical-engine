@@ -1,7 +1,7 @@
 # Flores Fishing: Kansas lakes, down to the bottom
 **[Open the site](https://floresfishing.github.io/tactical-engine/)** | [3D lakes](https://floresfishing.github.io/tactical-engine/app/) | [Lake pages](https://floresfishing.github.io/tactical-engine/lakes/) | [Fish science](https://floresfishing.github.io/tactical-engine/science/)
 
-Depth maps for 58 Kansas lakes, live wind and water levels, limits, state fish counts, and what tagged fish really did. Plus 1,154 more lakes with wind, rain and weather warnings, normal water temperature and public brush piles. Every spot, map and book is free. Free, no sign up. The only spots are the ones states put in for the public. Built by a former fisheries biologist who fishes out of a kayak.
+Depth maps for 99 Kansas lakes, live wind and water levels, limits, state fish counts, and what tagged fish really did. Plus 1,154 more lakes with wind, rain and weather warnings, normal water temperature and public brush piles. Every spot, map and book is free. Free, no sign up. The only spots are the ones states put in for the public. Built by a former fisheries biologist who fishes out of a kayak.
 
 The site lives in `docs/`. Rebuild the pages with `tools/build_site.py`. Then run `brush_pages.py`, `temp_pages.py` and `under_pages.py` if their pages changed, then `tools/all_lakes.py` (the search for all 1,212 lakes, and live wind, clouds and level on each lake page), and `tools/bottom_bar.py` last. `tools/geo.py` places each app map on the earth (`docs/app/geo.js`), so a tap on it is a real GPS point. What a person saves in the app stays in their own phone's storage. Nothing is sent anywhere.
 

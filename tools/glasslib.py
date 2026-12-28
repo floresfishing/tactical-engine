@@ -1,12 +1,15 @@
 import sys,os,json,math,hashlib,time,numpy as np,cv2,subprocess,urllib.parse
 sys.path.insert(0,'/home/claude/geo');os.chdir('/home/claude/geo')
 import factory_hi as F
-APP='/home/claude/tactical-engine/docs/app/';C='/home/claude/.cache/gm/';q=urllib.parse.urlencode
+HERE=os.path.dirname(os.path.abspath(__file__));REPO=(os.path.dirname(HERE) if os.path.exists(HERE+'/state_lakes.py') else '/home/claude/shop/site')+'/';APP=REPO+'docs/app/';C='/home/claude/.cache/gm/';q=urllib.parse.urlencode
 KU=json.load(open('ku.json'));[l.__setitem__('s',F.slug(l)) for l in KU];BY={l['s']:l for l in KU}
 SHORE=json.load(open('shore.json'));raw=open(APP+'lakes.js').read();LK={x['s']:x for x in json.JSONDecoder().raw_decode(raw,raw.index('['))[0]}
+sys.path.insert(1,REPO+'tools');import state_lakes as SL          # the 41 the state mapped: their shoreline, their lines, their deepest spot
+for _s,_m in json.load(open(REPO+'data/state_lakes.json')).items():BY[_s]=dict(s=_s,Max_dep_ft=(_m if _s in SL.OLD else _m.get('sheet') or _m)['max'],Surfarea_a=_m['acres'])
 S7='https://services.kansasgis.org/arcgis7/rest/services/IMAGERY_STATEWIDE/'
 PH={'naip23':'FSA_NAIP_2023_Color','naip21':'FSA_NAIP_2021_Color','naip19':'FSA_NAIP_2019_Color','hro14':'Kansas_HRO_2014_Color','ng21':'NG911_Imagery_2021','ng24':'NG911_Imagery_2024'}
 def coarse(s):
+    if s in SL.LAKES:return SL.ring(s)
     if s in SHORE:return SHORE[s]
     g,_=F.fetch(BY[s]);return g['G']
 def bounds(s):

@@ -146,7 +146,8 @@ def test_the_states_list_is_in_and_ours_line_up():
     a = json.load(open(R + '../../data/atlas.json')); t = rd('places.js')
     P = json.JSONDecoder().raw_decode(t, t.index('['))[0]; off = json.JSONDecoder().raw_decode(t, t.index('OFFLIST=') + 8)[0]
     assert len(P) == len(a['places']) > 450 and off == a['not_listed']
-    assert {x[7] for x in P if x[7]} == {l['s'] for l in LK} - set(off)          # every lake of ours is on the list, or the app says it isn't
+    assert {x[7] for x in P if x[7]} == {l['s'] for l in LK} - set(off) - {'idle-hour-west'}  # the state lists Idle Hour East and West as one place
+           # every lake of ours is on the list, or the app says it isn't
     assert all(36.9 < x[4] < 40.1 and -102.2 < x[5] < -94.5 and not re.search(r'[<>"&]', x[0] + x[1] + x[6]) for x in P)
     assert '"places.js"' in rd('sw.js') and 'the leases change' in rd('app.js')
 
@@ -160,7 +161,8 @@ def test_the_lake_is_a_depth_map_with_a_little_shape():
 def test_every_lake_has_its_dam():
     """A wall at the deep end of every lake, on the water's edge, so it doesn't look like it falls off. No GPS in the file."""
     import numpy as np; from PIL import Image; from scipy.ndimage import distance_transform_edt as edt
-    D = json.loads(re.search(r'const DAMS=(\{.*\});', rd('dams.js'))[1]); assert set(D) == {l['s'] for l in LK}
+    D = json.loads(re.search(r'const DAMS=(\{.*\});', rd('dams.js'))[1]); from_dug = {'atwood','chanute-city','tanko','leclere','melvern-river-pond','miami-sfl','milford-hatchery','sterling-city','stone-park','vets-park'}      # dug ponds and river cutoffs: no wall beats a wrong one
+    assert set(D) == {l['s'] for l in LK} - from_dug
     for s, L in D.items():
         t = np.array(Image.open(R + f't-{s}.png').convert('RGB')); lake = t[..., 0] > 0; H, W = lake.shape; inn, out = edt(lake), edt(~lake); k = max(1, max(W, H) / 640)
         for a in L:

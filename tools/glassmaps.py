@@ -8,6 +8,7 @@ ST=[(0,(250,226,172)),(4,(243,204,128)),(7,(196,214,150)),(10,(126,203,186)),(15
 X=np.linspace(0,54,1081);LUT=np.stack([np.interp(X,[s[0] for s in ST],[s[1][c] for s in ST]) for c in range(3)],1)
 B='https://services.kars.geoplatform.ku.edu/arcgis/rest/services/WaterResources/BathymetryContour/MapServer/0/query?'
 def lines(s,ring,big):
+    if s in SL.LAKES:return SL.shape(SL.raw()[SL.LAKES[s][0]])[1]
     xs=[p[0] for p in ring];ys=[p[1] for p in ring];top=BY[s]['Max_dep_ft'];D=[d for d in range(1,95) if d%5==0 or (not big and d in(2,4,6,8,12,14,16,18))]
     def one(d):
         if d>top+18:return d,[]
