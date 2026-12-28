@@ -1,5 +1,5 @@
 /* Opens with no signal. Shows the saved copy at once, then refreshes it for next time. Weather and levels are never answered from here. */
-const C="ff-48",F=["./","app.js","dams.js","lake3d.js","lakes.js","places.js","fish.js","calls.js","key.js","catch.js","geo.js","map.js","ways.js","log.js","track.js","water.js","thumbs.png","manifest.json","../tell.js","../all.js",...["bone-creek","cedar-creek","lake-fort-scott","milford","wilson","melvern","big-hill","perry"].map(x=>"t-"+x+".png")];
+const C="ff-49",F=["./","app.js","dams.js","lake3d.js","lakes.js","places.js","fish.js","calls.js","key.js","catch.js","geo.js","map.js","ways.js","log.js","track.js","water.js","thumbs.png","manifest.json","../tell.js","../all.js",...["bone-creek","cedar-creek","lake-fort-scott","milford","wilson","melvern","big-hill","perry"].map(x=>"t-"+x+".png")];
 addEventListener("install",e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>skipWaiting())));
 addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>/^ff-/.test(x)&&x!==C).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 addEventListener("fetch",e=>{const u=new URL(e.request.url);if(e.request.method!=="GET")return;

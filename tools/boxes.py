@@ -4,7 +4,7 @@ TELL: "Still dialing this in." One message box. docs/tell.js sends it to a Googl
 FORM='e8c8204e-b969-4e64-a59d-91cb78966f60';BEE='https://floresfishing.beehiiv.com/'
 EMBED=f'<script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="{FORM}"></script>'
 def SIGN(id=''):
-    return f'''<section class="sg"{' id="'+id+'"' if id else ''}><h2>One email before each derby, one after</h2><p>What the lake looks like going in, and what it taught me coming out. Seven derbies, March to September. Free.</p><div class="sgb">{EMBED}<a class="btn" href="{BEE}">Get the newsletter</a></div></section>'''
+    return f'''<section class="sg"{' id="'+id+'"' if id else ''}><h2>Know when something changes</h2><p>The site is for today. The email is for what changed: limits, water levels, and what the fish are about to do. Once a month, free.</p><div class="sgb">{EMBED}<a class="btn" href="{BEE}">Get the newsletter</a></div></section>'''
 def TELL(r=''):
     return f'''<form class="tell"><h2>Still dialing this in.</h2><p>Try it out and let me know what's missing, what looks off, or what would make it more useful.</p><label>Your note<textarea name="message" rows="3" maxlength="4000" required></textarea></label><label>Email or name, only if you want<input name="who" maxlength="120" autocomplete="email"></label><input class="hny" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn">Send it</button><p class="ok" role="status"></p></form><script src="{r}tell.js" defer></script>'''
 def ASK(h,p,who,r='',need=False,id=''):
