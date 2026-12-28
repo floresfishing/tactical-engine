@@ -30,11 +30,11 @@ function fish(s){const f=KF[s],keyed=path.length>1,v=keep(f),inLake=f.k&&L.f.inc
 const SIGN='<section class="sg"><h3>One email before each derby, one after</h3><p>What the lake looks like going in, and what it taught me coming out. Seven derbies, March to September. Free.</p><div class="sgb"><a class="btn" href="https://floresfishing.beehiiv.com/">Get the newsletter</a></div></section>';
 /* the note box, on the first screen and wherever you end up. ../tell.js sends it. */
 const TELL='<form class="tell"><h3>Still dialing this in.</h3><p>Try it out and let me know what\'s missing, what looks off, or what would make it more useful.</p><label>Your note<textarea name="message" rows="3" maxlength="4000" required></textarea></label><label>Email or name, only if you want<input name="who" maxlength="120" autocomplete="email"></label><input class="hny" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn">Send it</button><p class="ok" role="status"></p></form>';
-function draw(){const c=path[path.length-1];box().innerHTML=(c==="else"?others():c[0]==="="?fish(c.slice(1)):step(c))+(c==="start"||c==="else"||c[0]==="="?SIGN+TELL:"");box().scrollTop=0;
+function draw(){const c=path[path.length-1];box().innerHTML=(c==="else"?others():c[0]==="="?fish(c.slice(1)):step(c))+(c==="start"?'<p class="jr"><button class="btn sh" data-jr>Open my journal</button></p>':"")+(c==="start"||c==="else"||c[0]==="="?SIGN+TELL:"");box().scrollTop=0;
   const sb=box().querySelector(".sgb");if(sb){const f=document.createElement("script");f.async=true;f.src="https://subscribe-forms.beehiiv.com/v3/loader.js";f.dataset.beehiivForm="e8c8204e-b969-4e64-a59d-91cb78966f60";sb.prepend(f)}
   if(c[0]!=="="&&KEY[c])KEY[c].a.forEach(x=>(KEY[x[4]]||{a:[]}).a.forEach(y=>{new Image().src="../"+y[2]}))}
 const go=c=>{if(c==="start")path=["start"];else if(path[path.length-1]!==c)path.push(c);draw();nav();box().focus({preventScroll:true})};
-$("catch").addEventListener("click",e=>{if(e.target===$("catch"))return $("catch").close();const b=e.target.closest("[data-to],[data-n],[data-see],[data-lake],[data-send]");if(!b)return;const d=b.dataset;
+$("catch").addEventListener("click",e=>{if(e.target===$("catch"))return $("catch").close();const b=e.target.closest("[data-to],[data-n],[data-see],[data-lake],[data-send],[data-jr]");if(!b)return;const d=b.dataset;if("jr"in d)return Log.show();
   if(d.n){const on=b.classList.contains("on");box().querySelectorAll("[data-n]").forEach(x=>x.classList.toggle("on",!on&&x.dataset.n===d.n));return}
   if(d.to)return go(d.to);
   if(d.see){$("catch").close();setF(d.see);quiet(false);return}

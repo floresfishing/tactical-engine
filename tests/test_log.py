@@ -196,3 +196,26 @@ def test_zoom_works_like_a_map():
             g.click('#zi'); still(); assert D()[0] < d0 * .7; assert g.is_visible('#zw'); g.click('#zw'); still(); assert abs(D()[0] - 1) < .02 and not g.is_visible('#zw')
             g.evaluate("()=>{Element.prototype.setPointerCapture=()=>{};for(let i=0;i<2;i++)for(const k of['pointerdown','pointerup'])document.elementFromPoint(230,430).dispatchEvent(new PointerEvent(k,{pointerId:9,clientX:230,clientY:430,bubbles:true,cancelable:true}))}"); still(); assert D()[0] < .6, 'double tap'; assert g.evaluate('()=>visualViewport.scale') == 1; assert not bad, bad; b.close()
     finally: srv.shutdown()
+
+
+def test_it_opens_on_one_question_and_shows_what_it_does():
+    """Ernesto: 'when we open it, cant feel its main purpose.' First time in, one question. Pick a lake and the water drops 12 feet by itself, counted from today's level. Four things on the bar, and the maps, the walks and the journal are still one or two taps away."""
+    import functools, http.server, threading, pytest
+    h = rd('index.html'); bar = h[h.index('<nav id="tabs"'):h.index('</nav>')]
+    assert re.findall(r'data-t="(\w+)"', bar) == ['lake', 'info', 'catch'] and bar.count('<a ') == 1 and 'id="hint"' not in h
+    pw = pytest.importorskip('playwright.sync_api')
+    class Q(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *a): pass
+    srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Q, directory=R + '..')); threading.Thread(target=srv.serve_forever, daemon=True).start()
+    try:
+        with pw.sync_playwright() as p:
+            b = p.chromium.launch(args=['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']); c = b.new_context(viewport={'width': 390, 'height': 760}, has_touch=True, is_mobile=True, service_workers='block'); g = c.new_page(); g.set_default_timeout(90000); bad = []; g.on('pageerror', lambda e: bad.append(str(e)))
+            g.route('**/*', lambda r: r.continue_() if '127.0.0.1' in r.request.url or r.request.url.startswith(('data:', 'blob:')) else r.abort())
+            g.goto(f'http://127.0.0.1:{srv.server_port}/app/'); g.wait_for_selector('#hey[open]'); assert "What's under your lake?" in g.inner_text('#hey') and not g.is_visible('#tabs')
+            g.wait_for_function('()=>!!Lake3D._().cur'); g.click('#hc [data-s=clinton]'); g.wait_for_function("()=>document.getElementById('half').textContent==='12 feet down'"); assert '12 feet deep' in g.inner_text('#why') and g.is_visible('#tabs')
+            assert g.evaluate("()=>getComputedStyle(document.getElementById('zb')).opacity") == '0'                 # nothing extra on the lake until you touch it
+            g.click('#tabs [data-t=info]'); t = g.inner_text('#pre'); assert all(x in t for x in ('Wind', 'What you can keep', 'Where to park and walk in', 'Tap the water for depth and GPS', 'How this lake stacks up'))
+            g.click('#pre [data-m="1"]'); g.wait_for_function('()=>LakeMap.lit'); g.click('#tabs [data-t=info]'); g.click('#pre [data-m="0"]'); g.wait_for_function('()=>flatOn&&!LakeMap.lit')
+            g.click('#tabs [data-t=catch]'); g.wait_for_selector('#catch [data-jr]'); g.evaluate("()=>document.querySelector('#catch [data-jr]').click()"); g.wait_for_selector('#log[open]'); g.click('#tabs [data-t=lake]'); g.wait_for_function('()=>!flatOn&&!document.querySelector("dialog[open]")')
+            g.reload(); g.wait_for_function("()=>{try{return L.s==='clinton'&&!!Lake3D._().cur}catch(e){return false}}"); assert not g.is_visible('#hey') and not bad, bad; b.close()      # back again: straight to their lake
+    finally: srv.shutdown()

@@ -47,7 +47,7 @@ def test_every_lake_has_the_new_map_and_a_way_back():
         assert d["shore"] and d["w"] > 300 and d["h"] > 300, x["s"]
     page = (app / "index.html").read_text()
     assert page.count('<div class="hd"><button class="bk">') == 7 and 'class="x"' not in page
-    for t in ("lake", "map", "catch", "info"):
+    for t in ("lake", "info", "catch"):
         assert f'data-t="{t}"' in page
     js = (app / "app.js").read_text()
     assert "showModal" not in js and "popstate" in js and '"map.js"' in (app / "sw.js").read_text()
