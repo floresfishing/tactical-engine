@@ -13,7 +13,7 @@ def test_every_lake_is_on_the_lists_or_says_it_is_not():
     for s in S.NEITHER:assert 'b' not in BY[s] and s not in KRULE
     for s in S.TABLE:assert BY[s]['b'] and BY[s]['m'],s
 def test_the_two_lists_only_differ_where_we_say_so():
-    assert {s:S.differ(s) for s in S.TABLE if S.differ(s)}=={'bone-creek':['lmb','sge'],'garnett-north':['smb'],'shawnee-sfl':['wal'],'sterling-city':['sge'],'lovewell':['crp'],'polk-daniels-elk-county-sfl':['wal','wip']}
+    assert {s:S.differ(s) for s in S.TABLE if S.differ(s)}=={'bone-creek':['lmb','sge'],'garnett-north':['smb'],'shawnee-sfl':['wal'],'sterling-city':['sge'],'lovewell':['crp']}
 def big(l):return 0 if l=='-' or 'at' in l else int(l.split('-')[-1])
 def test_a_rule_is_never_looser_than_either_list():
     for s in S.TABLE:

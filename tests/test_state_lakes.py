@@ -16,6 +16,8 @@ def test_the_bottom_matches_the_states_own_average():
         assert abs(g['acres']*g['mean']/g['vol']-1)<.06,s                                 # the sheet agrees with itself
         assert abs(mean-g['mean'])<1.3 and abs(M[s]['acres']-g['acres'])<max(4,.13*g['acres']),(s,mean,g)
         assert [abs(l['d'][0]-g['max'])<.51,abs(l['d'][1]-g['mean'])<.51,abs(l['d'][2]-g['acres'])<.51]==[True]*3 and str(l['d'][3])==(g['when'][-4:] or '0'),s
+def test_council_grove_city_says_you_need_the_certificate():
+    assert any('AIS-Certification' in w for l in LK if l['s']=='council-grove-city' for w in l['w']) and 'AIS-Certification' in open(R+'docs/lakes/council-grove-city.html',encoding='utf8').read()
 def test_the_bluegill_slot_shows_up():
     k=open(A+'key.js',encoding='utf8').read();assert 'KSUN=["jewell-sfl","miami-sfl"]' in k and 'KSUN.includes(L.s)' in open(A+'catch.js',encoding='utf8').read()
     assert [s for s in NEW if any('6 to 9 inches' in w for w in NEW[s].get('w',[]))]==['jewell-sfl','miami-sfl']

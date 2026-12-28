@@ -39,6 +39,7 @@ def rows(s):
     return [x if x[3] else x[:3] for x in o]
 def notes(s):
     w=[]
+    if s in S.CERT:w.append("You need the state's invasive species certificate to fish or boat here. It's free and takes about five minutes at ksoutdoors.gov/AIS-Certification.")
     if s in S.SUNFISH:w.append(S.SUNSAY)
     if s in S.DRY:w.append('The state says this one goes dry sometimes. Check that it has water before you drive.')
     if s in S.POSTED:w.append("The state fish hatchery uses this water. Read the posted notice there for what you can and can't do.")

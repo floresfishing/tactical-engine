@@ -121,7 +121,7 @@ BOOK={
 'moline-reservoir':'chn 5/15, flt 5/-, crp 50/-, lmb 5/18, sge 5/18, wip 2/-',
 'new-olathe':'chn 5/-, flt 5/-, crp 50/-, lmb 5/18, sge 5/15, wip 2/18',
 'parsons':'chn 5/15, flt 5/-, crp 50/-, lmb 5/15, sge 5/18',
-'polk-daniels-elk-county-sfl':'chn 5/15, flt 5/-, crp 50/-, lmb 5/13-18, spb 5/15, wal 5/18, sgr 5/15, sge 5/18, wip 2/-',
+'polk-daniels-elk-county-sfl':'chn 5/15, flt 5/-, crp 50/-, lmb 5/13-18, spb 5/15, sge 5/18',
 'pony-creek':'chn 5/15, flt 5/-, crp 20/-, lmb 2/18, smb 2/18, wal 2/21, wip 2/18',
 'rock-creek':'chn 5/-, flt 5/-, crp 50/-, lmb 5/15',
 'sedan-city-south':'chn 5/15, flt 5/-, crp 50/-, lmb 5/13-18, sge 5/15',
@@ -147,6 +147,7 @@ NEITHER=('lake-kahola','augusta-santa-fe','augusta-city')
 ZEBRA=('chase-county-sfl','council-grove','council-grove-city','gardner-city','john-redmond','leavenworth-county-sfl','miola','strowbridge-reservoir','winfield-city','geary-sfl','melvern-river-pond','shawnee-sfl','stone-park')
 FEE=('wabaunsee-county','winfield-city');INSPECT=('eureka','wabaunsee-county')
 # the booklet's own bluegill rule: these lakes only, and it's in the booklet, not the table
+CERT={'council-grove-city'}
 SUNFISH={'jewell-sfl','miami-sfl'}
 SUNSAY='Bluegill, redear and green sunfish from 6 to 9 inches go back here. Over 9 inches you can keep 5 a day. Under 6 there is no limit.'
 DRY={'anthony-city','rooks-sfl','ellis-city','holyrood'}
