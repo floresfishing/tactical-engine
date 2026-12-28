@@ -17,5 +17,6 @@ def test_the_bottom_matches_the_states_own_average():
         assert abs(mean-g['mean'])<1.3 and abs(M[s]['acres']-g['acres'])<max(4,.13*g['acres']),(s,mean,g)
         assert [abs(l['d'][0]-g['max'])<.51,abs(l['d'][1]-g['mean'])<.51,abs(l['d'][2]-g['acres'])<.51]==[True]*3 and str(l['d'][3])==(g['when'][-4:] or '0'),s
 def test_the_bluegill_slot_shows_up():
-    k=open(A+'key.js',encoding='utf8').read();assert '"jewell-sfl","miami-sfl","shawnee-sfl"' in k and 'KSUN.includes(L.s)' in open(A+'catch.js',encoding='utf8').read()
-    for s in('jewell-sfl','miami-sfl','shawnee-sfl'):assert any('6 to 9 inches' in w for w in NEW[s]['w'])
+    k=open(A+'key.js',encoding='utf8').read();assert 'KSUN=["jewell-sfl","miami-sfl"]' in k and 'KSUN.includes(L.s)' in open(A+'catch.js',encoding='utf8').read()
+    assert [s for s in NEW if any('6 to 9 inches' in w for w in NEW[s].get('w',[]))]==['jewell-sfl','miami-sfl']
+    assert ['Walleye','2 a day','18 inches'] in NEW['shawnee-sfl']['m'] or any(r[1:3]==['2 a day','18 inches'] for r in NEW['shawnee-sfl']['m'] if 'alleye' in r[0])

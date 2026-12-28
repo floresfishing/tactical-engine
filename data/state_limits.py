@@ -133,21 +133,21 @@ BOOK={
 'yates-center-reservoir':'chn 2/15, crp 10/10, lmb 5/18, wal 2/15, wip 2/18',
 'pleasanton-reservoir':'chn 2/15, crp 50/-, lmb 2/21, smb 2/15, wal 2/18, sge 2/18, str 2/18, wip 2/18',
 'strowbridge-reservoir':'chn 10/-, flt 5/-, crp 50/-, lmb 2/18, wal 2/18, sge 2/18, wip 2/18',
-# the 41 lakes from the state's sonar maps. In the booklet Cowley, Geary, Montgomery and Sterling sit next to other lakes' columns and can't be read apart for sure, so those four carry the table only
+# the 41 lakes from the state's sonar maps. Read by eye off pictures of the printed pages, December 28, 2026. Don't trust text pulled out of that PDF: its columns run together and it gave Shawnee another lake's walleye and bluegill rules
 'idle-hour-east':'chn 5/15, crp 50/-, lmb 5/13-18','idle-hour-west':'chn 5/15, crp 50/-, lmb 5/13-18','anthony-city':'chn 10/-, flt 5/-, crp 50/-, lmb 5/15','atwood':'chn 5/15, crp 50/-, lmb 2/18, sge 5/15','bourbon-sfl':'chn 2/15, crp 50/-, lmb 5/15, spb 5/15, wal 2/18, sge 2/18','brown-sfl':'chn 2/15, flt 5/-, crp 20/-, lmb 2/18, wal 5/15',
 'butler-sfl':'chn 2/15, flt 5/-, crp 50/-, lmb 5/15, wal 5/15','chanute-city':'chn 2/15, flt 5/-, crp 50/-, lmb 2/15, spb 2/15, sge 2/18','tanko':'chn 5/15, crp 50/-, lmb 5/18','leclere':'chn 5/-, crp 50/-, lmb 2/18','crawford-sfl':'chn 5/15, flt 5/-, crp 50/-, lmb 2/18, spb 5/15, wal 2/18','edna-city':'chn 5/15, crp 50/-, lmb 5/18','ellis-city':'chn 5/-, flt 5/-, crp 50/-, lmb 5/15, sge 5/15',
-'garnett-north':'chn 2/15, flt 5/-, crp 10/10, lmb 5/15-21, smb 5/18, wal 2/18, wip 2/18','crystal-garnett':'chn 2/15, flt 5/-, crp 10/10, lmb 5/13-18, wal 2/18, wip 2/18','holyrood':'','jewell-sfl':'chn 5/15, crp 50/-, lmb 5/18','kingman-sfl':'chn 2/15, flt 5/-, crp 50/-, lmb 5/18','louisburg-city':'chn 5/-, crp 50/-, lmb 5/13-18, sge 5/15','lyon-sfl':'chn 5/15, crp 50/-, lmb 5/13-18, wal 5/18, sge 5/18, wip 2/-',
+'garnett-north':'chn 2/15, flt 5/-, crp 10/10, lmb 5/15-21, smb 5/18, wal 2/18, wip 2/18','crystal-garnett':'chn 2/15, flt 5/-, crp 10/10, lmb 5/13-18, wal 2/18, wip 2/18','holyrood':'chn 5/-, lmb 5/15','cowley-sfl':'chn 5/15, flt 5/-, crp 50/-, lmb 5/15, wal 5/15','geary-sfl':'chn 5/-, flt 5/-, crp 50/-, lmb 5/15, smb 5/15, sge 5/18','montgomery-sfl':'chn 5/15, crp 50/-, lmb 5/13-18','sterling-city':'chn 10/-, lmb 5/15, sge 5/21, wip 2/-','jewell-sfl':'chn 5/15, crp 50/-, lmb 5/18','kingman-sfl':'chn 2/15, flt 5/-, crp 50/-, lmb 5/18','louisburg-city':'chn 5/-, crp 50/-, lmb 5/13-18, sge 5/15','lyon-sfl':'chn 5/15, crp 50/-, lmb 5/13-18, wal 5/18, sge 5/18, wip 2/-',
 'melvern-river-pond':'chn 2/15, flt 5/-, crp 10/10, lmb 2/13-18, wal 2/18, wip 2/18','miami-sfl':'chn 5/15, flt 5/-, crp 50/-, lmb 5/13-18','milford-hatchery':'chn 2/-, crp 10/-, lmb 2/15, smb 2/15, spb 2/15, wal 2/15, sgr 2/15, sge 2/15, wip 2/-','neosho-sfl':'chn 5/15, crp 50/-, lmb 5/18','ottawa-sfl':'chn 5/-, flt 5/-, crp 50/-, lmb 5/15, sge 5/15','parker-city':'chn 2/15, crp 50/-, lmb 2/13-18',
-'plainville-city':'chn 5/-, flt 5/-, crp 50/-, lmb 5/18, wip 2/18','rooks-sfl':'chn 5/-, flt 5/-, crp 50/-, lmb 5/18','sedan-city-north':'chn 5/15, flt 5/-, crp 50/-, lmb 5/13-18, sge 5/15','shawnee-sfl':'chn 5/-, flt 5/-, crp 50/-, lmb 5/15, smb 5/15, wal 5/15','stone-park':'chn 5/-, crp 50/-, lmb 5/15, smb 5/18, wip 2/18, str 5/-','thayer-city':'chn 5/15, crp 20/-, lmb 5/13-18','thayer-new':'chn 5/15, crp 20/-, lmb 5/13-18',
+'plainville-city':'chn 5/-, flt 5/-, crp 50/-, lmb 5/18, wip 2/18','rooks-sfl':'chn 5/-, flt 5/-, crp 50/-, lmb 5/18','sedan-city-north':'chn 5/15, flt 5/-, crp 50/-, lmb 5/13-18, sge 5/15','shawnee-sfl':'chn 5/-, flt 5/-, crp 50/-, lmb 5/15, wal 2/18','stone-park':'chn 5/-, crp 50/-, lmb 5/15, smb 5/18, wip 2/18, str 5/-','thayer-city':'chn 5/15, crp 20/-, lmb 5/13-18','thayer-new':'chn 5/15, crp 20/-, lmb 5/13-18',
 'trexler':'chn 5/-, crp 50/-, lmb 5/15, wal 2/18','vets-park':'chn 5/-, crp 50/-, lmb 5/15, sge 5/21','washington-sfl':'chn 5/-, flt 5/-, crp 50/-, lmb 5/15, sge 2/21','woodson-sfl':'chn 2/15, flt 5/-, crp 10/10, lmb 5/13-18, smb 2/18',
 }
 # on neither list. Whoever owns the water sets the rule, so the app says read the sign.
 NEITHER=('lake-kahola','augusta-santa-fe','augusta-city')
 # rule book alerts for lakes that don't have a page of their own yet
-ZEBRA=('chase-county-sfl','council-grove','council-grove-city','gardner-city','john-redmond','leavenworth-county-sfl','miola','strowbridge-reservoir','winfield-city','kingman-sfl','melvern-river-pond','stone-park')
+ZEBRA=('chase-county-sfl','council-grove','council-grove-city','gardner-city','john-redmond','leavenworth-county-sfl','miola','strowbridge-reservoir','winfield-city','geary-sfl','melvern-river-pond','shawnee-sfl','stone-park')
 FEE=('wabaunsee-county','winfield-city');INSPECT=('eureka','wabaunsee-county')
 # the booklet's own bluegill rule: these lakes only, and it's in the booklet, not the table
-SUNFISH={'jewell-sfl','miami-sfl','shawnee-sfl'}
+SUNFISH={'jewell-sfl','miami-sfl'}
 SUNSAY='Bluegill, redear and green sunfish from 6 to 9 inches go back here. Over 9 inches you can keep 5 a day. Under 6 there is no limit.'
 DRY={'anthony-city','rooks-sfl','ellis-city','holyrood'}
 POSTED={'milford-hatchery'}
