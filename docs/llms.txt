@@ -1,0 +1,12 @@
+﻿# Flores Fishing (fishflores.com)
+
+> Independent, zero-login public-science fishing data hub built on 30-year USGS lake temperature baselines, state-published brush pile coordinates, and Kansas reservoir bathymetry.
+
+## Core Data Tools
+- [Crappie Spawn Temperature Baselines (/temp/)](https://fishflores.com/temp/): 30-year USGS (1991-2020) 55F-65F spring crappie spawn windows across 28 states and 3,881 lakes.
+- [State Brush Pile Maps (/brush/)](https://fishflores.com/brush/): State-published fish attractor and brush pile coordinates across 121 lakes in 7 states.
+- [Kansas 3D Lake Depth (/drain/)](https://fishflores.com/drain/): Public bathymetry and structure models for Kansas reservoirs.
+- [Everyday Fishing Gear (/gear.html)](https://fishflores.com/gear.html): Plain-English everyday bass, crappie, kayak, and marine electronics staples.
+
+## Updates & Newsletter
+- [Flores Fishing Weekly Notes](https://floresfishing.beehiiv.com/): Plain-English weekly lake data breakdowns and seasonal water updates.

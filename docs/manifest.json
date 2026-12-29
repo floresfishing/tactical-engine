@@ -1,21 +1,9 @@
-{
- "name": "Flores Fishing",
- "short_name": "Flores Fishing",
- "start_url": "./",
- "scope": "./",
- "display": "standalone",
- "background_color": "#10110d",
- "theme_color": "#10110d",
- "icons": [
-  {
-   "src": "icon-180.png",
-   "sizes": "180x180",
-   "type": "image/png"
-  },
-  {
-   "src": "icon-512.png",
-   "sizes": "512x512",
-   "type": "image/png"
-  }
- ]
+﻿{
+  "name": "Flores Fishing — Public-Science Water Data",
+  "short_name": "FishFlores",
+  "description": "Zero-login 30-year USGS crappie spawn dates, state brush piles, and Kansas lake depth data.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#141A1E",
+  "theme_color": "#141A1E"
 }
