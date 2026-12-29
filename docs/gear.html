@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Everyday Gear — Flores Fishing</title>
+  <meta name="description" content="A short list of simple, everyday gear for Kansas bass, spring crappie, kayak rigging, and electronics. Most items under $25.">
+  <meta property="og:site_name" content="Flores Fishing">
+  <meta property="og:title" content="Everyday Gear — Flores Fishing">
+  <meta property="og:description" content="A short list of simple, everyday gear for Kansas bass, spring crappie, kayak rigging, and electronics. Most items under $25.">
+  <meta property="og:type" content="website">
+  <style>
+    :root {
+      --bg: #141A1E;
+      --surface: #1B2329;
+      --surface-alt: #212B33;
+      --border: #2C3842;
+      --text: #E6EDF3;
+      --muted: #93A4B3;
+      --accent: #D4A843;
+      --accent-soft: rgba(212, 168, 67, 0.14);
+      --link: #7AB8E8;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 20px 18px 80px;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+      font-size: 14px;
+    }
+    .topbar a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .topbar a:hover { color: var(--text); }
+    .brand {
+      color: var(--text) !important;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+    .disclosure {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 6px;
+      padding: 14px 16px;
+      margin-bottom: 24px;
+      font-size: 15px;
+      color: var(--text);
+    }
+    .disclosure p { margin: 0 0 8px; }
+    .disclosure p:last-child { margin-bottom: 0; }
+    h1 {
+      font-size: 30px;
+      line-height: 1.2;
+      margin: 0 0 12px;
+      letter-spacing: -0.01em;
+    }
+    .intro {
+      color: var(--muted);
+      font-size: 16px;
+      margin: 0 0 12px;
+    }
+    .jump-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 22px 0 28px;
+    }
+    .jump-nav a {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      padding: 7px 12px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .jump-nav a:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    section {
+      margin-bottom: 34px;
+      scroll-margin-top: 18px;
+    }
+    h2 {
+      font-size: 21px;
+      margin: 0 0 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .sec-note {
+      color: var(--muted);
+      font-size: 15px;
+      margin: 0 0 14px;
+    }
+    .sec-note a { color: var(--link); }
+    .gear-list {
+      display: grid;
+      gap: 12px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+    }
+    .card-title {
+      font-size: 17px;
+      font-weight: 600;
+      margin: 0 0 6px;
+      color: var(--text);
+    }
+    .card-desc {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .my-read {
+      background: var(--surface-alt);
+      border-left: 2px solid var(--accent);
+      padding: 10px 12px;
+      margin: 0 0 12px;
+      font-size: 14px;
+      color: var(--text);
+      border-radius: 0 4px 4px 0;
+    }
+    .my-read strong { color: var(--accent); }
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 8px 13px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: var(--surface-alt);
+    }
+    .btn:hover {
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn-primary {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px;
+      margin-top: 32px;
+    }
+    .box h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+    }
+    .box p {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    footer {
+      margin-top: 40px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
+    }
+    footer a { color: var(--link); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="topbar" aria-label="Site navigation">
+      <a class="brand" href="./">Flores Fishing</a>
+      <div>
+        <a href="./temp/">Water Temps</a> &nbsp;·&nbsp;
+        <a href="./brush/">Brush Piles</a> &nbsp;·&nbsp;
+        <a href="./lakes/">Kansas Lakes</a>
+      </div>
+    </nav>
+
+    <!-- REQUIRED DISCLOSURES: Normal-size text above the first product link -->
+    <div class="disclosure" role="note" aria-label="Affiliate disclosure">
+      <p><strong>Disclosure:</strong> Some links on this page are affiliate links. If you buy through one, Flores Fishing may earn a small commission at no extra cost to you. The commission does not change what goes on this list.</p>
+      <p><strong>As an Amazon Associate I earn from qualifying purchases.</strong></p>
+    </div>
+
+    <header>
+      <h1>Everyday Gear</h1>
+      <p class="intro">This is a short list of basic gear for Kansas bass and spring crappie fishing from the bank or a kayak. It leans cheap and simple, and most of it is under $25. Prices and stock change, so check the store before you buy.</p>
+      <p class="intro">I have not used every item on this list. Where I have, my own note sits under it.</p>
+    </header>
+
+    <nav class="jump-nav" aria-label="Jump to section">
+      <a href="#crappie">Crappie in spring</a>
+      <a href="#rod-reel">Rod and reel</a>
+      <a href="#cold-water">Cold water &amp; early spring</a>
+      <a href="#spring-summer">Spring into summer</a>
+      <a href="#line-hooks">Line, hooks &amp; weights</a>
+      <a href="#kayak">Kayak basics</a>
+      <a href="#electronics">Electronics</a>
+    </nav>
+
+    <main id="gear-root"></main>
+
+    <div class="box">
+      <h3>Know when something changes.</h3>
+      <p>The site is for today. The email is for what changed: limits, water levels, and what the fish are about to do. Free.</p>
+      <a class="btn btn-primary" href="https://floresfishing.beehiiv.com/" target="_blank" rel="noopener">Get the free email</a>
+    </div>
+
+    <footer>
+      <div class="footer-links">
+        <a href="./">Home</a>
+        <a href="./temp/">Lake Water Temps</a>
+        <a href="./brush/">Brush Pile Maps</a>
+        <a href="./lakes/">Kansas Lakes</a>
+        <a href="./about.html">About</a>
+      </div>
+      <p>Last checked: Dec 28, 2026. Information, not a safety guarantee. Wear your life jacket.</p>
+    </footer>
+  </div>
+
+  <script>
+    // =========================================================================
+    // SINGLE-POINT AFFILIATE CONFIG
+    // Paste your Amazon Associates Store ID below (e.g., "floresfishing-20").
+    // Every Amazon link uses the full amazon.com/dp/ URL (no shorteners).
+    // Paste Impact / AvantLink tracked URLs into `retailUrl` as programs approve.
+    // Leave `myRead: ""` blank to keep it hidden on the live page.
+    // =========================================================================
+    const AMAZON_TAG = ""; // e.g. "floresfishing-20"
+
+    const SECTIONS = [
+      {
+        id: "crappie",
+        title: "Crappie in spring",
+        noteHtml: 'Crappie move shallow to spawn when the water warms into the mid 50s and low 60s. Light, simple gear is all it takes. Check normal spawn dates for your lake on the <a href="./temp/">lake temperature pages</a>.',
+        items: [
+          {
+            name: "Strike King Mr. Crappie jig heads, 1/16 and 1/8 oz",
+            desc: "A plain round head on a light wire hook. The 1/16 oz is for shallow fish on beds. The 1/8 oz is for wind or deeper water.",
+            myRead: "",
+            links: [
+              { label: "Check on Amazon", asin: "B009F7KBR6" },
+              { label: "Check at FishUSA", retailUrl: "https://www.fishusa.com/" }
+            ]
+          },
+          {
+            name: "Bobby Garland Baby Shad, 2 inch",
+            desc: "A small shad-shaped plastic with a split tail. Thread it on a jig head and swim it slow, or hang it under a float.",
+            myRead: "",
+            links: [
+              { label: "Check on Amazon", asin: "B0977WQJ1G" },
+              { label: "Check at FishUSA", retailUrl: "https://www.fishusa.com/" }
+            ]
+          },
+          {
+            name: "Southern Pro Hustler tube, 1.5 inch",
+            desc: "A small hollow tube on a jig head. It falls slow, and crappie have been eating it for a long time.",
+            myRead: "",
+            links: [
+              { label: "Check at FishUSA", retailUrl: "https://www.fishusa.com/" }
+            ]
+          },
+          {
+            name: "Berkley Gulp! Crappie Nibbles",
+            desc: "Tiny scented bits that go on the hook point next to the plastic. They can help when fish nip at the bait and let go.",
+            myRead: "",
+            links: [
+              { label: "Check on Amazon", asin: "B0014JIF5I" },
+              { label: "Check at Bass Pro", retailUrl: "https://www.basspro.com/" }
+            ]
+          },
+          {
+            name: "Stren Original Hi-Vis Gold line, 4 lb",
+            desc: "Bright line you can see. Crappie often bite while the bait is falling, and a little jump in the line is the only sign.",
+            myRead: "",
+            links: [
+              { label: "Check on Amazon", asin: "B001H32IM2" }
+            ]
+          },
+          {
+            name: "Thill Pro Series slip float and Thill bobber stops",
+            desc: "Slide the stop up the line to set the depth, and the float rides there. You can keep the bait just above the fish and still cast easy.",
+            myRead: "",
+            links: [
+              { label: "Slip float on Amazon", asin: "B0080S8CDQ" },
+              { label: "Bobber stops on Amazon", asin: "B0CN4RX7ZW" }
+            ]
+          },
+          {
+            name: "B'n'M Sam Heaton Super-Sensitive 7 foot rod",
+            desc: "A light rod made for crappie, so you can feel the tap on a small jig. This one costs more than $25 and comes without a reel.",
+            myRead: "",
+            links: [
+              { label: "Check on Amazon", asin: "B00CJHL790" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "rod-reel",
+        title: "Rod and reel",
+        noteHtml: "",
+        items: [
+          {
+            name: "Ugly Stik GX2 Spinning Combo",
+            desc: "A tough rod that takes bumps in a kayak or on the rocks, with a reel already matched to it. One combo covers small jigs, Ned rigs and jerkbaits. This one costs more than $25.",
+            myRead: "",
+            links: [
+              { label: "Check at Bass Pro", retailUrl: "https://www.basspro.com/" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "cold-water",
+        title: "Cold water and early spring",
+        noteHtml: "",
+        items: [
+          {
+            name: "Rapala Husky Jerk 10 (suspending)",
+            desc: "A jerkbait that hangs still between twitches. Cold bass move slow, and the pause gives them time to come up and eat.",
+            myRead: "",
+            links: [
+              { label: "Check on Amazon", asin: "B001NXCY3O" },
+              { label: "Check at Walmart", retailUrl: "https://www.walmart.com/ip/Rapala-Husky-Jerk-10-Fishing-Lure-4-3-8oz-Glass-Perch/33978825" }
+            ]
+          },
+          {
+            name: "Smithwick Suspending Rattlin' Rogue",
+            desc: "A long, thin minnow bait that suspends. It has been around a long time for cold, clear to stained water.",
+            myRead: "",
+            links: [
+              { label: "Check on Amazon", asin: "B0CLTT8GJ9" },
+              { label: "Check at FishUSA", retailUrl: "https://www.fishusa.com/Smithwick-Suspending-Rattlin-Rogue-Lures/" }
+            ]
+          },
+          {
+            name: "Z-Man Finesse TRD and Finesse ShroomZ jighead",
+            desc: "The Ned rig. A small soft bait on a light mushroom head that stands up on the bottom. It is an easy bite when fish are not chasing.",
+            myRead: "",
+            links: [
+              { label: "TRD on Amazon", asin: "B07FTLHGMX" },
+              { label: "ShroomZ on Amazon", asin: "B01AIROUF0" },
+              { label: "TRD at FishUSA", retailUrl: "https://www.fishusa.com/Z-Man-Finesse-TRD/" },
+              { label: "ShroomZ at FishUSA", retailUrl: "https://www.fishusa.com/Z-Man-Finesse-ShroomZ/" }
+            ]
+          },
+          {
+            name: "Strike King Bitsy Bug jig with a Zoom Super Chunk Jr. trailer",
+            desc: "A small jig with a flat craw trailer. It looks like a crawdad and falls slow, which fits rock and riprap in cold water.",
+            myRead: "",
+            links: [
+              { label: "Check at Bass Pro", retailUrl: "https://www.basspro.com/" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "spring-summer",
+        title: "Spring into summer",
+        noteHtml: "",
+        items: [
+          {
+            name: "Yamamoto 5 inch Senko with a VMC Neko weight",
+            desc: "A heavy stick bait that falls slow and shimmies on its own. Rig it wacky, or push a small Neko weight into the head so it stands up and pivots on the bottom.",
+            myRead: "",
+            links: [
+              { label: "Senko on Amazon", asin: "B001HYGAQQ" },
+              { label: "Neko weight on Amazon", asin: "B07DW3T58F" },
+              { label: "Senko at Bass Pro", retailUrl: "https://www.basspro.com/shop/en/gary-yamamoto-5-senko" },
+              { label: "Neko weight at Bass Pro", retailUrl: "https://www.basspro.com/shop/en/vmc-neko-weight" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "line-hooks",
+        title: "Line, hooks and weights",
+        noteHtml: "",
+        items: [
+          {
+            name: "Seaguar Red Label fluorocarbon",
+            desc: "Low-visibility line that sinks. Good for Ned rigs, jigs and jerkbaits in clear water.",
+            myRead: "",
+            links: [
+              { label: "Check at FishUSA", retailUrl: "https://www.fishusa.com/" }
+            ]
+          },
+          {
+            name: "PowerPro braid",
+            desc: "Thin, strong main line with no stretch. Tie on a fluorocarbon leader for finesse baits.",
+            myRead: "",
+            links: [
+              { label: "Check at FishUSA", retailUrl: "https://www.fishusa.com/" }
+            ]
+          },
+          {
+            name: "Gamakatsu Offset EWG worm hooks",
+            desc: "A standard hook for Texas-rigging stick baits, creature baits and worms.",
+            myRead: "",
+            links: [
+              { label: "Check at FishUSA", retailUrl: "https://www.fishusa.com/" }
+            ]
+          },
+          {
+            name: "Bullet Weights Ultra Steel worm weights",
+            desc: "Lead-free steel weights for Texas rigs. Cheaper than tungsten.",
+            myRead: "",
+            links: [
+              { label: "Check on Amazon", asin: "B005Z80JJ4" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "kayak",
+        title: "Kayak basics",
+        noteHtml: "Start with the life jacket. It only works if it is on.",
+        items: [
+          {
+            name: "NRS Chinook PFD",
+            desc: "A fishing life jacket with pockets and a high back that fits a kayak seat. USCG approved per NRS.",
+            myRead: "",
+            links: [
+              { label: "Check at NRS", retailUrl: "https://www.nrs.com/nrs-chinook-pfd/p7zz" }
+            ]
+          },
+          {
+            name: "YakAttack VISIPole II",
+            desc: "A tall flag with a 360 degree light so other boats can see a low kayak at dawn and dusk.",
+            myRead: "",
+            links: [
+              { label: "Check on Amazon", asin: "B071K6LTVQ" },
+              { label: "Check at FishUSA", retailUrl: "https://www.fishusa.com/YakAttack-VISIPole-II/" }
+            ]
+          },
+          {
+            name: "Blue Sea Systems 5065 waterproof fuse holder and marine heat-shrink connectors",
+            desc: "A fuse near the battery protects the wire and the kayak if something shorts. Sealed connectors keep water out of the wiring.",
+            myRead: "",
+            links: [
+              { label: "Fuse holder on Amazon", asin: "B07C9C84LZ" },
+              { label: "Connectors on Amazon", asin: "B01M01V83H" },
+              { label: "Fuse holder at Walmart", retailUrl: "https://www.walmart.com/ip/Blue-Sea-Systems-5065-Fuse-Holder-ATO-ATC-Waterproof/40740828" }
+            ]
+          },
+          {
+            name: "LiTime 12V 50Ah lithium (LiFePO4) battery",
+            desc: "Much lighter than a lead-acid battery of the same size. Check your motor's maximum amp draw against the battery's 50 amp limit before you buy.",
+            myRead: "",
+            links: [
+              { label: "Check on Amazon", asin: "B0D9461S5K" },
+              { label: "Check at Walmart", retailUrl: "https://www.walmart.com/ip/LiTime-12V-50Ah-LiFePO4-Lithium-Ion-Battery-4000-Cycles-Lighter-LiFePO4-Battery-for-Camping-Trolling-Motor/2444445224" }
+            ]
+          },
+          {
+            name: "YakAttack ScrewBall",
+            desc: "Screws into most kayak gear tracks and gives a 1 inch ball for a phone, camera or transducer arm.",
+            myRead: "",
+            links: [
+              { label: "Check on Amazon", asin: "B0844W7DVY" },
+              { label: "Check at FishUSA", retailUrl: "https://www.fishusa.com/YakAttack-ScrewBall-Ball-Mount/" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "electronics",
+        title: "Electronics",
+        noteHtml: "These are here because people ask about them. You do not need any of them to catch bass.",
+        items: [
+          {
+            name: "Garmin ECHOMAP UHD2 73sv",
+            desc: "A 7 inch fish finder and map unit with U.S. inland mapping. The side and down imaging need a separate transducer.",
+            myRead: "",
+            links: [
+              { label: "Check on Amazon", asin: "B0BV7G7XSF" },
+              { label: "Check at Bass Pro", retailUrl: "https://www.basspro.com/p/garmin-echomap-uhd2-73sv-7-fish-finder-chartplotter-with-navionics-us-inland-mapping" }
+            ]
+          },
+          {
+            name: "Garmin GPSMAP 8610xsv",
+            desc: "A 10 inch touchscreen chartplotter with charts and inland maps loaded. The transducer is sold separately.",
+            myRead: "",
+            links: [
+              { label: "Check on Amazon", asin: "B0BRBKVJGZ" },
+              { label: "Check at FishUSA", retailUrl: "https://www.fishusa.com/Garmin-GPSMAP-8610xsv-Chartplotter/" }
+            ]
+          },
+          {
+            name: "Garmin LiveScope 2 HD (LVS42HD)",
+            desc: "A live sonar transducer that shows fish and cover around the boat as it happens.",
+            myRead: "",
+            links: [
+              { label: "Check on Amazon", asin: "B0HNFFC9PK" },
+              { label: "Check at Bass Pro", retailUrl: "https://www.basspro.com/p/garmin-livescope-2-hd-lvs42hd-live-sonar-transducer" }
+            ]
+          }
+        ]
+      }
+    ];
+
+    function buildAmazonUrl(asin) {
+      const base = "https://www.amazon.com/dp/" + encodeURIComponent(asin);
+      return AMAZON_TAG ? base + "?tag=" + encodeURIComponent(AMAZON_TAG) : base;
+    }
+
+    const root = document.getElementById("gear-root");
+    SECTIONS.forEach(sec => {
+      const sectionEl = document.createElement("section");
+      sectionEl.id = sec.id;
+
+      const h2 = document.createElement("h2");
+      h2.textContent = sec.title;
+      sectionEl.appendChild(h2);
+
+      if (sec.noteHtml) {
+        const note = document.createElement("p");
+        note.className = "sec-note";
+        note.innerHTML = sec.noteHtml;
+        sectionEl.appendChild(note);
+      }
+
+      const list = document.createElement("div");
+      list.className = "gear-list";
+
+      sec.items.forEach(item => {
+        const card = document.createElement("article");
+        card.className = "card";
+
+        const title = document.createElement("h3");
+        title.className = "card-title";
+        title.textContent = item.name;
+        card.appendChild(title);
+
+        const desc = document.createElement("p");
+        desc.className = "card-desc";
+        desc.textContent = item.desc;
+        card.appendChild(desc);
+
+        // Hide blank My read slots automatically
+        if (item.myRead && item.myRead.trim().length > 0) {
+          const read = document.createElement("div");
+          read.className = "my-read";
+          read.innerHTML = "<strong>My read:</strong> " + item.myRead;
+          card.appendChild(read);
+        }
+
+        const linksDiv = document.createElement("div");
+        linksDiv.className = "links";
+
+        item.links.forEach(lnk => {
+          const a = document.createElement("a");
+          a.className = lnk.asin ? "btn btn-primary" : "btn";
+          a.textContent = lnk.label;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer sponsored";
+          a.href = lnk.asin ? buildAmazonUrl(lnk.asin) : lnk.retailUrl;
+          linksDiv.appendChild(a);
+        });
+
+        card.appendChild(linksDiv);
+        list.appendChild(card);
+      });
+
+      sectionEl.appendChild(list);
+      root.appendChild(sectionEl);
+    });
+  </script>
+</body>
+</html>
