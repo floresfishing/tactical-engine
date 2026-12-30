@@ -3,7 +3,7 @@
 import sys,os,json,html,datetime,re
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));D=R+'/docs/';sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import boxes
-B='https://floresfishing.github.io/tactical-engine/';HOLD=('bone-creek','cedar-creek','lake-fort-scott');e=lambda s:html.escape(s,quote=True)
+B='https://fishflores.com/';HOLD=('bone-creek','cedar-creek','lake-fort-scott');e=lambda s:html.escape(s,quote=True)
 raw=open(D+'app/lakes.js',encoding='utf8').read();LAKES=json.JSONDecoder().raw_decode(raw,raw.index('['))[0]
 NAV='<nav class="nav" aria-label="Main"><a class="b" href="../"><img src="../logo.webp" alt="" width="52" height="52">Flores Fishing</a><a href="../lakes/">Lakes</a><a href="../fish/">Fish</a><a href="../water/">Water</a><a href="../science/">Science</a><a href="../about.html">About</a></nav>'
 def page(path,title,desc,img,body,ld,css=''):

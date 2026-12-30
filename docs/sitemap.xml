@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 <url><loc>https://fishflores.com/</loc><lastmod>2026-12-22</lastmod></url>
 <url><loc>https://fishflores.com/app/</loc><lastmod>2026-12-22</lastmod></url>
@@ -161,9 +161,6 @@
 <url><loc>https://fishflores.com/lakes/lone-star.html</loc><lastmod>2026-12-22</lastmod><image:image><image:loc>https://fishflores.com/lakes/img/lone-star-depth-map.webp</image:loc></image:image><image:image><image:loc>https://fishflores.com/lakes/img/lone-star.webp</image:loc></image:image></url>
 <url><loc>https://fishflores.com/lakes/fall-river.html</loc><lastmod>2026-12-22</lastmod><image:image><image:loc>https://fishflores.com/lakes/img/fall-river-depth-map.webp</image:loc></image:image><image:image><image:loc>https://fishflores.com/lakes/img/fall-river.webp</image:loc></image:image></url>
 <url><loc>https://fishflores.com/lakes/big-hill.html</loc><lastmod>2026-12-22</lastmod><image:image><image:loc>https://fishflores.com/lakes/img/big-hill-depth-map.webp</image:loc></image:image><image:image><image:loc>https://fishflores.com/lakes/img/big-hill.webp</image:loc></image:image></url>
-<url><loc>https://fishflores.com/lakes/bone-creek.html</loc><lastmod>2026-12-22</lastmod><image:image><image:loc>https://fishflores.com/lakes/img/bone-creek-depth-map.webp</image:loc></image:image><image:image><image:loc>https://fishflores.com/lakes/img/bone-creek.webp</image:loc></image:image></url>
-<url><loc>https://fishflores.com/lakes/lake-fort-scott.html</loc><lastmod>2026-12-22</lastmod><image:image><image:loc>https://fishflores.com/lakes/img/lake-fort-scott-depth-map.webp</image:loc></image:image><image:image><image:loc>https://fishflores.com/lakes/img/lake-fort-scott.webp</image:loc></image:image></url>
-<url><loc>https://fishflores.com/lakes/cedar-creek.html</loc><lastmod>2026-12-22</lastmod><image:image><image:loc>https://fishflores.com/lakes/img/cedar-creek-depth-map.webp</image:loc></image:image><image:image><image:loc>https://fishflores.com/lakes/img/cedar-creek.webp</image:loc></image:image></url>
 <url><loc>https://fishflores.com/lakes/</loc><lastmod>2026-12-22</lastmod></url>
 <url><loc>https://fishflores.com/best/crappie-lakes-in-kansas.html</loc><lastmod>2026-12-22</lastmod></url>
 <url><loc>https://fishflores.com/best/walleye-lakes-in-kansas.html</loc><lastmod>2026-12-22</lastmod></url>
@@ -1507,5 +1504,5 @@
 <url><loc>https://fishflores.com/temp/</loc><lastmod>2026-12-26</lastmod></url>
 <url><loc>https://fishflores.com/ask/</loc><lastmod>2026-12-26</lastmod></url>
 <url><loc>https://fishflores.com/lakes/council-grove-city.html</loc><lastmod>2026-12-27</lastmod></url>
-<url><loc>https://fishflores.com/maps/</loc><lastmod>2026-12-28</lastmod></url>
+<url><loc>https://fishflores.com/maps/</loc><lastmod>2026-12-29</lastmod></url>
 </urlset>

@@ -4,7 +4,7 @@
 import sys,os,json,html,datetime,re
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));D0=R+'/docs/';sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import boxes
-B='https://floresfishing.github.io/tactical-engine/';HOLD=('bone-creek','cedar-creek','lake-fort-scott');e=lambda s:html.escape(s,quote=True)
+B='https://fishflores.com/';HOLD=('bone-creek','cedar-creek','lake-fort-scott');e=lambda s:html.escape(s,quote=True)
 raw=open(D0+'app/lakes.js',encoding='utf8').read();LAKES=json.JSONDecoder().raw_decode(raw,raw.index('['))[0]
 NAMES={'atchison-county-park':'Atchison County Lake'}
 nm=lambda l:NAMES.get(l['s'],l['k'])

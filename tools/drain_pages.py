@@ -1,11 +1,13 @@
 """The links that go under a post.
-/drain/ is the 99 lakes with the water let out, A to Z. Tap yours.
+/drain/ is the 96 lakes with the water let out, A to Z. Tap yours.
 /drain/<lake>.html drains that lake right there on the page, with the newsletter signup and the note box under it.
 Each link carries its own picture, so a pasted link shows the lake."""
 import json,sys,html,os
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));import boxes
-ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));B='https://floresfishing.github.io/tactical-engine/';e=lambda s:html.escape(s,quote=True)
-HOLD=['bone-creek','cedar-creek','lake-fort-scott']
+ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));B='https://fishflores.com/';e=lambda s:html.escape(s,quote=True)
+sys.path.insert(0,ROOT+'/data')
+from lock import LOCK
+HOLD=[]   # the locked lakes aren't built at all
 def page(title,desc,url,img,cls,body):
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(title)} | Flores Fishing</title><meta name="robots" content="noindex"><meta name="description" content="{e(desc)}"><meta name="theme-color" content="#10110d"><meta property="og:site_name" content="Flores Fishing"><meta property="og:type" content="website"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{B}{url}"><meta property="og:image" content="{B}{img}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.png"><link rel="apple-touch-icon" href="../icon-180.png"><link rel="stylesheet" href="../site.css"></head><body class="{cls}">
@@ -13,7 +15,7 @@ def page(title,desc,url,img,cls,body):
 {boxes.FOOT('../')}</body></html>
 '''
 def main(site):
-    H=json.load(open(ROOT+'/docs/app/half.json'));D=ROOT+'/docs/drain/';os.makedirs(D,exist_ok=True);L=json.load(open(site))['LAKES'];n=0
+    H=json.load(open(ROOT+'/docs/app/half.json'));D=ROOT+'/docs/drain/';os.makedirs(D,exist_ok=True);L=[l for l in json.load(open(site))['LAKES'] if l['s'] not in LOCK];n=0
     import public_lakes as P
     A2Z=sorted(L,key=lambda l:l['k']);home='<nav class="nav" aria-label="Main"><a class="b" href="../"><img src="../logo.webp" alt="" width="52" height="52">Flores Fishing</a></nav>'
     grid=''.join(f'<a href="{l["s"]}.html" data-q="{e((l["k"]+" "+l["co"]+" "+(l.get("near") or "")).lower())}"><img src="img/{l["s"]}-s.webp" alt="" width="300" height="300"{"" if i<12 else " loading=lazy"}><b>{e(l["k"])}</b><span>{l["d"][0]} ft</span></a>' for i,l in enumerate(A2Z))

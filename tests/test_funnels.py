@@ -37,7 +37,7 @@ def test_under_pages_have_both_maps():
 def test_home_page_links_to_all_three():
     h=rd(R+'index.html');assert all(f'href="{x}/"' in h for x in('temp','brush','under'))
 def test_one_search_finds_every_lake():
-    A=json.loads(re.search(r'window\.ALL=(\[\[.*?\]\]);',rd(R+'all.js'))[1]);assert len(A)>1200 and sum(x[3]=='k' for x in A)==99
+    A=json.loads(re.search(r'window\.ALL=(\[\[.*?\]\]);',rd(R+'all.js'))[1]);assert len(A)>1200 and sum(x[3]=='k' for x in A)==96
     assert len({(x[0],x[1]) for x in A})==len(A) and len({x[2] for x in A})==len(A)
     for x in A:
         f=x[2].split('?')[0];assert os.path.exists(R+f+('index.html' if f.endswith('/') else '')),x

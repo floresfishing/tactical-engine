@@ -1,7 +1,7 @@
 """Free practice tests, one per job, that lead to One Test Away on Gumroad. No fishing page links here and none of these link to fishing pages.
 Right answer goes first in every list. The page shuffles them the same way each build. Then run tools/bottom_bar.py (it skips this folder)."""
 import os,re,json,html,random,datetime,shutil,sys
-R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));D=R+'/docs/';OUT=D+'one-test-away/';B='https://floresfishing.github.io/tactical-engine/one-test-away/';BUY='https://fishflores3.gumroad.com/l/one-test-away';e=lambda s:html.escape(str(s),quote=True)
+R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));D=R+'/docs/';OUT=D+'one-test-away/';B='https://fishflores.com/one-test-away/';BUY='https://fishflores3.gumroad.com/l/one-test-away';e=lambda s:html.escape(str(s),quote=True)
 M,K,G,W,F='Math','Mechanical ideas','Reading and logic','Work situations','Rules and facts';Y='Memory and speed';P1,P2,P3,P4='Doing it right','Customers','Safety','Showing up'
 T=[
 dict(s='atsa-practice-test',j='Air traffic controller',t='ATSA',l='Air Traffic Skills Assessment',pay=148080,low=78420,f=['About 3 and a half hours','Memory, spotting conflicts, quick math, reading, and doing several things at once','You take it after you apply on USAJOBS and the FAA invites you'],need='You have to be under 31 when you apply, and a U.S. citizen.',o='the FAA',q=[

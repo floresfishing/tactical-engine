@@ -4,7 +4,7 @@ pts.js is where each lake is and its normal water temperature every ten days, re
 import json,re,os,html
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));D=R+'/docs/';rd=lambda p:open(D+p,encoding='utf8').read()
 HOLD={'bone-creek','cedar-creek','lake-fort-scott'}
-U='https://floresfishing.github.io/tactical-engine/'
+U='https://fishflores.com/'
 # id, question, short answer, the rest, where it's from
 Q=[
 ('today','Is today a good day to fish?','Pick your lake and I\'ll check','<p>That tells you about the water. It doesn\'t promise a bite, and nothing can.</p><p>One angler in Utah logged 361 trips and more than 2,000 fish, then checked them against seven of those best-time calendars. None of them called it. So go when you can, and pick the calm part of the day.</p>','<a href="https://doi.org/10.1007/s42452-023-05379-8">Quigley and others 2023</a>, trout and whitefish.'),
@@ -41,7 +41,7 @@ def pts():
     open(D+'ask/pts.js','w',encoding='utf8').write('/* Built by tools/ask_page.py. The middle of each lake, and its normal water temperature every ten days as one letter each. No spots in here. */\nwindow.PTS='+json.dumps(out,separators=(',',':'),ensure_ascii=False)+';\n');return len(out),sum(len(x)>2 for x in out.values())
 def main():
     a,b=pts();src=rd('science/does-lure-color-matter-bass.html');nav=re.search(r'<nav class="nav".*?</nav>',src,re.S)[0];foot=re.search(r'<footer>.*?</footer>',src,re.S)[0]
-    T='Is Today a Good Day to Fish? 10 Questions Answered for Your Lake';d='Best time today, wind and lightning, barometric pressure, spawn dates and lakes near you. Free answers for 1,212 lakes, with the studies behind them.'
+    T='Is Today a Good Day to Fish? 10 Questions Answered for Your Lake';d='Best time today, wind and lightning, barometric pressure, spawn dates and lakes near you. Free answers for 1,250 lakes, with the studies behind them.'
     strip=lambda s:re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',s))).strip()
     ld={"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Flores Fishing","item":U},{"@type":"ListItem","position":2,"name":"Ask","item":U+"ask/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":s+'. '+strip(re.sub(r'<p><a.*?</p>','',b,flags=re.S))}} for i,q,s,b,_ in Q if i not in('today','near','what')]}]}
     body=''.join(f'<section class="qa" id="{i}"><h2>{q}</h2><p class="big" aria-live="polite">{s}</p><div class="lv" hidden></div>{b}{f"<p class=src>{c}</p>" if c else ""}</section>' for i,q,s,b,c in Q)

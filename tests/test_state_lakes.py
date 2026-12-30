@@ -5,7 +5,7 @@ from PIL import Image
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/';A=R+'docs/app/'
 raw=open(A+'lakes.js',encoding='utf8').read();LK=json.JSONDecoder().raw_decode(raw,raw.index('['))[0];M=json.load(open(R+'data/state_lakes.json'));NEW={l['s']:l for l in LK if l.get('src')=='state'}
 def test_all_41_are_in_with_every_file():
-    assert set(NEW)==set(M) and len(NEW)==41 and [l['i'] for l in LK]==list(range(len(LK)))
+    assert set(NEW)==set(M) and len(NEW)==41 and [l['i'] for l in LK]==list(range(3,3+len(LK)))
     for s in NEW:
         for f in(f'app/t-{s}.png',f'app/m/{s}.webp',f'app/m/{s}.json',f'app/m/{s}-w.json',f'app/maps/{s}.jpg',f'app/cards/{s}.jpg',f'drain/{s}.html',f'drain/img/{s}.jpg',f'drain/img/{s}-s.webp',f'maps/img/{s}.webp'):assert os.path.getsize(R+'docs/'+f)>(20 if f.endswith('-w.json') else 100),f
 def test_the_bottom_matches_the_states_own_average():

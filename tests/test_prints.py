@@ -2,7 +2,7 @@
 import glob,os,re
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/docs/';rd=lambda p:open(R+p,encoding='utf8').read()
 def test_the_free_map_is_there_and_the_old_print_page_sends_you_to_the_maps():
-    s=rd('sitemap.xml');assert '/prints/' not in s and s.count('<loc>https://floresfishing.github.io/tactical-engine/lakes/council-grove-city.html</loc>')==1
+    s=rd('sitemap.xml');assert '/prints/' not in s and s.count('<loc>https://fishflores.com/lakes/council-grove-city.html</loc>')==1
     h=rd('prints/index.html');assert 'url=../maps/' in h and 'noindex' in h
 def test_no_map_has_a_price_on_it_anywhere():
     for f in glob.glob(R+'**/*.html',recursive=True)+glob.glob(R+'**/*.js',recursive=True):

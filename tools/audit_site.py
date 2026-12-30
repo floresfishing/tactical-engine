@@ -1,123 +1,90 @@
 #!/usr/bin/env python3
-"""
-Flores Fishing — Automated Site Guardrail & SEO Auditor
-Runs locally or via GitHub Actions on every push to `main`.
-Zero external dependencies (Python 3 stdlib only).
-
-Checks:
-1. HARD FAIL: March 20 private derby lock (Bone Creek, Cedar Creek, Lake Fort Scott must NOT appear in docs/drain/).
-2. WARNINGS: <title> > 60 chars or <meta name="description"> > 155 chars on /temp/ and /brush/ pages.
-3. WARNINGS: Funnel leaks (missing Beehiiv signup link/embed or gear.html link on /temp/ and /brush/).
-4. WARNINGS: Missing <img alt="..."> attributes.
-"""
-
-import os
-import sys
+"""Checks the whole site before it goes out. Runs here and on GitHub after every push. Python's own library only.
+   python3 tools/audit_site.py docs
+It FAILS the build on:
+  the three March 20 lakes showing up anywhere a visitor can reach (list in data/lock.py)
+  letters saved wrong, like a degree sign with a stray character in front of it
+  links or pictures on our own pages that go nowhere, and old /tactical-engine/ paths
+  Clarity missing, doubled or broken, or any code that hands it a person
+  Amazon links without our tag, without the disclosure above them, with a price on the page, or inside a PDF
+  a job title in public words
+It WARNS on long titles and descriptions, and pictures with no description."""
+import os,re,sys,zlib
 from html.parser import HTMLParser
 from pathlib import Path
-
-DOCS_DIR = Path("docs")
-LOCKED_SLUGS = ["bone-creek", "cedar-creek", "fort-scott", "bone creek", "cedar creek", "fort scott"]
-
-class PageInspector(HTMLParser):
-    def __init__(self):
-        super().__init__()
-        self.in_title = False
-        self.title = ""
-        self.description = ""
-        self.has_beehiiv = False
-        self.has_gear = False
-        self.missing_alt_imgs = 0
-        self.text_chunks = []
-
-    def handle_starttag(self, tag, attrs):
-        attrs_dict = dict(attrs)
-        if tag == "title":
-            self.in_title = True
-        elif tag == "meta":
-            name = (attrs_dict.get("name") or "").lower()
-            if name == "description":
-                self.description = (attrs_dict.get("content") or "").strip()
-        elif tag == "a":
-            href = (attrs_dict.get("href") or "").lower()
-            if "beehiiv.com" in href:
-                self.has_beehiiv = True
-            if "gear.html" in href:
-                self.has_gear = True
-        elif tag == "iframe":
-            src = (attrs_dict.get("src") or "").lower()
-            if "beehiiv.com" in src:
-                self.has_beehiiv = True
-        elif tag == "img":
-            if not (attrs_dict.get("alt") or "").strip():
-                self.missing_alt_imgs += 1
-
-    def handle_endtag(self, tag):
-        if tag == "title":
-            self.in_title = False
-
-    def handle_data(self, data):
-        if self.in_title:
-            self.title += data
-        self.text_chunks.append(data)
-
-def audit(root: Path):
-    errors = []
-    warnings = []
-    checked = 0
-
-    if not root.exists():
-        print(f"No '{root}' directory found. Run from repo root.")
-        return 0
-
-    for html_path in sorted(root.rglob("*.html")):
-        checked += 1
-        rel = html_path.relative_to(root).as_posix()
-        raw = html_path.read_text(encoding="utf-8", errors="ignore")
-        low = raw.lower()
-
-        # 1. HARD GUARDRAIL: March 20 opener lakes locked off /drain/
-        if rel.startswith("drain/"):
-            for term in LOCKED_SLUGS:
-                if term in rel.lower() or term in low:
-                    errors.append(f"[GUARDRAIL LEAK] '{term}' found in docs/{rel} (locked until after Mar 20, 2027)")
-
-        parser = PageInspector()
-        parser.feed(raw)
-        title = parser.title.strip()
-        desc = parser.description
-
-        # 2. SEO & Funnel checks on high-traction /temp/ and /brush/ pages
-        if rel.startswith(("temp/", "brush/")):
-            if not title:
-                warnings.append(f"[SEO] Missing <title> in docs/{rel}")
-            elif len(title) > 60:
-                warnings.append(f"[SEO] Title too long ({len(title)} chars > 60) in docs/{rel}: {title}")
-
-            if not desc:
-                warnings.append(f"[SEO] Missing meta description in docs/{rel}")
-            elif len(desc) > 155:
-                warnings.append(f"[SEO] Meta description too long ({len(desc)} chars > 155) in docs/{rel}")
-
-            if not parser.has_beehiiv:
-                warnings.append(f"[FUNNEL] Missing Beehiiv signup link/embed in docs/{rel}")
-            if not parser.has_gear:
-                warnings.append(f"[FUNNEL] Missing Everyday Gear link (gear.html) in docs/{rel}")
-
-        if parser.missing_alt_imgs > 0:
-            warnings.append(f"[IMG] {parser.missing_alt_imgs} image(s) missing alt text in docs/{rel}")
-
-    print(f"Audited {checked} HTML pages in {root}/")
-    print(f"Errors: {len(errors)} | Warnings: {len(warnings)}")
-    for w in warnings[:40]:
-        print("  WARN:", w)
-    if len(warnings) > 40:
-        print(f"  ... and {len(warnings) - 40} more warnings.")
-    for e in errors:
-        print("  FAIL:", e)
-
-    return 1 if errors else 0
-
-if __name__ == "__main__":
-    target = Path(sys.argv[1]) if len(sys.argv) > 1 else DOCS_DIR
-    sys.exit(audit(target))
+from urllib.parse import unquote,urlsplit
+sys.path.insert(0,str(Path(__file__).resolve().parent.parent/'data'))
+from lock import LOCK
+TAG='floresfishing-20';CLARITY='100hi7ui11d'
+OPEN=re.compile(r'cedar[- ]creek[- ]?\(?(?:lake )?\(?garnett\)?|cedar[- ]creek[- ]reservoir(?:-texas|","Texas)|Cedar Creek access|cedar[- ]creek[- ]reservoir(?:-alabama|","Alabama)',re.I)   # Garnett's lake, the one in Texas, and a river access by De Soto. Different water, so they stay up
+HARD=re.compile(r'bone[- ]creek|lake[- ]fort[- ]scott|fort scott (?:city )?lake',re.I)
+CEDAR=re.compile(r'cedar[- ]creek',re.I)
+KANSAS=re.compile(r'^(index\.html|all\.js|sitemap\.xml|llms\.txt|(app|ask|best|drain|lakes|maps|prints|science|before|post)/)')   # other states have their own Cedar Creeks, and so do fish records
+BAD=re.compile('\u00c2[\u0080-\u00bf]|\u00c3[\u0080-\u00bf]|\u00e2\u20ac|\u00ef\u00bb\u00bf|\ufeff|\ufffd')
+TITLE=re.compile(r'(former|used to be a|i am a|i\'m a) (fish(?:eries)? )?biologist',re.I)
+class Page(HTMLParser):
+    def __init__(s):super().__init__();s.t=False;s.title='';s.desc='';s.noalt=0;s.refs=[];s.robots=''
+    def handle_starttag(s,tag,a):
+        a=dict(a)
+        if tag=='title':s.t=True
+        if tag=='meta' and (a.get('name') or '').lower()=='description':s.desc=(a.get('content') or '').strip()
+        if tag=='meta' and (a.get('name') or '').lower()=='robots':s.robots=a.get('content') or ''
+        if tag=='img' and 'alt' not in a:s.noalt+=1
+        for k in('href','src','poster'):
+            if a.get(k):s.refs.append(a[k])
+    def handle_endtag(s,tag):
+        if tag=='title':s.t=False
+    def handle_data(s,d):
+        if s.t:s.title+=d
+def audit(root):
+    err=[];warn=[];n=0;have={p.relative_to(root).as_posix() for p in root.rglob('*') if p.is_file()}
+    for f in sorted(have):
+        low=OPEN.sub('',f)
+        if any(s in low for s in LOCK) and not re.match(r'(temp|brush|fish)/',f):err.append(f'[LOCK] a file for a locked lake is up: {f}')
+        if f.endswith('.pdf'):
+            b=(root/f).read_bytes()
+            if b'amazon.com' in b or b'amzn.to' in b or any(b'amazon.com' in z(x) for x in re.findall(rb'stream\r?\n(.*?)endstream',b,re.S)[:400]):err.append(f'[AMAZON] a link inside a PDF: {f}')
+            continue
+        if not f.endswith(('.html','.js','.json','.xml','.txt')):continue
+        raw=(root/f).read_text(encoding='utf-8',errors='replace');t=OPEN.sub('',raw)
+        for m in (HARD.search(t),CEDAR.search(t) if KANSAS.match(f) else None):
+            if m:err.append(f'[LOCK] "{m[0]}" in {f}: ...{t[max(0,m.start()-40):m.end()+30]!r}')
+        if BAD.search(raw):err.append(f'[LETTERS] saved wrong: {f}: {raw[max(0,BAD.search(raw).start()-20):][:50]!r}')
+        if '"/tactical-engine/' in raw or 'floresfishing.github.io' in raw:err.append(f'[OLD ADDRESS] in {f}')
+        if re.search(r'clarity\(\s*["\']identify',raw):err.append(f'[PRIVACY] clarity identify in {f}')
+        if not f.endswith('.html'):continue
+        n+=1;p=Page();p.feed(raw)
+        if f.startswith('google'):continue
+        c=len(re.findall(r'clarity\.ms/tag/',raw))
+        if f in('app/index.html','find.html'):
+            if c:err.append(f'[PRIVACY] Clarity is in {f}')
+        elif c!=1 or f'"{CLARITY}")' not in raw or raw.find('clarity.ms/tag/')>raw.find('</head>'):err.append(f'[CLARITY] missing, doubled or broken in {f} ({c})')
+        if TITLE.search(raw) and 'noindex' not in p.robots:err.append(f'[TITLE] {TITLE.search(raw)[0]!r} in {f}')
+        az=[r for r in p.refs if 'amazon.' in urlsplit(r).netloc or 'amzn.' in urlsplit(r).netloc]
+        for r in az:
+            if not re.fullmatch(rf'https://www\.amazon\.com/dp/[A-Z0-9]{{10}}\?tag={TAG}',r):err.append(f'[AMAZON] odd link in {f}: {r}')
+        if az:
+            i=raw.find('amazon.com/dp/')
+            for w in('As an Amazon Associate I earn from qualifying purchases','affiliate links'):
+                if not 0<=raw.find(w)<i:err.append(f'[AMAZON] no disclosure above the first link in {f}')
+            if re.search(r'\$\s?\d',re.sub(r'<(script|style).*?</\1>','',raw,flags=re.S)):err.append(f'[AMAZON] a price on a page with Amazon links: {f}')
+            if f.startswith('app/'):err.append(f'[AMAZON] link inside the app: {f}')
+        for r in p.refs:
+            u=urlsplit(r)
+            if u.scheme or u.netloc or not u.path:continue
+            q=os.path.normpath(os.path.join('' if u.path.startswith('/') else os.path.dirname(f),unquote(u.path).lstrip('/')));q='' if q=='.' else q
+            if q not in have and (q+'/index.html').lstrip('/') not in have:err.append(f'[DEAD LINK] {f} -> {r}')
+        if f.startswith(('temp/','brush/')):
+            if not p.title or len(p.title)>60:warn.append(f'[SEO] title is {len(p.title)} long: {f}')
+            if not p.desc or len(p.desc)>155:warn.append(f'[SEO] description is {len(p.desc)} long: {f}')
+        if p.noalt:warn.append(f'[IMG] {p.noalt} with no alt: {f}')
+    print(f'Checked {n} pages and {len(have)} files. Fails: {len(err)}. Warnings: {len(warn)}.')
+    for w in warn[:15]:print('  WARN',w)
+    if len(warn)>15:print(f'  and {len(warn)-15} more warnings')
+    for x in err[:80]:print('  FAIL',x)
+    if len(err)>80:print(f'  and {len(err)-80} more')
+    return 1 if err else 0
+def z(b):
+    try:return zlib.decompress(b)
+    except zlib.error:return b''
+if __name__=='__main__':sys.exit(audit(Path(sys.argv[1] if len(sys.argv)>1 else 'docs')))

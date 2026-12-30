@@ -5,13 +5,16 @@ while not os.path.isdir(R+'/docs'):R=os.path.dirname(R)
 sys.path[:0]=[R+'/data',R+'/tools']
 import state_limits as S,limits as T,catch_key as C
 from public_lakes import PUBLIC
+from lock import LOCK
+PUBLIC=[s for s in PUBLIC if s not in LOCK]
 def js(f,names):
     s=open(f'{R}/docs/app/{f}').read();return json.loads(subprocess.run(['node','-e',s+f';process.stdout.write(JSON.stringify([{names}]))'],capture_output=True,text=True,check=True).stdout)
+TAB={k:v for k,v in S.TABLE.items() if k not in LOCK}
 LAKES,=js('lakes.js','LAKES');KRULE,KSTATE=js('key.js','KRULE,KSTATE');BY={l['s']:l for l in LAKES}
 def test_every_lake_is_on_the_lists_or_says_it_is_not():
-    assert set(BY)==set(S.TABLE)|set(S.NEITHER) and len(BY)==99
+    assert set(BY)==(set(S.TABLE)|set(S.NEITHER))-set(LOCK) and len(BY)==96
     for s in S.NEITHER:assert 'b' not in BY[s] and s not in KRULE
-    for s in S.TABLE:assert BY[s]['b'] and BY[s]['m'],s
+    for s in set(S.TABLE)-set(LOCK):assert BY[s]['b'] and BY[s]['m'],s
 def test_the_two_lists_only_differ_where_we_say_so():
     assert {s:S.differ(s) for s in S.TABLE if S.differ(s)}=={'bone-creek':['lmb','sge'],'garnett-north':['smb'],'shawnee-sfl':['wal'],'sterling-city':['sge'],'lovewell':['crp']}
 def big(l):return 0 if l=='-' or 'at' in l else int(l.split('-')[-1])
@@ -22,7 +25,7 @@ def test_a_rule_is_never_looser_than_either_list():
             for L in(t,b):
                 if g in L:assert c<=L[g][0] and big(l)>=big(L[g][1]),(s,g)
 def test_the_rows_people_read():
-    for s in S.TABLE:
+    for s in TAB:
         seen=set()
         for r in BY[s]['m']:
             for g in C.ROW[r[0]]:
@@ -30,7 +33,7 @@ def test_the_rows_people_read():
                 if w[2]:assert len(r)>3 or g=='lmb',(s,r)
         for g in S.table(s)[1]-{'lmb','smb','spb'}:assert g in seen,(s,g,'is on the state table and not on ours')
 def test_the_bass_line():
-    for s in S.TABLE:
+    for s in TAB:
         b=BY[s]['b'];ln=T.row(s,'lmb');rows={g:r for r in BY[s]['m'] for g in C.ROW[r[0]]}
         assert ln[0] in b,(s,b)
         for n in re.findall(r'\d+',ln[1]):assert n in re.findall(r'\d+',b),(s,b,ln)
@@ -41,7 +44,7 @@ def test_the_bass_line():
                 for n in re.findall(r'\d+',r[1]):assert n in re.findall(r'\d+',b),(s,g,b)
         if s not in PUBLIC:assert b==T.bass(s)
 def test_the_app_card_uses_the_same_rules():
-    for s in S.TABLE:
+    for s in TAB:
         for g in S.GROUPS:
             w=T.row(s,g);k=KRULE[s].get(g) or KSTATE[g];assert k[:2]==w[:2],(s,g)
             if w[2]:assert k[2]==w[2]

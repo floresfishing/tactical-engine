@@ -29,7 +29,7 @@ def test_a_first_time_visitor_gets_a_lake():
         "?lake=clinton": "L.s==='clinton'&&Lake3D._().cur.l.s==='clinton'",
         "?map": "L.s==='milford'&&!!LakeMap._().L&&!!document.querySelector('dialog[open]')",
         "?map&lake=wilson": "LakeMap._().L&&LakeMap._().L.k==='wilson'&&!document.getElementById('sav').hidden",
-        "?map&lake=bone-creek": "LakeMap._().L&&LakeMap._().L.k==='bone-creek'&&document.getElementById('sav').hidden",
+        "?map&lake=bone-creek": "LakeMap._().L&&LakeMap._().L.k==='milford'",      # locked until March 20 is over, so an old link lands on Milford
         "?catch": "!!document.querySelector('dialog[open]')",
     }
     try:

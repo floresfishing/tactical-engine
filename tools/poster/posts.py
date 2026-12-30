@@ -1,4 +1,4 @@
-B='https://floresfishing.github.io/tactical-engine/';N='https://floresfishing.beehiiv.com'
+B='https://fishflores.com/';N='https://floresfishing.beehiiv.com'
 POSTS=[
 ('01-perry','2026-12-26T10:00:00','Perry',"""Perry, with the water let out.
 
@@ -218,5 +218,5 @@ if __name__=='__main__':
     for k,t,n,c,f in POSTS:
         d=D.datetime.fromisoformat(t);bad=re.findall(r'[#\u2014\u2013]|[\U0001F300-\U0001FAFF]|The Attempt|amazing|epic|insane|game.?chang|unlock|dive in|!',c+f)
         assert os.path.exists(f'/home/claude/poster/run/{k}.jpg');print(k,d.strftime('%a %b %d %I:%M %p'),len(c.split()),'words',bad or '')
-        for u in re.findall(r'https://floresfishing.github.io/tactical-engine/(\S*)',f):
+        for u in re.findall(r'https://fishflores.com/(\S*)',f):
             p='/home/claude/tactical-engine/docs/'+u.split('?')[0];p=p+'index.html' if p.endswith('/') else p;assert os.path.exists(p),u

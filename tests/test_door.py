@@ -16,7 +16,7 @@ def test_pictures_exist():
     for p in('work.html','grand/index.html'):
         d=os.path.dirname(R+p)
         for u in re.findall(r'(?:src|href)="((?!https?:|mailto:|tel:|#|data:)[^"]+)"',rd(p)):
-            f=os.path.normpath(os.path.join(d,u.split('#')[0].split('?')[0]));assert os.path.exists(f),(p,u)
+            f=os.path.normpath(os.path.join(R if u[0]=='/' else d,u.lstrip('/').split('#')[0].split('?')[0]));assert os.path.exists(f),(p,u)
     assert os.path.exists(R+'grand/t-grand.png') and os.path.exists(R+'grand/grand-lake.jpg')
 def test_olathe_has_its_own_name():assert 'New Olathe' not in rd('app/lakes.js') and 'Lake Olathe with the water let out' in rd('drain/new-olathe.html')
 
@@ -30,7 +30,7 @@ def test_every_lake_opens_its_own_picture():
     assert line == r'/\./.test(l.src||"")?l.src:"t-"+l.s+".png"'
     raw = (app / "lakes.js").read_text()
     lakes = json.JSONDecoder().raw_decode(raw, raw.index("["))[0]
-    assert len(lakes) >= 99
+    assert len(lakes) >= 96
     for x in lakes:
         assert "." not in str(x.get("src", "")), x["s"]
         assert (app / f"t-{x['s']}.png").stat().st_size > 1000, x["s"]
@@ -53,11 +53,13 @@ def test_every_lake_has_the_new_map_and_a_way_back():
     assert "showModal" not in js and "popstate" in js and '"map.js"' in (app / "sw.js").read_text()
 
 
-def test_march_lakes_only_show_what_was_already_public():
-    import json, pathlib
-    app = pathlib.Path(__file__).resolve().parent.parent / "docs" / "app" / "m"
-    for s in ("bone-creek", "cedar-creek", "lake-fort-scott"):
-        assert set(json.loads((app / f"{s}.json").read_text())) == {"w", "h", "ft", "mx", "con", "shore"}
+def test_the_march_lakes_are_nowhere():
+    """The whole site goes through tools/audit_site.py: locked lakes, broken letters, dead links, Clarity, Amazon's rules."""
+    import pathlib, sys
+    r = pathlib.Path(__file__).resolve().parent.parent
+    sys.path.insert(0, str(r / "tools"))
+    import audit_site
+    assert audit_site.audit(r / "docs") == 0
 
 
 def test_the_same_bar_is_on_every_page():
@@ -71,9 +73,8 @@ def test_the_same_bar_is_on_every_page():
             continue
         s = f.read_text(encoding="utf8")
         assert s.count('<nav class="tb"') == 1, rel
-        r = "../" * rel.count("/")
         for h in ("lakes/", "maps/", "fish/", "science/"):
-            assert f'href="{r}{h}"' in s[s.index('<nav class="tb"'):], (rel, h)
+            assert f'href="/{h}"' in s[s.index('<nav class="tb"'):], (rel, h)
         n += 1
     assert n > 200
 
@@ -86,7 +87,7 @@ def test_every_lake_has_a_map_to_save_except_the_march_ones():
     lakes = json.JSONDecoder().raw_decode(raw, raw.index("["))[0]
     js = (app / "app.js").read_text(encoding="utf8")
     hold = set(json.loads(re.search(r"HOLD=(\[[^\]]*\])", js).group(1)))
-    assert hold == {"bone-creek", "cedar-creek", "lake-fort-scott"}
+    assert hold == set()
     for x in lakes:
         f = app / "maps" / (x["s"] + ".jpg")
         assert f.exists() != (x["s"] in hold), x["s"]
@@ -135,7 +136,7 @@ def test_home_is_in_the_kansas_look_and_everything_on_it_opens():
     for n in ("sunrise", "hills", "water"):
         assert (docs / "k" / f"{n}.webp").exists() and (docs / "k" / f"{n}-wide.webp").exists()
     for u in re.findall(r'(?:href|src|srcset)="([^"#:]+?)(?:[?#][^"]*)?"', home):
-        assert (docs / u / "index.html").exists() or (docs / u).is_file(), u
+        u = u.lstrip("/"); assert (docs / u / "index.html").exists() or (docs / u).is_file(), u
     for f in list(docs.glob("*.html")) + list(docs.glob("*/index.html")) + list(docs.glob("lakes/*.html")) + [docs / "site.css", docs / "app" / "map.js", docs / "temp" / "lake-hartwell.html"]:
         if "one-test-away" in str(f) or f.name.startswith("google"):
             continue
@@ -150,7 +151,7 @@ def test_the_slider_drains_every_lake_but_the_three_in_march():
     assert page.count('id="wat"') == 1 and page.count('id="sl"') == 1
     ids = re.findall(r'\bid="([^"]+)"', page)
     assert len(ids) == len(set(ids)), "two things on the page share a name"
-    assert re.search(r'const HOLD=\["bone-creek","cedar-creek","lake-fort-scott"\]', app)
+    assert "const HOLD=[]" in app
     assert "SL.hidden=!gl3||HOLD.includes(L.s)" in app          # no stopping at any depth on those until the derby is over
     assert "if(k>.03);else if(opt.mix" in lake                   # no fish in the last pool: that would read as a spot
 

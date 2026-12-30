@@ -5,7 +5,7 @@ addEventListener("submit",async e=>{const f=e.target;if(!f.matches("form.tell"))
   const m=f.elements.message,b=f.querySelector("button"),ok=f.querySelector(".ok"),t=m.value.trim();if(!t||b.disabled)return m.focus();
   if(!navigator.onLine){ok.textContent="No signal right now. Your note's still here, so try again when you've got a bar.";return}
   /* the numbers are the form's own names for: the note, the email or name, the page it came from */
-  const d=new URLSearchParams({"entry.1737491918":t,"entry.1480165440":f.elements.who.value.trim(),"entry.920478583":document.title+" "+location.pathname.replace("/tactical-engine","")+location.search}),a=new AbortController,w=setTimeout(()=>a.abort(),25000);
+  const d=new URLSearchParams({"entry.1737491918":t,"entry.1480165440":f.elements.who.value.trim(),"entry.920478583":document.title+" "+location.pathname+location.search}),a=new AbortController,w=setTimeout(()=>a.abort(),25000);
   b.disabled=true;b.textContent="Sending";ok.textContent="";
   try{if(!f.elements._honey.value)await fetch(TO,{method:"POST",mode:"no-cors",body:d,signal:a.signal});
     m.value="";ok.textContent="Got it. Thank you. It came straight to me."}

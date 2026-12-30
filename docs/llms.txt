@@ -1,4 +1,4 @@
-﻿# Flores Fishing (fishflores.com)
+# Flores Fishing (fishflores.com)
 
 > Independent, zero-login public-science fishing data hub built on 30-year USGS lake temperature baselines, state-published brush pile coordinates, and Kansas reservoir bathymetry.
 

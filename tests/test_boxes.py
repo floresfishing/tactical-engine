@@ -24,7 +24,7 @@ def test_catch_page_has_the_signup_right_above_the_note_box():
     assert '.sgb:has(iframe) .btn{display:none}' in rd('app/index.html')
 def test_google_can_find_everything():
     import json,re
-    r=rd('robots.txt');assert 'Disallow' not in r and 'Sitemap: https://floresfishing.github.io/tactical-engine/sitemap.xml' in r
+    r=rd('robots.txt');assert 'Disallow' not in r and 'Sitemap: https://fishflores.com/sitemap.xml' in r
     g=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',rd('index.html'),re.S).group(1))['@graph'];o=[x for x in g if x['@type']=='Organization'][0]
     assert o['name']=='Flores Fishing' and 'fishflores3' in o['alternateName'] and o['areaServed']['name']=='Kansas' and len(o['sameAs'])==5
     assert [x for x in g if x['@type']=='Person'][0]['name']=='Ernesto Flores'
@@ -35,7 +35,7 @@ def test_the_lake_is_the_subject_not_ernesto():
     for p in P:
         if p in('about.html','work.html','grand/index.html'):continue
         h=rd(p);assert 'former fisheries biologist' not in h.lower() and 'used to be a fisheries' not in h and "I'm Ernesto" not in h,p
-    assert 'fisheries biologist' not in rd('app/app.js') and rd('about.html').count('fisheries biologist')==1
+    assert 'fisheries biologist' not in rd('app/app.js') and 'fisheries biologist' not in rd('about.html')
     for p in pages('drain/*.html','lakes/*.html','fish/index.html','water/*.html','science/*.html','best/*.html'):
         h=rd(p);assert 'A free place to learn how Kansas lakes' in h[h.index('<body'):h.index('<footer')],p
 
