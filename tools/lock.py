@@ -35,6 +35,27 @@ def rank(t):
         x=[y for y in re.findall(r'\{"@type":"ListItem","position":\d+,"name":"[^"]*"\}',m[0]) if json.loads(y)['name'] not in NAMES]
         return '"itemListElement":['+','.join(re.sub(r'"position":\d+',f'"position":{i+1}',y) for i,y in enumerate(x))+']'
     return re.sub(r'"itemListElement":\[(?:\{"@type":"ListItem","position":\d+,"name":"[^"]*"\},?)+\]',ld,t),n[0]
+NTH=lambda n:f"{n}{'th' if 10<n%100<14 else {1:'st',2:'nd',3:'rd'}.get(n%10,'th')}"
+WORD='first second third fourth fifth sixth seventh eighth ninth tenth'.split()
+FISH={'Largemouth bass':'lmb','Channel catfish':'chn'}
+def ranks():
+    """With lakes missing, every 'number 3 of 57' has to be counted again, in the app and on the lake pages. Both read the public files, so running it twice changes nothing."""
+    get=lambda f,k:json.JSONDecoder().raw_decode((lambda s:s[s.index(k)+len(k):].lstrip())(rd(f)))[0]
+    W=get('app/water.js','WATER=');new={s:list(v) for s,v in W.items()}
+    for i in(2,3):
+        for s,v in W.items():new[s][i]=1+sum(x[i]<v[i] for x in W.values())
+    p='app/water.js';t=rd(p);i=t.index('WATER=')+6;i+=len(t[i:])-len(t[i:].lstrip());j=json.JSONDecoder().raw_decode(t,i)[1];wr(p,t[:i]+json.dumps(new,separators=(',',':'))+t[j:])
+    S=get('app/lakes.js','const SAMPLE=');N=len(new);at={k:{r[-1]:n+1 for n,r in enumerate(S[k])} for k in FISH.values()}
+    for x in glob.glob(D+'lakes/*.html'):
+        q=os.path.relpath(x,D);s=q[6:-5];t=o=rd(q);t=re.sub(r'of 57\b',f'of {N}',t).replace('the 57 lakes',f'the {N} lakes').replace('See all 57 lakes',f'See all {N} lakes')
+        if s in new:
+            t=re.sub(r"number \d+ of \d+ Kansas lakes for clear water",f'number {new[s][2]} of {N} Kansas lakes for clear water',t)
+            t=re.sub(r"(?:"+'|'.join(WORD)+rf") of the {N} lakes I have samples",lambda m:f'{WORD[new[s][2]-1]} of the {N} lakes I have samples',t)
+        for f,k in FISH.items():
+            if s not in at[k]:continue
+            r,n=at[k][s],len(S[k]);t=re.sub(rf'(<td>(?:<a [^>]*>)?{f}(?:</a>)?</td><td>)\d+ of \d+',rf'\g<1>{r} of {n}',t);t=re.sub(rf'{f} is where it ranks best: \w+ of \d+ lakes',f'{f} is where it ranks best: {NTH(r)} of {n} lakes',t)
+            if k=='lmb' and r<11:t=re.sub(r'the (?:\w+ best|best) largemouth count of the \d+ lakes',f"the {WORD[r-1]+' ' if r>1 else ''}best largemouth count of the {n} lakes",t)
+        if t!=o:wr(q,t)
 WAIT=' A few lakes are off this list until spring.'
 def main():
     for f in('lakes','fish','places','water','dams','key'):data(f'app/{f}.js')
@@ -54,6 +75,7 @@ def main():
         q=os.path.relpath(x,D);t,n=rank(rd(q))
         if n:
             t=t.replace("so a missing lake isn't a bad lake.","so a missing lake isn't a bad lake."+WAIT).replace("Lakes whose number I couldn't check are left out.","Lakes whose number I couldn't check are left out."+WAIT);t=re.sub(r'(first of(?: the)? )(\d+)( Kansas lakes| lakes I could check)',lambda m:m[1]+str(int(m[2])-n)+m[3],t);wr(q,t)
+    ranks()
     p='sitemap.xml';wr(p,re.sub('|'.join(rf'<url><loc>[^<]*/(?:lakes|drain)/{s}\.html</loc>.*?</url>\n' for s in LOCK),'',rd(p)))
     p='index.html';wr(p,re.sub(r'(<td>Dirty South</td><td>).*?(</td>)',r'\1<a href="https://www.kansaskayakanglers.com/">On the KKA page</a>\2',rd(p)))
     print('locked:',', '.join(LOCK))

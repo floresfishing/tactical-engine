@@ -14,7 +14,7 @@ NEW={
 'tuttle-creek':dict(t=["Corps office at Tuttle Creek","785-539-8511"],w=[ZEB+" That goes for the River Pond and Rocky Ford too."],near='Manhattan'),
 'pomona':dict(t=["Corps office at Pomona","785-453-2201"],w=[ZEB],near='Vassar'),
 'toronto':dict(t=["Corps office for Toronto","620-658-4445"],w=[],near='Toronto'),
-'wyandotte-county':dict(t=["Unified Government parks office","913-573-8327"],w=["You need a local permit to fish here, on top of your state license. Call the parks office before you go.",ZEB],near='Kansas City, Kansas'),
+'wyandotte-county':dict(t=["Unified Government parks office","913-573-8327"],w=["Starting January 1, 2027, you don't need the county's own fishing permit here. Your Kansas license covers it, and fishing is open all year. Through December 31 you still need both. Bringing a boat or a kayak? Ask the parks office which boat permit it takes.",ZEB],near='Kansas City, Kansas'),
 'elk-city':dict(t=["Corps office at Elk City Lake","620-336-2741"],w=["The Corps says tournaments are welcome, but call the office first to schedule one."],sw="Yes. The Corps says its parks here have swimming areas.",near='Independence'),
 'lone-star':dict(w=[],near='Lawrence'),
 'fall-river':dict(t=["Corps office at Fall River","620-658-4445"],w=[],sw="Yes. The Corps lists swimming in its parks here.",near='Fall River'),

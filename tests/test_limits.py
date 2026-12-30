@@ -53,3 +53,13 @@ def test_no_dead_state_links():
     for d,_,fs in os.walk(R+'/docs'):
         for f in fs:
             if f.endswith(('.html','.js','.xml')):assert not bad.search(open(os.path.join(d,f),encoding='utf8').read()),f
+
+def test_no_rank_is_bigger_than_the_list_it_is_on():
+    """December 29, 2026: three lakes came off and the app said Wilson was number 57 of 54."""
+    W,S=js('water.js','WATER')[0],js('lakes.js','SAMPLE')[0];n=len(W);assert all(v[2]<=n and v[3]<=n for v in W.values())
+    import glob
+    for p in glob.glob(f'{R}/docs/lakes/*.html'):
+        t=open(p,encoding='utf8').read();assert not re.search(r'\b(?:of|all|the) 57\b',t),p
+        for a,b in re.findall(r'number (\d+) of (\d+)',t)+re.findall(r'<td>(\d+) of (\d+)</td>',t):assert int(a)<=int(b) and int(b) in{n}|{len(v) for v in S.values()},(p,a,b)
+def test_wyandotte_says_the_county_permit_is_gone_in_2027():
+    t=open(f'{R}/docs/lakes/wyandotte-county.html',encoding='utf8').read();assert 'Starting January 1, 2027' in t and 'You need a local permit' not in t and any('Starting January 1, 2027' in w for w in BY['wyandotte-county']['w'])
