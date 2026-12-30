@@ -44,7 +44,7 @@ def files(out,x,sl):
     z=zipfile.ZipInfo('matrix/DATA.HWR',(2026,12,26,12,0,0));z.compress_type=zipfile.ZIP_DEFLATED
     with zipfile.ZipFile(OUT+f'free/{sl}-helix.zip','w') as q:q.writestr(z,open(f"{out}/{x['s']}/Humminbird HELIX and older/{x['l']}/matrix/DATA.HWR",'rb').read())
 # no buy boxes and no buy buttons, just one small line at the very bottom
-def quiet(N,K):return f'<p class="s" style="margin-top:34px">Want every lake at once? All {K} are in <a href="{BUY}">one download</a>. Pay what you want, and $0 is fine.</p>'
+def quiet(N,K):return f'<p class="s" style="margin-top:34px">Want every lake at once? All {K} are in <a href="{BUY}">one download</a>. Pay what you want. Zero is fine.</p>'
 def main(src,maps,out):
     TEN=json.load(open(maps+'/ten.json'));BY={tuple(k):t for t in TEN for k in t['keys']}
     L=json.load(open(src));N=sum(x['n'] for x in L);K=len(L);shutil.rmtree(OUT,ignore_errors=True)

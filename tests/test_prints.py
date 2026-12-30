@@ -8,5 +8,5 @@ def test_no_map_has_a_price_on_it_anywhere():
     for f in glob.glob(R+'**/*.html',recursive=True)+glob.glob(R+'**/*.js',recursive=True):
         if '/one-test-away/' in f:continue
         s=open(f,encoding='utf8').read();assert not re.search(r'href="[^"]*prints/',s),f
-        for u in re.findall(r'gumroad\.com/l/([a-z0-9-]+)',s):assert u=='brush-pile-files' and '$0 is fine' in s,f
+        for u in re.findall(r'gumroad\.com/l/([a-z0-9-]+)',s):assert u in('brush-pile-files','first-to-60') and 'Zero is fine' in s,f
         assert not re.search(r'print file|on your wall|\$15\b|\$59\b',s),f

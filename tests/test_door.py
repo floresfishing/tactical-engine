@@ -132,7 +132,7 @@ def test_home_is_in_the_kansas_look_and_everything_on_it_opens():
     import pathlib, re
     docs = pathlib.Path(__file__).resolve().parent.parent / "docs"
     home = (docs / "index.html").read_text(encoding="utf8")
-    assert "<!--home-->" in home and "June 19, 2026" in home and "June 20, 2026" in home and "like Melvern" in home
+    assert "<!--home-->" in home and "id=\"tdy\"" in home and "Filmed June 20, 2026" in home and "like Melvern" in home
     for n in ("sunrise", "hills", "water"):
         assert (docs / "k" / f"{n}.webp").exists() and (docs / "k" / f"{n}-wide.webp").exists()
     for u in re.findall(r'(?:href|src|srcset)="([^"#:]+?)(?:[?#][^"]*)?"', home):

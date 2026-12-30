@@ -7,7 +7,7 @@ def test_every_spot_is_free_on_its_lake_page():
     for f in F:
         s=rd(f);n=int(re.search(r'(\d[\d,]*) public spots',s)[1].replace(',',''));b=os.path.basename(f)[:-5]
         assert rd(R+f'brush/free/{b}.gpx').count('<wpt ')==n==s.count('google.com/maps/search/'),f
-        assert all(os.path.getsize(R+f'brush/free/{b}{k}')>50 for k in('.usr','-helix.zip')) and s.count('/l/brush-pile-files')==1 and '$0 is fine' in s and '/l/brush-pile-maps' not in s and 'brush pile map</h1>' in s,f
+        assert all(os.path.getsize(R+f'brush/free/{b}{k}')>50 for k in('.usr','-helix.zip')) and s.count('/l/brush-pile-files')==1 and 'Zero is fine' in s and '/l/brush-pile-maps' not in s and 'brush pile map</h1>' in s,f
     G=glob.glob(R+'brush/free/*.gpx');assert len(G)==464 and sum(rd(g).count('<wpt ') for g in G)==14592
     h=rd(R+'brush/index.html');assert all(h.count(f'free/{os.path.basename(g)}')==1 or os.path.exists(R+'brush/'+os.path.basename(g)[:-4]+'.html') for g in G)
 def test_held_states_are_not_there():
@@ -27,7 +27,7 @@ def test_the_ten_free_maps_are_whole_and_linked():
 def test_temperature_pages_say_what_they_are():
     F=[f for f in glob.glob(R+'temp/*.html') if not f.endswith('index.html')];assert len(F)>1100
     for f in F:
-        s=rd(f);assert 'gumroad' not in s and re.search(r'\.\./books/[a-z-]+\.pdf',s) and 'computer model' in s and "didn't make or approve" in s,f
+        s=rd(f);assert ('gumroad' in s)==('crappie-spawn' in f) and re.search(r'\.\./books/[a-z-]+\.pdf',s) and 'computer model' in s and "didn't make or approve" in s,f
         if 'crappie-spawn' not in f:assert "isn't a live reading" in s,f
     for f in F:assert not re.search(r'Bone Creek|Fort Scott',rd(f)),f
 def test_under_pages_have_both_maps():
@@ -48,11 +48,14 @@ def test_top_links_go_to_the_same_lake():
     assert '../under/' not in rd(R+'temp/douglas-lake-michigan.html') and '../under/douglas-lake.html' in rd(R+'temp/douglas-lake-tennessee.html')
 def test_the_lake_list_has_no_spots_and_no_march_lakes():
     s=rd(R+'../data/lake_points.json');assert not re.search(r'Bone Creek|Fort Scott|Cedar Creek Lake.{0,20}KS',s);assert all(len(str(q).split('.')[-1])<=3 for v in json.loads(s).values() for q in v['p'])
-def test_no_buy_boxes_on_fishing_pages():
-    """Ernesto, December 26, 2026: the paid stuff felt greedy. One small line at the bottom, never a button or a box."""
+def test_the_money_stays_quiet():
+    """December 26 he said no buy boxes. December 29 he said yes to one free-or-tip card and seven crappie cards, on the crappie state pages, /temp/ and /brush/ only. The lake pages stay clean."""
     for f in glob.glob(R+'**/*.html',recursive=True):
-        if '/one-test-away/' in f:continue
-        s=rd(f);assert not re.search(r'class="(?:btn|td)[^"]*" href="[^"]*gumroad|class="sale"><h2',s),f;assert s.count('gumroad.com/l/')<=1,f
+        p=os.path.relpath(f,R)
+        if p.startswith('one-test-away/'):continue
+        s=rd(f);money=p in('temp/index.html','brush/index.html') or p.startswith('temp/crappie-spawn-');assert s.count('gumroad.com/l/')<=1 and 'class="sale"><h2' not in s,f
+        assert ('amazon.com/dp/' in s)==(money or p=='gear.html'),f
+        if money:assert len(set(re.findall(r'data-asin="(\w+)"',s)))==7==s.count('data-track="amazon"') and s.index('I earn from qualifying purchases')<s.index('amazon.com/dp/'),f
 def test_the_state_books_are_free_and_all_there():
     B={os.path.basename(x) for x in glob.glob(R+'books/*')};assert len(B)==48 and 'every-lake.xlsx' in B and 'south-carolina.pdf' in B
     for f in glob.glob(R+'temp/*.html'):

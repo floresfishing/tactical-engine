@@ -3,7 +3,7 @@
 
 Depth maps for 96 Kansas lakes, live wind and water levels, limits, state fish counts, and what tagged fish really did. Plus 1,154 more lakes with wind, rain and weather warnings, normal water temperature and public brush piles. Every spot, map and book is free. Free, no sign up. The only spots are the ones states put in for the public.
 
-The site lives in `docs/`. Rebuild the pages with `tools/build_site.py`. Then run `brush_pages.py`, `temp_pages.py` and `under_pages.py` if their pages changed, then `tools/all_lakes.py` (the search for all 1,250 lakes, and live wind, clouds and level on each lake page), and `tools/bottom_bar.py` last. `tools/geo.py` places each app map on the earth (`docs/app/geo.js`), so a tap on it is a real GPS point. What a person saves in the app stays in their own phone's storage. Nothing is sent anywhere.
+The site lives in `docs/`. Rebuild the pages with `tools/build_site.py`. Then run `brush_pages.py`, `temp_pages.py` and `under_pages.py` if their pages changed, then `tools/lock.py` (keeps the March 20 lakes off the site), then `tools/all_lakes.py` (the search for all 1,250 lakes, and live wind, clouds and level on each lake page. 1,129 lakes have a temperature page. The search counts 1,109 of them as temperature lakes, because the other 20 are Kansas lakes already in there as 3D lakes), then `tools/home_page.py`, `tools/shelf.py` (gear, Gumroad and the email), and `tools/bottom_bar.py` last. `tools/geo.py` places each app map on the earth (`docs/app/geo.js`), so a tap on it is a real GPS point. What a person saves in the app stays in their own phone's storage. Nothing is sent anywhere.
 
 ---
 
