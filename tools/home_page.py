@@ -7,7 +7,8 @@ import boxes
 h=open(D+'index.html',encoding='utf8').read();HEAD=h[:h.index('<body')];N=len(json.loads(re.search(r'window\.ALL=(\[\[.*?\]\]);',open(D+'all.js',encoding='utf8').read())[1]));T=re.search(r'<h2>([\d,]+) lakes</h2>',open(D+'temp/index.html',encoding='utf8').read())[1];W=len([f for f in os.listdir(D+'app/m') if f.endswith('-w.json')])
 season=re.search(r'<table id="sc">.*?</table>',h,re.S)[0];foot=re.search(r'<footer>.*?</footer>',h,re.S)[0];fish=re.search(r'<div class="g sm">.*?</div>',h,re.S)[0];start=re.search(r'<div class="g">(?:(?!</div>).)*?lakes/clinton\.html.*?</div>',h,re.S)[0];best=re.search(r'<p class="pills">.*?</p>',h,re.S)[0];sign=re.search(r'<section class="sg".*?</section>',h,re.S)[0]
 HEAD=re.sub(r'<link rel="preload"[^>]*>','',re.sub(r'<style id="home">.*?</style>','',HEAD,flags=re.S)).replace('</head>','')
-CSS='''<link rel="preload" as="image" href="k/sunrise.webp" media="(max-width:759px)"><style id="home">
+from all_lakes import CSS as LIVE
+CSS=LIVE+'''<link rel="preload" as="image" href="k/sunrise.webp" media="(max-width:759px)"><style id="home">
 main{padding-top:0;max-width:none;padding-left:0;padding-right:0}.in{max-width:1080px;margin:auto;padding:0 20px}
 .shot{position:relative;isolation:isolate;overflow:hidden;display:block;color:#fff;text-decoration:none}.shot picture{position:absolute;inset:0;z-index:-2}.shot picture img{width:100%;height:100%;object-fit:cover}
 .when{margin:0;font-size:14.5px;line-height:1.3;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.7)}
@@ -30,7 +31,7 @@ pic=lambda n,a,lazy=True:f'<picture><source media="(min-width:760px)" srcset="k/
 row=lambda u,b,s,i:f'<a class="row" href="{u}"><b>{b}</b><span>{s}</span><img src="{i}" alt="" width="84" height="64" loading="lazy"></a>'
 body=f'''<body><!--home--><header class="shot top1">{pic('sunrise','The sun coming up over a fence line and prairie grass in Kansas',False)}
 <nav class="nav" aria-label="Main"><a class="b" href="./"><img src="logo.webp" alt="" width="52" height="52">Flores Fishing</a><a href="lakes/">Lakes</a><a href="fish/">Fish</a><a href="water/">Water</a><a href="science/">Science</a><a href="about.html">About</a></nav>
-<div class="in"><div class="box"><h1>Check your lake before you head out</h1><p class="sub">Wind and weather warnings on {N:,} lakes. Live level where there's a gauge. All free.</p>
+<div class="in"><div class="box"><div id="hl" hidden></div><h1>Check your lake before you head out</h1><p class="sub">Wind and weather warnings on {N:,} lakes. Live level where there's a gauge. All free.</p>
 <div class="fnd" data-r=""><label for="fl">Which lake?</label><input id="fl" type="search" placeholder="Type your lake, like Melvern" autocomplete="off" enterkeyhint="go"><div aria-live="polite"></div></div><script src="find.js" defer></script>
 <p style="margin:0"><a class="btn" href="ask/">Is today a good day to fish?</a></p></div><p class="when" id="tdy">December 29, 2026</p><script>tdy.textContent=new Date().toLocaleDateString("en-US",{{weekday:"long",month:"long",day:"numeric"}})</script></div></header><main>
 <a class="shot say" href="science/shad-removal-kansas.html">{pic('hills','Green prairie hills and one tree under a cloudy sunrise')}<div class="in"><h2>Everybody says it's the shad.</h2><p class="cap">So the state took out 99.8% of them at one lake. Then they watched.</p><p class="when">Filmed June 20, 2026</p><span class="more">See what happened</span></div></a>

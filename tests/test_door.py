@@ -73,7 +73,7 @@ def test_the_same_bar_is_on_every_page():
             continue
         s = f.read_text(encoding="utf8")
         assert s.count('<nav class="tb"') == 1, rel
-        for h in ("lakes/", "maps/", "fish/", "science/"):
+        for h in ("", "lakes/", "temp/", "maps/"):
             assert f'href="/{h}"' in s[s.index('<nav class="tb"'):], (rel, h)
         n += 1
     assert n > 200
