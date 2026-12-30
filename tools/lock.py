@@ -55,6 +55,6 @@ def main():
         if n:
             t=t.replace("so a missing lake isn't a bad lake.","so a missing lake isn't a bad lake."+WAIT).replace("Lakes whose number I couldn't check are left out.","Lakes whose number I couldn't check are left out."+WAIT);t=re.sub(r'(first of(?: the)? )(\d+)( Kansas lakes| lakes I could check)',lambda m:m[1]+str(int(m[2])-n)+m[3],t);wr(q,t)
     p='sitemap.xml';wr(p,re.sub('|'.join(rf'<url><loc>[^<]*/(?:lakes|drain)/{s}\.html</loc>.*?</url>\n' for s in LOCK),'',rd(p)))
-    p='index.html';wr(p,re.sub(r'(<td>Dirty South</td><td>).*?(</td>)',r'\1<a href="https://www.kansaskayakanglers.com/">On the club\'s page</a>\2',rd(p)))
+    p='index.html';wr(p,re.sub(r'(<td>Dirty South</td><td>).*?(</td>)',r'\1<a href="https://www.kansaskayakanglers.com/">On the KKA page</a>\2',rd(p)))
     print('locked:',', '.join(LOCK))
 if __name__=='__main__':main()

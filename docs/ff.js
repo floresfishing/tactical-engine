@@ -21,9 +21,12 @@
     const a=document.createElement("a"),r=document.createElement("div"),x=document.createElement("button");a.href=h.p;a.textContent=h.n;
     r.className="rn";r.id="rn";r.dataset.c=JSON.stringify(h.c);
     r.innerHTML='<div class="al" hidden></div>'+(h.c.g?'<div class="lv"><b>Checking the level</b><span>Live from USGS.</span></div>':'')+'<div class="wn"><b>Checking the wind</b><span>From the National Weather Service.</span></div><div class="sk"><b></b><span></span></div><div class="su" hidden><b></b><span></span></div><div class="dy"></div>';
-    r.firstChild.dataset.p=h.c.p.join(",");x.type="button";x.textContent="Unpin";x.onclick=()=>{keep(null);hl.hidden=true;cl("set","has_pinned_lake","false")};
-    hl.append(a,r,x);hl.hidden=false;for(const f of["warn.js","now.js"]){const j=document.createElement("script");j.src=f;j.async=false;document.body.append(j)}
+    r.firstChild.dataset.p=h.c.p.join(",");x.type="button";x.textContent="Unpin";x.onclick=()=>{keep(null);hl.hidden=true;hl.parentNode.classList.remove("pinned");cl("set","has_pinned_lake","false")};
+    hl.append(a,r,x);hl.hidden=false;hl.parentNode.classList.add("pinned");for(const f of["warn.js","now.js"]){const j=document.createElement("script");j.src=f;j.async=false;document.body.append(j)}
   }
+
+  /* typing opens the long lists, so a match is never hidden in a fold */
+  const q=$("#q"),F=document.querySelectorAll("main details.all");if(q&&F.length)q.addEventListener("input",()=>F.forEach(d=>d.open=!!q.value.trim()));
 
   /* days until it's normally 60. These are 30 year averages, so it always says normally */
   const D=864e5,now=new Date(),t0=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()),at=(s,y)=>Date.UTC(y,+s.slice(0,2)-1,+s.slice(3)),say=s=>new Date(at(s,2027)).toLocaleDateString("en-US",{month:"short",day:"numeric",timeZone:"UTC"});

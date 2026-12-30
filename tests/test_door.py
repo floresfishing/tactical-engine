@@ -127,21 +127,26 @@ def test_the_halfway_number_is_the_same_everywhere():
     assert seen >= 15
 
 
-def test_home_is_in_the_kansas_look_and_everything_on_it_opens():
-    """Ernesto said yes December 27, 2026: his own footage with the day on it, plain white words, one yellow. No navy, no rainbow bar."""
+def test_the_midnight_water_look_is_on_every_page_and_home_opens():
+    """Ernesto, December 29, 2026, 11:43 PM: calm like a weather app. Midnight blue, frosted cards, water blue. The olive and yellow from December 27 are gone."""
     import pathlib, re
     docs = pathlib.Path(__file__).resolve().parent.parent / "docs"
     home = (docs / "index.html").read_text(encoding="utf8")
-    assert "<!--home-->" in home and "id=\"tdy\"" in home and "Filmed June 20, 2026" in home and "like Melvern" in home
-    for n in ("sunrise", "hills", "water"):
-        assert (docs / "k" / f"{n}.webp").exists() and (docs / "k" / f"{n}-wide.webp").exists()
+    assert "<!--home-->" in home and 'id="tdy"' in home and home.count('class="tile"') == 4 and home.count('class="chips"') == 1 and home.index('id="hl"') < home.index('class="fnd"') < home.index('class="bento"') < home.index('class="chips"')
     for u in re.findall(r'(?:href|src|srcset)="([^"#:]+?)(?:[?#][^"]*)?"', home):
         u = u.lstrip("/"); assert (docs / u / "index.html").exists() or (docs / u).is_file(), u
-    for f in list(docs.glob("*.html")) + list(docs.glob("*/index.html")) + list(docs.glob("lakes/*.html")) + [docs / "site.css", docs / "app" / "map.js", docs / "temp" / "lake-hartwell.html"]:
+    css = (docs / "site.css").read_text(encoding="utf8")
+    assert "linear-gradient(180deg,#06101E 0%,#0C1E35 55%,#071324 100%)" in css and "blur(18px) saturate(160%)" in css and "rgba(7,17,31,.78)" in css
+    v = set()
+    for f in docs.rglob("*.html"):
         if "one-test-away" in str(f) or f.name.startswith("google"):
             continue
-        t = f.read_text(encoding="utf8").lower()
-        assert "#0d1430" not in t and "#f3dfae 0 12" not in t and "bc,sans-serif" not in t, f
+        t = f.read_text(encoding="utf8")
+        assert not re.search(r"#10110d|#1d1f18|#ffd21f|#14130a|Helvetica Neue", t, re.I), f
+        v |= set(re.findall(r'site\.css([^"]*)"', t))
+    assert len(v) == 1 and re.fullmatch(r"\?v=\d+", v.pop()) and not re.search(r"#10110d|#ffd21f|Helvetica", css, re.I)
+    for p in ("temp", "brush"):
+        t = (docs / p / "index.html").read_text(encoding="utf8"); assert 'summary>Browse all' in t and t.index("<details") < t.index('class="st"'), p
 
 
 def test_the_slider_drains_every_lake_but_the_three_in_march():
