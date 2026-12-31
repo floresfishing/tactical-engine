@@ -1,0 +1,1015 @@
+{
+"note": "USGS stream gauges in and near Kansas with a flow reading on December 31, 2026. api.waterdata.usgs.gov, parameter 00060",
+"g": {
+"06813500": [
+"Missouri River at Rulo",
+40.052,
+-95.422
+],
+"06814000": [
+"Turkey Creek near Seneca",
+39.948,
+-96.109
+],
+"06815000": [
+"Big Nemaha River at Falls City",
+40.036,
+-95.596
+],
+"06818000": [
+"Missouri River at St. Joseph",
+39.753,
+-94.857
+],
+"06820500": [
+"Platte River Near Agency",
+39.688,
+-94.703
+],
+"06821150": [
+"Little Platte River at Smithville",
+39.388,
+-94.579
+],
+"06821190": [
+"Platte River at Sharps Station",
+39.401,
+-94.727
+],
+"06821250": [
+"Missouri River Above Parkville",
+39.192,
+-94.77
+],
+"06821500": [
+"Arikaree River at Haigler",
+40.018,
+-101.996
+],
+"06823000": [
+"North Fork Republican River at Colorado-Nebraska",
+40.069,
+-102.052
+],
+"06824000": [
+"Rock Creek at Parks",
+40.042,
+-101.728
+],
+"06824500": [
+"Republican River at Benkelman",
+40.034,
+-101.543
+],
+"06827000": [
+"South Fork Republican River near Co-Ks St Line",
+39.672,
+-102.013
+],
+"06827500": [
+"South Fork Republican River Near Benkelman",
+40.01,
+-101.542
+],
+"06846500": [
+"Beaver Creek at Cedar Bluffs",
+39.985,
+-100.56
+],
+"06847900": [
+"Prairie Dog Creek above Keith Sebelius Lake",
+39.77,
+-100.101
+],
+"06848500": [
+"Prairie Dog Creek near Woodruff",
+39.979,
+-99.478
+],
+"06853020": [
+"Republican River at Guide Rock",
+40.064,
+-98.33
+],
+"06853500": [
+"Republican River near Hardy",
+39.994,
+-97.932
+],
+"06853800": [
+"White Rock Creek near Burr Oak",
+39.899,
+-98.25
+],
+"06854500": [
+"Republican River at Scandia",
+39.799,
+-97.793
+],
+"06856000": [
+"Republican River at Concordia",
+39.589,
+-97.658
+],
+"06856600": [
+"Republican River at Clay Center",
+39.356,
+-97.128
+],
+"06857100": [
+"Republican River at Junction City",
+39.043,
+-96.829
+],
+"06860000": [
+"Smoky Hill River at Elkader",
+38.795,
+-100.858
+],
+"06860900": [
+"Hackberry Creek near Trego Center",
+38.84,
+-100.059
+],
+"06861000": [
+"Smoky Hill River near Arnold",
+38.808,
+-100.022
+],
+"06862700": [
+"Smoky Hill River near Schoenchen",
+38.712,
+-99.347
+],
+"06862850": [
+"Smoky Hill River below Schoenchen",
+38.712,
+-99.292
+],
+"06863000": [
+"Smoky Hill River at Pfeifer",
+38.715,
+-99.154
+],
+"06863420": [
+"Big Creek near Ellis",
+38.923,
+-99.651
+],
+"06863500": [
+"Big Creek near Hays",
+38.852,
+-99.318
+],
+"06864500": [
+"Smoky Hill River at Ellsworth",
+38.727,
+-98.234
+],
+"06865500": [
+"Smoky Hill River near Langley",
+38.611,
+-97.953
+],
+"06866000": [
+"Smoky Hill River at Lindsborg",
+38.564,
+-97.666
+],
+"06866500": [
+"Smoky Hill River near Mentor",
+38.711,
+-97.572
+],
+"06866900": [
+"Saline River near Wakeeney",
+39.106,
+-99.87
+],
+"06867000": [
+"Saline River near Russell",
+38.966,
+-98.854
+],
+"06867500": [
+"Paradise Creek near Paradise",
+39.059,
+-98.842
+],
+"06868200": [
+"Saline River at Wilson Dam",
+38.975,
+-98.49
+],
+"06868850": [
+"Saline River at Lincoln",
+39.028,
+-98.15
+],
+"06869500": [
+"Saline River at Tescott",
+39.004,
+-97.873
+],
+"06869950": [
+"Mulberry Creek near Salina",
+38.844,
+-97.668
+],
+"06870300": [
+"Gypsum Creek near Gypsum",
+38.627,
+-97.428
+],
+"06872500": [
+"North Fork Solomon River at Portis",
+39.553,
+-98.692
+],
+"06873000": [
+"South Fork Solomon River above Webster Re",
+39.377,
+-99.58
+],
+"06873460": [
+"South Fork Solomon River at Woodston",
+39.44,
+-99.102
+],
+"06874000": [
+"South Fork Solomon River at Osborne",
+39.428,
+-98.694
+],
+"06875900": [
+"Solomon River near Glen Elder",
+39.474,
+-98.284
+],
+"06876000": [
+"Solomon River at Beloit",
+39.455,
+-98.11
+],
+"06876440": [
+"Solomon River near Minneapolis",
+39.12,
+-97.711
+],
+"06876700": [
+"Salt Creek near Ada",
+39.139,
+-97.837
+],
+"06876900": [
+"Solomon River at Niles",
+38.969,
+-97.477
+],
+"06877600": [
+"Smoky Hill River at Enterprise",
+38.906,
+-97.118
+],
+"06878000": [
+"Chapman Creek near Chapman",
+39.031,
+-97.04
+],
+"06879100": [
+"Kansas River at Fort Riley",
+39.062,
+-96.766
+],
+"06879810": [
+"Wildcat Creek at Scenic Drive, Manhattan",
+39.188,
+-96.643
+],
+"06882000": [
+"Big Blue River at Barneston",
+40.045,
+-96.587
+],
+"06882510": [
+"Big Blue River at Marysville",
+39.842,
+-96.662
+],
+"06884025": [
+"Little Blue River at Hollenberg",
+39.98,
+-97.005
+],
+"06884200": [
+"Mill Creek at Washington",
+39.814,
+-97.038
+],
+"06884400": [
+"Little Blue River near Barnes",
+39.726,
+-96.805
+],
+"06885500": [
+"Black Vermillion River near Frankfort",
+39.682,
+-96.443
+],
+"06887000": [
+"Big Blue River near Manhattan",
+39.237,
+-96.571
+],
+"06887500": [
+"Kansas River at Wamego",
+39.198,
+-96.306
+],
+"06888000": [
+"Vermillion Creek near Wamego",
+39.348,
+-96.217
+],
+"06888350": [
+"Kansas River near Belvue",
+39.193,
+-96.147
+],
+"06888500": [
+"Mill Creek near Paxico",
+39.065,
+-96.169
+],
+"06888990": [
+"Kansas River at the Topeka weir",
+39.072,
+-95.716
+],
+"06889000": [
+"Kansas River at Topeka",
+39.067,
+-95.65
+],
+"06889110": [
+"Soldier Creek near Corning",
+39.61,
+-95.976
+],
+"06889200": [
+"Soldier Creek near Delia",
+39.238,
+-95.889
+],
+"06889500": [
+"Soldier Creek near Topeka",
+39.099,
+-95.725
+],
+"06889630": [
+"Shunganunga Creek at Topeka",
+39.03,
+-95.686
+],
+"06890100": [
+"Delaware River near Muscotah",
+39.521,
+-95.533
+],
+"06891000": [
+"Kansas River at Lecompton",
+39.051,
+-95.386
+],
+"06891080": [
+"Kansas River at Lawrence",
+38.973,
+-95.232
+],
+"06891260": [
+"Wakarusa River near Richland",
+38.892,
+-95.594
+],
+"06891500": [
+"Wakarusa River near Lawrence",
+38.911,
+-95.261
+],
+"06891850": [
+"Stranger Creek at Easton",
+39.346,
+-95.109
+],
+"06892000": [
+"Stranger Creek near Tonganoxie",
+39.116,
+-95.011
+],
+"06892350": [
+"Kansas River at De Soto",
+38.983,
+-94.965
+],
+"06892360": [
+"Kill Creek at 95Th St near De Soto",
+38.957,
+-94.974
+],
+"06892495": [
+"Cedar Creek near De Soto",
+38.978,
+-94.923
+],
+"06892513": [
+"Mill Creek at Johnson Drive, Shawnee",
+39.029,
+-94.817
+],
+"06892518": [
+"Kansas River near Lake Quivira",
+39.046,
+-94.789
+],
+"06892900": [
+"Turkey Creek at Mission",
+39.044,
+-94.656
+],
+"06893000": [
+"Missouri River at Kansas City",
+39.112,
+-94.588
+],
+"06893080": [
+"Blue River near Stanley",
+38.813,
+-94.676
+],
+"06893100": [
+"Blue River at Kenneth Rd, Overland Park",
+38.842,
+-94.612
+],
+"06893150": [
+"Blue River at Blue Ridge Blvd Ext In Kc",
+38.889,
+-94.581
+],
+"06893300": [
+"Indian Creek at Overland Park",
+38.941,
+-94.671
+],
+"06893350": [
+"Tomahawk Creek near Overland Park",
+38.906,
+-94.64
+],
+"06893390": [
+"Indian Creek at State Line Rd, Leawood",
+38.938,
+-94.608
+],
+"06893500": [
+"Blue River at Kansas City",
+38.957,
+-94.559
+],
+"06893557": [
+"Brush Creek at Ward Parkway In Kansas City",
+39.033,
+-94.605
+],
+"06893578": [
+"Blue River at Stadium Drive In Kansas City",
+39.058,
+-94.512
+],
+"06910800": [
+"Marais des Cygnes River near Reading",
+38.567,
+-95.962
+],
+"06911000": [
+"Marais des Cygnes River at Melvern",
+38.516,
+-95.696
+],
+"06911490": [
+"Salt Creek at Lyndon",
+38.601,
+-95.685
+],
+"06911900": [
+"Dragoon Creek near Burlingame",
+38.709,
+-95.838
+],
+"06912500": [
+"Hundred And Ten Mile Creek near Quenemo",
+38.645,
+-95.56
+],
+"06913000": [
+"Marais des Cygnes River near Pomona",
+38.584,
+-95.454
+],
+"06913500": [
+"Marais des Cygnes River near Ottawa",
+38.618,
+-95.268
+],
+"06914000": [
+"Pottawatomie Creek near Garnett",
+38.334,
+-95.249
+],
+"06914500": [
+"Pottawatomie Creek at Lane",
+38.444,
+-95.084
+],
+"06914950": [
+"Big Bull Creek near Edgerton",
+38.753,
+-94.977
+],
+"06914990": [
+"Little Bull Creek near Spring Hill",
+38.768,
+-94.879
+],
+"06915000": [
+"Big Bull Creek near Hillsdale",
+38.656,
+-94.896
+],
+"06915800": [
+"Marais des Cygnes River at La Cygne",
+38.345,
+-94.772
+],
+"06916600": [
+"Marais des Cygnes River near the Missouri line",
+38.219,
+-94.613
+],
+"06917000": [
+"Little Osage River at Fulton",
+38.009,
+-94.704
+],
+"06917240": [
+"Marmaton River near Uniontown",
+37.836,
+-94.981
+],
+"06917500": [
+"Marmaton River near Fort Scott",
+37.849,
+-94.703
+],
+"06917560": [
+"Marmaton River Near Richards",
+37.865,
+-94.582
+],
+"06917630": [
+"East Drywood Creek at Prairie State Park",
+37.535,
+-94.558
+],
+"07137500": [
+"Arkansas River near Coolidge",
+38.028,
+-102.012
+],
+"07138000": [
+"Arkansas River at Syracuse",
+37.966,
+-101.757
+],
+"07138020": [
+"Arkansas River at Kendall",
+37.93,
+-101.549
+],
+"07138070": [
+"Arkansas River at Deerfield",
+37.97,
+-101.129
+],
+"07139000": [
+"Arkansas River at Garden City",
+37.956,
+-100.877
+],
+"07140850": [
+"Pawnee River near Burdett",
+38.207,
+-99.643
+],
+"07140880": [
+"Buckner Creek above Horsethief Re near Jetmore",
+38.049,
+-100.082
+],
+"07140890": [
+"Buckner Creek below Horsethief Re near Jetmore",
+38.06,
+-100.045
+],
+"07140900": [
+"Buckner Creek near Jetmore",
+38.076,
+-99.917
+],
+"07141200": [
+"Pawnee River at Rozel",
+38.208,
+-99.406
+],
+"07141220": [
+"Arkansas River near Larned",
+38.204,
+-99.002
+],
+"07141300": [
+"Arkansas River at Great Bend",
+38.353,
+-98.764
+],
+"07141780": [
+"Walnut Creek at Nekoma",
+38.477,
+-99.438
+],
+"07141900": [
+"Walnut Creek at Albert",
+38.462,
+-99.014
+],
+"07142019": [
+"Cheyenne Bottoms Dv near Great Bend",
+38.448,
+-98.757
+],
+"07142300": [
+"Rattlesnake Creek near Macksville",
+37.872,
+-98.876
+],
+"07142575": [
+"Rattlesnake Creek near Zenith",
+38.094,
+-98.546
+],
+"07142680": [
+"Arkansas River near Nickerson",
+38.145,
+-98.111
+],
+"07143300": [
+"Cow Creek near Lyons",
+38.31,
+-98.193
+],
+"07143330": [
+"Arkansas River near Hutchinson",
+37.946,
+-97.775
+],
+"07143375": [
+"Arkansas River near Maize",
+37.781,
+-97.39
+],
+"07143665": [
+"Little Arkansas River at Alta Mills",
+38.112,
+-97.592
+],
+"07143672": [
+"Little Arkansas River at Hwy 50 near Halstead",
+38.029,
+-97.541
+],
+"07144050": [
+"Emma Creek at Sedgwick",
+37.985,
+-97.446
+],
+"07144100": [
+"Little Arkansas River near Sedgwick",
+37.883,
+-97.424
+],
+"07144200": [
+"Little Arkansas River at Valley Center",
+37.832,
+-97.389
+],
+"07144201": [
+"Floodway at Little Arkansas River at Valley Center",
+37.839,
+-97.407
+],
+"07144300": [
+"Arkansas River at Wichita",
+37.643,
+-97.335
+],
+"07144301": [
+"Floodway at Arkansas River at Wichita",
+37.716,
+-97.402
+],
+"07144480": [
+"Cowskin Creek at 119Th St at Wichita",
+37.702,
+-97.481
+],
+"07144486": [
+"Calfskin Creek at 119Th St, Wichita",
+37.674,
+-97.481
+],
+"07144490": [
+"Cowskin Creek at Kellogg St, Wichita",
+37.666,
+-97.458
+],
+"07144550": [
+"Arkansas River at Derby",
+37.544,
+-97.276
+],
+"07144570": [
+"Arkansas River at Mulvane",
+37.476,
+-97.262
+],
+"07144780": [
+"North Fork Ninnescah River above Cheney Re",
+37.862,
+-98.014
+],
+"07144910": [
+"South Fork Ninnescah River near Pratt",
+37.638,
+-98.721
+],
+"07145200": [
+"South Fork Ninnescah River near Murdock",
+37.562,
+-97.853
+],
+"07145500": [
+"Ninnescah River near Peck",
+37.457,
+-97.424
+],
+"07145600": [
+"Arkansas River at Oxford",
+37.274,
+-97.163
+],
+"07145700": [
+"Slate Creek at Wellington",
+37.249,
+-97.404
+],
+"07146500": [
+"Arkansas River at Arkansas City",
+37.038,
+-97.039
+],
+"07146800": [
+"Wb Walnut River near El Dorado",
+37.827,
+-96.849
+],
+"07147070": [
+"Whitewater River at Towanda",
+37.796,
+-97.014
+],
+"07147800": [
+"Walnut River at Winfield",
+37.224,
+-96.996
+],
+"07149000": [
+"Medicine Lodge River near Kiowa",
+37.039,
+-98.47
+],
+"07151500": [
+"Chikaskia River near Corbin",
+37.129,
+-97.602
+],
+"07156900": [
+"Cimarron River Near Forgan",
+37.011,
+-100.492
+],
+"07157500": [
+"Crooked Creek near Englewood",
+37.033,
+-100.211
+],
+"07157740": [
+"Cimarron River Near Buttermilk",
+37.027,
+-99.482
+],
+"07157940": [
+"Bluff Creek near Buttermilk",
+37.03,
+-99.479
+],
+"07165750": [
+"Verdigris River near Virgil",
+37.982,
+-96.023
+],
+"07166500": [
+"Verdigris River near Altoona",
+37.53,
+-95.675
+],
+"07167500": [
+"Otter Creek at Climax",
+37.708,
+-96.223
+],
+"07169500": [
+"Fall River at Fredonia",
+37.508,
+-95.833
+],
+"07169800": [
+"Elk River at Elk Falls",
+37.376,
+-96.186
+],
+"07170060": [
+"Elk River below Elk City Lake",
+37.277,
+-95.752
+],
+"07170500": [
+"Verdigris River at Independence",
+37.224,
+-95.678
+],
+"07170990": [
+"Verdigris River at Coffeyville",
+37.005,
+-95.593
+],
+"07172000": [
+"Caney River near Elgin",
+37.004,
+-96.317
+],
+"07179300": [
+"Neosho River near Parkerville",
+38.751,
+-96.65
+],
+"07179500": [
+"Neosho River at Council Grove",
+38.666,
+-96.494
+],
+"07179700": [
+"Rock Creek near Dunlap",
+38.611,
+-96.37
+],
+"07179730": [
+"Neosho River near Americus",
+38.467,
+-96.251
+],
+"07179750": [
+"Neosho River at Burlingame Rd near Emporia",
+38.429,
+-96.158
+],
+"07179785": [
+"North Fork Cottonwood River near Durham",
+38.497,
+-97.261
+],
+"07179795": [
+"N Cottonwood River below Marion Lake",
+38.366,
+-97.082
+],
+"07180400": [
+"Cottonwood River near Florence",
+38.236,
+-96.877
+],
+"07180500": [
+"Cedar Creek near Cedar Point",
+38.197,
+-96.824
+],
+"07182000": [
+"Cottonwood River at Cottonwood Falls",
+38.388,
+-96.597
+],
+"07182200": [
+"South Fork Cottonwood River near Bazaar",
+38.286,
+-96.513
+],
+"07182250": [
+"Cottonwood River near Plymouth",
+38.398,
+-96.356
+],
+"07182260": [
+"Cottonwood River at Emporia",
+38.385,
+-96.181
+],
+"07182510": [
+"Neosho River at Burlington",
+38.194,
+-95.735
+],
+"07183000": [
+"Neosho River near Iola",
+37.922,
+-95.428
+],
+"07183500": [
+"Neosho River near Parsons",
+37.34,
+-95.11
+],
+"07184000": [
+"Lightning Creek near Mccune",
+37.281,
+-95.033
+],
+"07184500": [
+"Labette Creek near Oswego",
+37.194,
+-95.193
+],
+"07185000": [
+"Neosho River Near Commerce",
+36.929,
+-94.957
+],
+"07185030": [
+"Elm Creek Near Commerce",
+36.922,
+-94.918
+],
+"07185090": [
+"Tar Creek Near Commerce",
+36.944,
+-94.853
+],
+"07185095": [
+"Tar Creek at 22Nd Street Bridge at Miami",
+36.9,
+-94.868
+],
+"07186000": [
+"Spring River Near Waco",
+37.246,
+-94.566
+],
+"07187000": [
+"Shoal Creek Above Joplin",
+37.021,
+-94.514
+],
+"07187600": [
+"Spring River near Baxter Springs",
+37.024,
+-94.721
+],
+"07188000": [
+"Spring River Near Quapaw",
+36.935,
+-94.747
+],
+"07188005": [
+"Beaver Creek Near Quapaw",
+36.934,
+-94.754
+]
+}
+}
