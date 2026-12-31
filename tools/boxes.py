@@ -1,8 +1,8 @@
 """The two boxes at the bottom of a page.
-SIGN: Beehiiv's own signup form, so a new email lands on the newsletter list. If their script doesn't load, the plain link shows up instead.
+SIGN: Beehiiv's own signup form, so a new email lands on the newsletter list. It sits in a sealed frame. Their code can't see our page or anybody's saved log. The plain newsletter link is in the footer too.
 TELL: "Still dialing this in." One message box. docs/tell.js sends it to a Google Form in Ernesto's own account, and Google emails him that it's there. No login, and nothing is stored on this site."""
 FORM='e8c8204e-b969-4e64-a59d-91cb78966f60';BEE='https://floresfishing.beehiiv.com/'
-EMBED=f'<script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="{FORM}"></script>'
+EMBED=f'<iframe src="https://subscribe-forms.beehiiv.com/v3/forms/{FORM}?layout=slim" data-beehiiv-form="{FORM}" title="Newsletter signup" loading="lazy" sandbox="allow-scripts allow-forms allow-same-origin allow-popups" referrerpolicy="strict-origin-when-cross-origin"></iframe>'
 def SIGN(id=''):
     return f'''<section class="sg"{' id="'+id+'"' if id else ''}><h2>Know when something changes</h2><p>The site is for today. The email is for what changed: limits, water levels, and what the fish are about to do. Once a month, free.</p><div class="sgb">{EMBED}<a class="btn" href="{BEE}">Get the newsletter</a></div></section>'''
 def TELL(r=''):

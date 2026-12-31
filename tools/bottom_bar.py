@@ -13,7 +13,7 @@ def bar(p):
     on=lit(p)
     return '<nav class="tb" aria-label="Get around">'+''.join(f'<a class="t-{k}" href="{h}"{" aria-current=\"page\"" if k==on else ""}>{n}</a>' for k,h,n in TABS)+'</nav>'
 CLARITY='100hi7ui11d'
-VER=103   # go up by one whenever docs/site.css changes, so phones drop the old copy
+VER=104   # go up by one whenever docs/site.css changes, so phones drop the old copy
 HEAD=f'''<script>(function(c,l,a,r,i,t,y){{c[a]=c[a]||function(){{(c[a].q=c[a].q||[]).push(arguments)}};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)}})(window,document,"clarity","script","{CLARITY}")</script>'''
 def points():
     """what the pinned card on the front page needs: the middle of the lake and its gauge"""
@@ -53,4 +53,5 @@ def main():
             s=re.sub(r'\n?<nav class="tb".*?</nav>','',s,flags=re.S)
             assert '</body>' in s,p;i=s.rfind('</body>');open(D+p,'w',encoding='utf8').write(s[:i].rstrip('\n')+'\n'+bar(p)+'\n'+s[i:]);n+=1
     print(n,'pages have the bar')
+    import guard;guard.write()          # last on purpose: it fingerprints the code on the finished page
 if __name__=='__main__':main()

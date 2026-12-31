@@ -20,7 +20,7 @@ def test_a_note_goes_to_his_form_with_the_right_field_numbers():
     for n in ('entry.1737491918":t','entry.1480165440":f.elements.who','entry.920478583":document.title'):assert n in t,n
 
 def test_catch_page_has_the_signup_right_above_the_note_box():
-    a=rd('app/catch.js');assert '?SIGN+TELL:' in a and 'subscribe-forms.beehiiv.com/v3/loader.js' in a and 'e8c8204e-b969-4e64-a59d-91cb78966f60' in a
+    a=rd('app/catch.js');assert '?SIGN+TELL:' in a and 'subscribe-forms.beehiiv.com/v3/forms/' in a and 'e8c8204e-b969-4e64-a59d-91cb78966f60' in a
     assert '.sgb:has(iframe) .btn{display:none}' in rd('app/index.html')
 def test_google_can_find_everything():
     import json,re
