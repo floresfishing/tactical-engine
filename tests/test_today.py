@@ -35,3 +35,12 @@ def test_town_to_lake_on_a_phone():
     v.shutdown()
 def test_a_catch_goes_to_buddies_without_the_spot():
     s=rd('app/log.js');i=s.index('async function tell(');f=s[i:s.index('ACT.tell')];assert 'Send it to my buddies' in s and not re.search(r'x\.(la|lo|d|bait|note)\b',f) and 'gps(' not in f
+def test_the_derbies_stay_in_the_back():
+    """Ernesto, Dec 30: keep it, but out of the way. One fold at the bottom of About, and a quiet way to see derby day on a lake."""
+    a=rd('about.html');assert a.count('id="season"')==1 and a.count('kansaskayakanglers.com')>=1 and '<details class="all" id="season"><summary>' in a and 'app/?derby' in a
+    for w,_,fs in os.walk(R):
+        for f in fs:
+            p=os.path.relpath(os.path.join(w,f),R)
+            if f.endswith('.html') and p!='about.html':
+                s=rd(p);assert 'kansaskayakanglers' not in s.lower() and 'Kansas Kayak Anglers' not in s and '#season"' not in s and not re.search(r'\d+ derby<',s),p
+    s=rd('app/app.js');assert 'if(!/[?&]derby\\b/.test(location.search))for(const x of LAKES)delete x.e;' in s

@@ -1,0 +1,10 @@
+"""The 2027 kayak derbies live in one quiet place: folded up at the bottom of the About page. Ernesto, Dec 30, 2026: keep it, but out of the way.
+Nothing else on the site points people at it. bottom_bar.py keeps the link out of every footer. The lakes with the derby day on them open at app/?derby
+   python3 tools/season.py       any time after about.html exists. Safe to run twice."""
+import os,re
+P=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/docs/about.html'
+TABLE='''<table id="sc"><tr><th>When</th><th>Derby</th><th>Where</th></tr><tr data-d="2027-03-20" data-n="Dirty South"><td>March 20</td><td>Dirty South</td><td><a href="https://www.kansaskayakanglers.com/">On the KKA page</a></td></tr><tr data-d="2027-04-24" data-n="The Milf"><td>April 24</td><td>The Milf</td><td><a href="lakes/milford.html">Milford</a></td></tr><tr data-d="2027-05-22" data-n="Wilson"><td>May 22</td><td>Wilson</td><td><a href="lakes/wilson.html">Wilson</a></td></tr><tr data-d="2027-06-26" data-n="Road Runner"><td>June 26</td><td>Road Runner</td><td>State fishing lakes</td></tr><tr data-d="2027-07-31" data-n="Melvern"><td>July 31</td><td>Melvern</td><td><a href="lakes/melvern.html">Melvern</a></td></tr><tr data-d="2027-08-28" data-n="Big Hill"><td>August 28</td><td>Big Hill</td><td><a href="lakes/big-hill.html">Big Hill</a></td></tr><tr data-d="2027-09-25" data-n="Championship"><td>September 25 and 26</td><td>Championship</td><td><a href="lakes/perry.html">Perry</a></td></tr></table>'''
+B='<!--season--><details class="all" id="season"><summary>The 2027 kayak derbies</summary><p><a href="https://www.kansaskayakanglers.com/">Kansas Kayak Anglers</a> runs seven of them, all on Kansas water. If you have a kayak and want in, start with them.</p><div class="wrap">'+TABLE+'</div><p><a href="app/?derby">See those lakes on derby day</a></p></details><!--/season-->'
+if __name__=='__main__':
+    s=open(P,encoding='utf8').read();s=re.sub(r'<!--season-->.*?<!--/season-->','',s,flags=re.S);a='I fish out of a kayak.</p>';assert s.count(a)==1
+    open(P,'w',encoding='utf8').write(s.replace(a,a+B));print('season is on the About page')

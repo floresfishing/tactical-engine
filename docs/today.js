@@ -1,6 +1,7 @@
 /* The front page. Where can I fish near me, how far is the walk, what's it like out there, what lives in it, and where I'd start.
    Your town and your picks stay on this phone. A rounded spot goes to the National Weather Service for the forecast, and nowhere else.
    Lakes and places are built by tools/near.py. Weather: National Weather Service. Levels: USGS and the Army Corps. */
+if(location.hash==="#season")location.replace("about.html#season");
 (()=>{const B=document.getElementById("td");if(!B)return;
 const $=(s,r=B)=>r.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]),KEY="ff.today",OUT=$("#out"),I=$("#fl"),SUG=$(".fnd>div");
 const cl=e=>{if(typeof window.clarity==="function")try{window.clarity("event",e)}catch(_){}};

@@ -6,7 +6,7 @@ import re,os,sys,json
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));D=R+'/docs/';sys.path[:0]=[os.path.dirname(os.path.abspath(__file__)),R+'/data']
 import boxes
 h=open(D+'index.html',encoding='utf8').read();HEAD=h[:h.index('<body')];N=len(json.loads(re.search(r'window\.ALL=(\[\[.*?\]\]);',open(D+'all.js',encoding='utf8').read())[1]));T=re.search(r'Browse all ([\d,]+) lakes',open(D+'temp/index.html',encoding='utf8').read())[1];W=len([f for f in os.listdir(D+'app/m') if f.endswith('-w.json')])
-season=re.search(r'<table id="sc">.*?</table>',h,re.S)[0];foot=re.search(r'<footer>.*?</footer>',h,re.S)[0];fish=re.search(r'<div class="g sm">.*?</div>',h,re.S)[0];start=re.search(r'<div class="g">(?:(?!</div>).)*?lakes/clinton\.html.*?</div>',h,re.S)[0];best=re.search(r'<p class="pills">.*?</p>',h,re.S)[0];sign=re.search(r'<section class="sg".*?</section>',h,re.S)[0]
+foot=re.search(r'<footer>.*?</footer>',h,re.S)[0];fish=re.search(r'<div class="g sm">.*?</div>',h,re.S)[0];start=re.search(r'<div class="g">(?:(?!</div>).)*?lakes/clinton\.html.*?</div>',h,re.S)[0];best=re.search(r'<p class="pills">.*?</p>',h,re.S)[0];sign=re.search(r'<section class="sg".*?</section>',h,re.S)[0]
 HEAD=re.sub(r'<link rel="preload"[^>]*>','',re.sub(r'<style id="home">.*?</style>|<style>.*?</style>','',HEAD,flags=re.S)).replace('</head>','')+'</head>'
 from gear import SHELF
 FIRST=['kansas','missouri','texas','oklahoma','tennessee','arkansas']
@@ -36,10 +36,9 @@ body=f'''<body><!--home--><nav class="nav" aria-label="Main"><a class="b" href="
 {fold('138 kinds of Kansas fish','<p>Type your town and see which ones live around you.</p>'+fish+'<p><a class="btn q" href="fish/">Find the fish around your town</a></p>')}
 {fold('Worth knowing',f'''<div class="rows">{row('science/shad-removal-kansas.html',"Everybody says it's the shad",'So the state took out 99.8% of them at one lake and watched')}{row('science/blue-cats-and-channel-cats.html',"Won't the blue cats push out the channels?",'They looked at what 639 catfish had been eating')}{row('science/','All the science','What somebody measured, in plain words')}{row('water/','What happens to the water','Mud, dams, dry rivers, and how you can have a say')}</div>''')}
 {fold('Start with a Kansas lake',start+'<p><a class="btn q" href="lakes/">All the lakes</a></p>')}
-<h2 id="season">The 2027 kayak derbies</h2><p><a href="https://www.kansaskayakanglers.com/">Kansas Kayak Anglers</a> runs seven of them, all on Kansas water. If you have a kayak and want in, start with them.</p><p id="nx" class="lead"></p><div class="wrap">{season}</div>
 <div class="one"><h2>I won't tell you where they're biting</h2><p>You'll get the shape of the bottom, the conditions and what's been measured. Where they're biting, I don't know. Nobody does until they fish it.</p></div>
 {sign}{boxes.TELL('')}</main>
-{foot}<script>(()=>{{const n=new Date,t=new Date(n.getFullYear(),n.getMonth(),n.getDate()),r=[...document.querySelectorAll("#sc tr[data-d]")].find(r=>new Date(r.dataset.d+"T00:00")>=t);if(!r)return;const d=Math.round((new Date(r.dataset.d+"T00:00")-t)/864e5);r.className="me";document.getElementById("nx").textContent=(d?d+(d===1?" day":" days")+" to ":"Today: ")+r.dataset.n+"."}})()</script>
+{foot}
 </body></html>
 '''
 open(D+'index.html','w',encoding='utf8').write(HEAD+body);print('home',len(HEAD+body)//1024,'KB')

@@ -39,4 +39,4 @@ for x in LK:
     off=float(np.median(e));p95=float(np.percentile(e,95));out[s]=[round(v,6) for v in b];bad=abs(ft/d['ft']-1)>.01 or abs(asp-1)>.02 or off>4*d['ft']
     print(f"{'BAD' if bad else 'ok '} {s:30} {str(n)[:28]:28} px {d['ft']} ft vs {ft:.2f} aspect {asp:.3f} shoreline off {off:.0f} ft, 95% {p95:.0f}")
 HOLD=('bone-creek','cedar-creek','lake-fort-scott')      # nothing new about the March 20 lakes until that derby is over
-open(R+'docs/app/geo.js','w').write('/* Where each flat map sits on the earth: west, south, east, north. Built and checked by tools/geo.py. The March 20 derby lakes stay out until that derby is over. */\nconst GEO='+json.dumps({s:b for s,b in out.items() if s not in HOLD},separators=(',',':'))+';\n');print(len(out))
+open(R+'docs/app/geo.js','w').write('/* Where each flat map sits on the earth: west, south, east, north. Built and checked by tools/geo.py. */\nconst GEO='+json.dumps({s:b for s,b in out.items() if s not in HOLD},separators=(',',':'))+';\n');print(len(out))

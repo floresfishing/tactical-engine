@@ -37,8 +37,9 @@ def head(s,p):
     return s[:i]+'<!--h-->'+HEAD+('' if 'rel="manifest"' in s else '<link rel="manifest" href="/manifest.json">')+'<script src="/ff.js" defer></script><!--/h-->'+s[i:]
 def foot(s):
     """the gear shelf and the partner line, on footers that were built before those two were in tools/boxes.py"""
+    s=re.sub(r'<a href="[^"]*#season">2027 season</a>','',s)          # the derbies live on the About page only (tools/season.py)
     if '<footer><div>' not in s or 'data-partner' in s:return s
-    i=s.index('<footer><div>');f=s[i:];f=re.sub(r'(<a href="([^"]*)#season">)',r'<a href="\2gear.html">Everyday gear</a>\1',f,count=1) if '#season' in f else f.replace('<p>Made in Kansas','<a href="/gear.html">Everyday gear</a><p>Made in Kansas',1)
+    i=s.index('<footer><div>');f=s[i:];f=f.replace('<p>Made in Kansas','<a href="/gear.html">Everyday gear</a><p>Made in Kansas',1)
     return s[:i]+f.replace('</p></div></footer>','</p><p><a class="pt" href="/about.html#partner" data-partner>Local tackle shop or guide? Partner here</a></p></div></footer>',1)
 def main():
     n=0;PT=points()
