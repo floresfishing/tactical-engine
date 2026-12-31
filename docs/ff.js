@@ -12,8 +12,8 @@
   const label=()=>{const on=!!here&&(mine()||{}).p===here.p;pin.textContent=on?"Home lake. Tap to unpin":"Pin as my home lake";pin.setAttribute("aria-pressed",on)};
   if(pin){label();pin.onclick=()=>{const on=(mine()||{}).p===here.p;if(!keep(on?null:here)){pin.textContent="Your browser won't let me save that";return}label();if(!on)cl("event","lake_pinned");cl("set","has_pinned_lake",on?"false":"true")}}
   const sh=$("[data-share]");
-  if(sh)sh.onclick=async()=>{const u=(($('link[rel="canonical"]')||{}).href||location.href),t=here?here.n:document.title;
-    try{if(navigator.share)await navigator.share({title:t,url:u});else{await navigator.clipboard.writeText(u);sh.textContent="Link copied";setTimeout(()=>sh.textContent="Share",2500)}cl("event","lake_shared")}catch(x){if(!x||x.name!=="AbortError"){sh.textContent="Couldn't share it. Copy the address up top";setTimeout(()=>sh.textContent="Share",4000)}}};
+  if(sh)sh.onclick=async()=>{const u=(($('link[rel="canonical"]')||{}).href||location.href),t=here?here.n:document.title,w=($(".rn .wn b")||$("#wn")||{}).textContent||"",say=here?t+"."+(/mph/.test(w)?" "+w.replace(/ right now$/,"")+" right now.":/^No wind/.test(w)?" No wind right now.":"")+" You in?":"";
+    try{if(navigator.share)await navigator.share(say?{text:say,url:u}:{title:t,url:u});else{await navigator.clipboard.writeText(say?say+" "+u:u);sh.textContent="Link copied";setTimeout(()=>sh.textContent="Share",2500)}cl("event","lake_shared")}catch(x){if(!x||x.name!=="AbortError"){sh.textContent="Couldn't share it. Copy the address up top";setTimeout(()=>sh.textContent="Share",4000)}}};
 
   /* the pinned lake, first thing on the front page */
   const hl=$("#hl"),h=hl&&mine();

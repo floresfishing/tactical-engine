@@ -1,5 +1,5 @@
 /* Pages you've opened still open with no signal. The web always wins when there is one. Live wind and levels are never answered from here. */
-const C="site-101",MAX=160;
+const C="site-102",MAX=160;
 addEventListener("install",()=>skipWaiting());
 addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&/^(site-|fishflores-)/.test(x)).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 addEventListener("fetch",e=>{const u=new URL(e.request.url);

@@ -7,7 +7,16 @@ OUT=APP+'m/';os.makedirs(OUT,exist_ok=True);HOLD={'bone-creek','cedar-creek','la
 ST=[(0,(250,226,172)),(4,(243,204,128)),(7,(196,214,150)),(10,(126,203,186)),(15,(66,170,198)),(20,(44,134,192)),(25,(42,102,176)),(30,(44,76,156)),(35,(46,54,134)),(40,(47,38,112)),(46,(40,24,86)),(54,(28,14,58))]
 X=np.linspace(0,54,1081);LUT=np.stack([np.interp(X,[s[0] for s in ST],[s[1][c] for s in ST]) for c in range(3)],1)
 B='https://services.kars.geoplatform.ku.edu/arcgis/rest/services/WaterResources/BathymetryContour/MapServer/0/query?'
+SCAN={'marion':('MarionReservoirDTM.tif',1351.0),'council-grove':('CouncilGroveLakeDTM.tif',1274.5)}      # USGS, summer 2024, doi.org/10.5066/P13U34QO: a depth every 2 meters, and the normal level in the same feet
+SCANS='/home/claude/shop/better/'
+def scan(s,b,W,H):
+    from rasterio.warp import reproject,Resampling;from rasterio.transform import from_bounds;import rasterio
+    f,pool=SCAN[s];o=np.full((H,W),np.nan,'f4')
+    with rasterio.open(SCANS+f) as d:
+        a=d.read(1).astype('f4');a[a<-900]=np.nan;reproject(a,o,src_transform=d.transform,src_crs='EPSG:32614',dst_transform=from_bounds(*b,W,H),dst_crs='EPSG:4326',src_nodata=np.nan,dst_nodata=np.nan,resampling=Resampling.average)
+    return pool-o*3.28084
 def lines(s,ring,big):
+    if s in SCAN:return None
     if s in SL.LAKES:return SL.shape(SL.raw()[SL.LAKES[s][0]])[1]
     xs=[p[0] for p in ring];ys=[p[1] for p in ring];top=BY[s]['Max_dep_ft'];D=[d for d in range(1,95) if d%5==0 or (not big and d in(2,4,6,8,12,14,16,18))]
     def one(d):
@@ -34,8 +43,9 @@ def make(a):
     T=lambda L:np.array([((p[0]-b[0])/(b[2]-b[0])*W,(b[3]-p[1])/(b[3]-b[1])*H) for p in L],'f4')
     M=np.zeros((H,W),np.uint8);V=np.zeros((H,W),'f4');con=[]
     own=lv is None;top=LK[s]['d'][0] if own else BY[s]['Max_dep_ft']
+    if s in SCAN:q_=scan(s,b,W,H);z=np.where(np.isnan(q_),z,q_)
     if own:
-        z=lap(np.where(lake,z,0),f*1.6)/np.maximum(lap(lake.astype('f4'),f*1.6),.3);g_=contourpy.contour_generator(z=np.where(lake,np.maximum(z,.05),-.6).astype('f8'));lv={}
+        k_=f*(.45 if s in SCAN else 1.6);z=lap(np.where(lake,z,0),k_)/np.maximum(lap(lake.astype('f4'),k_),.3);g_=contourpy.contour_generator(z=np.where(lake,np.maximum(z,.05),-.6).astype('f8'));lv={}
         for d in range(LK[s]['st'],95,LK[s]['st']):
             for l in g_.lines(d):
                 n=np.hypot(*np.diff(l,axis=0).T).sum()
@@ -51,7 +61,7 @@ def make(a):
     e=lake.astype(np.uint8)-cv2.erode(lake.astype(np.uint8),np.ones((3,3),np.uint8));M[(e>0)&(M==0)]=1;V[(e>0)&(V==0)]=.0;w=M.astype('f4')
     for sg in(() if own else(f*7,f*3,f*1.2)):
         q_=(V-z)*w;den=lap(w,sg);z=z+lap(q_,sg)/np.maximum(den,1e-5)*np.clip(den/np.percentile(den[M>0],30),0,1)
-    z=np.where(lake,z.clip(.2,top+1),0);far=np.clip(cv2.distanceTransform((M==0).astype(np.uint8),cv2.DIST_L2,5)/(f*5),0,1);sm=lap(z,f*4)/np.maximum(lap(lake.astype('f4'),f*4),.2);z=np.where(lake,z*(1-far)+sm*far,0);z=lap(z,f*.35)/np.maximum(lap(lake.astype('f4'),f*.35),.3);mx=float(max(top,np.percentile(z[lake],99.8)))
+    z=np.where(lake,z.clip(.2,top+1),0);far=np.clip(cv2.distanceTransform((M==0).astype(np.uint8),cv2.DIST_L2,5)/(f*5),0,0 if s in SCAN else 1);sm=lap(z,f*4)/np.maximum(lap(lake.astype('f4'),f*4),.2);z=np.where(lake,z*(1-far)+sm*far,0);z=lap(z,f*.35)/np.maximum(lap(lake.astype('f4'),f*.35),.3);mx=float(max(top,np.percentile(z[lake],99.8)))
     # colors: same recipe as this morning's maps, stretched to each lake's own depth, with light from the northwest
     col=LUT[np.clip((z*min(45/mx,2.1)*20).astype(int),0,1080)]
     zs=lap(z,f*1.9)/np.maximum(lap(lake.astype('f4'),f*1.9),.35);gx=cv2.Sobel(zs,cv2.CV_32F,1,0,ksize=3)/8;gy=cv2.Sobel(zs,cv2.CV_32F,0,1,ksize=3)/8;ftpx=(b[2]-b[0])*111320*math.cos(math.radians(b[1]))*3.281/W;ex=9;nx,ny=gx*ex/ftpx,gy*ex/ftpx;sh=((nx+ny)*.7+.75)/np.sqrt(nx*nx+ny*ny+1)

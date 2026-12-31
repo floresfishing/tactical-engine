@@ -13,7 +13,7 @@ def bar(p):
     on=lit(p)
     return '<nav class="tb" aria-label="Get around">'+''.join(f'<a class="t-{k}" href="{h}"{" aria-current=\"page\"" if k==on else ""}>{n}</a>' for k,h,n in TABS)+'</nav>'
 CLARITY='100hi7ui11d'
-VER=101   # go up by one whenever docs/site.css changes, so phones drop the old copy
+VER=102   # go up by one whenever docs/site.css changes, so phones drop the old copy
 HEAD=f'''<script>(function(c,l,a,r,i,t,y){{c[a]=c[a]||function(){{(c[a].q=c[a].q||[]).push(arguments)}};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)}})(window,document,"clarity","script","{CLARITY}")</script>'''
 def points():
     """what the pinned card on the front page needs: the middle of the lake and its gauge"""

@@ -42,7 +42,7 @@ def test_one_search_finds_every_lake():
     for x in A:
         f=x[2].split('?')[0];assert os.path.exists(R+f+('index.html' if f.endswith('/') else '')),x
         if x[3]!='k':assert 'id="rn"' in rd(R+x[2]) and '../now.js' in rd(R+x[2]),x
-    for f in('index.html','lakes/index.html'):assert rd(R+f).count('class="fnd"')==1 and 'find.js' in rd(R+f)
+    for f in('index.html','lakes/index.html'):assert rd(R+f).count('class="fnd"')==1 and ('today.js' if f=='index.html' else 'find.js') in rd(R+f)
 def test_top_links_go_to_the_same_lake():
     assert '../brush/' not in rd(R+'temp/lake-murray-oklahoma.html') and '../brush/lake-murray.html' in rd(R+'temp/lake-murray-south-carolina.html')
     assert '../under/' not in rd(R+'temp/douglas-lake-michigan.html') and '../under/douglas-lake.html' in rd(R+'temp/douglas-lake-tennessee.html')

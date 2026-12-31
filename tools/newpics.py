@@ -56,7 +56,7 @@ def send(s,c,out):
     for b,t in((f'{av} feet','deep on average'),(f'{ac:,}','acres')):
         d.text((x,1206),b,font=BC(80),fill=CREAM,anchor='ls',stroke_width=5,stroke_fill=NAVY)
         d.text((x+2,1250),t,font=IN(28),fill=SOFT,anchor='ls');x+=max(BC(80).getlength(b),IN(28).getlength(t))+56
-    t=f'University of Kansas sonar, {yr}. The bottom is stretched.' if LK[s]['src']=='survey' else 'No depth survey. Shaped from old federal maps. The bottom is stretched.'
+    t='U.S. Geological Survey sonar, 2024. The bottom is stretched.' if yr==2024 else f'University of Kansas sonar, {yr}. The bottom is stretched.' if LK[s]['src']=='survey' else 'No depth survey. Shaped from old federal maps. The bottom is stretched.'
     if s in SL.LAKES:t=f"State of Kansas sonar{', '+str(y) if (y:=LK[s]['d'][3]) else ''}. The bottom is stretched so you can see it."
     if s=='john-redmond':t='University of Kansas sonar, 2007. Dredged in 2016. The bottom is stretched.'
     d.text((57,1322),t,font=IN(23),fill=SOFT,anchor='ls');logo(im,160,1080-44-160,1350-26);im.save(out,quality=88,subsampling=0)

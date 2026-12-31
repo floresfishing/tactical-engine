@@ -132,7 +132,7 @@ def test_the_midnight_water_look_is_on_every_page_and_home_opens():
     import pathlib, re
     docs = pathlib.Path(__file__).resolve().parent.parent / "docs"
     home = (docs / "index.html").read_text(encoding="utf8")
-    assert "<!--home-->" in home and 'id="tdy"' in home and home.count('class="tile"') == 4 and home.count('class="chips"') == 1 and home.index('id="hl"') < home.index('class="fnd"') < home.index('class="bento"') < home.index('class="chips"')
+    assert "<!--home-->" in home and 'id="tdy"' in home and home.count('class="chips"') == 1 and home.index('id="hl"') < home.index('class="fnd"') < home.index('id="how"') < home.index('id="aft"') < home.index('id="out"') < home.index('class="rows"') < home.index('class="chips"')
     for u in re.findall(r'(?:href|src|srcset)="([^"#:]+?)(?:[?#][^"]*)?"', home):
         u = u.lstrip("/"); assert (docs / u / "index.html").exists() or (docs / u).is_file(), u
     css = (docs / "site.css").read_text(encoding="utf8")

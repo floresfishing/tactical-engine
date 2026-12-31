@@ -20,7 +20,7 @@ def test_pin_share_count_down_and_counts():
             g.goto(B+'temp/wister-lake.html');assert '60° in 8' in g.inner_text('.cd') and 'Normally' in g.inner_text('.cd')
             q=g.evaluate(SAW);assert 'set page_type temp_lake' in q and 'set has_pinned_lake false' in q and 'set state oklahoma' in q
             g.click('[data-pin]');assert 'unpin' in g.inner_text('[data-pin]') and 'event lake_pinned' in g.evaluate(SAW)
-            g.evaluate("()=>{navigator.share=undefined}");g.click('[data-share]');g.wait_for_function("()=>/copied/.test(document.querySelector('[data-share]').textContent)");assert g.evaluate('()=>navigator.clipboard.readText()')=='https://fishflores.com/temp/wister-lake.html' and 'event lake_shared' in g.evaluate(SAW)
+            g.evaluate("()=>{navigator.share=undefined}");g.click('[data-share]');g.wait_for_function("()=>/copied/.test(document.querySelector('[data-share]').textContent)");assert g.evaluate('()=>navigator.clipboard.readText()')=='Wister Lake. You in? https://fishflores.com/temp/wister-lake.html' and 'event lake_shared' in g.evaluate(SAW)
             v=json.loads(g.evaluate("()=>localStorage.getItem('ff.homeLake')"));assert v['p']=='temp/wister-lake.html' and v['n']=='Wister Lake' and v['s']=='Oklahoma'
             g.goto(B);assert g.is_visible('#hl') and 'Wister Lake' in g.inner_text('#hl') and g.get_attribute('#hl a','href')==v['p'];q=g.evaluate(SAW);assert 'set page_type home' in q and 'set has_pinned_lake true' in q
             g.click('#hl button');assert not g.is_visible('#hl') and g.evaluate("()=>localStorage.getItem('ff.homeLake')") is None

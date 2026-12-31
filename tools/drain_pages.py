@@ -26,7 +26,7 @@ def main(site):
         n=12 if l['d'][0]>=24 else 6 if l['d'][0]>=12 else 4
         return f+' Turn it with your finger.' if l['s'] in HOLD else f"Biting at {n} feet? Slide it to {n} and see everywhere on {l['k']} that deep. Free."
     more=lambda l:(f'<a href="../lakes/{l["s"]}.html" id="pg">Depth map, limits and what the state counted</a>' if l['s'] in P.PUBLIC else '<a href="../lakes/" id="pg">More Kansas lakes</a>')
-    AGE={'john-redmond':' when it was mapped in 2007.',**{x:' when it was mapped in 2008. The U.S. Geological Survey mapped it again in 2024, and that one isn\'t in here yet.' for x in('marion','council-grove')}}
+    AGE={'john-redmond':' when it was mapped in 2007.',**{x:' when the U.S. Geological Survey mapped it in 2024.' for x in('marion','council-grove')}}
     for l in L:
         k,s,d=l['k'],l['s'],l['d'];f=f'{d[0]} feet at the deepest, {d[1]} on average'+AGE.get(s,'.')
         open(D+s+'.html','w').write(page(f'{k} with the water let out',use(l,f),f'drain/{s}.html',f'drain/img/{s}.jpg','dr',f'''<iframe id="lk" src="../app/?lake={s}&amp;dry" title="{e(k)} in 3D with the water going out"></iframe>

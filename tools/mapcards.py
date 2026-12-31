@@ -70,7 +70,7 @@ def card(s,CW=1080,CH=1350,S=2):
     d.text((54*S,128*S),n,font=BC(z*S),fill=CREAM,anchor='ls',stroke_width=round(1*S),stroke_fill=NAVY);d.text((56*S,176*S),('Depth in feet the day the state mapped it' if s in SL.LAKES else 'Depth in feet at normal level'),font=IN(31*S),fill=SUN,anchor='ls')
     scale_bar(d,56*S,(CH-172)*S,m,k,S,IN(24*S,'SemiBold'));north(d,(CW-84)*S,(CH-222)*S,turn,S)
     ramp_bar(d,56*S,(CH-122)*S,(CW-56-248)*S,24*S,m['mx'],S,IN(22*S,'SemiBold'));y=LK[s]['d'][3]
-    d.text((56*S,(CH-28)*S),(f"State of Kansas sonar{', '+str(y) if y else ''}. " if s in SL.LAKES else f'University of Kansas sonar, {y}. ')+('Dredged in 2016.' if s=='john-redmond' else 'Silt has moved in since.'),font=IN(23*S),fill=SOFT,anchor='ls')
+    d.text((56*S,(CH-28)*S),(f"State of Kansas sonar{', '+str(y) if y else ''}. " if s in SL.LAKES else 'U.S. Geological Survey sonar, summer 2024.' if y==2024 else f'University of Kansas sonar, {y}. ')+('Dredged in 2016.' if s=='john-redmond' else '' if y==2024 else 'Silt has moved in since.'),font=IN(23*S),fill=SOFT,anchor='ls')
     lg=Image.open(D+'logo.png').convert('RGBA');z=150*S;lg=lg.resize((z,round(z*lg.height/lg.width)),Image.LANCZOS);im.paste(lg,((CW-44)*S-z,(CH-22)*S-lg.height),lg);return im.resize((CW,CH),Image.LANCZOS)
 if __name__=='__main__':
     O=sys.argv[1];os.makedirs(O,exist_ok=True)
