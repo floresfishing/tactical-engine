@@ -1,7 +1,7 @@
 {
  "name": "Flores Fishing",
- "short_name": "FishFlores",
- "description": "Check your lake before you head out. Water temperature, wind, levels and public brush piles. No sign up.",
+ "short_name": "Flores Fishing",
+ "description": "Is it good to launch? Wind hour by hour, the calmest ramp, lake level and water temperature. No sign up.",
  "id": "/",
  "start_url": "/",
  "scope": "/",
@@ -10,14 +10,44 @@
  "theme_color": "#06101E",
  "icons": [
   {
-   "src": "/icon-180.png",
-   "sizes": "180x180",
+   "src": "/icon-192.png",
+   "sizes": "192x192",
    "type": "image/png"
   },
   {
    "src": "/icon-512.png",
    "sizes": "512x512",
    "type": "image/png"
+  },
+  {
+   "src": "/icon-mask.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Wind on every lake",
+   "short_name": "Wind map",
+   "url": "/#lv",
+   "icons": [
+    {
+     "src": "/icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "What did I catch?",
+   "short_name": "What is it",
+   "url": "/app/?catch",
+   "icons": [
+    {
+     "src": "/icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
   }
  ]
 }

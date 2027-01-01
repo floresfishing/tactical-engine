@@ -3,7 +3,7 @@ Run after lock.py and state_lakes.py, before home_page.py.
    python3 tools/near.py
 Everything here is free public data. Places: KDWP's 2026 Fishing Access map. Walks: measured on OpenStreetMap roads and parking and public land, by the same code the app uses (data/walks.json).
 Towns: U.S. Census Bureau 2026 gazetteer. Counts: KDWP's 2026 forecast. Clear water: state samples, 2005 to 2020. Stories come off the lake pages, so there's one copy of each."""
-import json,re,os,html,math
+import json,re,os,html,math,ramps
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));D=R+'/docs/';rd=lambda p:open(D+p,encoding='utf8').read()
 lk=rd('app/lakes.js');dec=json.JSONDecoder();LAKES=dec.raw_decode(lk[lk.index('['):])[0];SAMPLE=dec.raw_decode(lk[lk.index('SAMPLE=')+7:])[0];w=rd('app/water.js');WATER=dec.raw_decode(w[w.index('WATER=')+6:])[0]
 L={l['s']:l for l in LAKES};HALF=json.load(open(R+'/data/half_depths.json'));WALK=json.load(open(R+'/data/walks.json'))
@@ -81,7 +81,7 @@ def main():
         if c=='glen-elder':rows[-1][8]='temp/waconda-lake.html'
     # a lake we drew that isn't on the state's public list can be looked up by name, but it's never offered as a place to go
     off=[s for s in L if s not in seen];facts={s:story(s) for s in L};facts={s:v for s,v in facts.items() if v}
-    o=dict(places=rows,off=off,walk=walks(),story=facts,half={s:round(HALF[s]['half']) for s in L if s in HALF},under={s:f'under/{s}-lake.html' for s in L if os.path.exists(D+f'under/{s}-lake.html')},towns=towns(),riv=rivers(rows))
+    o=dict(places=rows,off=off,walk=walks(),story=facts,half={s:round(HALF[s]['half']) for s in L if s in HALF},under={s:f'under/{s}-lake.html' for s in L if os.path.exists(D+f'under/{s}-lake.html')},towns=towns(),riv=rivers(rows),ramp=ramps.ramps())
     for k in('bone-creek','lake-fort-scott'):assert k not in json.dumps(o)
     open(D+'near.js','w',encoding='utf8').write('/* Built by tools/near.py. Public places to fish in Kansas from KDWP\'s 2026 Fishing Access map, the walk from parking to the water, and Kansas towns from the Census Bureau. Roads and parking: OpenStreetMap contributors. */\nwindow.NEAR='+json.dumps(o,ensure_ascii=False,separators=(',',':'))+';\n')
     print('near',len(rows),'places',len(o['walk']),'walks',len(facts),'stories',len(o['towns']),'towns, off list',off,os.path.getsize(D+'near.js')//1024,'KB');return o

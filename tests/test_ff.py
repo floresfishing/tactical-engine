@@ -22,8 +22,8 @@ def test_pin_share_count_down_and_counts():
             g.click('[data-pin]');assert 'unpin' in g.inner_text('[data-pin]') and 'event lake_pinned' in g.evaluate(SAW)
             g.evaluate("()=>{navigator.share=undefined}");g.click('[data-share]');g.wait_for_function("()=>/copied/.test(document.querySelector('[data-share]').textContent)");assert g.evaluate('()=>navigator.clipboard.readText()')=='Wister Lake. You in? https://fishflores.com/temp/wister-lake.html' and 'event lake_shared' in g.evaluate(SAW)
             v=json.loads(g.evaluate("()=>localStorage.getItem('ff.homeLake')"));assert v['p']=='temp/wister-lake.html' and v['n']=='Wister Lake' and v['s']=='Oklahoma'
-            g.goto(B);assert g.is_visible('#hl') and 'Wister Lake' in g.inner_text('#hl') and g.get_attribute('#hl a','href')==v['p'];q=g.evaluate(SAW);assert 'set page_type home' in q and 'set has_pinned_lake true' in q
-            g.click('#hl button');assert not g.is_visible('#hl') and g.evaluate("()=>localStorage.getItem('ff.homeLake')") is None
+            g.goto(B);g.wait_for_selector('#hl .un');assert 'Wister Lake' in g.inner_text('#hl') and g.inner_text('#hl [data-mine]')=='This is my lake';q=g.evaluate(SAW);assert 'set page_type home' in q and 'set has_pinned_lake true' in q
+            g.click('#hl .un');assert not g.is_visible('#hl') and g.evaluate("()=>localStorage.getItem('ff.homeLake')") is None
             g.goto(B+'temp/crappie-spawn-texas.html');q=g.evaluate(SAW);assert 'set page_type temp_state' in q and 'set state texas' in q
             g.evaluate("()=>document.querySelectorAll('[data-track]').forEach(a=>a.addEventListener('click',e=>e.preventDefault()))")
             for t in('amazon','gumroad','beehiiv'):g.click(f'[data-track={t}] >> nth=0')

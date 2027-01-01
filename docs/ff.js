@@ -15,15 +15,21 @@
   if(sh)sh.onclick=async()=>{const u=(($('link[rel="canonical"]')||{}).href||location.href),t=here?here.n:document.title,w=($(".rn .wn b")||$("#wn")||{}).textContent||"",say=here?t+"."+(/mph/.test(w)?" "+w.replace(/ right now$/,"")+" right now.":/^No wind/.test(w)?" No wind right now.":"")+" You in?":"";
     try{if(navigator.share)await navigator.share(say?{text:say,url:u}:{title:t,url:u});else{await navigator.clipboard.writeText(say?say+" "+u:u);sh.textContent="Link copied";setTimeout(()=>sh.textContent="Share",2500)}cl("event","lake_shared")}catch(x){if(!x||x.name!=="AbortError"){sh.textContent="Couldn't share it. Copy the address up top";setTimeout(()=>sh.textContent="Share",4000)}}};
 
-  /* the pinned lake, first thing on the front page */
-  const hl=$("#hl"),h=hl&&mine();
-  if(h&&h.p&&h.n&&h.c&&/^(temp|lakes|brush)\/[\w-]+\.html$/.test(h.p)){
-    const a=document.createElement("a"),r=document.createElement("div"),x=document.createElement("button");a.href=h.p;a.textContent=h.n;
-    r.className="rn";r.id="rn";r.dataset.c=JSON.stringify(h.c);
-    r.innerHTML='<div class="al" hidden></div>'+(h.c.g?'<div class="lv"><b>Checking the level</b><span>Live from USGS.</span></div>':'')+'<div class="wn"><b>Checking the wind</b><span>From the National Weather Service.</span></div><div class="sk"><b></b><span></span></div><div class="su" hidden><b></b><span></span></div><div class="dy"></div>';
-    r.firstChild.dataset.p=h.c.p.join(",");x.type="button";x.textContent="Unpin";x.onclick=()=>{keep(null);hl.hidden=true;hl.parentNode.classList.remove("pinned");cl("set","has_pinned_lake","false")};
-    hl.append(a,r,x);hl.hidden=false;hl.parentNode.classList.add("pinned");for(const f of["warn.js","now.js"]){const j=document.createElement("script");j.src=f;j.async=false;document.body.append(j)}
-  }
+  /* your pinned lake on the front page is docs/today.js */
+
+  /* put it on the home screen. A phone's browser can only do that from the real browser. Facebook, Instagram and TikTok open links in a window of their own that can't */
+  const A=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(A)||(/Mac/.test(A)&&navigator.maxTouchPoints>1),droid=/Android/.test(A),box=/FBAN|FBAV|FB_IAB|Messenger|Instagram|musical_ly|BytedanceWebview|TikTok|Snapchat/i.exec(A),app=matchMedia("(display-mode:standalone)").matches||navigator.standalone===true,ins=$("#ins");let ask=null;
+  cl("set","home_screen",app?"true":"false");
+  if(ins&&!app&&(ios||droid)){const b=$("button",ins),st=$("ol",ins),no=$(".no",ins),off=()=>{try{return Date.now()-(+localStorage.getItem("ff.ins")||0)<2592e6}catch(_){return false}},li=a=>{st.innerHTML=a.map(x=>"<li>"+x+"</li>").join("");st.hidden=false},nm=box&&(/Instagram/i.test(box[0])?"Instagram":/TikTok|musical|Byte/i.test(box[0])?"TikTok":/Snap/i.test(box[0])?"Snapchat":"Facebook");
+    if(!off()){ins.hidden=false;
+      if(box){ins.className="in2";$("span",ins).textContent="You're inside "+nm+"'s own window, and it can't save to your home screen. Your regular browser can.";b.textContent="Show me how"}
+      b.onclick=async()=>{cl("event","home_screen_tap");
+        if(box){li(["Tap the three dots in the corner of this window.","Tap Open in browser. It might say external browser, Safari or Chrome.","Tap Add it here once you're there."]);return}
+        if(ask){const a=ask;ask=null;a.prompt();const r=await a.userChoice.catch(()=>({}));if(r.outcome==="accepted"){ins.hidden=true;cl("event","home_screen_added")}return}
+        li(ios?["Tap Share, the square with an arrow pointing up. On some iPhones it's behind the three dots by the address.","Scroll down and tap Add to Home Screen. Then tap Add.","Open it from the new icon and pick your lake one time. It remembers after that."]:["Tap the three dots at the top of your browser.","Tap Add to home screen, then Install.","Open it from the new icon. It opens right to your lake."])};
+      no.onclick=()=>{ins.hidden=true;try{localStorage.setItem("ff.ins",Date.now())}catch(_){}}}}
+  addEventListener("beforeinstallprompt",e=>{e.preventDefault();ask=e});addEventListener("appinstalled",()=>{if(ins)ins.hidden=true;cl("event","home_screen_added")});
+  if(app&&ins&&!mine()){const s=$(".hm .sub");if(s)s.textContent="Type your lake, open it, and tap Make this my lake. After that it opens right to it."}
 
   /* typing opens the long lists, so a match is never hidden in a fold */
   const q=$("#q"),F=document.querySelectorAll("main details.all");if(q&&F.length)q.addEventListener("input",()=>F.forEach(d=>d.open=!!q.value.trim()));

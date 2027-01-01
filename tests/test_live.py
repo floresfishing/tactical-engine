@@ -28,7 +28,7 @@ def test_wind_level_water_and_a_tap():
         g.evaluate("()=>{const h=document.querySelector('#lvh');h.value=6;h.dispatchEvent(new Event('input'))}");assert '25 lakes have just 6 mph' in g.inner_text('.say') and g.inner_text('.hr label')!='Right now'
         g.click('#lvm [data-v=level]');g.wait_for_function("()=>/Cheney is the lowest, 2.0 feet low/.test(document.querySelector('.say').textContent)")
         g.click('#lvm [data-v=water]');g.wait_for_function("()=>/Cheney Lake measured 40°/.test(document.querySelector('.say').textContent)");g.click('#lvm [data-v=wind]');g.evaluate("()=>{const h=document.querySelector('#lvh');h.value=0;h.dispatchEvent(new Event('input'))}")
-        g.click('.lvl [data-s=melvern]');g.wait_for_selector('#out .lks[open] .dp');assert 'lake=melvern' in g.url
+        g.click('.lvl [data-s=melvern]');g.wait_for_selector('#out .lks[open] .lc');assert 'lake=melvern' in g.url
         g.go_back();g.wait_for_function("()=>!document.querySelector('#out .lks')");assert 'lake=' not in g.url and not E,E
         assert g.evaluate('()=>document.documentElement.scrollWidth')<=390;b.close()
     v.shutdown()

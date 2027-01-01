@@ -27,9 +27,10 @@ def test_town_to_lake_on_a_phone():
         g=c.new_page();E=[];g.on('pageerror',lambda e:E.append(str(e)));g.goto(B);g.fill('#fl','emporia');g.wait_for_selector('.fnd button');g.press('#fl','Enter');g.wait_for_selector('#out .lks')
         g.wait_for_function("()=>/41°/.test(document.querySelector('#ar').textContent)");t=g.inner_text('#out');assert 'Around Emporia' in t and 'Worth the drive' in t and 'mile' in t and 'northwest' in t
         g.click('#aft [data-v=crp]');g.wait_for_function("()=>/White crappie: /.test(document.querySelector('#out').textContent)");assert 'Worth the drive' not in g.inner_text('#out')
-        g.goto(B+'?lake=melvern');g.wait_for_selector('.lks[open] .dp');t=g.inner_text('.lks[open]')
+        g.goto(B+'?lake=melvern');g.wait_for_selector('.lks[open] .vd.c1');t=g.inner_text('.lks[open]')
+        assert t.index('Right now')<t.index('Getting to the water')<t.index('More about this lake');g.click('.lks .more > summary');t=g.inner_text('.lks[open]')
         for w in('How deep is it?','What lives here','A good first guess','Getting to the water','Text it to a buddy','Take me to that parking'):assert w in t,w
-        g.evaluate("()=>{navigator.share=undefined;navigator.clipboard.writeText=t=>{window.T=t;return Promise.resolve()}}");g.wait_for_function("()=>/41°/.test(document.querySelector('.lks .sk').textContent)");g.click('[data-send]');T=g.evaluate('()=>window.T');assert T.startswith('Melvern Reservoir. 41° and mostly sunny, wind 12 out of the northwest. You in? https://fishflores.com/?lake=melvern'),T
+        g.evaluate("()=>{navigator.share=undefined;navigator.clipboard.writeText=t=>{window.T=t;return Promise.resolve()}}");g.wait_for_function("()=>/41°/.test(document.querySelector('.lks .sk').textContent)");g.click('[data-send]');T=g.evaluate('()=>window.T');assert re.match(r'Melvern Reservoir\. (Today|Tomorrow): [Cc]hoppy all day, wind 12 to 12\. You in\? https://fishflores.com/\?lake=melvern',T),T
         assert g.evaluate('()=>document.documentElement.scrollWidth')<=390 and not E,E
         b.close()
     v.shutdown()
