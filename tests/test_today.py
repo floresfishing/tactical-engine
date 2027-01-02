@@ -30,7 +30,7 @@ def test_town_to_lake_on_a_phone():
         g.goto(B+'?lake=melvern');g.wait_for_selector('.lks[open] .vd.c1');t=g.inner_text('.lks[open]')
         assert t.index('Right now')<t.index('Getting to the water')<t.index('More about this lake');g.click('.lks .more > summary');t=g.inner_text('.lks[open]')
         for w in('How deep is it?','What lives here','A good first guess','Getting to the water','Text it to a buddy','Take me to that parking'):assert w in t,w
-        g.evaluate("()=>{navigator.share=undefined;navigator.clipboard.writeText=t=>{window.T=t;return Promise.resolve()}}");g.wait_for_function("()=>/41°/.test(document.querySelector('.lks .sk').textContent)");g.click('[data-send]');T=g.evaluate('()=>window.T');assert re.match(r'Melvern Reservoir\. (Today|Tomorrow): [Cc]hoppy all day, wind 12 to 12\. You in\? https://fishflores.com/\?lake=melvern',T),T
+        g.evaluate("()=>{navigator.share=undefined;navigator.clipboard.writeText=t=>{window.T=t;return Promise.resolve()}}");g.wait_for_function("()=>/41°/.test(document.querySelector('.lks .sk').textContent)");g.click('[data-send]');T=g.evaluate('()=>window.T');assert re.match(r'Melvern Reservoir\. (Today|Tomorrow): [Cc]hoppy all day\. Wind 12\.\n(?s:.*)Keep: bass 5 a day(?s:.*)You in\? https://fishflores.com/\?lake=melvern$',T),T
         assert g.evaluate('()=>document.documentElement.scrollWidth')<=390 and not E,E
         b.close()
     v.shutdown()

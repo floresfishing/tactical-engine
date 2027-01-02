@@ -48,7 +48,7 @@ JS = r"""
 async function level(l){
   const now=Date.now(),wk=now-7*864e5;let pts;
   if(l.src==='usgs'){
-    const r=await fetch('https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?f=json&monitoring_location_id=USGS-'+l.id+'&parameter_code=62614&time=P7D&limit=1000&skipGeometry=true&properties=time,value');
+    const r=await fetch('https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items?f=json&monitoring_location_id=USGS-'+l.id+'&parameter_code=62614&time=P7D&limit=1000&skipGeometry=true&properties=time,value');
     if(!r.ok)throw 0;pts=(await r.json()).features.map(f=>[Date.parse(f.properties.time),+f.properties.value]);
   }else{
     const q=new URLSearchParams({name:l.id,office:l.office,unit:'ft',begin:new Date(wk).toISOString(),end:new Date(now).toISOString(),'page-size':400});

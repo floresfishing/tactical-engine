@@ -47,7 +47,7 @@ def data(C):
     wr('data/index.html',page('data/',T,DS,body,ld));return len(L)
 def embed():
     g={};raw=rd('app/lakes.js');A={l['s']:l for l in json.JSONDecoder().raw_decode(raw,raw.index('['))[0]}
-    for l in K.lakes():g[l['s']]=dict(n=l['n'],p=l['p'],**({'l':{k:v for k,v in A[l['s']]['l'].items() if k in('src','id','normal','office')}} if A[l['s']].get('l') else {}))
+    for l in K.lakes():g[l['s']]=dict(n=l['n'],p=l['p'],**({'l':{k:v for k,v in (A[l['s']].get('l') or live.LEV[l['s']]).items() if k in('src','id','normal','office')}} if A[l['s']].get('l') or l['s'] in live.LEV else {}))
     for s,n,p,_,lv,_ in live.MORE:g[s]=dict(n=n+' Lake' if 'Norton' not in n else 'Norton Lake (Sebelius)',p=p,**({'l':lv} if lv else {}))
     assert not set(LOCK)&set(g);wr('embed/lakes.js','/* Built by tools/partners.py. Where each Kansas lake is, and its gauge. */\nwindow.BOXES='+json.dumps(g,separators=(',',':'),ensure_ascii=False)+';\n')
     wr('embed/index.html','''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Is it good to launch today? | Flores Fishing</title><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><style>

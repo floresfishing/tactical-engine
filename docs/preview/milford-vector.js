@@ -1,0 +1,15 @@
+/* The Milford test page. One file of depth lines (milford.pmtiles), read a piece at a time, drawn by MapLibre from our own copy. Built by tools/vector_milford.py. */
+import * as maplibregl from "./lib/maplibre-gl.mjs";
+const $=i=>document.getElementById(i),G=maplibregl.default||maplibregl,say=t=>{$("vd").textContent=t};
+if(G.setWorkerUrl)G.setWorkerUrl(new URL("./lib/maplibre-gl-worker.mjs",import.meta.url).href);
+const pm=new pmtiles.Protocol();G.addProtocol("pmtiles",pm.tile);
+const B=[[-97.0539,39.0372],[-96.8536,39.2745]],deep=["interpolate",["linear"],["get","d"],0,"#fae2ac",4,"#f3cc80",8,"#a5cf9c",14,"#7ecbba",20,"#42aac6",28,"#2c86c0",36,"#2a66b0",44,"#2e3686",56,"#281856"];
+try{const m=new G.Map({container:"vm",bounds:B,fitBoundsOptions:{padding:14},minZoom:9,maxZoom:17,maxBounds:[[-97.5,38.8],[-96.4,39.5]],attributionControl:false,dragRotate:false,pitchWithRotate:false,style:{version:8,sources:{air:{type:"raster",tiles:["https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}"],tileSize:256,maxzoom:16,attribution:"USGS"},lake:{type:"vector",url:"pmtiles://"+new URL("milford.pmtiles",location.href).href,attribution:"Sonar: University of Kansas"}},
+  layers:[{id:"bg",type:"background",paint:{"background-color":"#0B2038"}},{id:"air",type:"raster",source:"air",paint:{"raster-opacity":.45,"raster-saturation":-.45}},{id:"depth",type:"fill",source:"lake","source-layer":"depth",paint:{"fill-color":deep,"fill-antialias":false}},{id:"line",type:"line",source:"lake","source-layer":"line",minzoom:11,paint:{"line-color":"#fff","line-opacity":["case",["==",["%",["get","d"],10],0],.75,.28],"line-width":["interpolate",["linear"],["zoom"],11,["case",["==",["%",["get","d"],10],0],.8,.3],16,["case",["==",["%",["get","d"],10],0],2.2,1]]}},{id:"shore",type:"line",source:"lake","source-layer":"shore",paint:{"line-color":"#fff","line-opacity":.85,"line-width":1.2}},
+  /* the lit line: every 2 foot line is in the file at every zoom */
+  {id:"gold0",type:"line",source:"lake","source-layer":"line",filter:["==",["get","d"],12],paint:{"line-color":"#06101E","line-width":7,"line-opacity":.55}},{id:"gold",type:"line",source:"lake","source-layer":"line",filter:["==",["get","d"],12],paint:{"line-color":"#F6CB4B","line-width":3.2}}]}});
+  window.VM=m;m.addControl(new G.NavigationControl({showCompass:false}),"top-right");m.addControl(new G.AttributionControl({compact:false}));m.touchZoomRotate.disableRotation();
+  const r=$("vr"),set=()=>{const d=+r.value;for(const l of["gold","gold0"])m.setFilter(l,["==",["get","d"],d]);say("The gold line is "+d+" feet deep.")};
+  m.on("load",()=>{r.oninput=set;document.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{r.value=+r.value+ +b.dataset.f;set()});set()});
+  m.on("click",e=>{const f=m.queryRenderedFeatures(e.point,{layers:["depth"]})[0];say(f?(f.properties.d?"About "+f.properties.d+" to "+(f.properties.d+2)+" feet deep there.":"Under 2 feet deep there."):"That's dry land.")})}
+catch(_){say("This phone can't draw this one. The regular Milford map works everywhere.")}

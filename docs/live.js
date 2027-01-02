@@ -41,7 +41,7 @@ async function wind(){let q=[];try{const s=JSON.parse(sessionStorage.getItem(KEY
   q=L.filter(l=>!W[l.s]);if(q.length&&q.length<L.length||!q.length)draw();let n=0;
   const one=async()=>{for(let l;l=q.shift();){try{const P=(await twice("https://api.weather.gov/gridpoints/"+l.g+"/forecast/hourly")).properties.periods,o={};for(const p of P.slice(0,60))o[Date.parse(p.startTime)]=Math.max(...(String(p.windSpeed).match(/\d+/g)||[0]).map(Number));W[l.s]=o}catch(_){}if(++n%5===0&&M==="wind")draw()}};
   await Promise.all([1,2,3,4,5,6].map(one));done.wind=1;try{sessionStorage.setItem(KEY,JSON.stringify({t:Date.now(),W}))}catch(_){}draw()}
-const near=p=>"https://api.waterdata.usgs.gov/ogcapi/v0/collections/latest-continuous/items?f=json&limit=1000&parameter_code="+p+"&bbox=-102.1,36.9,-94.5,40.1&properties=monitoring_location_id,time,value";
+const near=p=>"https://api.waterdata.usgs.gov/ogcapi/v1/collections/latest-continuous/items?f=json&limit=1000&parameter_code="+p+"&bbox=-102.1,36.9,-94.5,40.1&properties=monitoring_location_id,time,value";
 const fresh=(f,h)=>{const t=Date.parse(f.properties.time),v=parseFloat(f.properties.value);return Date.now()-t<h*HR&&v===v?[f.properties.monitoring_location_id.slice(5),v,t]:null};
 let gotL,gotC;const level=()=>gotL=gotL||(async()=>{const put=(l,v)=>{if(Math.abs(v-l.l.normal)<60)V[l.s]=v-l.l.normal};
   await Promise.all([twice(near("62614")).then(d=>{const m=Object.fromEntries(d.features.map(f=>fresh(f,48)).filter(Boolean));for(const l of L)if(l.l&&l.l.src==="usgs"&&m[l.l.id]!=null)put(l,m[l.l.id])}).catch(()=>{}),

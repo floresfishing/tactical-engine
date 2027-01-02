@@ -1,0 +1,26 @@
+/* What the Corps of Engineers says about a Kansas lake right now: how high it is, which way it's going, and how much water the dam is letting out.
+   The Corps' public feed answers from the phone. Levels come every hour. The Kansas City lakes post their release as one average a day, and the Tulsa lakes post it every hour.
+   Each lake: [office, the Corps' code, normal level in feet]. Normal is the Corps' own "Top of Conservation", checked January 1, 2027. If the Corps doesn't answer, it tries the USGS gauge.
+   Norton has no level in the feed, and Cedar Bluff's level comes from USGS. */
+window.Res=(()=>{const HR=36e5,DAY=864e5,K="NWDM",T="SWT";
+const C={milford:[K,"MILD",1144.4,"06857050"],wilson:[K,"WILN",1516,"06868100"],melvern:[K,"MELN",1036,"06910997"],perry:[K,"PERY",891.5,"06890898"],clinton:[K,"CLIN",875.5,"06891478"],hillsdale:[K,"HILS",917,"06914995"],pomona:[K,"POMA",974,"06912490"],"tuttle-creek":[K,"TUCR",1075,"06886900"],kanopolis:[K,"KANS",1463,"06865000"],kirwin:[K,"KIRN",1729.25],lovewell:[K,"LOVL",1582.6],"glen-elder":[K,"GLEL",1455.6],webster:[K,"WEBR",1892.45],"cedar-bluff":[K,"CEBL",2144,"06861500"],
+"big-hill":[T,"BIGH",858],"el-dorado":[T,"ELDR",1339],marion:[T,"MARI",1350.5],toronto:[T,"TORO",901.5],"elk-city":[T,"ELKC",796],"fall-river":[T,"FALL",948.5],"council-grove":[T,"COUN",1274],"john-redmond":[T,"JOHN",1041]};
+const j=async(u,h)=>{for(let i=0;;i++){const c=new AbortController,t=setTimeout(()=>c.abort(),15000);try{const r=await fetch(u,{signal:c.signal,headers:h||{}});if(!r.ok)throw 0;return await r.json()}catch(e){if(i)throw e;await new Promise(k=>setTimeout(k,1200))}finally{clearTimeout(t)}}};
+const cwms=async(office,name,unit,days)=>(await j("https://cwms-data.usace.army.mil/cwms-data/timeseries?"+new URLSearchParams({name,office,unit,begin:new Date(Date.now()-days*DAY).toISOString(),end:new Date().toISOString(),"page-size":500}),{Accept:"application/json;version=2"})).values.filter(v=>v[1]!=null).map(v=>[v[0],+v[1]]);
+const usgs=async id=>(await j("https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items?f=json&monitoring_location_id=USGS-"+id+"&parameter_code=62614&time=P7D&limit=1000&skipGeometry=true&properties=time,value")).features.map(f=>[Date.parse(f.properties.time),parseFloat(f.properties.value)]);
+/* gauges glitch. Drop a reading that sits far off the ones right around it */
+const tidy=P=>{P=P.filter(x=>x[1]>100).sort((a,b)=>a[0]-b[0]);return P.filter((x,i)=>{const m=P.slice(Math.max(0,i-4),i+5).map(y=>y[1]).sort((a,b)=>a-b);return Math.abs(x[1]-m[m.length>>1])<4})};
+const near=(P,t)=>P.reduce((a,b)=>Math.abs(b[0]-t)<Math.abs(a[0]-t)?b:a);
+const memo={};
+async function load(s){const[o,c,n,g]=C[s],flow=o===K?c+".Flow-Out.Ave.1Day.1Day.Best-NWK":c+".Flow-Res Out.Ave.1Hour.1Hour.Rev-Regi-Flowgroup",ok=P=>{P=tidy(P);const e=P[P.length-1];if(!e||Date.now()-e[0]>2*DAY||Math.abs(e[1]-n)>60)throw 0;return P};
+  const lev=(async()=>{if(c!=="CEBL")try{return{P:ok(await cwms(o,c+(o===K?".Elev.Inst.1Hour.0.Best-NWK":".Elev.Inst.1Hour.0.Ccp-Rev"),"ft",7.2)),by:"Corps of Engineers"}}catch(e){if(!g)throw e}return{P:ok(await usgs(g)),by:"USGS"}})();
+  const out=cwms(o,flow,"cfs",3).then(P=>{const e=P.sort((a,b)=>a[0]-b[0]).pop();return e&&Date.now()-e[0]<2.5*DAY&&e[1]>=0?{v:e[1],t:e[0],daily:o===K}:null}).catch(()=>null);
+  const{P,by}=await lev,e=P[P.length-1],d=near(P,e[0]-DAY),w=near(P,e[0]-7*DAY);return{el:e[1],at:e[0],normal:n,off:e[1]-n,day:Math.abs(d[0]-e[0]+DAY)<3*HR?e[1]-d[1]:null,week:e[1]-w[1],out:await out,by}}
+/* keep the last reading for a few lakes on the phone, so a ramp with no signal still has one. Anything older than two days doesn't count */
+const KEY="ff.lvl",old=()=>{try{return JSON.parse(localStorage.getItem(KEY)||"{}")}catch(_){return{}}},put=(s,r)=>{try{const o=old();o[s]={...r,got:Date.now()};for(const k of Object.keys(o).sort((a,b)=>o[b].got-o[a].got).slice(5))delete o[k];localStorage.setItem(KEY,JSON.stringify(o))}catch(_){}return r};
+const read=s=>memo[s]=memo[s]||load(s).then(r=>put(s,r)).catch(e=>{delete memo[s];const r=old()[s];if(r&&Date.now()-r.at<2*DAY)return{...r,old:1};throw e});
+/* the same plain words everywhere */
+const ft=x=>{x=Math.abs(x);const i=Math.round(x*12);return i<12?i+(i===1?" inch":" inches"):x.toFixed(1)+" feet"},cap=t=>t[0].toUpperCase()+t.slice(1),clk=t=>new Date(t).toLocaleString("en-US",{timeZone:"America/Chicago",weekday:"short",hour:"numeric",minute:"2-digit"});
+const say={off:r=>Math.abs(r.off)<.13?"Normal":cap(ft(r.off))+(r.off>0?" high":" low"),trend:r=>{const g=(x,w)=>Math.abs(x)<.08?"":(x>0?"Up ":"Down ")+ft(x)+w,d=r.day==null?"":g(r.day," since yesterday"),w=g(r.week," this week");return d&&w?d+", "+w[0].toLowerCase()+w.slice(1)+".":(d||w)?(d||w)+".":"Holding steady this week."},
+  cfs:o=>Math.round(o.v<10?o.v:o.v).toLocaleString("en-US"),out:o=>o.v<.5?"The dam isn't letting any water out":"The dam's letting out "+Math.round(o.v).toLocaleString("en-US")+(Math.round(o.v)===1?" cubic foot":" cubic feet")+" a second",when:o=>o.daily?"Average for the day, "+new Date(o.t-12*HR).toLocaleDateString("en-US",{timeZone:"America/Chicago",weekday:"short",month:"short",day:"numeric"}):"Read "+clk(o.t),clk};
+return{has:s=>s in C,read,say,C}})();

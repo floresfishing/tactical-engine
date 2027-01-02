@@ -1,4 +1,8 @@
 User-agent: *
 Allow: /
+# Files for a fish finder, not pages to read
+Disallow: /*.gpx$
+Disallow: /*.usr$
+Disallow: /*-helix.zip$
 
 Sitemap: https://fishflores.com/sitemap.xml

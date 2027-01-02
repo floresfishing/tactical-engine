@@ -24,7 +24,7 @@ def test_catch_page_has_the_signup_right_above_the_note_box():
     assert '.sgb:has(iframe) .btn{display:none}' in rd('app/index.html')
 def test_google_can_find_everything():
     import json,re
-    r=rd('robots.txt');assert 'Disallow' not in r and 'Sitemap: https://fishflores.com/sitemap.xml' in r
+    r=rd('robots.txt');assert set(re.findall(r'Disallow: (.*)',r))=={'/*.gpx$','/*.usr$','/*-helix.zip$'} and 'Sitemap: https://fishflores.com/sitemap.xml' in r
     g=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',rd('index.html'),re.S).group(1))['@graph'];o=[x for x in g if x['@type']=='Organization'][0]
     assert o['name']=='Flores Fishing' and 'fishflores3' in o['alternateName'] and o['areaServed']['name']=='Kansas' and len(o['sameAs'])==5
     assert [x for x in g if x['@type']=='Person'][0]['name']=='Ernesto Flores'

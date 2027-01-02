@@ -28,7 +28,7 @@ def test_pin_share_count_down_and_counts():
             g.evaluate("()=>document.querySelectorAll('[data-track]').forEach(a=>a.addEventListener('click',e=>e.preventDefault()))")
             for t in('amazon','gumroad','beehiiv'):g.click(f'[data-track={t}] >> nth=0')
             q=g.evaluate(SAW);assert 'set last_asin B009F7KBR6' in q and {'event amazon_click','event gumroad_click','event beehiiv_click'}<=set(q) and not [x for x in q if 'identify' in x or '@' in x]
-            g.goto(B+'temp/');assert not g.locator('.st li:visible').count();g.click('details.all >> nth=0 >> summary');assert g.locator('.chips a').count()==28 and g.locator('#tackle').is_visible() and 'days' in g.inner_text('li[data-d60] >> nth=5');g.fill('#q','lanier');assert not g.locator('#tackle').is_visible() and g.locator('.st li:visible').count()>=1
+            g.goto(B+'temp/');assert not g.locator('.st li:visible').count();g.click('details.all >> nth=0 >> summary >> nth=0');g.click('details.st >> nth=0 >> summary');assert g.locator('.chips a').count()==28 and g.locator('#tackle').is_visible() and 'days' in g.inner_text('li[data-d60] >> nth=5');g.fill('#q','lanier');assert not g.locator('#tackle').is_visible() and g.locator('.st li:visible').count()>=1
             for u,t in(('gear.html','gear'),('brush/','brush'),('drain/','drain'),('nope/deeper/x.html','404')):
                 g.goto(B+u);assert f'set page_type {t}' in g.evaluate(SAW),u;assert g.evaluate("()=>document.documentElement.scrollWidth")<=390,u
                 assert all(h>=48 for h in g.evaluate("()=>[...document.querySelectorAll('nav.tb a')].map(a=>a.getBoundingClientRect().height)")) and g.locator('nav.tb a').count()==4,u

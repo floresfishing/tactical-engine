@@ -1,8 +1,7 @@
-"""Free data feeds: USGS Water Services and Open-Meteo. No keys needed. Every call goes through resilience.fetch
+"""Free data feeds: the USGS Water Data API (OGC, v1) and Open-Meteo. No keys needed. Every call goes through resilience.fetch
 (5 s timeout, one retry, last-good fallback)."""
 from __future__ import annotations
 
-import io
 import math
 import re
 
@@ -10,8 +9,8 @@ import pandas as pd
 
 from resilience import fetch
 
-USGS_SITE = "https://waterservices.usgs.gov/nwis/site/"
-USGS_IV = "https://waterservices.usgs.gov/nwis/iv/"
+# USGS turns its old WaterServices address off in early 2027. This is the one that replaces it.
+USGS = "https://api.waterdata.usgs.gov/ogcapi/v1/collections"
 METEO = "https://api.open-meteo.com/v1/forecast"
 HEAD = {"User-Agent": "FloresFishing-TacticalEngine/1.0"}
 
@@ -33,55 +32,60 @@ def bbox(lat: float, lon: float, miles: float) -> str:
     return f"{lon - dlon:.4f},{lat - dlat:.4f},{lon + dlon:.4f},{lat + dlat:.4f}"
 
 
-def parse_rdb(text: str) -> pd.DataFrame:
-    lines = [l for l in text.splitlines() if l and not l.startswith("#")]
-    if len(lines) < 3:
-        return pd.DataFrame()
-    body = "\n".join([lines[0]] + lines[2:])  # drop the format row
-    return pd.read_csv(io.StringIO(body), sep="\t", dtype=str)
+def ogc(collection: str, **params) -> list[dict]:
+    """Rows from one USGS collection. An empty list when USGS has nothing (404)."""
+    js = fetch("usgs", f"{USGS}/{collection}/items", headers=HEAD, allow_404=True, params={"f": "json", **params})
+    return (js or {}).get("features", [])
+
+
+def _num(feature: dict) -> str:
+    return str(feature["properties"].get("monitoring_location_id", "")).replace("USGS-", "")
 
 
 def find_sites(lat: float, lon: float, miles: float = 12) -> pd.DataFrame:
     """Active USGS sites near a lake that report level or flow."""
-    text = fetch("usgs", USGS_SITE, headers=HEAD, kind="text", allow_404=True, params={
-        "format": "rdb", "bBox": bbox(lat, lon, miles), "siteStatus": "active",
-        "hasDataTypeCd": "iv", "parameterCd": ",".join(PARAMS),
-    })
-    if text is None:
-        return pd.DataFrame(columns=["site_no", "station_nm"])
-    df = parse_rdb(text)
-    if df.empty:
-        return pd.DataFrame(columns=["site_no", "station_nm"])
-    df["dec_lat_va"] = pd.to_numeric(df["dec_lat_va"], errors="coerce")
-    df["dec_long_va"] = pd.to_numeric(df["dec_long_va"], errors="coerce")
+    box = bbox(lat, lon, miles)
+    empty = pd.DataFrame(columns=["site_no", "station_nm"])
+    week = pd.Timestamp.now(tz="UTC") - pd.Timedelta(days=14)
+    live = {}
+    for f in ogc("latest-continuous", bbox=box, parameter_code=",".join(PARAMS), limit=1000,
+                 properties="monitoring_location_id,parameter_code,time"):
+        if pd.Timestamp(f["properties"]["time"]) >= week and f.get("geometry"):
+            live[_num(f)] = f["geometry"]["coordinates"]
+    if not live:
+        return empty
+    names = {str(f["properties"].get("monitoring_location_number", "")): f["properties"].get("monitoring_location_name", "")
+             for f in ogc("monitoring-locations", id=",".join(f"USGS-{s}" for s in sorted(live)[:80]), limit=100,
+                          skipGeometry="true", properties="monitoring_location_number,monitoring_location_name")}
+    df = pd.DataFrame([{"site_no": s, "station_nm": names.get(s, s), "dec_long_va": c[0], "dec_lat_va": c[1]}
+                       for s, c in live.items()])
     df["miles"] = ((df["dec_lat_va"] - lat) ** 2 + ((df["dec_long_va"] - lon) * math.cos(math.radians(lat))) ** 2) ** 0.5 * 69
     lakeish = df["station_nm"].str.contains(r"\bL(?:K|AKE)\b|RES", case=False, regex=True)
     return df.assign(lake_gage=lakeish).sort_values(["lake_gage", "miles"], ascending=[False, True])[
         ["site_no", "station_nm", "miles", "dec_lat_va", "dec_long_va"]].reset_index(drop=True)
 
 
-def parse_iv(js: dict) -> dict[str, pd.DataFrame]:
+def parse_iv(features: list[dict]) -> dict[str, pd.DataFrame]:
+    """One table of time and value for each thing the gauge measures."""
+    rows: dict[str, list] = {}
+    for f in features:
+        q = f["properties"]
+        rows.setdefault(str(q.get("parameter_code")), []).append((q.get("time"), q.get("value")))
     out: dict[str, pd.DataFrame] = {}
-    for ts in js.get("value", {}).get("timeSeries", []):
-        code = ts["variable"]["variableCode"][0]["value"]
-        nodata = ts["variable"].get("noDataValue", -999999.0)
-        vals = ts.get("values", [{}])[0].get("value", [])
-        if not vals:
-            continue
-        df = pd.DataFrame(vals)
+    for code, r in rows.items():
+        df = pd.DataFrame(r, columns=["time", "value"])
         df["value"] = pd.to_numeric(df["value"], errors="coerce")
-        df = df[df["value"] != nodata].dropna(subset=["value"])
-        df["time"] = pd.to_datetime(df["dateTime"], utc=True).dt.tz_convert("America/Chicago")
-        if code not in out or len(df) > len(out[code]):
-            out[code] = df[["time", "value"]].reset_index(drop=True)
+        df = df.dropna(subset=["value"])
+        if df.empty:
+            continue
+        df["time"] = pd.to_datetime(df["time"], utc=True).dt.tz_convert("America/Chicago")
+        out[code] = df.sort_values("time").reset_index(drop=True)
     return out
 
 
-def get_iv(site: str, days: int = 7) -> dict[str, pd.DataFrame]:
-    return parse_iv(fetch("usgs", USGS_IV, headers=HEAD, params={
-        "format": "json", "sites": site, "period": f"P{days}D",
-        "parameterCd": ",".join(PARAMS), "siteStatus": "all",
-    }) or {})
+def get_iv(site: str, days: int = 7, codes: str | None = None) -> dict[str, pd.DataFrame]:
+    return parse_iv(ogc("continuous", monitoring_location_id=f"USGS-{site}", parameter_code=codes or ",".join(PARAMS),
+                        time=f"P{days}D", limit=10000, skipGeometry="true", properties="parameter_code,time,value"))
 
 
 def parse_meteo(js: dict) -> pd.DataFrame:
@@ -148,26 +152,20 @@ def lake_gauges(lat: float, lon: float) -> dict:
 
 def _active(sites: set[str], params: str) -> set[str]:
     """Which of these sites report this parameter live right now."""
-    if not sites:
-        return set()
     out: set[str] = set()
     ids = sorted(sites)
+    week = pd.Timestamp.now(tz="UTC") - pd.Timedelta(days=14)
     for i in range(0, len(ids), 80):
-        text = fetch("usgs", USGS_SITE, headers=HEAD, kind="text", allow_404=True, params={
-            "format": "rdb", "sites": ",".join(ids[i:i + 80]), "siteStatus": "active",
-            "hasDataTypeCd": "iv", "parameterCd": params})
-        if text is None:
-            continue
-        df = parse_rdb(text)
-        if not df.empty:
-            out |= set(df["site_no"].astype(str))
+        for f in ogc("latest-continuous", monitoring_location_id=",".join(f"USGS-{s}" for s in ids[i:i + 80]),
+                     parameter_code=params, limit=1000, skipGeometry="true", properties="monitoring_location_id,time"):
+            if pd.Timestamp(f["properties"]["time"]) >= week:
+                out.add(_num(f))
     return out
 
 
 def latest_flow(site: str) -> tuple[float | None, float | None, pd.DataFrame | None]:
     """Current discharge (cfs), its 48-hour change, and the 7-day series, or (None, None, None)."""
-    s = parse_iv(fetch("usgs", USGS_IV, headers=HEAD, params={
-        "format": "json", "sites": site, "period": "P7D", "parameterCd": "00060", "siteStatus": "all"}) or {}).get("00060")
+    s = get_iv(site, 7, "00060").get("00060")
     if s is None or s.empty:
         return None, None, None
     now = float(s["value"].iloc[-1])

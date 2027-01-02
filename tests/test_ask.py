@@ -10,7 +10,7 @@ def test_every_lake_in_the_search_can_be_asked_about():
     A=json.loads(re.search(r'window\.ALL=(\[.*?\]);\n',rd('all.js'),re.S)[1]);assert {x[2] for x in A}==set(P)
 def test_derby_lakes_have_no_temperatures_here():
     for s in('bone-creek','cedar-creek','lake-fort-scott'):assert f'lakes/{s}.html' not in P
-    assert sum(len(v)==3 for v in P.values())>1000
+    assert sum(len(v)==4 and re.fullmatch(r'\d\d-\d\d',v[3]) is not None for v in P.values())>1000
 def test_claims_carry_a_source_and_nothing_is_for_sale():
     for i in('today','throw','quiet','spawn','rain','baro','color'):
         s=H[H.index(f'id="{i}"'):];s=s[:s.index('</section>')];assert 'class=src' in s,i

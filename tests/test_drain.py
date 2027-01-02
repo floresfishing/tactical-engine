@@ -9,7 +9,7 @@ def test_every_lake_has_its_link_and_pictures():
         assert f"{l['d'][0]} feet at the deepest" in h
 def test_the_front_link_lists_every_lake():
     h=open(R+'docs/drain/index.html').read();assert os.path.exists(R+'docs/drain/img/front.jpg')
-    assert sorted(re.findall(r'<li data-s="[\w-]+"[^>]*><a href="([\w-]+)\.html"',h))==sorted(l['s'] for l in L)
+    assert sorted(re.findall(r'<li data-s="[\w-]+"[^>]*><a(?: class="so")? href="([\w-]+)\.html"',h))==sorted(l['s'] for l in L)
 def test_these_pages_stay_out_of_search():
     assert 'drain/' not in open(R+'docs/sitemap.xml').read()
     for f in os.listdir(R+'docs/drain'):

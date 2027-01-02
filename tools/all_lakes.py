@@ -31,7 +31,7 @@ def main():
             if m:
                 tb[k]=m;tb.setdefault(m,k)
                 if v['g']!=P[m]['g']:v['g']=P[m]['g'] or v['g'];P[m]['g']=v['g']
-    n3=0
+    n3=0;ktemp={}
     for key,v in P.items():
         kind,sl=key.split('/');p=key+'.html';C=json.dumps(dict(p=v['p'],**({'g':v['g']} if v['g'] else {})),separators=(',',':'));t=rd(p);links=[]
         d3=ks.get(' '.join(norm(v['n']))) if v['s']==['KS'] else None
@@ -46,15 +46,21 @@ def main():
         blk=f'''{CSS}{has if kind=='temp' else ''}<h2>Before you head out</h2><div class="rn" id="rn" data-c="{e(C)}"><div class="al" data-p="{v['p'][0]},{v['p'][1]}" hidden></div>{'<div class="lv"><b>Checking the level</b><span>Live from USGS.</span></div>' if v['g'] else ''}<div class="wn"><b>Checking the wind</b><span>From the National Weather Service.</span></div><div class="sk"><b>Checking the sky</b><span>From the National Weather Service.</span></div><div class="su" hidden><b></b><span></span></div><div class="dy"></div></div>{'<div class="yl" hidden></div>' if v['g'] and len(v['g'])>2 else ''}{has if kind=='brush' else ''}<script src="../warn.js" defer></script><script src="../now.js" defer></script>'''
         if kind=='temp':put(p,re.search(r'<p class="lead">.*?</p>',t)[0],'now',blk)
         else:put(p,re.search(r"<p class=\"s\">Every dot is.*?</p>|<p class=\"lead\">.*?</p>",t[t.index('<h1'):] if 'Every dot is' not in t else t[t.index('Every dot is')-20:])[0],'now',blk)
-        if d3:continue
+        if d3:
+            if kind=='temp':ktemp[d3]=p
+            continue
         if kind=='brush' and tm:continue   # the temperature page is that lake's page, and it links to the brush map
         f=('l' if v['g'] else '')+('b' if b else '')+('u' if us else '')+('t' if kind=='temp' else '')
         A.append([SHOW.get(v['n'],v['n']),'Georgia and South Carolina' if 'Thurmond' in v['n'] else ' and '.join(ST[s] for s in v['s']),p,f])
+    LV=set(re.findall(r'"?([a-z-]+)"?:\[[KT],"',rd('res.js')))|{'cheney'}
+    for a in A:
+        if a[3]=='k':sl=re.search(r'([^/=]+?)(?:\.html)?$',a[2])[1];a+=[ktemp.get(sl,''),1 if sl in LV else 0]
+    have={a[2] for a in A if 't' in a[3]}|set(ktemp.values());want={'temp/'+f for f in os.listdir(D+'temp') if f.endswith('.html') and f!='index.html' and not f.startswith('crappie-spawn-')};assert have==want,(len(have),len(want),sorted(want-have)[:5])   # every temperature page is in the search
     A.sort(key=lambda x:(x[3]!='k',-len(x[3]),x[0]));N=len(A)
-    wr('all.js','/* Built by tools/all_lakes.py. Every lake on the site: name, state, page, what we have. k is a Kansas lake in 3D, l a live level, b a brush pile map, u an old map, t normal water temperature. */\nwindow.ALL='+json.dumps(A,separators=(',',':'),ensure_ascii=False)+''';
+    wr('all.js','/* Built by tools/all_lakes.py. Every lake on the site: name, state, page, what we have. k is a Kansas lake in 3D (then its temperature page if it has one, and 1 if its level is live), l a live level, b a brush pile map, u an old map, t normal water temperature. */\nwindow.ALL='+json.dumps(A,separators=(',',':'),ensure_ascii=False)+''';
 /* every word has to start a word in the name or the state. Lakes that start with what you typed come first. */
 window.LAKEFIND=v=>{const W=v.split(/\\s+/).filter(w=>w!=="lake"&&w!=="reservoir"),c=s=>" "+s.toLowerCase().replace(/[^a-z0-9 ]/g,"");if(!W.length)return[];return ALL.filter(x=>{const t=c(x[0]+" "+x[1]);return W.every(w=>t.includes(" "+w))}).map((x,i)=>[x,(c(x[0]).replace(" lake","").startsWith(" "+W[0])?0:c(x[0]).includes(" "+W[0])?1:2)*1e4+i]).sort((a,b)=>a[1]-b[1]).map(a=>a[0])};
-window.LAKEHAS=x=>{const f=x[3];if(f==="k")return"3D, depth map, live wind and level";const a=[f.includes("l")?"Live wind and level":"Live wind"];if(f.includes("b"))a.push("brush pile map");if(f.includes("u"))a.push("old town map");if(f.includes("t"))a.push("water temperature");return a.length<2?a[0]:a.slice(0,-1).join(", ")+(a.length>2?",":"")+" and "+a[a.length-1]};
+window.LAKEHAS=x=>{const f=x[3];if(f==="k")return"3D, depth map, "+(x[4]?"water temperature, ":"")+"live wind"+(x[5]?" and level":"");const a=[f.includes("l")?"Live wind and level":"Live wind"];if(f.includes("b"))a.push("brush pile map");if(f.includes("u"))a.push("old town map");if(f.includes("t"))a.push("water temperature");return a.length<2?a[0]:a.slice(0,-1).join(", ")+(a.length>2?",":"")+" and "+a[a.length-1]};
 ''')
     h=rd('index.html');h=re.sub(r'<label class="pick">.*?</label>','',h,flags=re.S).replace('document.getElementById("go").onchange=e=>{if(e.target.value)location.href=e.target.value};','');wr('index.html',h)
     if '<!--home-->' not in h:lead=re.search(r'<p class="lead">.*?</p>',h)[0];put('index.html',lead,'all',box('','Which lake?')+'<p style="margin:-6px 0 22px"><a class="btn" href="ask/">Is today a good day to fish?</a></p>')

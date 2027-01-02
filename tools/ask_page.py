@@ -27,17 +27,20 @@ def pts():
         m=re.search(r'const c=(\[[\d.,-]+\])',rd(p)) if os.path.exists(D+p) else None
         if not m:return None
         c=json.loads(m[1]);return ''.join(chr(max(32,min(110,round(c[min(72,i*2)])))) for i in range(37))
+    def d60(p):
+        m=re.search(r'class="cd" data-d60="(\d\d-\d\d)"',rd(p)) if p and os.path.exists(D+p) else None
+        return [m[1]] if m else []
     link={}
     for k in P:
         if k.startswith('temp/'):
             m=re.search(r'href="\.\./app/\?lake=([a-z0-9-]+)"',rd(k+'.html'))
             if m:link[m[1]]=k
-    for n,s,u,f in A:
+    for n,s,u,f,*_ in A:
         if f=='k':
-            sl=re.search(r'([^/=]+?)(?:\.html)?$',u)[1];c=K[sl]['c'];t=None if sl in HOLD or sl not in link else tt(link[sl]+'.html');out[u]=[round(c[0],3),round(c[1],3)]+([t] if t else [])
+            sl=re.search(r'([^/=]+?)(?:\.html)?$',u)[1];c=K[sl]['c'];t=None if sl in HOLD or sl not in link else tt(link[sl]+'.html');out[u]=[round(c[0],3),round(c[1],3)]+([t]+d60(link[sl]+'.html') if t else [])
         else:
-            v=P[u[:-5]];t=tt(u) if u.startswith('temp/') else None;out[u]=[round(v['p'][0],3),round(v['p'][1],3)]+([t] if t else [])
-    open(D+'ask/pts.js','w',encoding='utf8').write('/* Built by tools/ask_page.py. The middle of each lake, and its normal water temperature every ten days as one letter each. No spots in here. */\nwindow.PTS='+json.dumps(out,separators=(',',':'),ensure_ascii=False)+';\n');return len(out),sum(len(x)>2 for x in out.values())
+            v=P[u[:-5]];t=tt(u) if u.startswith('temp/') else None;out[u]=[round(v['p'][0],3),round(v['p'][1],3)]+([t]+d60(u) if t else [])
+    open(D+'ask/pts.js','w',encoding='utf8').write('/* Built by tools/ask_page.py. The middle of each lake, and its normal water temperature every ten days as one letter each, then the day it normally hits 60. No spots in here. */\nwindow.PTS='+json.dumps(out,separators=(',',':'),ensure_ascii=False)+';\n');return len(out),sum(len(x)>2 for x in out.values())
 def main():
     a,b=pts();src=rd('science/does-lure-color-matter-bass.html');nav=re.search(r'<nav class="nav".*?</nav>',src,re.S)[0];foot=re.search(r'<footer>.*?</footer>',src,re.S)[0]
     T='Is Today a Good Day to Fish? 10 Questions Answered for Your Lake';d='Best time today, wind and lightning, barometric pressure, spawn dates and lakes near you. Free answers for 1,250 lakes, with the studies behind them.'

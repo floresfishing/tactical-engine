@@ -157,7 +157,7 @@ def test_the_slider_drains_every_lake_but_the_three_in_march():
     ids = re.findall(r'\bid="([^"]+)"', page)
     assert len(ids) == len(set(ids)), "two things on the page share a name"
     assert "const HOLD=[]" in app
-    assert "SL.hidden=!gl3||HOLD.includes(L.s)" in app          # no stopping at any depth on those until the derby is over
+    assert 'SL.hidden=$("stp").hidden=!gl3||HOLD.includes(L.s)' in app          # no stopping at any depth on those until the derby is over
     assert "if(k>.03);else if(opt.mix" in lake                   # no fish in the last pool: that would read as a spot
 
 

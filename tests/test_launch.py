@@ -27,7 +27,7 @@ def test_it_on_a_phone():
             c=b.new_context(viewport=dict(width=390,height=844),is_mobile=True,has_touch=True,user_agent=ua,timezone_id='America/Chicago',service_workers='block');c.clock.install(time=dt.datetime(2027,4,24,10,10,tzinfo=dt.timezone.utc))
             c.route(lambda u:not u.startswith(B),lambda r:r.abort());c.route('https://api.weather.gov/points/**',lambda r:r.fulfill(json=dict(properties=dict(forecastHourly='https://api.weather.gov/h',timeZone='America/Chicago'))));c.route('https://api.weather.gov/h',hours)
             g=c.new_page();g.on('pageerror',lambda e:E.append(str(e)));return c,g
-        c,g=new(IOS);g.goto(B);assert g.is_visible('#ins');g.click('#ins .btn');assert 'Add to Home Screen' in g.inner_text('#ins ol')
+        c,g=new(IOS);g.goto(B);assert g.is_visible('#ins');g.click('#ins .btn');assert 'Add to Home Screen' in g.inner_text('#iss');g.keyboard.press('Escape');assert not g.is_visible('#iss')
         g.fill('#fl','perry');g.wait_for_selector('.fnd button');assert 'Perry Reservoir' in g.inner_text('.fnd button >> nth=0');g.press('#fl','Enter');g.wait_for_selector('#out .vd.c0');t=g.inner_text('#out .lc');assert 'Today' in t and 'Good until 11 AM' in t and 'Out of the south' in t,t
         g.click('#out [data-h=boat]');g.wait_for_selector('#out .rw');t=g.inner_text('#out .rp');assert 'Calmest ramps in a south wind' in t and 'upwind' in t
         first=g.get_attribute('#out .rw a >> nth=0','href').split('destination=')[1];f=[x for x in N['ramp']['perry'] if f'{x[0]},{x[1]}'==first][0];assert f[3][4]==min(x[3][4] for x in N['ramp']['perry'])
@@ -36,7 +36,7 @@ def test_it_on_a_phone():
         c.unroute('https://api.weather.gov/points/**');c.unroute('https://api.weather.gov/h');g.goto(B);c.clock.run_for(4000);g.wait_for_selector('#hl .vd.c0',timeout=15000);assert 'No signal' in g.inner_text('#hl .lc') and 'Good until 11 AM' in g.inner_text('#hl .vd')
         assert g.evaluate('()=>document.documentElement.scrollWidth')<=390
         g.click('#hl .un');assert not g.is_visible('#hl') and g.locator('.hm > h1').bounding_box()['height']>20
-        c,g=new(IOS.replace(' Safari/604.1','')+' [FBAN/FBIOS;FBAV/500.0]');g.goto(B);assert "Facebook's own window" in g.inner_text('#ins');g.click('#ins .btn');assert 'Open in browser' in g.inner_text('#ins ol')
+        c,g=new(IOS.replace(' Safari/604.1','')+' [FBAN/FBIOS;FBAV/500.0]');g.goto(B);g.click('#ins .btn');t=g.inner_text('#iss');assert 'Facebook' in t and 'Safari' in t and g.is_visible('#iss button')
         c,g=new('Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/140');g.goto(B);assert not g.is_visible('#ins')
         assert not E,E;b.close()
     v.shutdown()

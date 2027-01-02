@@ -13,7 +13,7 @@ def bar(p):
     on=lit(p)
     return '<nav class="tb" aria-label="Get around">'+''.join(f'<a class="t-{k}" href="{h}"{" aria-current=\"page\"" if k==on else ""}>{n}</a>' for k,h,n in TABS)+'</nav>'
 CLARITY='100hi7ui11d'
-VER=106   # go up by one whenever docs/site.css changes, so phones drop the old copy
+VER=107   # go up by one whenever docs/site.css changes, so phones drop the old copy
 HEAD=f'''<script>(function(c,l,a,r,i,t,y){{c[a]=c[a]||function(){{(c[a].q=c[a].q||[]).push(arguments)}};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)}})(window,document,"clarity","script","{CLARITY}")</script>'''
 def points():
     """what the pinned card on the front page needs: the middle of the lake and its gauge"""
@@ -30,7 +30,7 @@ def pins(s,p,PT):
     if p in PT:n,st,c=PT[p];row=f'<p class="ps" data-p="{p}" data-n="{e(n)}" data-s="{e(st)}" data-c="{e(json.dumps(c,separators=(",",":")))}"><button type="button" data-pin aria-pressed="false">Pin as my home lake</button><button type="button" data-share>Share</button></p>'
     elif p=='temp/index.html' or p.startswith('temp/crappie-spawn-'):row='<p class="ps"><button type="button" data-share>Share</button></p>'
     else:return s
-    i=s.index('</h1>')+5;m=re.match(r'\s*<p class="lead">.*?</p>',s[i:],re.S);i+=m.end() if m else 0
+    i=s.index('</h1>')+5;a=re.match(r'\s*<!--an-->.*?<!--/an-->',s[i:],re.S);i+=a.end() if a else 0;m=None if a else re.match(r'\s*<p class="lead">.*?</p>',s[i:],re.S);i+=m.end() if m else 0
     return s[:i]+'<!--ps-->'+row+'<!--/ps-->'+s[i:]
 def head(s,p):
     s=re.sub(r'<!--h-->.*?<!--/h-->','',s,flags=re.S);i=s.index('</head>')

@@ -1,7 +1,7 @@
 /* Opens with no signal. Shows the saved copy at once, then refreshes it for next time. Weather and levels are never answered from here. */
-const C="ff-60",F=["./","app.js","dams.js","lake3d.js","lakes.js","places.js","fish.js","calls.js","key.js","catch.js","geo.js","map.js","ways.js","log.js","track.js","water.js","thumbs.png","manifest.json","../tell.js","../all.js",...["milford","wilson","melvern","big-hill","perry"].map(x=>"t-"+x+".png")];
+const C="ff-61",F=["./","app.js","dams.js","lake3d.js","lakes.js","places.js","fish.js","calls.js","key.js","catch.js","geo.js","map.js","ways.js","log.js","track.js","water.js","thumbs.png","manifest.json","../tell.js","../all.js",...["milford","wilson","melvern","big-hill","perry"].map(x=>"t-"+x+".png")];
 addEventListener("install",e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>skipWaiting())));
-addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>/^ff-/.test(x)&&x!==C).map(x=>caches.delete(x)))).then(()=>clients.claim())));
+addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>/^ff-\d+$/.test(x)&&x!==C).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 addEventListener("fetch",e=>{const u=new URL(e.request.url);if(e.request.method!=="GET")return;
   /* airphotos you've looked at, kept so they open again where there's no signal */
   if(/^(basemap\.nationalmap\.gov|imagery\.nationalmap\.gov|services\.kansasgis\.org)$/.test(u.hostname)){e.respondWith(caches.open("photo-1").then(async c=>{const h=await c.match(e.request);if(h)return h;const r=await fetch(e.request);if(r.ok&&/image/.test(r.headers.get("content-type")||"")){const k=r.clone();e.waitUntil(c.put(e.request,k).then(async()=>{const a=await c.keys();for(const x of a.slice(0,Math.max(0,a.length-900)))await c.delete(x)}).catch(()=>{}))}return r}));return}

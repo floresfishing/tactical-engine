@@ -3,12 +3,13 @@ Nothing here is a reading. docs/live.js gets those when somebody opens the page.
 Forecast squares: api.weather.gov/points, December 31, 2026. Gauges: USGS and the Army Corps. State outline: data/basin_shapes.json.
 Normal levels: the ones the app uses. Cedar Bluff 2,144 (Bureau of Reclamation, usbr.gov/projects). Kanopolis 1,463 (top of the multipurpose pool).
 The Corps' own "Top of Conservation" says 1,041 for John Redmond and 1,421.6 for Cheney. The sonar files say 1,039 and 1,420.7, which is what the site used to print. Checked December 31, 2026.
-The Bureau's other lakes (Kirwin, Webster, Lovewell, Glen Elder, Norton) have no feed a phone can read, so they get wind and no level."""
+Kirwin, Webster, Lovewell and Glen Elder are the Bureau's lakes, but the Corps posts their levels hourly under its Omaha office (NWDM). Found January 1, 2027. Norton's level isn't in there, so it gets wind and no level."""
 import json,math,os,re
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));D=R+'/docs/'
+CW=lambda c,n:dict(src='cwms',id=c+'.Elev.Inst.1Hour.0.Best-NWK',office='NWDM',normal=n)
 MORE=[('cedar-bluff','Cedar Bluff',[38.786,-99.778],'DDC/86,85',dict(src='usgs',id='06861500',normal=2144),'temp/cedar-bluff-reservoir.html'),('kanopolis','Kanopolis',[38.633,-97.998],'ICT/39,77',dict(src='usgs',id='06865000',normal=1463),'temp/kanopolis-lake.html'),
- ('glen-elder','Glen Elder',[39.491,-98.373],'GID/65,19',0,'temp/waconda-lake.html'),('sebelius','Norton (Sebelius)',[39.797,-99.953],'GLD/117,70',0,'temp/keith-sebelius-lake.html'),('webster','Webster',[39.4125,-99.445],'GID/28,16',0,'lakes/'),('lacygne','La Cygne',[38.362,-94.655],'EAX/41,17',0,'temp/la-cygne-lake.html')]
-GRID={'kirwin':'GID/38,27','lovewell':'GID/76,37'}
+ ('glen-elder','Glen Elder',[39.491,-98.373],'GID/65,19',CW('GLEL',1455.6),'temp/waconda-lake.html'),('sebelius','Norton (Sebelius)',[39.797,-99.953],'GLD/117,70',0,'temp/keith-sebelius-lake.html'),('webster','Webster',[39.4125,-99.445],'GID/28,16',CW('WEBR',1892.45),'lakes/'),('lacygne','La Cygne',[38.362,-94.655],'EAX/41,17',0,'temp/la-cygne-lake.html')]
+GRID={'kirwin':'GID/38,27','lovewell':'GID/76,37'};LEV={'kirwin':CW('KIRN',1729.25),'lovewell':CW('LOVL',1582.6)}
 # streams and lakes only. The other sensors in the feed are wells and city creeks
 THERM=[('07144790','Cheney Lake',37.726,-97.794,1),('06877600','Smoky Hill River at Enterprise',38.906,-97.118),('07170000','Elk River near Elk City',37.264,-95.902),('06892518','Kansas River near Lake Quivira',39.046,-94.789),('06856600','Republican River at Clay Center',39.356,-97.128),('06888990','Kansas River at Topeka',39.072,-95.716),('06865500','Smoky Hill River below Kanopolis Lake',38.611,-97.953),('07182390','Neosho River at Neosho Rapids',38.368,-96.0),('07182510','Neosho River at Burlington',38.194,-95.735),('07144100','Little Arkansas River near Sedgwick',37.883,-97.424),('07179330','Neosho River above Council Grove Lake',38.729,-96.573),('06892350','Kansas River at De Soto',38.983,-94.965),('07144780','North Fork Ninnescah above Cheney Lake',37.862,-98.014),('07143672','Little Arkansas River near Halstead',38.029,-97.541),('06818000','Missouri River at St. Joseph',39.753,-94.857),('06882510','Big Blue River at Marysville',39.842,-96.662),('06887000','Big Blue River near Manhattan',39.237,-96.571),('06887500','Kansas River at Wamego',39.198,-96.306),('06879150','Kansas River near Ogden',39.09,-96.713)]
 xy=lambda la,lo:((lo+102.05)*134.0,(40.003-la)*171.0)   # the outline is 1000 across, and the state's southeast corner lands on 996,514
@@ -26,7 +27,7 @@ def spread(P,gap=57,box=(250,16,980,502)):
     return Q
 def lakes():
     raw=open(D+'app/lakes.js',encoding='utf8').read();L=json.JSONDecoder().raw_decode(raw,raw.index('['))[0]
-    B=[(l['s'],l['k'],l['c'],GRID.get(l['s'],l['g']),l.get('l') or 0,f"lakes/{l['s']}.html" if l.get('pg') else 'lakes/') for l in L if l.get('l') or l['s'] in GRID]
+    B=[(l['s'],l['k'],l['c'],GRID.get(l['s'],l['g']),l.get('l') or LEV.get(l['s'],0),f"lakes/{l['s']}.html" if l.get('pg') else 'lakes/') for l in L if l.get('l') or l['s'] in GRID]
     return sorted(B+MORE,key=lambda b:b[1])
 def board():
     B=lakes();P=[xy(*b[2]) for b in B];Q=spread(P);T=[xy(t[2],t[3]) for t in THERM];U=spread(T);r=lambda p:[round(p[0]),round(p[1])]
