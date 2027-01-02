@@ -56,7 +56,7 @@ def audit(root):
         n+=1;p=Page();p.feed(raw)
         if f.startswith('google'):continue
         c=len(re.findall(r'clarity\.ms/tag/',raw))
-        if f in('app/index.html','find.html'):
+        if f in('app/index.html','find.html','embed/index.html'):
             if c:err.append(f'[PRIVACY] Clarity is in {f}')
         elif c!=1 or f'"{CLARITY}")' not in raw or raw.find('clarity.ms/tag/')>raw.find('</head>'):err.append(f'[CLARITY] missing, doubled or broken in {f} ({c})')
         if TITLE.search(raw) and 'noindex' not in p.robots:err.append(f'[TITLE] {TITLE.search(raw)[0]!r} in {f}')

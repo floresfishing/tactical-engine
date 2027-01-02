@@ -1,0 +1,97 @@
+slug,name,county,lat,lon,acres,deepest_ft,average_ft,under_5_ft_pct,5_to_10_ft_pct,10_to_20_ft_pct,20_to_30_ft_pct,over_30_ft_pct,deep_bank_pct,survey_year,survey_by,url
+anthony-city,Anthony City Lake,Harper,37.1834,-98.0489,114,10,5,63,37,0,0,0,0,2013,Kansas Department of Wildlife and Parks,https://fishflores.com/?lake=anthony-city
+atchison-county-park,Atchison County Lake,Atchison,39.6356,-95.4603,62,7,3,78,22,0,0,0,0,2009,"Kansas Biological Survey, University of Kansas",https://fishflores.com/?lake=atchison-county-park
+atwood,Atwood Lake,Rawlins,39.8158,-101.0416,29,8,5,75,25,0,0,0,0,2016,Kansas Department of Wildlife and Parks,https://fishflores.com/?lake=atwood
+augusta-city,Augusta City Lake,Butler,37.6992,-96.9817,190,18,10,18,24,58,0,0,18,2010,"Kansas Biological Survey, University of Kansas",https://fishflores.com/?lake=augusta-city
+banner-creek,Banner Creek Lake,Jackson,39.4571,-95.7666,480,37,15,21,15,29,24,11,25,2009,"Kansas Biological Survey, University of Kansas",https://fishflores.com/?lake=banner-creek
+big-hill,Big Hill Lake,Labette,37.2696,-95.4695,1104,58,21,18,11,19,23,29,31,2010,"Kansas Biological Survey, University of Kansas",https://fishflores.com/lakes/big-hill.html
+bourbon-sfl,Bourbon State Lake,Bourbon,37.7913,-95.0676,92,31,15,17,17,33,29,4,48,2017,Kansas Department of Wildlife and Parks,https://fishflores.com/?lake=bourbon-sfl
+brown-sfl,Brown State Lake,Brown,39.8492,-95.3739,68,14,6,42,35,23,0,0,8,2017,Kansas Department of Wildlife and Parks,https://fishflores.com/?lake=brown-sfl
+butler-sfl,Butler State Lake,Butler,37.5504,-96.6874,116,19,7,41,31,28,0,0,11,2017,Kansas Department of Wildlife and Parks,https://fishflores.com/?lake=butler-sfl
+cedar-creek-garnett,Cedar Creek (Garnett),Anderson,38.2564,-95.312,306,33,15,18,17,30,33,2,46,2009,"Kansas Biological Survey, University of Kansas",https://fishflores.com/?lake=cedar-creek-garnett
+centralia,Centralia Lake,Nemaha,39.7042,-96.1603,374,27,11,24,23,41,12,0,12,2009,"Kansas Biological Survey, University of Kansas",https://fishflores.com/?lake=centralia
+chanute-city,Chanute City Lake,Neosho,37.6555,-95.457,41,24,6,54,38,6,2,0,10,2016,Kansas Department of Wildlife and Parks,https://fishflores.com/?lake=chanute-city
+chase-county-sfl,Chase State Lake,Chase,38.3695,-96.5822,109,36,16,20,16,23,26,15,54,2012,"Kansas Biological Survey, University of Kansas",https://fishflores.com/?lake=chase-county-sfl
+cheney,Cheney Lake,Sedgwick,37.735,-97.7981,9937,40,17,14,17,30,22,17,1,2010,"Kansas Biological Survey, University of Kansas",https://fishflores.com/lakes/cheney.html
+clinton,Clinton Lake,Douglas,38.9256,-95.3625,7205,42,16,18,14,31,21,16,16,2009,"Kansas Biological Survey, University of Kansas",https://fishflores.com/lakes/clinton.html
+council-grove-city,Council Grove City Lake,Morris,38.6781,-96.555,379,41,20,13,12,26,38,11,,2008,"Kansas Biological Survey, University of Kansas",https://fishflores.com/?lake=council-grove-city
+council-grove,Council Grove Lake,Morris,38.6931,-96.5225,3058,35,14,19,17,36,27,1,19,2024,U.S. Geological Survey,https://fishflores.com/?lake=council-grove
+cowley-sfl,Cowley State Lake,Cowley,37.0975,-96.7982,82,29,12,29,16,31,24,0,44,2017,Kansas Department of Wildlife and Parks,https://fishflores.com/?lake=cowley-sfl
+crawford-sfl,Crawford State Lake,Crawford,37.6354,-94.8146,144,51,22,12,11,22,24,31,75,2017,Kansas Department of Wildlife and Parks,https://fishflores.com/?lake=crawford-sfl
+crystal-garnett,Crystal Lake (Garnett),Anderson,38.2682,-95.2465,13,13,6,34,60,6,0,0,8,2016,Kansas Department of Wildlife and Parks,https://fishflores.com/?lake=crystal-garnett
+douglas-county-sfl,Douglas State Lake,Douglas,38.805,-95.1597,177,36,16,19,15,27,25,14,38,2012,"Kansas Biological Survey, University of Kansas",https://fishflores.com/?lake=douglas-county-sfl
+edna-city,Edna City Lake,Labette,37.0373,-95.3933,12,26,8,40,26,27,7,0,35,2013,Kansas Department of Wildlife and Parks,https://fishflores.com/?lake=edna-city
+el-dorado,El Dorado Lake,Butler,37.8483,-96.8197,7911,59,20,16,12,27,18,27,18,2010,"Kansas Biological Survey, University of Kansas",https://fishflores.com/lakes/el-dorado.html
+elk-city,Elk City Lake,Montgomery,37.2702,-95.802,3515,35,11,19,25,44,11,1,6,2010,"Kansas Biological Survey, University of Kansas",https://fishflores.com/lakes/elk-city.html
+ellis-city,Ellis City Lake,Ellis,38.9364,-99.5623,22,9,4,81,19,0,0,0,0,2016,Kansas Department of Wildlife and Parks,https://fishflores.com/?lake=ellis-city
+eureka,Eureka Lake,Greenwood,37.8992,-96.2903,255,28,12,26,20,33,21,0,16,2007,"Kansas Biological Survey, University of Kansas",https://fishflores.com/?lake=eureka
+fall-river,Fall River Lake,Greenwood,37.653,-96.0666,2064,25,10,30,21,46,3,0,,2010,"Kansas Biological Survey, University of Kansas",https://fishflores.com/lakes/fall-river.html
+gardner-city,Gardner City Lake,Johnson,38.8528,-94.9328,106,40,18,16,14,29,25,16,64,2007,"Kansas Biological Survey, University of Kansas",https://fishflores.com/?lake=gardner-city
+garnett-north,Garnett City Lake North,Anderson,38.3001,-95.2415,47,40,16,16,17,32,22,13,77,2016,Kansas Department of Wildlife and Parks,https://fishflores.com/?lake=garnett-north
+geary-sfl,Geary State Lake,Geary,38.9001,-96.8608,95,42,18,18,15,27,18,22,55,2016,Kansas Department of Wildlife and Parks,https://fishflores.com/?lake=geary-sfl
+herington-city,Herington City Lake,Dickinson,38.6672,-96.9944,199,12,6,35,55,10,0,0,10,2008,"Kansas Biological Survey, University of Kansas",https://fishflores.com/?lake=herington-city
+herington-reservoir,Herington Reservoir,Dickinson,38.6614,-97.0072,512,26,11,21,25,37,17,0,20,2008,"Kansas Biological Survey, University of Kansas",https://fishflores.com/?lake=herington-reservoir
+hillsdale,Hillsdale Lake,Miami,38.6603,-94.8986,4827,47,16,25,14,24,17,20,15,2009,"Kansas Biological Survey, University of Kansas",https://fishflores.com/lakes/hillsdale.html
+holyrood,Holyrood Lake,Ellsworth,38.6857,-98.3986,16,12,7,24,54,22,0,0,25,2017,Kansas Department of Wildlife and Parks,https://fishflores.com/?lake=holyrood
+idle-hour-east,Idle Hour Lake East,Labette,37.1412,-95.2897,22,15,5,58,25,17,0,0,11,2014,Kansas Department of Wildlife and Parks,https://fishflores.com/?lake=idle-hour-east
+idle-hour-west,Idle Hour Lake West,Labette,37.1404,-95.2933,11,11,5,45,50,5,0,0,19,,Kansas Department of Wildlife and Parks,https://fishflores.com/?lake=idle-hour-west
+jewell-sfl,Jewell State Lake,Jewell,39.6998,-98.2785,34,22,13,13,18,60,9,0,70,2016,Kansas Department of Wildlife and Parks,https://fishflores.com/?lake=jewell-sfl
+john-redmond,John Redmond Lake,Coffey,38.2431,-95.7717,8084,12,6,27,63,10,0,0,0,2007,"Kansas Biological Survey, University of Kansas",https://fishflores.com/?lake=john-redmond
+kingman-sfl,Kingman State Lake,Kingman,37.6548,-98.262,147,14,3,97,3,0,0,0,0,2014,Kansas Department of Wildlife and Parks,https://fishflores.com/?lake=kingman-sfl
+kirwin,Kirwin Lake,Phillips,39.6658,-99.1317,5071,52,19,4,12,43,19,22,42,2013,"Kansas Biological Survey, University of Kansas",https://fishflores.com/?lake=kirwin
+lake-kahola,Lake Kahola,Morris,38.5253,-96.415,361,33,14,25,15,30,23,7,25,2012,"Kansas Biological Survey, University of Kansas",https://fishflores.com/?lake=lake-kahola
+miola,Lake Miola,Miami,38.5842,-94.8425,189,29,14,11,21,38,30,0,34,2008,"Kansas Biological Survey, University of Kansas",https://fishflores.com/?lake=miola
+new-olathe,Lake Olathe,Johnson,38.8826,-94.8722,146,47,20,17,10,22,19,32,58,2006,"Kansas Biological Survey, University of Kansas",https://fishflores.com/?lake=new-olathe
+lake-shawnee,Lake Shawnee,Shawnee,39.0096,-95.6167,371,46,20,14,13,26,22,25,47,2009,"Kansas Biological Survey, University of Kansas",https://fishflores.com/lakes/lake-shawnee.html
+wabaunsee-county,Lake Wabaunsee,Wabaunsee,38.8661,-96.1964,201,40,18,17,15,28,35,5,,2008,"Kansas Biological Survey, University of Kansas",https://fishflores.com/?lake=wabaunsee-county
+leclere,LeClere Lake,Montgomery,37.0529,-95.6413,7,18,5,67,22,11,0,0,32,,Kansas Department of Wildlife and Parks,https://fishflores.com/?lake=leclere
+leavenworth-county-sfl,Leavenworth State Lake,Leavenworth,39.1236,-95.1528,157,43,19,14,11,27,25,23,68,2007,"Kansas Biological Survey, University of Kansas",https://fishflores.com/?lake=leavenworth-county-sfl
+lone-star,Lone Star Lake,Douglas,38.8361,-95.3778,178,38,18,14,15,26,27,18,62,2012,"Kansas Biological Survey, University of Kansas",https://fishflores.com/lakes/lone-star.html
+louisburg-city,Louisburg City Lake,Miami,38.6091,-94.6723,22,20,10,28,27,43,2,0,46,2013,Kansas Department of Wildlife and Parks,https://fishflores.com/?lake=louisburg-city
+lovewell,Lovewell Lake,Jewell,39.8981,-98.0328,2820,31,13,17,20,38,24,1,2,2011,"Kansas Biological Survey, University of Kansas",https://fishflores.com/?lake=lovewell
+lyon-sfl,Lyon State Lake,Lyon,38.5427,-96.0648,146,32,12,28,19,31,21,1,20,2017,Kansas Department of Wildlife and Parks,https://fishflores.com/?lake=lyon-sfl
+madison-city,Madison City Lake,Greenwood,38.1072,-96.1471,100,35,14,22,23,25,20,10,33,2009,"Kansas Biological Survey, University of Kansas",https://fishflores.com/?lake=madison-city
+marion,Marion Lake,Marion,38.3736,-97.0836,6590,29,12,20,23,37,20,0,0,2024,U.S. Geological Survey,https://fishflores.com/lakes/marion.html
+melvern,Melvern Lake,Osage,38.5125,-95.7185,6951,60,22,24,7,16,19,34,39,2009,"Kansas Biological Survey, University of Kansas",https://fishflores.com/lakes/melvern.html
+melvern-river-pond,Melvern River Pond,Osage,38.5179,-95.7024,85,9,5,29,71,0,0,0,0,2017,Kansas Department of Wildlife and Parks,https://fishflores.com/?lake=melvern-river-pond
+miami-sfl,Miami State Lake,Miami,38.4214,-94.791,100,19,5,61,36,3,0,0,9,,Kansas Department of Wildlife and Parks,https://fishflores.com/?lake=miami-sfl
+louisburg-sfl,Middle Creek State Lake,Miami,38.5075,-94.6747,251,34,12,36,18,30,13,3,17,2008,"Kansas Biological Survey, University of Kansas",https://fishflores.com/?lake=louisburg-sfl
+milford-hatchery,Milford Hatchery Pond,Geary,39.0796,-96.8826,111,13,5,29,69,2,0,0,1,2017,Kansas Department of Wildlife and Parks,https://fishflores.com/?lake=milford-hatchery
+milford,Milford Lake,Geary,39.1041,-96.8947,15547,64,24,22,6,14,20,38,23,2009,"Kansas Biological Survey, University of Kansas",https://fishflores.com/lakes/milford.html
+moline-reservoir,Moline Reservoir,Elk,37.3877,-96.3137,175,20,8,34,23,42,1,0,11,2010,"Kansas Biological Survey, University of Kansas",https://fishflores.com/?lake=moline-reservoir
+montgomery-sfl,Montgomery State Lake,Montgomery,37.1638,-95.6939,87,29,7,47,23,28,2,0,10,2012,Kansas Department of Wildlife and Parks,https://fishflores.com/?lake=montgomery-sfl
+neosho-sfl,Neosho State Lake,Neosho,37.4244,-95.2009,77,22,6,57,20,20,3,0,7,2016,Kansas Department of Wildlife and Parks,https://fishflores.com/?lake=neosho-sfl
+ottawa-sfl,Ottawa State Lake,Ottawa,39.1113,-97.5688,109,10,4,65,35,0,0,0,0,2017,Kansas Department of Wildlife and Parks,https://fishflores.com/?lake=ottawa-sfl
+parker-city,Parker City Lake,Linn,38.3197,-94.9994,10,22,9,36,29,32,3,0,44,2016,Kansas Department of Wildlife and Parks,https://fishflores.com/?lake=parker-city
+parsons,Parsons Lake,Neosho,37.4025,-95.3333,772,22,11,18,25,54,3,0,10,2008,"Kansas Biological Survey, University of Kansas",https://fishflores.com/?lake=parsons
+perry,Perry Lake,Jefferson,39.1525,-95.4325,10227,53,20,22,7,17,20,34,22,2009,"Kansas Biological Survey, University of Kansas",https://fishflores.com/lakes/perry.html
+plainville-city,Plainville City Lake,Rooks,39.2273,-99.3228,69,13,7,27,51,22,0,0,6,,Kansas Department of Wildlife and Parks,https://fishflores.com/?lake=plainville-city
+pleasanton-reservoir,Pleasanton Reservoir,Linn,38.1968,-94.6897,99,28,11,26,21,36,17,0,38,2010,"Kansas Biological Survey, University of Kansas",https://fishflores.com/?lake=pleasanton-reservoir
+polk-daniels-elk-county-sfl,Polk Daniels Lake,Elk,37.4611,-96.2272,61,21,8,36,25,38,1,0,31,2010,"Kansas Biological Survey, University of Kansas",https://fishflores.com/?lake=polk-daniels-elk-county-sfl
+pomona,Pomona Lake,Osage,38.6642,-95.5633,3941,38,14,25,12,29,26,8,15,2009,"Kansas Biological Survey, University of Kansas",https://fishflores.com/lakes/pomona.html
+pony-creek,Pony Creek Lake,Nemaha,39.9478,-95.7773,154,38,14,23,15,31,23,8,38,2009,"Kansas Biological Survey, University of Kansas",https://fishflores.com/?lake=pony-creek
+rock-creek,Rock Creek Lake,Bourbon,37.8158,-94.7539,62,15,6,39,42,19,0,0,20,2009,"Kansas Biological Survey, University of Kansas",https://fishflores.com/?lake=rock-creek
+rooks-sfl,Rooks State Lake,Rooks,39.3992,-99.3189,45,11,6,31,63,6,0,0,6,,Kansas Department of Wildlife and Parks,https://fishflores.com/?lake=rooks-sfl
+augusta-santa-fe,Santa Fe Lake,Butler,37.7031,-97.05,255,11,5,52,42,6,0,0,1,2010,"Kansas Biological Survey, University of Kansas",https://fishflores.com/?lake=augusta-santa-fe
+sedan-city-north,Sedan City Lake North,Chautauqua,37.1735,-96.2167,43,22,6,49,29,22,0,0,17,2015,Kansas Department of Wildlife and Parks,https://fishflores.com/?lake=sedan-city-north
+sedan-city-south,Sedan City Lake South,Chautauqua,37.1503,-96.2083,67,22,11,19,20,58,3,0,47,2012,"Kansas Biological Survey, University of Kansas",https://fishflores.com/?lake=sedan-city-south
+severy-city,Severy City Lake,Greenwood,37.62,-96.1732,12,15,8,26,36,38,0,0,58,2010,"Kansas Biological Survey, University of Kansas",https://fishflores.com/?lake=severy-city
+shawnee-sfl,Shawnee State Lake,Shawnee,39.2067,-95.8057,128,30,12,22,24,35,19,0,19,2017,Kansas Department of Wildlife and Parks,https://fishflores.com/?lake=shawnee-sfl
+sterling-city,Sterling City Lake,Rice,38.2039,-98.2026,9,23,12,17,18,60,5,0,94,2017,Kansas Department of Wildlife and Parks,https://fishflores.com/?lake=sterling-city
+stone-park,Stone Park Lake,Barton,38.3522,-98.7712,39,29,17,4,6,60,30,0,100,2017,Kansas Department of Wildlife and Parks,https://fishflores.com/?lake=stone-park
+strowbridge-reservoir,Strowbridge Reservoir,Osage,38.8178,-95.6458,255,27,11,26,21,37,16,0,25,2010,"Kansas Biological Survey, University of Kansas",https://fishflores.com/?lake=strowbridge-reservoir
+tanko,Tanko Lake,Montgomery,37.2592,-95.5521,18,5,2,100,0,0,0,0,0,,Kansas Department of Wildlife and Parks,https://fishflores.com/?lake=tanko
+thayer-city,Thayer City Lake,Neosho,37.4816,-95.4852,27,24,10,29,24,34,13,0,49,2016,Kansas Department of Wildlife and Parks,https://fishflores.com/?lake=thayer-city
+thayer-new,Thayer New City Lake,Neosho,37.4812,-95.4963,44,30,11,31,21,29,19,0,52,2016,Kansas Department of Wildlife and Parks,https://fishflores.com/?lake=thayer-new
+toronto,Toronto Lake,Woodson,37.7495,-95.9239,2206,25,7,40,26,32,2,0,8,2010,"Kansas Biological Survey, University of Kansas",https://fishflores.com/lakes/toronto.html
+trexler,Trexler Lake,Graham,39.4257,-99.8507,42,17,6,41,37,22,0,0,19,2014,Kansas Department of Wildlife and Parks,https://fishflores.com/?lake=trexler
+tuttle-creek,Tuttle Creek Lake,Pottawatomie,39.2592,-96.5981,10900,58,24,23,6,12,19,40,14,2009,"Kansas Biological Survey, University of Kansas",https://fishflores.com/lakes/tuttle-creek.html
+vets-park,Vets Park Lake,Barton,38.3704,-98.7956,14,13,9,18,25,57,0,0,79,2017,Kansas Department of Wildlife and Parks,https://fishflores.com/?lake=vets-park
+washington-sfl,Washington State Lake,Washington,39.9255,-97.1195,69,17,8,35,25,40,0,0,18,2017,Kansas Department of Wildlife and Parks,https://fishflores.com/?lake=washington-sfl
+wilson,Wilson Lake,Russell,38.9385,-98.4985,8478,78,28,11,7,17,18,47,26,2008,"Kansas Biological Survey, University of Kansas",https://fishflores.com/lakes/wilson.html
+wilson-county-sfl,Wilson State Lake,Wilson,37.6922,-95.6773,105,38,17,19,14,28,25,14,57,2010,"Kansas Biological Survey, University of Kansas",https://fishflores.com/?lake=wilson-county-sfl
+winfield-city,Winfield City Lake,Cowley,37.3508,-96.895,1053,40,17,11,19,28,33,9,,2007,"Kansas Biological Survey, University of Kansas",https://fishflores.com/?lake=winfield-city
+woodson-sfl,Woodson State Lake,Woodson,37.7991,-95.8455,164,47,18,19,18,22,18,23,62,2017,Kansas Department of Wildlife and Parks,https://fishflores.com/?lake=woodson-sfl
+wyandotte-county,Wyandotte County Lake,Wyandotte,39.1706,-94.7853,328,57,27,11,11,16,20,42,62,2010,"Kansas Biological Survey, University of Kansas",https://fishflores.com/lakes/wyandotte-county.html
+new-yates-center,Yates Center City Lake,Woodson,37.8342,-95.802,183,37,16,11,14,41,28,6,49,2010,"Kansas Biological Survey, University of Kansas",https://fishflores.com/?lake=new-yates-center
+yates-center-reservoir,Yates Center Reservoir,Woodson,37.8663,-95.7459,115,21,6,36,43,21,0,0,,2010,"Kansas Biological Survey, University of Kansas",https://fishflores.com/?lake=yates-center-reservoir

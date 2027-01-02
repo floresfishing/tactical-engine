@@ -65,7 +65,7 @@ def test_the_march_lakes_are_nowhere():
 def test_the_same_bar_is_on_every_page():
     import pathlib
     docs = pathlib.Path(__file__).resolve().parent.parent / "docs"
-    skip = {"app/index.html", "find.html", "work.html", "grand/index.html","google8457d76409092be2.html"}
+    skip = {"app/index.html", "find.html", "work.html", "grand/index.html","embed/index.html","google8457d76409092be2.html"}
     n = 0
     for f in docs.rglob("*.html"):
         rel = f.relative_to(docs).as_posix()
@@ -102,7 +102,7 @@ def test_the_maps_page_has_every_lake():
     lakes = json.JSONDecoder().raw_decode(raw, raw.index("["))[0]
     s = (docs / "maps" / "index.html").read_text(encoding="utf8")
     for x in lakes:
-        assert f'href="../app/?map&amp;lake={x["s"]}"' in s, x["s"]
+        assert f'href="../app/?lake={x["s"]}&amp;map"' in s, x["s"]
     for src in re.findall(r'<img src="([^"]+)"', s):
         assert (docs / "maps" / src).resolve().exists(), src
     assert (docs / "maps" / "card.jpg").exists()

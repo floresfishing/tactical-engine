@@ -4,7 +4,7 @@ The 3D app is left out on purpose. People keep their own log in there, and Clari
 import os,re,sys
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 D=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/docs/'
-SKIP={'app/index.html','find.html','google8457d76409092be2.html'};NOBAR={'work.html','grand/index.html'}
+SKIP={'app/index.html','find.html','embed/index.html','google8457d76409092be2.html'};NOBAR={'work.html','grand/index.html'}
 TABS=[('home','/','Today'),('lakes','/lakes/','Lakes'),('temp','/temp/','Water Temp'),('maps','/maps/','Maps')]   # Fish and Science are in the top row on a phone, and in the footer
 def lit(p):
     a=p.split('/')[0]
@@ -13,7 +13,7 @@ def bar(p):
     on=lit(p)
     return '<nav class="tb" aria-label="Get around">'+''.join(f'<a class="t-{k}" href="{h}"{" aria-current=\"page\"" if k==on else ""}>{n}</a>' for k,h,n in TABS)+'</nav>'
 CLARITY='100hi7ui11d'
-VER=105   # go up by one whenever docs/site.css changes, so phones drop the old copy
+VER=106   # go up by one whenever docs/site.css changes, so phones drop the old copy
 HEAD=f'''<script>(function(c,l,a,r,i,t,y){{c[a]=c[a]||function(){{(c[a].q=c[a].q||[]).push(arguments)}};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)}})(window,document,"clarity","script","{CLARITY}")</script>'''
 def points():
     """what the pinned card on the front page needs: the middle of the lake and its gauge"""
@@ -38,6 +38,8 @@ def head(s,p):
 def foot(s):
     """the gear shelf and the partner line, on footers that were built before those two were in tools/boxes.py"""
     s=re.sub(r'<a href="[^"]*#season">2027 season</a>','',s)          # the derbies live on the About page only (tools/season.py)
+    if '<footer><div>' in s and 'href="/partners/"' not in s[s.index('<footer><div>'):]:
+        i=s.index('<footer><div>');s=s[:i]+s[i:].replace('<a href="https://floresfishing.beehiiv.com">Newsletter</a>','<a href="/partners/">For shops and brands</a><a href="/data/">Free data</a><a href="https://floresfishing.beehiiv.com">Newsletter</a>',1)
     if '<footer><div>' not in s or 'data-partner' in s:return s
     i=s.index('<footer><div>');f=s[i:];f=f.replace('<p>Made in Kansas','<a href="/gear.html">Everyday gear</a><p>Made in Kansas',1)
     return s[:i]+f.replace('</p></div></footer>','</p><p><a class="pt" href="/about.html#partner" data-partner>Local tackle shop or guide? Partner here</a></p></div></footer>',1)

@@ -9,7 +9,7 @@ import base64,hashlib,os,re,subprocess,sys
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/';D=R+'docs/'
 CLAR="https://www.clarity.ms https://*.clarity.ms";GOV="https://api.weather.gov https://api.waterdata.usgs.gov https://cwms-data.usace.army.mil"
 MAPS="https://basemap.nationalmap.gov https://imagery.nationalmap.gov https://services.kansasgis.org"
-NOCLAR={'app/index.html','find.html'}      # people keep their own log in the app, so nobody else's code runs there at all
+NOCLAR={'app/index.html','find.html','embed/index.html'}      # people keep their own log in the app, so nobody else's code runs there at all
 SKIP={'google8457d76409092be2.html'}
 def policy(s,p):
     h=[]

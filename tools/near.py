@@ -81,7 +81,7 @@ def main():
         if c=='glen-elder':rows[-1][8]='temp/waconda-lake.html'
     # a lake we drew that isn't on the state's public list can be looked up by name, but it's never offered as a place to go
     off=[s for s in L if s not in seen];facts={s:story(s) for s in L};facts={s:v for s,v in facts.items() if v}
-    o=dict(places=rows,off=off,walk=walks(),story=facts,half={s:round(HALF[s]['half']) for s in L if s in HALF},under={s:f'under/{s}-lake.html' for s in L if os.path.exists(D+f'under/{s}-lake.html')},towns=towns(),riv=rivers(rows),ramp=ramps.ramps())
+    o=dict(places=rows,off=off,walk=walks(),story=facts,half={s:round(HALF[s]['half']) for s in L if s in HALF},under={s:f'under/{s}-lake.html' for s in L if os.path.exists(D+f'under/{s}-lake.html')},towns=towns(),riv=rivers(rows),ramp=ramps.ramps(),bank={k:v['bank'] for k,v in json.load(open(R+'/data/atlas96.json')).items() if v['bank'] is not None})
     for k in('bone-creek','lake-fort-scott'):assert k not in json.dumps(o)
     open(D+'near.js','w',encoding='utf8').write('/* Built by tools/near.py. Public places to fish in Kansas from KDWP\'s 2026 Fishing Access map, the walk from parking to the water, and Kansas towns from the Census Bureau. Roads and parking: OpenStreetMap contributors. */\nwindow.NEAR='+json.dumps(o,ensure_ascii=False,separators=(',',':'))+';\n')
     print('near',len(rows),'places',len(o['walk']),'walks',len(facts),'stories',len(o['towns']),'towns, off list',off,os.path.getsize(D+'near.js')//1024,'KB');return o

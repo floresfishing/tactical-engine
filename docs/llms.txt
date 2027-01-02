@@ -1,12 +1,23 @@
 # Flores Fishing (fishflores.com)
 
-> Independent, zero-login public-science fishing data hub built on 30-year USGS lake temperature baselines, state-published brush pile coordinates, and Kansas reservoir bathymetry.
+> Free, no-login site for checking a lake before you go fishing. Live wind, lake level and weather warnings for 1,250 lakes in 45 states, sonar depth maps for 96 Kansas lakes, normal water temperatures from a 30-year U.S. Geological Survey model, and 14,592 state-published brush pile locations on 464 lakes.
 
-## Core Data Tools
-- [Crappie Spawn Temperature Baselines (/temp/)](https://fishflores.com/temp/): 30-year USGS (1991-2020) 55F-65F spring crappie spawn windows across 28 states and 3,881 lakes.
-- [State Brush Pile Maps (/brush/)](https://fishflores.com/brush/): State-published fish attractor and brush pile coordinates across 121 lakes in 7 states.
-- [Kansas 3D Lake Depth (/drain/)](https://fishflores.com/drain/): Public bathymetry and structure models for Kansas reservoirs.
-- [Everyday Fishing Gear (/gear.html)](https://fishflores.com/gear.html): Plain-English everyday bass, crappie, kayak, and marine electronics staples.
+## Check a lake
+- [Today](https://fishflores.com/): Type a lake, a town or a plain question, like "calm crappie lake near Emporia Saturday". Ranks lakes by that day's wind, the drive and the state's fish counts.
+- Open one Kansas lake directly: https://fishflores.com/?lake=milford
 
-## Updates & Newsletter
-- [Flores Fishing Weekly Notes](https://floresfishing.beehiiv.com/): Plain-English weekly lake data breakdowns and seasonal water updates.
+## Maps and data
+- [Kansas lake depth maps](https://fishflores.com/maps/): 96 lakes on one map. Sort by biggest, deepest, closest, or deep water you can reach from the bank.
+- [Kansas lake depth data](https://fishflores.com/data/): The same 96 lakes as CSV, JSON and GeoJSON. Free to use with credit to Flores Fishing and the survey agency.
+- [3D lakes](https://fishflores.com/drain/): Lower the water to any depth and see what's left.
+- [Water temperatures and crappie spawn dates](https://fishflores.com/temp/): When each lake normally hits 55, 60 and 65 degrees. These are 1991 to 2020 averages, not live readings.
+- [Brush pile maps](https://fishflores.com/brush/): Spots published by state agencies, with files for Garmin, Humminbird and Lowrance.
+
+## For other websites
+- [Free lake box and partner page](https://fishflores.com/partners/): An embeddable box with a lake's launch call, hour by hour.
+
+## Sources
+National Weather Service, U.S. Geological Survey, U.S. Army Corps of Engineers, Kansas Biological Survey at the University of Kansas, Kansas Department of Wildlife and Parks, other state agencies, and OpenStreetMap contributors. Not official, and not for navigation. Agency rules win.
+
+## Newsletter
+- [Flores Fishing](https://floresfishing.beehiiv.com/): Once a month, what changed.

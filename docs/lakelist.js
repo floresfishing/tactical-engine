@@ -1,0 +1,24 @@
+/* Sorts, searches and opens the list of Kansas lakes on the Maps, Lakes and "Let the water out" pages. The list itself is built by tools/lakelist.py.
+   "Near me" uses your phone's location right here on the phone. It isn't sent or saved. */
+window.LakeList=(()=>{const B=document.getElementById("ll");if(!B)return null;
+const $=s=>B.querySelector(s),U=$("ul"),Q=document.getElementById("q"),N=$("#lln"),M=$("#llm"),PG=B.dataset.page,UP=PG==="maps"?"":"../maps/";
+const cl=e=>{if(typeof window.clarity==="function")try{window.clarity("event",e)}catch(_){}};
+const L=[...U.children].map(li=>{const[ac,ft,bank,la,lo,pg,avg,yr]=li.dataset.v.split(",").map(Number);return{li,s:li.dataset.s,q:li.dataset.q,n:li.querySelector("b").textContent,ac,ft,bank,la,lo,pg,avg,yr,em:li.querySelector("em")}});
+const miles=(a,b)=>{const r=Math.PI/180,x=Math.sin((b.la-a[0])*r/2)**2+Math.cos(a[0]*r)*Math.cos(b.la*r)*Math.sin((b.lo-a[1])*r/2)**2;return 7918*Math.asin(Math.sqrt(x))};
+let how=B.querySelector(".pick [aria-pressed=true]").dataset.o,me=null,all=false,only=null;const hear=[];
+const W={big:["biggest first",(a,b)=>b.ac-a.ac,l=>[l.ft,"ft"]],deep:["deepest first",(a,b)=>b.ft-a.ft,l=>[l.ft,"ft"]],bank:["by how much of the bank has 10 feet of water within 100 feet of it",(a,b)=>b.bank-a.bank||b.ac-a.ac,l=>l.bank<0?["",""]:[l.bank+"%","of bank"]],near:["closest first, straight line miles",(a,b)=>a.m-b.m,l=>[l.m<1?"<1":Math.round(l.m),"mi"]]};
+function draw(){const words=(Q?Q.value:"").toLowerCase().replace(/[^a-z0-9 ]/g,"").split(" ").filter(Boolean),[say,by,big]=W[how];
+  const R=L.filter(l=>words.every(w=>(" "+l.q.replace(/[^a-z0-9 ]/g,"")).includes(" "+w))&&(words.length||!only||only.has(l.s))&&(how!=="bank"||words.length||l.bank>=0&&l.ac>=10)).sort(by),lim=all||words.length?999:12;
+  const on=new Set(R);for(const l of L)if(!on.has(l))l.li.hidden=true;R.forEach((l,i)=>{const[v,u]=big(l);l.em.innerHTML=v===""?"":v+"<small>"+u+"</small>";l.li.hidden=i>=lim;l.li.classList.remove("x");U.append(l.li)});
+  N.textContent=words.length?R.length+(R.length===1?" lake":" lakes")+" found.":(only?R.length+(R.length===1?" lake":" lakes")+" on the map right now, ":R.length+" lakes, ")+say+"."+(how==="bank"?" Ponds under 10 acres and lakes I can't measure are left out.":"");
+  M.hidden=R.length<=12||!!words.length;M.textContent=all?"Show fewer":"Show all "+R.length;document.getElementById("no").hidden=!!R.length||!words.length;hear.forEach(f=>f(R,words.length))}
+/* one row, opened up */
+function open(l,quiet){const was=l.li.classList.contains("on");U.querySelectorAll("li.on").forEach(x=>{x.classList.remove("on");x.querySelector(".ld").remove();x.firstChild.setAttribute("aria-expanded","false")});if(was&&!quiet)return;
+  const d=document.createElement("div"),r=PG==="lakes"?"":"../lakes/",b=l.bank<0?"":`<p>${l.bank<1?"Almost none":l.bank>99?"All":l.bank+"%"} of the bank has 10 feet of water within 100 feet of it.</p>`;d.className="ld";l.li.classList.add("on");l.li.firstChild.setAttribute("aria-expanded","true");
+  d.innerHTML=`<p><b>${l.ft} feet</b> at the deepest, ${l.avg} on average${l.yr?". Mapped in "+l.yr:""}.</p>${b}<p class="go"><a class="btn" href="../app/?lake=${l.s}&map">Open the depth map</a><a class="btn q" href="/?lake=${l.s}">When to launch</a><a class="btn q" href="../drain/${l.s}.html">Let the water out</a><a class="btn q" href="${l.pg?r+l.s+".html":"../app/?lake="+l.s}">Limits and fish</a>${PG==="maps"&&innerWidth<900?'<button type="button" class="btn q" data-show>Show it on the map</button>':""}</p>`;const w=d.querySelector("[data-show]");if(w)w.onclick=()=>dispatchEvent(new CustomEvent("ff:show",{detail:l.s}));l.li.append(d);cl("list_lake");hear.forEach(f=>f(null,0,l))}
+U.addEventListener("click",e=>{const a=e.target.closest("li>a");if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();open(L.find(l=>l.li===a.parentNode))});L.forEach(l=>l.li.firstChild.setAttribute("aria-expanded","false"));
+const press=o=>{how=o;B.dataset.how=o;B.querySelectorAll(".pick button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.o===o))};
+B.querySelector(".pick").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const o=b.dataset.o;cl("list_"+o);if(o!=="near"||me){press(o);draw();return}
+  if(!navigator.geolocation){N.textContent="This browser won't share where you are. Type your town instead.";return}N.textContent="Finding you";navigator.geolocation.getCurrentPosition(p=>{me=[p.coords.latitude,p.coords.longitude];for(const l of L)l.m=miles(me,l);press("near");draw()},()=>{N.textContent="Couldn't get it. Type your town or county instead."},{maximumAge:6e5,timeout:12e3})});
+M.onclick=()=>{all=!all;draw();if(!all)B.scrollIntoView({block:"start"})};if(Q)Q.addEventListener("input",draw);draw();
+return{L,open,on:f=>hear.push(f),only:s=>{only=s;draw()},me:()=>me}})();

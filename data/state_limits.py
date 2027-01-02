@@ -21,7 +21,7 @@ TABLE={
 'hillsdale':('Hillsdale Reservoir','crp20 crp10in lmb18 wal18'),
 'wilson':('Wilson Reservoir','str2'),
 'tuttle-creek':('Tuttle Creek Reservoir','lmb18'),
-'melvern':('Melvern Reservoir','crp20 crp10in lmb18 smb18 spb18 wal18 sgr18 sge18 wip2'),
+'melvern':('Melvern Reservoir','crp20 crp10in lmb18 smb18 spb18 wal15 sgr15 sge15 wip2'),
 'lake-shawnee':('Shawnee Co. - Lake Shawnee','lmb2 lmb18 smb2 smb18 wal2 wal18 wip18'),
 'marion':('Marion Reservoir','crp20 lmb18 wal3 wal18'),
 'pomona':('Pomona Reservoir','blu5 wal18 sge18 wip2 wip18'),
@@ -87,7 +87,7 @@ BOOK={
 'hillsdale':'chn 10/-, flt 5/-, crp 20/10, lmb 5/18, wal 5/18',
 'wilson':'chn 10/-, flt 5/-, crp 50/-, lmb 5/15, smb 5/15, spb 5/15, wal 5/15, str 2/-',
 'tuttle-creek':'chn 10/-, flt 5/-, crp 50/-, lmb 5/18, sge 5/15',
-'melvern':'chn 10/-, flt 5/-, crp 20/10, lmb 5/18, smb 5/18, spb 5/18, wal 5/18, sgr 5/18, sge 5/18',
+'melvern':'chn 10/-, flt 5/-, crp 20/10, lmb 5/18, smb 5/18, spb 5/18, wal 5/15, sgr 5/15, sge 5/15',
 'lake-shawnee':'chn 10/-, flt 5/-, crp 50/-, lmb 2/18, smb 2/18, wal 2/18, wip 5/18',
 'marion':'chn 10/-, flt 5/-, crp 20/-, lmb 5/18, wal 3/18, wip 5/-',
 'pomona':'blu 5/-, chn 10/-, flt 5/-, crp 50/-, lmb 5/15, wal 5/18, sge 5/18, wip 2/18',
@@ -154,7 +154,7 @@ DRY={'anthony-city','rooks-sfl','ellis-city','holyrood'}
 POSTED={'milford-hatchery'}
 NOTE={('marion','wal'):'Only 1 can be 21 inches or longer.'}
 DIFF="The state's two lists don't match here. This keeps you legal on both."
-MELVERN=' through December 31, 2026'
+MELVERN=''   # the 18 inch rule came off January 1, 2027. KDWP release, November 13, 2026, and the Kansas Register, December 17, 2026
 def _p(s):
     d={}
     for x in filter(None,(y.strip() for y in s.split(','))):g,v=x.split();c,l=v.split('/');d[g]=(int(c),l)
