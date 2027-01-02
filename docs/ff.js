@@ -62,7 +62,4 @@
   /* the email box is Beehiiv's own. A tap in it is all I can see from here */
   let once=0;addEventListener("blur",()=>setTimeout(()=>{const i=document.activeElement;if(!once&&i&&i.tagName==="IFRAME"&&/beehiiv/.test(i.src)){once=1;cl("event","beehiiv_click")}},0));
 
-  /* the address is put together on the tap, so the bots that collect addresses don't get it */
-  const mail=e=>{const a=e.target.closest&&e.target.closest("[data-partner]");if(a)a.href="mailto:"+["floresfishing3","gmail.com"].join("@")+"?subject=FishFlores%20Local%20Sponsor"};
-  addEventListener("pointerdown",mail,true);addEventListener("keydown",mail,true);
 })();

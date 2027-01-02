@@ -36,13 +36,13 @@ def head(s,p):
     s=re.sub(r'<!--h-->.*?<!--/h-->','',s,flags=re.S);i=s.index('</head>')
     return s[:i]+'<!--h-->'+HEAD+('' if 'rel="manifest"' in s else '<link rel="manifest" href="/manifest.json">')+'<script src="/ff.js" defer></script><!--/h-->'+s[i:]
 def foot(s):
-    """the gear shelf and the partner line, on footers that were built before those two were in tools/boxes.py"""
+    """the gear shelf, on footers that were built before it was in tools/boxes.py"""
     s=re.sub(r'<a href="[^"]*#season">2027 season</a>','',s)          # the derbies live on the About page only (tools/season.py)
     if '<footer><div>' in s and 'href="/partners/"' not in s[s.index('<footer><div>'):]:
         i=s.index('<footer><div>');s=s[:i]+s[i:].replace('<a href="https://floresfishing.beehiiv.com">Newsletter</a>','<a href="/partners/">For shops and brands</a><a href="/data/">Free data</a><a href="https://floresfishing.beehiiv.com">Newsletter</a>',1)
-    if '<footer><div>' not in s or 'data-partner' in s:return s
-    i=s.index('<footer><div>');f=s[i:];f=f.replace('<p>Made in Kansas','<a href="/gear.html">Everyday gear</a><p>Made in Kansas',1)
-    return s[:i]+f.replace('</p></div></footer>','</p><p><a class="pt" href="/about.html#partner" data-partner>Local tackle shop or guide? Partner here</a></p></div></footer>',1)
+    s=s.replace('<p><a class="pt" href="/about.html#partner" data-partner>Local tackle shop or guide? Partner here</a></p>','')          # Ernesto pulled the partner line January 1, 2027. Don't put it back
+    if '<footer><div>' not in s or '>Everyday gear</a>' in s[s.index('<footer><div>'):]:return s
+    i=s.index('<footer><div>');return s[:i]+s[i:].replace('<p>Made in Kansas','<a href="/gear.html">Everyday gear</a><p>Made in Kansas',1)
 def main():
     n=0;PT=points()
     for w,_,fs in os.walk(D):

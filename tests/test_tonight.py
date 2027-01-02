@@ -55,3 +55,7 @@ def test_the_home_lake_opens_with_no_signal_even_after_the_other_box_is_emptied(
         b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox']);c=b.new_context(viewport=dict(width=390,height=844));g=c.new_page();g.goto(B+'lakes/melvern.html');g.evaluate('()=>navigator.serviceWorker.ready');g.reload();g.wait_for_function('()=>navigator.serviceWorker.controller');g.click('[data-pin]')
         g.wait_for_function("async()=>{const k=await caches.open('ff-pinned-v1');return(await k.keys()).some(r=>/lakes\\/melvern/.test(r.url))}",timeout=30000);g.wait_for_timeout(2500)
         g.evaluate("async()=>{for(const k of await caches.keys())if(k.startsWith('site-'))await caches.delete(k)}");c.set_offline(True);v.shutdown();g.goto(B+'lakes/melvern.html');assert 'Melvern' in g.inner_text('h1') and g.evaluate("()=>getComputedStyle(document.documentElement).backgroundColor")=='rgb(6, 16, 30)';b.close()
+def test_the_partner_line_stays_out_of_the_footer():
+    for w,_,fs in os.walk(R):
+        for f in fs:
+            if f.endswith('.html'):t=open(os.path.join(w,f),encoding='utf8').read();assert 'Partner here' not in t and 'data-partner' not in t,f
